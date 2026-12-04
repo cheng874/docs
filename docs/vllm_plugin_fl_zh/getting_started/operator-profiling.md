@@ -32,6 +32,13 @@ rank 0。
 | 解析 | `extract_operator_shapes.py` | 流式读取明文或 gzip 的 PyTorch trace，选取运行期 rank 0，按 `External id` 关联 CPU API 与 kernel，并校验事件与耗时守恒 |
 | 对比 | `generate_flagos_coverage.py` | 按 `rule/rule_coverage.py` 中的证据规则，对比插件清单与原生基线 |
 
+```{note}
+工具 README 记录了它从 `main` 迁移到 `0.4.0-dev` 的过程，并描述的是 vLLM 0.28.0
+的细节；而 `0.5.0-dev` 的 README 只是把同一套工作流链接给 vLLM 0.32.0。在你使用的
+分支上，请先确认 profiler 配置字段以及 `/start_profile`、`/stop_profile` 接口的
+行为与本文一致，再把运行结果作为发布证据。
+```
+
 `run_concurrent_requests.py` 生成 token 精确的请求，复用预热 prompt 进行测量，
 并校验 completion usage。`rule/rule_map.py` 定义算子身份；
 `eager_reference.py` 可选地补充来自 eager 运行的、显式标识的参考数据。

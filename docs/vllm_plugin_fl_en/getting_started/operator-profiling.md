@@ -34,6 +34,14 @@ The workflow has four independent layers:
 | Extract | `extract_operator_shapes.py` | Streams plain or gzip PyTorch traces, selects runtime rank 0, associates CPU APIs and kernels by `External id`, and checks event and time conservation |
 | Compare | `generate_flagos_coverage.py` | Compares a plugin inventory with a native baseline using the evidence rules in `rule/rule_coverage.py` |
 
+```{note}
+The tool README records its migration from `main` to `0.4.0-dev` and describes
+vLLM 0.28.0 specifics, while the `0.5.0-dev` README links the same workflow for
+vLLM 0.32.0. On the branch you use, confirm that the profiler configuration
+fields and the `/start_profile` and `/stop_profile` endpoints still behave as
+described before relying on a run as release evidence.
+```
+
 `run_concurrent_requests.py` creates token-exact requests, reuses the warmup
 prompt for measurement, and verifies completion usage. `rule/rule_map.py`
 defines operator identities; `eager_reference.py` optionally adds explicitly
