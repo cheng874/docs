@@ -25,6 +25,8 @@
 - [清微智能](/getting_started/multi-backend-prebuilt-docker-image-install/install-tsingmicro.md)
 - [KLX](/getting_started/multi-backend-prebuilt-docker-image-install/install-xpu.md)
 
+本次发布还在 FlagTree 仓库中集成了另外两个后端，可按上述后端的相同流程从源码构建：云天励飞（Intellifusion，`third_party/intellifusion`，基于 Triton 3.8，分支 `triton_v3.8.x`）与奕行智能（EVAS Intelligence，`third_party/evas`，基于 Triton 3.6，分支 `main`）。两者的构建前置条件记录在各自后端目录的 `README` 中。
+
 ## 方式二：从源码安装
 
 1. 克隆 FlagTree 并进入 FlagTree 目录。
