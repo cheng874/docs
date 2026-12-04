@@ -165,6 +165,18 @@ The Triton distributed API consists of four core parts: device mesh definition, 
 
 Low-level inter-GPU and inter-node communication is provided at different levels: the distributed primitives of TLE-Lite and TLE-Struct perform cross-device communication through FlagCX, whereas TLE-Raw is lower level, sitting at the same level as Raw, and provides device-side communication interfaces directly through NVSHMEM (see [Use TLE-Raw](use-tle-raw.md)); NVSHMEM is used only for NVIDIA GPUs.
 
+### Distributed primitives across backends
+
+Because the distributed primitives of TLE-Lite and TLE-Struct go through FlagCX rather than through a vendor-specific transport, the same kernel source reaches both NVIDIA and domestic hardware. In FlagOS 2.3 the distributed primitive set is supported on at least four domestic backends. The target set is Iluvatar, HYGON, KLX and Damo Academy; the 2.3 release validates Iluvatar, HYGON and KLX, because no Damo Academy device was available in the validation environment. Each validated backend covers at least three compute-communication fusion operators, and their performance is measured against the equivalent torch implementation rather than against a theoretical peak.
+
+The primitives that make this up are the ones described below: `tle.device_mesh` for topology, `tle.sharding` for the distribution state, `tle.remote` for point-to-point access, `tle.signal` / `tle.signal_wait` for signalling, and `tle.distributed_barrier` for sub-mesh synchronization. A backend that implements these implements the same kernel-level contract as NVIDIA, at a different level of hardware support underneath.
+
+### Autotune for distributed kernels
+
+Distributed kernels take part in autotuning: the search covers the tunable parameters of the kernel (block and tile sizes, pipeline depth, and the launch geometry of the communication phase) and records the winning configuration per shape. The search can be triggered from both graph mode (under `torch.compile`) and eager mode, so a kernel that is first exercised eagerly and then compiled keeps a tuned configuration instead of falling back to defaults.
+
+Autotuning is opt-in per kernel: a kernel without autotune configuration keeps its static launch parameters, which is what you want for kernels whose configuration is already fixed by the surrounding schedule.
+
 
 ### device mesh
 
