@@ -379,6 +379,20 @@ multiproject_projects = {
             "html_title": "FlagPrism 文档中心",
         },
     },
+    "lightx2v_plugin_fl_en": {
+        "use_config_file": False,
+        "config": {
+            "project": "LightX2V-Plugin-FL Documentation",
+            "html_title": "LightX2V-Plugin-FL Documentation",
+        },
+    },
+    "lightx2v_plugin_fl_zh": {
+        "use_config_file": False,
+        "config": {
+            "project": "LightX2V-Plugin-FL 文档中心",
+            "html_title": "LightX2V-Plugin-FL 文档中心",
+        },
+    },
     "flagtree_en": {
         "use_config_file": False,
         "config": {
