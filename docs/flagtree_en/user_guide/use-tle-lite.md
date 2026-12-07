@@ -1,6 +1,6 @@
 # Use TLE-Lite
 
-This section introduces how to use TLE-Lite. TLE-Lite is available on trition_3.6.x branch.
+This section introduces how to use TLE-Lite. TLE-Lite is available on `triton_v3.6.x` branch.
 
 ## Memory management
 

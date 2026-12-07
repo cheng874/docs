@@ -15,7 +15,7 @@
     - Targets the batch-one (`bs=1`) decode path and can be integrated into vLLM. Supported targets: NVIDIA, AMD, and Iluvatar (CoreX 5.0).
     - Single-node multi-card is supported; on a 4-card H800 node running GLM5.3 Flash decode, the decode path is more than 5% faster than vLLM.
   - TLE-Raw for domestic backends:
-    - TLE-Raw primitives are supported on five domestic backends: Enflame S60, Iluvatar BI150, Huawei Ascend 910B, HYGON BW1000, and KLX P800. T-Head is also supported. See [Use TLE-Raw](/user_guide/use-tle-raw.md).
+    - TLE-Raw primitives are supported on five domestic backends: Enflame GCU400, Iluvatar BI150, Huawei Ascend 910B, HYGON BW1000, and KLX P800. T-Head is also supported. See [Use TLE-Raw](/user_guide/use-tle-raw.md).
   - TLE distributed primitives:
     - The distributed primitive set is supported on at least four domestic backends, with at least three compute-communication fusion operators per backend, measured against the equivalent torch implementation. See [Use TLE-Lite](/user_guide/use-tle-lite.md).
     - Distributed-primitive kernels support autotuning; the search can be triggered from both graph mode and eager mode.

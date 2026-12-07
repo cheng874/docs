@@ -15,7 +15,7 @@
     - 面向 batch-one（`bs=1`）decode 场景，可集成到 vLLM。支持的后端为 NVIDIA、AMD 和天数（CoreX 5.0）。
     - 支持单机多卡；在 4 卡 H800 节点上运行 GLM5.3 Flash decode，decode 路径相比 vLLM 提升 5% 以上。
   - 国产后端的 TLE-Raw：
-    - TLE-Raw 原语已支持五个国产后端：燧原 S60、天数 BI150、华为昇腾 910B、海光 BW1000、昆仑芯 P800，此外也支持平头哥。参见 [使用 TLE-Raw](/user_guide/use-tle-raw.md)。
+    - TLE-Raw 原语已支持五个国产后端：燧原 GCU400、天数 BI150、华为昇腾 910B、海光 BW1000、昆仑芯 P800，此外也支持平头哥。参见 [使用 TLE-Raw](/user_guide/use-tle-raw.md)。
   - TLE 分布式原语：
     - 分布式原语集已支持至少四个国产后端，每个后端支持至少三个通算融合算子，性能与等价的 torch 实现对比测量。参见 [使用 TLE-Lite](/user_guide/use-tle-lite.md)。
     - 分布式原语 kernel 支持 autotune，graph 模式与 eager 模式均可触发搜索。

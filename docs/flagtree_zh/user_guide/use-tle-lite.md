@@ -1,6 +1,6 @@
 # 使用 TLE-Lite
 
-本节介绍如何使用 TLE-Lite。TLE-Lite 在 trition_3.6.x 分支上可用。
+本节介绍如何使用 TLE-Lite。TLE-Lite 在 `triton_v3.6.x` 分支上可用。
 
 ## 内存管理
 
