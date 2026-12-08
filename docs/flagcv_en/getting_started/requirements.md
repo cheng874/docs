@@ -34,7 +34,7 @@ Select one or more backends at configure time with `FLAGCV_BACKENDS`. Each backe
 The version numbers above are the validated toolchains from [Supported Operators and Hardware](../overview/operators.md#hardware-support). Status per backend matters: `iluvatar`, `mthreads` and `thead` are preview backends and `ascend` is planned, so their plugins build without a device validation claim.
 
 ```{warning}
-Build `amd` and `hygon` separately. Both use `hip_DIR`, and the configure step rejects a build that requests them together with their own SDK and install trees.
+Build `amd` and `hygon` separately. Both discover their SDK through `hip_DIR`, and configuration fails when one build requests both, because each backend needs its own `hip_DIR` and install tree.
 ```
 
 ## Optional components for tests and benchmarks

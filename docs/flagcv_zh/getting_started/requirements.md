@@ -34,7 +34,7 @@ FlagCV 在 Linux 上构建和运行。它在运行时编译 Triton 内核，并�
 上表中的版本号是[受支持的算子与硬件](../overview/operators.md#hardware-support)中已验证的工具链。各后端的状态很重要：`iluvatar`、`mthreads` 与 `thead` 是预览后端，`ascend` 尚在计划中，因此它们的插件可以构建，但不附带设备验证结论。
 
 ```{warning}
-`amd` 与 `hygon` 必须分开构建。两者都使用 `hip_DIR`，配置阶段会拒绝在同一次构建中同时请求它们各自所需的 SDK 与安装树。
+`amd` 与 `hygon` 必须分开构建。两者都通过 `hip_DIR` 查找各自的 SDK，因此在同一次构建中同时请求这两个后端会直接配置失败：它们需要各自的 `hip_DIR` 与安装树。
 ```
 
 ## 测试与基准测试的可选组件
