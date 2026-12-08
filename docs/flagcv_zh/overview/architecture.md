@@ -18,6 +18,7 @@ src/runtime            cache lookup, compile on miss, launch
 
 每个箭头都是单向的。核心库既不链接厂商 SDK，也不链接 Python：它只通过外部编译进程访问工具链，只通过后端插件访问设备。
 
+(kernel-resolution)=
 ## 内核解析
 
 依次查询两个注册表：
@@ -27,6 +28,7 @@ src/runtime            cache lookup, compile on miss, launch
 
 平台注册表优先，失败时直接向调用方报告。平台自己的 `compiler.py` 会在编译前检查内核约束，例如 depth、通道数与对齐。
 
+(compile-and-launch-path)=
 ## 编译与启动路径
 
 ```{code-block} text
@@ -49,6 +51,7 @@ flagcv::flip(handle, src, dst, code)
 
 每次与编译器交互，读和写都遵循同一个单调时钟截止时间。`FLAGCV_COMPILER_TIMEOUT_MS` 默认为 120000 ms。超时会丢弃协议连接、终止编译器的进程组并尝试有界回收；之后的请求可以在回收完成后启动新的编译器。关闭 `Handle` 会释放它加载的模块。进程退出时，共享编译器会先获得一段短暂的 EOF 宽限期，然后再被终止。
 
+(selecting-a-device)=
 ### 选择设备
 
 `flagcv::setDevice(backend, ordinal)` 为当前调用线程上的便捷重载选择 `Handle`。每个线程按后端与序号各自保留一个 `Handle` 及其已加载模块，直到线程退出。选择失败时保留该线程之前的选择。便捷调用必须先完成一次成功的选择。显式传入 `Handle` 的调用与线程选择无关。
@@ -65,6 +68,7 @@ flagcv::flip(handle, src, dst, code)
 
 **位置与覆盖。** `FLAGCV_PYTHON` 选择编译进程使用的解释器（默认 `python3`）。内核、编译器与平台提供方依次在 `FLAGCV_DATA_DIR`、相对于 `libflagcv` 的安装数据目录、构建时所用的源码树中查找。插件依次在 `FLAGCV_PLUGIN_DIR`、`libflagcv` 同级的 `flagcv/` 目录、构建树中查找。完整的环境变量列表见[环境变量](../reference/environment-variables.md)。
 
+(units-pitch-vs-stride)=
 ## 单位：pitch 与 stride
 
 公开 API 的 `row_pitch` 以**字节**为单位，因为成像硬件会为 DMA 在行尾填充，而该填充与 `width * channels * depth_size` 无关。内核指针按像素 depth 定型，其算术以**元素**为单位推进。
