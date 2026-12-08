@@ -27,11 +27,11 @@ Triton 模块可以来自厂商 SDK 或 FlagTree 发行包，而不必是独立�
 | `thead` | PPU-ZW810E | `libacrand.so`（ACRAND），同时可用 `libcurand.so` 做对照 |
 | `ascend-cann900` | 华为 Ascend 910C | CANN 随机算子 |
 | `metax` | 沐曦 MetaX C550 | `libmcrand.so`，版本值 `100000` |
-| `hygon` | 海光 BW1000 | `libhiprand.so`，版本值 `300200` |
+| `hygon` | 海光 BW1000 | `libhiprand.so`，DTK 26.10 上版本值 `400200`，DTK 26.04 上为 `300200` |
 
-当库不在默认搜索路径时，可以显式指定位置：`FLAGRAND_NVIDIA_CURAND_PATH`、`COREX_HOME`、
-`PPU_CURAND_LIBRARY`、`PPU_ACRAND_LIBRARY`、`FLAGRAND_MCRAND_PATH`、
-`FLAGRAND_HIPRAND_PATH`。
+当库不在默认搜索路径时，可以显式指定位置：`FLAGRAND_NVIDIA_CURAND_PATH`、`COREX_HOME`
+（也可用 `FLAGRAND_COREX_SDK_ROOT` 或 `COREX_ROOT`）、`FLAGRAND_PPU_CURAND_PATH`、
+`FLAGRAND_PPU_ACRAND_PATH`、`FLAGRAND_MCRAND_PATH`、`FLAGRAND_HIPRAND_PATH`。
 
 ## 预置环境
 
@@ -50,6 +50,11 @@ Triton 模块可以来自厂商 SDK 或 FlagTree 发行包，而不必是独立�
 `conf/backends.yaml` 还包含 CoreX 4.5 的一对 wheel
 （`triton==3.2.0+corex.4.5.0.20260804`、`torch==2.10.0+corex.4.5.0.20260804`），
 在已安装 SDK 报告该版本时使用。
+
+`hygon` 一行写 `3.10` 是因为在 `system_site_packages` 打开时，`setup.sh` 用镜像自带的解释器
+创建虚拟环境。目前最新验证过的海光镜像是 DTK 26.10，其中 Python 为 `3.12.13`、PyTorch 为
+`2.13.0+dtk2610.2610261432.gefb4e1`、HIP 为 `7.2.26365`、Triton 为 `3.6.0` /
+FlagTree `0.7.1a1+hcu3.6`；DTK 26.04（PyTorch `2.10.0`、HIP `6.3.26113`）仍然支持。
 
 ```{note}
 节点提供的驱动和运行时不会被 pip 替换。如果镜像已经带有匹配的 torch、Triton 或 FlagTree

@@ -30,11 +30,12 @@ random-number library because it is the performance baseline:
 | `thead` | PPU-ZW810E | `libacrand.so` (ACRAND), with `libcurand.so` available for comparison |
 | `ascend-cann900` | Huawei Ascend 910C | CANN random operators |
 | `metax` | MetaX C550 | `libmcrand.so`, version value `100000` |
-| `hygon` | Hygon BW1000 | `libhiprand.so`, version value `300200` |
+| `hygon` | Hygon BW1000 | `libhiprand.so`, version value `400200` on DTK 26.10 and `300200` on DTK 26.04 |
 
 Library locations can be overridden when they are not on the default search
-path: `FLAGRAND_NVIDIA_CURAND_PATH`, `COREX_HOME`, `PPU_CURAND_LIBRARY`,
-`PPU_ACRAND_LIBRARY`, `FLAGRAND_MCRAND_PATH` and `FLAGRAND_HIPRAND_PATH`.
+path: `FLAGRAND_NVIDIA_CURAND_PATH`, `COREX_HOME` (also `FLAGRAND_COREX_SDK_ROOT`
+or `COREX_ROOT`), `FLAGRAND_PPU_CURAND_PATH`, `FLAGRAND_PPU_ACRAND_PATH`,
+`FLAGRAND_MCRAND_PATH` and `FLAGRAND_HIPRAND_PATH`.
 
 ## Prepared environments
 
@@ -54,6 +55,13 @@ versions cannot work:
 `conf/backends.yaml` also carries the CoreX 4.5 wheel pair
 (`triton==3.2.0+corex.4.5.0.20260804`, `torch==2.10.0+corex.4.5.0.20260804`), used
 when the installed SDK reports that version.
+
+The `hygon` entry lists `3.10` because `setup.sh` creates its virtual environment
+from the image interpreter when `system_site_packages` is set. The newest verified
+Hygon image is DTK 26.10, which ships Python `3.12.13`, PyTorch
+`2.13.0+dtk2610.2610261432.gefb4e1`, HIP `7.2.26365` and Triton `3.6.0` /
+FlagTree `0.7.1a1+hcu3.6`; DTK 26.04 with PyTorch `2.10.0` and HIP `6.3.26113`
+remains supported.
 
 ```{note}
 Node-provided drivers and runtimes are never replaced by pip. If an image already
