@@ -79,7 +79,10 @@ PYTHON_BIN="${PYTHON_BIN:-$PWD/.venv/bin/python}"
 ```
 
 The checker verifies the root fields `timestamp`, `total_duration`, `env` and
-`result`, the five delivery entries, and the correctness counts. It then
+`result`, the delivery names in their fixed order — the five base entries
+`PHILOX4_32_10`, `RAW_BITS`, `UNIFORM`, `NORMAL`, `LOGNORMAL`, plus `XORWOW`,
+`MRG32K3A`, `MTGP32` and `POISSON` when `FLAGRAND_STAGES=all` runs the full
+32-API set — and the correctness counts. It then
 recomputes `total_ms_median` ratios from each API's native and FlagRAND
 `records.jsonl`, using the backend's configured shape list, and compares them
 with the per-shape values and means in `summary.json`.
@@ -117,7 +120,7 @@ last column.
 | PPU-ZW810E | `thead` | PPU SDK 2.0.0, FlagTree `0.6.0+ppu3.6`, torch `2.9.0+ppu2.0.0.oe`, Triton `3.5.0+ppu2.0.0.oe` | seven Philox APIs, plus the four-generator and Poisson paths | `ppu_acrand` (`libacrand.so`) | Implemented; the eight ACRAND MTGP32 APIs return `Unimplemented API`, so that family has no native speedup, and eight skipped FP64 exact-construction cases are recorded as a platform capability difference rather than a failure |
 | Huawei Ascend 910C | `ascend-cann900` | CANN 9.0.0, Python 3.11, torch `2.10.0+cpu`, `torch-npu 2.10.0`, Triton `3.5.0`, `triton_ascend 3.2.1` | seven Philox APIs | CANN random operators (ACLNN) | Implemented; the three FP64 APIs are compatibility paths built to match the CANN baseline, not independent implementations, and the formal run is per-API |
 | MetaX C550 | `metax` | MACA AI 3.7.0.107, torch `2.8.0+metax3.7.0.7`; Triton `3.1.0` in the Philox round and `3.6.0` with FlagTree `0.7.0.post2+metax3.6` in the four-generator round | seven Philox APIs on the pre-main branch, four generators plus Poisson in the newer delivery | mcRAND, `libmcrand.so` version `100000` | A 216-record matrix passed on the pre-main branch (7/7 APIs at target); the main integration must be re-measured on C550 before its ratios are quoted; the newer delivery covers 32 APIs and 1,888 paired points with 32/32 at a shape geometric mean of 0.95 or better |
-| Hygon BW1000 | `hygon` | DTK 26.04, HIP `6.3.26113`, torch `2.10.0`, Triton `3.6.0` / FlagTree `0.6.0+hcu.git46341ffa`, target `hip / gfx936 / warp_size=64` | seven Philox APIs | hipRAND, `libhiprand.so` version `300200` | 300 API/shape pairs and 600 implementation/baseline records passed with zero failures; after the baseline optimization all seven API means reached `0.95x` or better |
+| Hygon BW1000 | `hygon` | DTK 26.10, HIP `7.2.26365`, torch `2.13.0+dtk2610.2610261432.gefb4e1`, Python `3.12.13`, Triton `3.6.0` / FlagTree `0.7.1a1+hcu3.6`, target `hip / gfx936 / warp_size=64`; DTK 26.04 (HIP `6.3.26113`, torch `2.10.0`) remains supported | seven Philox APIs | hipRAND, `libhiprand.so` version `400200` on DTK 26.10 and `300200` on DTK 26.04 | 300 API/shape pairs and 600 implementation/baseline records passed with zero failures; after the baseline optimization all seven API means reached `0.95x` or better |
 
 Full per-chip documents:
 

@@ -68,10 +68,12 @@ PYTHON_BIN="${PYTHON_BIN:-$PWD/.venv/bin/python}"
   --output "$(dirname "$SUMMARY")/acceptance_check.json"
 ```
 
-校验脚本核对根字段 `timestamp`、`total_duration`、`env`、`result`、五个交付项以及正确性
-计数。随后它按当前源码中各后端的固定 shape 配置，从每个 API 的原生与 FlagRAND
-`records.jsonl` 重新计算 `total_ms_median` 比值，并与 `summary.json` 中的逐 shape 值和均值
-比对。
+校验脚本核对根字段 `timestamp`、`total_duration`、`env`、`result`，按固定顺序排列的交付项
+名称——五个基础交付项 `PHILOX4_32_10`、`RAW_BITS`、`UNIFORM`、`NORMAL`、`LOGNORMAL`，
+以及 `FLAGRAND_STAGES=all` 跑全量 32 API 时追加的 `XORWOW`、`MRG32K3A`、`MTGP32`、
+`POISSON`——以及正确性计数。随后它按当前源码中各后端的固定 shape 配置，从每个 API 的原生与
+FlagRAND `records.jsonl` 重新计算 `total_ms_median` 比值，并与 `summary.json` 中的逐 shape
+值和均值比对。
 
 通过的轮次最后一行是：
 
@@ -100,7 +102,7 @@ SUMMARY_JSON_CHECK=PASS
 | PPU-ZW810E | `thead` | PPU SDK 2.0.0、FlagTree `0.6.0+ppu3.6`、torch `2.9.0+ppu2.0.0.oe`、Triton `3.5.0+ppu2.0.0.oe` | 七个 Philox API，以及四生成器与 Poisson 路径 | `ppu_acrand`（`libacrand.so`） | 已实现；ACRAND 的八个 MTGP32 API 返回 `Unimplemented API`，该族因此没有原生加速比；8 个跳过的 FP64 精确构造用例属于平台能力差异，不计为失败 |
 | 华为 Ascend 910C | `ascend-cann900` | CANN 9.0.0、Python 3.11、torch `2.10.0+cpu`、`torch-npu 2.10.0`、Triton `3.5.0`、`triton_ascend 3.2.1` | 七个 Philox API | CANN 随机算子（ACLNN） | 已实现；三个 FP64 API 是为对齐 CANN baseline 而采用的兼容路径，并非独立实现，正式结果按单 API 进程执行 |
 | 沐曦 MetaX C550 | `metax` | MACA AI 3.7.0.107、torch `2.8.0+metax3.7.0.7`；Philox 轮次为 Triton `3.1.0`，四生成器轮次为 FlagTree `0.7.0.post2+metax3.6` 与 Triton `3.6.0` | pre-main 分支的七个 Philox API；更新的交付覆盖四生成器与 Poisson | mcRAND，`libmcrand.so` 版本 `100000` | pre-main 分支的 216 条矩阵已通过（7/7 API 达标）；新 main 集成版必须在 C550 重新测量后才能引用其比值；更新轮次覆盖 32 个 API、1,888 个配对点，32/32 的 shape 几何平均达到 0.95 以上 |
-| 海光 BW1000 | `hygon` | DTK 26.04、HIP `6.3.26113`、torch `2.10.0`、Triton `3.6.0` / FlagTree `0.6.0+hcu.git46341ffa`，target `hip / gfx936 / warp_size=64` | 七个 Philox API | hipRAND，`libhiprand.so` 版本 `300200` | 300 个 API/shape 组合、600 条实现/baseline 记录全部通过，无失败；baseline 优化后七个 API 均值均达到 `0.95x` 以上 |
+| 海光 BW1000 | `hygon` | DTK 26.10、HIP `7.2.26365`、torch `2.13.0+dtk2610.2610261432.gefb4e1`、Python `3.12.13`、Triton `3.6.0` / FlagTree `0.7.1a1+hcu3.6`，target `hip / gfx936 / warp_size=64`；DTK 26.04（HIP `6.3.26113`、torch `2.10.0`）仍受支持 | 七个 Philox API | hipRAND，`libhiprand.so` 在 DTK 26.10 上版本 `400200`，DTK 26.04 上为 `300200` | 300 个 API/shape 组合、600 条实现/baseline 记录全部通过，无失败；baseline 优化后七个 API 均值均达到 `0.95x` 以上 |
 
 各芯片完整文档：
 
