@@ -337,6 +337,20 @@ multiproject_projects = {
             "html_title": "sglang-Plugin-FL 文档中心",
         },
     },
+    "flagcv_en": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagCV Documentation",
+            "html_title": "FlagCV Documentation",
+        },
+    },
+    "flagcv_zh": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagCV 文档中心",
+            "html_title": "FlagCV 文档中心",
+        },
+    },
     "flagquantum_en": {
         "use_config_file": False,
         "config": {
