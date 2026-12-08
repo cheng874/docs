@@ -96,7 +96,8 @@ raw-then-transform 输出和最终状态。MRG32K3A 在输出不超过 262144 �
 
 ## 实测证据与迭代状态
 
-四个生成器族最新的一次完整实测来自 C550 交付轮次：32 个 API、1,888 个配对点，32/32 个 API
+四个生成器族最新的一次完整实测来自 C550 交付轮次，对应源码 commit
+`2e9233d912d7cf3536a583217c668947cb28e3fa`：32 个 API、1,888 个配对点，32/32 个 API
 的 shape 几何平均达到或超过 `0.95`；正确性执行记录为 475 passed、0 failed、8 skipped；Poisson
 四生成器等权几何平均 `1.588938`，MTGP32 八 API 等权几何平均 `1.614291`。对应的固定矩阵为
 44 个 raw/uniform/Poisson shape、42 个正态/对数正态 shape，以及五个 Poisson lambda

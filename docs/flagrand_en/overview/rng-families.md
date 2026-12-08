@@ -126,8 +126,9 @@ in both bucket selection and thresholds.
 
 ## Evidence and iteration status
 
-The newest complete measurement of the four families is the C550 delivery run:
-32 APIs and 1,888 paired points, 32/32 APIs at or above a shape geometric mean of
+The newest complete measurement of the four families is the C550 delivery run at
+source commit `2e9233d912d7cf3536a583217c668947cb28e3fa`: 32 APIs and 1,888 paired
+points, 32/32 APIs at or above a shape geometric mean of
 `0.95`, accuracy execution counts of 475 passed, 0 failed and 8 skipped, an
 equal-generator Poisson geometric mean of `1.588938` and an equal-API MTGP32
 geometric mean of `1.614291`. The fixed matrix behind those numbers is 44
