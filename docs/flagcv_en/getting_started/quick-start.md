@@ -86,7 +86,7 @@ The first call for a given operand layout compiles the kernel through the out-of
 
 ## 5. Use an explicit Handle and stream
 
-For explicit device and stream management, construct a `Handle` and pass it as the first argument. Both interfaces share the same runtime and kernel implementation.
+For explicit device and stream management, construct a `Handle` and pass it as the first argument. Both interfaces share the same runtime and kernel implementation. This snippet assumes the `in` and `out` views from the previous step and a `cudaStream_t` the caller has already created on the same device.
 
 ```{code-block} cpp
 flagcv::Handle handle("nvidia", 0);
@@ -94,7 +94,7 @@ flagcv::flip(handle, in, out, 1, stream);
 cudaStreamSynchronize(stream);
 ```
 
-A `Handle` binds one backend and device and owns the compiled-kernel cache for that pair. It is not thread-safe: use one `Handle` per host thread, and for other backends use a distinct `Handle` rather than mixing backends on one. The handle's modules are released when it is destroyed, so keep it alive until the stream has finished its enqueued FlagCV work.
+A `Handle` binds one backend and device and owns the compiled-kernel cache for that pair. It is not thread-safe: use one `Handle` per host thread, and a separate `Handle` for each backend and device. The handle's modules are released when it is destroyed, so keep it alive until the stream has finished its enqueued FlagCV work.
 
 ```{note}
 Calls enqueue on the supplied native stream and return without synchronizing. Synchronize the stream before reading results, and keep the buffers, the stream and the `Handle` alive until the queued work completes.

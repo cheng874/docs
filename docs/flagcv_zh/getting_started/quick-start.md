@@ -86,7 +86,7 @@ cmake --build build
 
 ## 5. 使用显式的 Handle 与 stream
 
-如果需要显式管理设备与 stream，可以构造一个 `Handle` 并作为第一个参数传入。两种接口共用同一套运行时与内核实现。
+如果需要显式管理设备与 stream，可以构造一个 `Handle` 并作为第一个参数传入。两种接口共用同一套运行时与内核实现。这段代码沿用上一步的 `in` 与 `out` 视图，以及调用方已在同一设备上创建好的 `cudaStream_t`。
 
 ```{code-block} cpp
 flagcv::Handle handle("nvidia", 0);
@@ -94,7 +94,7 @@ flagcv::flip(handle, in, out, 1, stream);
 cudaStreamSynchronize(stream);
 ```
 
-一个 `Handle` 绑定一个后端与一个设备，并拥有该组合的已编译内核缓存。它不是线程安全的：每个宿主线程应使用各自的 `Handle`，其他后端也应使用单独的 `Handle`，而不是在同一个 `Handle` 上混用后端。`Handle` 析构时会释放其模块，因此请让它保持存活，直到 stream 完成已排队的 FlagCV 工作。
+一个 `Handle` 绑定一个后端与一个设备，并拥有该组合的已编译内核缓存。它不是线程安全的：每个宿主线程、每个后端与设备组合都应使用各自的 `Handle`。`Handle` 析构时会释放其模块，因此请让它保持存活，直到 stream 完成已排队的 FlagCV 工作。
 
 ```{note}
 调用只在给定的原生 stream 上排队并立即返回，不做同步。读取结果前请先同步 stream，并在已排队的工作完成前保持缓冲区、stream 与 `Handle` 存活。
