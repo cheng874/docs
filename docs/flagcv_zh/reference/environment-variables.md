@@ -35,7 +35,7 @@ FlagCV 从环境变量读取运行时配置。所有变量都是可选的：每�
 | 变量 | 用途 |
 | --- | --- |
 | `FLAGCV_OPENCV_LIBRARY` | 已构建的 OpenCV CUDA 桥接（`libflagcv_opencv_cuda.so`）路径，用作原生对比方案。参见 [OpenCV CUDA 桥接](../user_guide/benchmarking.md#opencv-cuda-bridge)。 |
-| `GEMS_VENDOR` | pytest 驱动使用的后端名，用于 `backend:device` 形式的设备选择。 |
+| `GEMS_VENDOR` | pytest 驱动使用的厂商名，用于取代对已安装加速器的自动探测。显式给出的 `--device` 必须与该厂商的设备类型（`cuda`、`npu` 等）一致，未知取值会被拒绝。 |
 | `OpenCV_DIR` | C++ 设备测试与桥接所使用的 OpenCV 构建的 CMake 包目录。 |
 
 ## 参见

@@ -35,7 +35,7 @@ These are read by the test and benchmark tooling rather than by the runtime.
 | Variable | Purpose |
 | --- | --- |
 | `FLAGCV_OPENCV_LIBRARY` | Path to the built OpenCV CUDA bridge (`libflagcv_opencv_cuda.so`) used as a native comparator. See [OpenCV CUDA bridge](../user_guide/benchmarking.md#opencv-cuda-bridge). |
-| `GEMS_VENDOR` | Backend name used by the pytest driver, in `backend:device` style selections. |
+| `GEMS_VENDOR` | Vendor name the pytest driver uses instead of detecting the installed accelerator. An explicit `--device` must use that vendor's device type (`cuda`, `npu`, ...), and an unknown name is rejected. |
 | `OpenCV_DIR` | CMake package directory of the OpenCV build used by C++ device tests and the bridge. |
 
 ## See also
