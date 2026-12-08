@@ -73,6 +73,8 @@ WAN 2.1 文生视频，非量化 DiT。
 | `LIGHTX2V_FL_GEMS_UNUSED` | 未设置（空） | `lightx2v_fl/enable.py` | 逗号分隔的 aten 算子名，从全局补丁中排除，以 `unused=[...]` 传入。仅在 `LIGHTX2V_FL_GLOBAL_GEMS=1` 时有意义 |
 | `LIGHTX2V_FL_DISABLE_FLAGCX` | `0` | `lightx2v_fl/device/__init__.py` | 为 `1`/`true` 时跳过 FlagCX，使用厂商原生集合通信后端 |
 | `RANK` | `0` | `FlagOSDevice.init_parallel_env()` | 用于 `init_process_group(backend=...)` 以及 `set_device(rank % device_count())` |
+| `SKIP_PLATFORM_CHECK` | 未设置（`False`） | LightX2V `check_ai_device()` | 由宿主读取，插件不读。设为 `1`/`True` 时，`is_available()` 为假的平台只打告警；不设置它，FlagGems 无法导入时 `PLATFORM=flagos` 根本起不来 |
+| `DTYPE` | `BF16` | `RopeTemplate`（宿主） | `flagos_rope` 的输出 dtype（`BF16` 或 `FP16`，其他取值会导致导入期断言失败） |
 
 ```{warning}
 `LIGHTX2V_FL_AUTO_REGISTER` 与 `LIGHTX2V_FL_GLOBAL_GEMS` 在 `lightx2v_fl` **导入**时读取；`LIGHTX2V_FL_GEMS_UNUSED` 在应用 aten 补丁时读取；`LIGHTX2V_FL_DISABLE_FLAGCX` 在初始化并行环境时读取。请在启动前设置进程环境，运行中再修改不会生效。

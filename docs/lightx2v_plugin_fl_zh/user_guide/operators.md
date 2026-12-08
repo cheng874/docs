@@ -57,6 +57,10 @@ varlen 路径是 Python 循环、每条序列一次 kernel 启动，而不是打
 - scale 按输出通道施加：一维 scale 沿输出维广播，否则使用 `scale.t()`；
 - 缩放后再转置为 `[out, in]` 交给 `F.linear`。
 
+```{note}
+上面两项都与宿主默认值不同：`MMWeightQuantTemplate` 自身是 `weight_need_transpose = True`、`infer_dtype = torch.bfloat16`。插件把两者都覆盖了，因此「以 fp16 计算」是插件侧的选择，而不是宿主默认行为；如果某个模型需要 bf16 精度，这里是第一处要改的地方。
+```
+
 三个模板最终都落到 `_linear(x, weight, bias)`，也就是普通的 `F.linear`。只有当全局 aten 补丁生效（`LIGHTX2V_FL_GLOBAL_GEMS=1`）时才会走到 FlagGems；开关关闭时即便键名叫 `flagos`，线性层仍跑在 torch 上。这是"FlagOS 路径"与"FlagGems kernel"并不等价的唯一一处。
 
 ## 归一化——`flagos_rms_norm`、`flagos_layer_norm`
@@ -101,6 +105,8 @@ out[..., 1::2] = x1 * sin + x2 * cos
 ```
 
 只有压维这一步作用于 FlagGems 调用内部；cos/sin 在回退路径上保持原始 `[S, 1, D/2]` 形状，因此调用中途失败仍能落到可广播的参考实现上。
+
+有两个宿主侧开关在本模块里没有被覆盖：`infer_dtype` 来自 `RopeTemplate.__init__`，它读取环境变量 `DTYPE`（默认 `BF16`，允许 `FP16`，其他取值会在导入期触发断言）；`layout` 也沿用宿主默认值 `interleaved`，因为插件没有定义 `__init__`。此后 `layout` 参数不再被参考——FlagGems 调用固定传 `rotary_interleaved=True`——所以即使按 `split_half` 构造模板，实际仍按相邻元素对旋转。
 
 ## 判断实际跑了哪个后端
 

@@ -57,6 +57,10 @@ The two quantised templates share `_FlagOSQuantMm`, which stores quantised weigh
 - the scale tensor is applied per output channel: a 1-D scale broadcasts along the output axis, otherwise `scale.t()` is used;
 - after scaling, the weight is transposed to `[out, in]` for `F.linear`.
 
+```{note}
+Both of the first two points are deviations from the host default: `MMWeightQuantTemplate` itself sets `weight_need_transpose = True` and `infer_dtype = torch.bfloat16`. The plugin overrides both, so "compute in fp16" is a plugin choice rather than host behaviour — the first thing to change if a model needs bf16 accuracy.
+```
+
 All three templates end in `_linear(x, weight, bias)`, which is plain `F.linear`. FlagGems is reached only when the global aten patch is active (`LIGHTX2V_FL_GLOBAL_GEMS=1`); with the knob off, the linear runs on torch even though the flag is named `flagos`. This is the one place where "FlagOS path" is not the same thing as "FlagGems kernel".
 
 ## Normalisation — `flagos_rms_norm`, `flagos_layer_norm`
@@ -101,6 +105,8 @@ out[..., 1::2] = x1 * sin + x2 * cos
 ```
 
 Only the squeeze step is applied inside the FlagGems call; cos/sin keep their original `[S, 1, D/2]` shape for the fallback, so a kernel failure mid-call still lands on a broadcastable reference path.
+
+Two host knobs reach this module without being overridden: `infer_dtype` comes from `RopeTemplate.__init__`, which reads the `DTYPE` environment variable (`BF16` default, `FP16` accepted, anything else trips an assertion at import), and `layout` defaults to `interleaved` because the plugin does not define `__init__`. The `layout` argument is not consulted afterwards — the FlagGems call always passes `rotary_interleaved=True` — so a `split_half` template would still rotate adjacent pairs.
 
 ## Telling which backend ran
 

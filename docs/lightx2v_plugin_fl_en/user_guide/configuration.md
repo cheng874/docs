@@ -73,6 +73,8 @@ The unquantised config does not set `dit_quant_scheme` at all; it relies on Ligh
 | `LIGHTX2V_FL_GEMS_UNUSED` | unset (empty) | `lightx2v_fl/enable.py` | Comma-separated aten op names excluded from the global patch, passed as `unused=[...]`. Only meaningful with `LIGHTX2V_FL_GLOBAL_GEMS=1` |
 | `LIGHTX2V_FL_DISABLE_FLAGCX` | `0` | `lightx2v_fl/device/__init__.py` | When `1`/`true`, skip FlagCX and use the vendor-native collective backend |
 | `RANK` | `0` | `FlagOSDevice.init_parallel_env()` | Rank used for `init_process_group(backend=...)` and for `set_device(rank % device_count())` |
+| `SKIP_PLATFORM_CHECK` | unset (`False`) | LightX2V `check_ai_device()` | Read by the host, not the plugin. When `1`/`True`, a platform whose `is_available()` is false only logs a warning; without it, `PLATFORM=flagos` cannot start unless FlagGems imports |
+| `DTYPE` | `BF16` | `RopeTemplate` (host) | Output dtype of `flagos_rope` (`BF16` or `FP16`, anything else fails an assertion at import) |
 
 ```{warning}
 `LIGHTX2V_FL_AUTO_REGISTER` and `LIGHTX2V_FL_GLOBAL_GEMS` are read at *import* time of `lightx2v_fl`; `LIGHTX2V_FL_GEMS_UNUSED` is read when the aten patch is applied; `LIGHTX2V_FL_DISABLE_FLAGCX` is read when the parallel environment is initialised. Set them in the process environment before launch — changing them later in the same process has no effect.
