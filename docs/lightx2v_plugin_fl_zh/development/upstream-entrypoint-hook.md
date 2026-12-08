@@ -1,7 +1,7 @@
 # 上游 entry-point 钩子（设计说明）
 
 ```{note}
-本页是面向 `ModelTC/LightX2V` 的设计提案，在插件仓库中以 `docs/upstream-entrypoint-hook.md` 的形式维护。在插件 0.1.0 阶段它**尚未**进入 LightX2V，这也是导入顺序回退方案依然存在的原因。把它收录进文档，是为了让该回退方案背后的约束显式可见，并让这项改动可以独立评审。
+本页收录插件仓库中 `docs/upstream-entrypoint-hook.md` 的设计提案，并记录上游最终采纳的形态。`ModelTC/LightX2V` 现在已在 `lightx2v_platform/set_ai_device.py` 中扫描 `lightx2v.platform_plugins` 组，因此本文提出的缝合点已经存在，插件的 entry-point 激活路径无需改动源码即可生效。落地代码与本文的差异见下文「上游实际落地的改动」一节。
 ```
 
 **目标仓库：** `ModelTC/LightX2V`
@@ -126,6 +126,34 @@ PLATFORM=flagos python lightx2v/infer.py ...
 ```{note}
 上面的代码片段是提案中的示意形式：算子写入 `PLATFORM_*` 暂存表——这在钩子先于 merge 执行的前提下是正确的。已发布的 0.1.0 代码改为直接写入 `lightx2v.utils.registry_factory` 的最终表，因此在钩子缺失时同样正确。钩子合入之后两种方式都成立，现有实现无需改动。
 ```
+
+## 上游实际落地的改动
+
+下面的缝合点已被采纳。上游 `lightx2v_platform/set_ai_device.py` 现在会扫描该组、调用每个 entry point，并把返回值当作所选平台的可选算子加载回调：
+
+```{code-block} python
+def set_ai_device():
+    platform = os.getenv("PLATFORM", "cuda")
+    plugin_loaders = _load_platform_plugins(platform)
+    ...
+    init_ai_device(platform)
+    check_ai_device(platform)
+    importlib.import_module("lightx2v_platform.ops")
+    for entry_point, load_ops in plugin_loaders:
+        load_ops()
+```
+
+`_load_platform_plugins(platform)` 本身完成了本文描述的部分——`entry_points(group="lightx2v.platform_plugins")`、`ep.load()()`、逐插件打日志——并额外做了三件事：
+
+| 方面 | 本文的提案 | 上游落地形态 |
+|---|---|---|
+| 选择 | 加载全部插件，忽略返回值 | 传入 `platform`，仍调用每个 entry point，但只在 `ep.name == platform` 且返回值可调用时保留它 |
+| 算子阶段 | 插件在自己的 `register()` 中注册算子 | 同一次调用仍然发生；返回值会在 `init_ai_device()` / `check_ai_device()` 之后、树内 `lightx2v_platform.ops` 导入之后被调用 |
+| 失败策略 | 一律告警并跳过 | 所选平台的插件抛 `RuntimeError`，其他插件仅告警 |
+
+两个修订版本界定了该行为：`00c9da5ee7b2bfd7b13e79a367f2a23eaba04c8a` 是早期不带参数的 `_load_platform_plugins()` 形态（也就是下面附录 diff 所示的版本），`main`（`dae480c3`）则是带平台参数与算子加载第二段的版本。
+
+对本插件而言第二段用不到：`lightx2v_fl.register()` 在调用过程中就完成了设备与全部算子注册，返回 `None`，因此 `load_ops` 永远不会被收集。这既让插件同时兼容两个修订版本，也解释了[插件工作原理](../overview/how-plugin-works.md)为何可以把 entry point 当作常规激活路径，而把导入顺序方式降为源码目录运行时的回退。
 
 ## 为什么是安全的
 

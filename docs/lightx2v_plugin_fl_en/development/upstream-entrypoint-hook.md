@@ -1,7 +1,7 @@
 # Upstream entry-point hook (design note)
 
 ```{note}
-This page is a design proposal for `ModelTC/LightX2V`, carried in the plugin repository as `docs/upstream-entrypoint-hook.md`. It is **not** part of LightX2V at plugin version 0.1.0, which is why the import-order fallback still exists. It is documented here so the constraint behind that fallback is explicit, and so the change can be reviewed on its own terms.
+This page reproduces the design proposal carried in the plugin repository as `docs/upstream-entrypoint-hook.md`, and records what upstream actually adopted. `ModelTC/LightX2V` now scans the `lightx2v.platform_plugins` group in `lightx2v_platform/set_ai_device.py`, so the seam proposed here exists and the plugin's entry-point activation path works without source edits. See [What shipped upstream](#what-shipped-upstream) for the landed code and the differences from this text.
 ```
 
 **Target:** `ModelTC/LightX2V`
@@ -126,6 +126,34 @@ PLATFORM=flagos python lightx2v/infer.py ...
 ```{note}
 The snippet above is the proposal's illustrative form, in which operators land in the `PLATFORM_*` staging tables — correct *because* the hook runs before the merge. The shipped 0.1.0 code registers operators into the final `lightx2v.utils.registry_factory` tables instead, so it stays correct even when the hook is absent. Once the hook lands, either placement works; the final-table placement needs no change.
 ```
+
+## What shipped upstream
+
+The seam below was adopted. In `lightx2v_platform/set_ai_device.py` upstream now scans the group, calls every entry point, and keeps the return value as an optional ops loader for the selected platform:
+
+```{code-block} python
+def set_ai_device():
+    platform = os.getenv("PLATFORM", "cuda")
+    plugin_loaders = _load_platform_plugins(platform)
+    ...
+    init_ai_device(platform)
+    check_ai_device(platform)
+    importlib.import_module("lightx2v_platform.ops")
+    for entry_point, load_ops in plugin_loaders:
+        load_ops()
+```
+
+`_load_platform_plugins(platform)` itself does the part this proposal described — `entry_points(group="lightx2v.platform_plugins")`, `ep.load()()`, log per plugin — plus three additions:
+
+| Aspect | This proposal | Landed upstream |
+|---|---|---|
+| Selection | Load every plugin, ignore the result | Passes `platform` in, calls every entry point, but keeps the returned callable only when `ep.name == platform` and it is callable |
+| Ops stage | Plugins register ops inside their own `register()` | Same call still happens; the returned callable is invoked *after* `init_ai_device()` / `check_ai_device()` and after the in-tree `lightx2v_platform.ops` import |
+| Failure policy | Warn and skip, always | `RuntimeError` for the selected platform's plugin, warning for unrelated ones |
+
+Two revisions bound the behaviour: `00c9da5ee7b2bfd7b13e79a367f2a23eaba04c8a` carries the earlier no-argument `_load_platform_plugins()` form (which is what the diff below shows), and `main` (`dae480c3`) carries the version with the platform argument and the ops-loader stage.
+
+For this plugin the return-value stage is not used: `lightx2v_fl.register()` registers the device and all operators during the call and returns `None`, so `load_ops` is never collected. That keeps the plugin compatible with both revisions — and it is why [How the plugin works](../overview/how-plugin-works.md) can describe the entry point as the normal activation path, with the import-order route as a fallback for source-tree runs.
 
 ## Why this is safe
 
