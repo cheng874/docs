@@ -365,6 +365,20 @@ multiproject_projects = {
             "html_title": "FlagQuantum 文档中心",
         },
     },
+    "flagrand_en": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagRAND Documentation",
+            "html_title": "FlagRAND Documentation",
+        },
+    },
+    "flagrand_zh": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagRAND 文档中心",
+            "html_title": "FlagRAND 文档中心",
+        },
+    },
     "kernelgenbench_en": {
         "use_config_file": False,
         "config": {
