@@ -24,8 +24,9 @@ src/flagrand/
 ## 算子登记
 
 每个公共 API 都必须在 `conf/operators.yaml` 中登记，指向 `flagrand.ops.philox` 下的稳定
-接口、正确性测试和性能测试。`tools/validate_operator_registry.py` 检查七个 API 是否完整、
-ID 是否唯一，以及测试文件和对应 pytest marker 是否存在：
+接口、正确性测试和性能测试。`tools/validate_operator_registry.py` 核对注册表与完整的 32 个
+API 清单一致（七个 Philox 条目，加上 21 个生成器族分布条目和 4 个 Poisson 条目）、ID 唯一，
+以及测试文件和对应 pytest marker 存在：
 
 ```{code-block} shell
 python tools/validate_operator_registry.py
@@ -71,10 +72,10 @@ pytest -q tests/accuracy
 | `.github/workflows/command.yaml` | PR 命令 |
 | `.github/workflows/triage.yaml` | 分诊自动化 |
 
-硬件任务使用四个自托管 runner 标签：`nvidia-h20`、`iluvatar`、`thead` 和 `cann9`，分别对应
-`nvidia`、`iluvatar`、`thead` 与 `ascend-cann900` 后端。海光使用 `hygon` 后端和同一个统一
-runner，原生基准为 DTK hipRAND；`hygon` 这个 Actions 标签要在仓库实际登记同名 runner 之后
-才能启动任务，离线交付不依赖它。沐曦使用规范后端名 `metax`，兼容 `muxi` 与 `maca` 别名；
+硬件任务使用五个自托管 runner 标签：`nvidia-h20`、`iluvatar`、`thead`、`cann9` 和
+`hygon`，分别对应 `.github/backends.json` 中的 `nvidia`、`iluvatar`、`thead`、
+`ascend-cann900` 与 `hygon` 后端。海光使用同一个统一 runner，原生基准为 DTK hipRAND，
+离线交付不依赖该 Actions 标签。沐曦使用规范后端名 `metax`，兼容 `muxi` 与 `maca` 别名；
 由于 C550 节点尚未登记 runner 标签，目前在其容器内手工运行。
 
 `scripts/ci/run_backend_ci.sh <backend>` 是唯一的硬件入口。它记录环境、检查注册表、执行

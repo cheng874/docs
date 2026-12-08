@@ -27,9 +27,10 @@ follows the same directory shape, and shared code stays reusable across chips.
 
 Every public API must be registered in `conf/operators.yaml` with a pointer to its
 stable interface under `flagrand.ops.philox`, its correctness test and its
-performance test. `tools/validate_operator_registry.py` checks that the seven APIs
-are complete, that IDs are unique, and that the test files and their pytest
-markers exist:
+performance test. `tools/validate_operator_registry.py` checks that the registry
+matches the full 32-API inventory (the seven Philox entries plus the 21
+family distribution entries and the 4 Poisson entries), that IDs are unique, and
+that the test files and their pytest markers exist:
 
 ```{code-block} shell
 python tools/validate_operator_registry.py
@@ -80,14 +81,13 @@ speedup, and no removal of slow points.
 | `.github/workflows/command.yaml` | pull-request commands |
 | `.github/workflows/triage.yaml` | triage automation |
 
-Four self-hosted runner labels serve the hardware jobs: `nvidia-h20`,
-`iluvatar`, `thead` and `cann9`, mapped to the `nvidia`, `iluvatar`, `thead` and
-`ascend-cann900` backends. Hygon uses the `hygon` backend and the same unified
-runner, with DTK hipRAND as its native baseline; the `hygon` Actions label only
-starts a job once a runner with that name is registered, and offline delivery does
-not depend on it. MetaX uses the canonical backend name `metax`, accepts `muxi` and
-`maca` as aliases, and currently runs manually inside its container because no
-C550 runner label is registered.
+Five self-hosted runner labels serve the hardware jobs: `nvidia-h20`, `iluvatar`,
+`thead`, `cann9` and `hygon`, mapped to the `nvidia`, `iluvatar`, `thead`,
+`ascend-cann900` and `hygon` backends in `.github/backends.json`. Hygon uses the
+same unified runner with DTK hipRAND as its native baseline, and offline delivery
+does not depend on the Actions label. MetaX uses the canonical backend name
+`metax`, accepts `muxi` and `maca` as aliases, and currently runs manually inside
+its container because no C550 runner label is registered.
 
 `scripts/ci/run_backend_ci.sh <backend>` is the single hardware entry point. It
 records the environment, checks the registry, runs the runner self-test, executes
