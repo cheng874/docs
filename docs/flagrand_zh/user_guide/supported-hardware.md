@@ -5,12 +5,12 @@ FlagRAND 通过后端适配层接入加速卡。下表中的平台在仓库里�
 
 | 平台 | 后端 | SDK / 运行时 | 覆盖范围 | 对照 baseline | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| NVIDIA H20 | `nvidia` | 节点 CUDA，Hopper/GH100，compute capability `9.0` | 七个 Philox API | 原生 cuRAND（`libcurand.so`） | 标准 CUDA 后端，也是首个正式验证的硬件 |
+| NVIDIA H20 | `nvidia` | 节点 CUDA，Hopper/GH100，compute capability `9.0` | 七个 Philox API | 原生 cuRAND（`libcurand.so`） | 标准 CUDA 后端，也是首个正式验证的硬件；七接口矩阵共 300 个 API/shape 点 |
 | 天数 BI-V150 | `iluvatar` | CoreX 4.4.0、torch `2.7.1+corex.4.4.0`、Triton `3.1.0+corex.4.4.0` | 实现七个 Philox API，其中四个可与原生库对照 | CoreX host RNG，`libcurand.so` 版本 `10102` | 部分完成：FP64 均匀分布无原生对照，FP64 正态与对数正态不在已实现矩阵内 |
 | PPU-ZW810E | `thead` | PPU SDK 2.0.0、FlagTree `0.6.0+ppu3.6`、torch `2.9.0+ppu2.0.0.oe`、Triton `3.5.0+ppu2.0.0.oe` | 七个 Philox API，以及四生成器与 Poisson 路径 | `ppu_acrand`（`libacrand.so`） | 已实现；ACRAND 的 MTGP32 API 未实现，该族没有原生加速比 |
 | 华为 Ascend 910C | `ascend-cann900` | CANN 9.0.0、Python 3.11、torch `2.10.0+cpu`、`torch-npu 2.10.0`、Triton `3.5.0`、`triton_ascend 3.2.1` | 七个 Philox API | CANN 随机算子（ACLNN） | 已实现；三个 FP64 API 是与 baseline 对齐的兼容路径 |
 | 沐曦 MetaX C550 | `metax` | MACA AI 3.7.0.107、torch `2.8.0+metax3.7.0.7`；Philox 轮次为 Triton `3.1.0`，四生成器轮次为 FlagTree `0.7.0.post2+metax3.6` 与 Triton `3.6.0` | 七个 Philox API，以及四生成器与 Poisson | mcRAND，`libmcrand.so` 版本 `100000` | pre-main 分支的 216 条矩阵已通过；新 main 集成版需在 C550 重测 |
-| 海光 BW1000 | `hygon` | DTK 26.04、HIP `6.3.26113`、torch `2.10.0`、Triton `3.6.0` / FlagTree `0.6.0+hcu.git46341ffa`，target `hip / gfx936 / warp_size=64` | 七个 Philox API | hipRAND，`libhiprand.so` 版本 `300200` | 300 个 API/shape 组合、600 条记录通过；优化后七个 API 均值均达标 |
+| 海光 BW1000 | `hygon` | DTK 26.10、HIP `7.2.26365`、torch `2.13.0+dtk2610.2610261432.gefb4e1`、Python `3.12.13`、Triton `3.6.0` / FlagTree `0.7.1a1+hcu3.6`，target `hip / gfx936 / warp_size=64`；DTK 26.04（HIP `6.3.26113`、torch `2.10.0`）仍受支持 | 七个 Philox API | hipRAND，`libhiprand.so` 在 DTK 26.10 上版本 `400200`，DTK 26.04 上为 `300200` | 300 个 API/shape 组合、600 条记录通过；优化后七个 API 均值均达标 |
 | 天数 BI-V100 | `iluvatar` | IX-ML 3.2.3、CoreX 3.2.3 与独立的 Triton 3.1.0 | 仅适配实验 | 未建立 | 未验证：没有原生 baseline，多个 kernel 编译失败，不声明任何加速比 |
 
 ## 已记录的测量

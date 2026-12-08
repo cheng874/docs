@@ -7,12 +7,12 @@ library.
 
 | Platform | Backend | SDK / runtime | Coverage | Baseline | Status |
 | --- | --- | --- | --- | --- | --- |
-| NVIDIA H20 | `nvidia` | node CUDA, Hopper/GH100, compute capability `9.0` | seven Philox APIs | native cuRAND (`libcurand.so`) | Standard CUDA backend and the first formally validated hardware |
+| NVIDIA H20 | `nvidia` | node CUDA, Hopper/GH100, compute capability `9.0` | seven Philox APIs | native cuRAND (`libcurand.so`) | Standard CUDA backend and the first formally validated hardware; the seven-API matrix is 300 API/shape points |
 | Iluvatar BI-V150 | `iluvatar` | CoreX 4.4.0, torch `2.7.1+corex.4.4.0`, Triton `3.1.0+corex.4.4.0` | seven Philox APIs implemented; four comparable against the native library | CoreX host RNG, `libcurand.so` version `10102` | Partial: FP64 uniform has no native comparison, FP64 normal and log-normal are outside the implemented matrix |
 | PPU-ZW810E | `thead` | PPU SDK 2.0.0, FlagTree `0.6.0+ppu3.6`, torch `2.9.0+ppu2.0.0.oe`, Triton `3.5.0+ppu2.0.0.oe` | seven Philox APIs, four-generator and Poisson paths | `ppu_acrand` (`libacrand.so`) | Implemented; ACRAND's MTGP32 APIs are unimplemented, so that family has no native speedup |
 | Huawei Ascend 910C | `ascend-cann900` | CANN 9.0.0, Python 3.11, torch `2.10.0+cpu`, `torch-npu 2.10.0`, Triton `3.5.0`, `triton_ascend 3.2.1` | seven Philox APIs | CANN random operators (ACLNN) | Implemented; the three FP64 APIs are baseline compatibility paths |
 | MetaX C550 | `metax` | MACA AI 3.7.0.107, torch `2.8.0+metax3.7.0.7`; Triton `3.1.0` in the Philox round and `3.6.0` with FlagTree `0.7.0.post2+metax3.6` in the four-generator round | seven Philox APIs, four generators plus Poisson | mcRAND, `libmcrand.so` version `100000` | 216-record matrix passed on the pre-main branch; the main integration needs a re-measurement on C550 |
-| Hygon BW1000 | `hygon` | DTK 26.04, HIP `6.3.26113`, torch `2.10.0`, Triton `3.6.0` / FlagTree `0.6.0+hcu.git46341ffa`, target `hip / gfx936 / warp_size=64` | seven Philox APIs | hipRAND, `libhiprand.so` version `300200` | 300 API/shape pairs and 600 records passed; all seven API means reached target after optimization |
+| Hygon BW1000 | `hygon` | DTK 26.10, HIP `7.2.26365`, torch `2.13.0+dtk2610.2610261432.gefb4e1`, Python `3.12.13`, Triton `3.6.0` / FlagTree `0.7.1a1+hcu3.6`, target `hip / gfx936 / warp_size=64`; DTK 26.04 (HIP `6.3.26113`, torch `2.10.0`) remains supported | seven Philox APIs | hipRAND, `libhiprand.so` version `400200` on DTK 26.10 and `300200` on DTK 26.04 | 300 API/shape pairs and 600 records passed; all seven API means reached target after optimization |
 | Iluvatar BI-V100 | `iluvatar` | IX-ML 3.2.3 with CoreX 3.2.3 and an independent Triton 3.1.0 | adaptation experiment only | none established | Not validated: no native baseline, several kernels failed to compile, and no acceleration ratio is claimed |
 
 ## Recorded measurements
