@@ -4,7 +4,7 @@
 
 ## 1. 安装 LightX2V
 
-按上游文档针对你的芯片安装。参考镜像的做法是从源码安装并固定 commit，同时**不**让 LightX2V 的 requirements 覆盖厂商 torch 栈：
+按上游文档针对你的芯片安装。本插件验证过的版本被记录在仓库根目录的 PPU 构建脚本中，为 commit `00c9da5ee7b2bfd7b13e79a367f2a23eaba04c8a`；在该版本上从源码安装、并保留厂商 torch 栈的做法是：
 
 ```{code-block} shell
 git clone --recursive https://github.com/ModelTC/LightX2V.git
@@ -29,7 +29,7 @@ pip install -e .
 pip install .
 ```
 
-本次安装没有需要解析的运行时依赖，因此 `--no-deps` 并不会改变结果；参考 Dockerfile 加上它只是为了确保不触碰 LightX2V 的环境。
+本次安装没有需要解析的运行时依赖，因此 `--no-deps` 并不会改变结果；参考构建脚本加上它只是为了确保不触碰 LightX2V 的环境。
 
 ## 3. 安装对应芯片的 FlagGems
 
@@ -46,12 +46,12 @@ python -c "import flag_gems; print(flag_gems.device, getattr(flag_gems, 'vendor_
 ```
 
 ```{note}
-如果平台镜像中已包含定制的 FlagGems 构建，可跳过本步。`Dockerfile_ppu_flagos` 为此提供了构建参数：`INSTALL_FLAGGEMS=0`，或用 `FLAGGEMS_SPEC=<wheel 或 VCS 说明符>` 固定到特定构建。
+如果平台镜像中已包含定制的 FlagGems 构建，可跳过本步。
 ```
 
 ## 4. 可选：从源码安装 FlagCX
 
-FlagCX 没有通用的 pip wheel，上游方式是源码构建。参考 Dockerfile 把它放在构建参数之后，默认关闭：
+FlagCX 没有通用的 pip wheel，上游方式是源码构建：
 
 ```{code-block} shell
 git clone --recursive --branch main https://github.com/flagos-ai/FlagCX.git
@@ -63,7 +63,7 @@ pip install -v . --no-build-isolation
 
 ## 5. 验证安装
 
-与 Dockerfile 在构建末尾执行的自检相同：
+一次覆盖三个依赖的快速自检：
 
 ```{code-block} shell
 python - <<'PY'
@@ -97,23 +97,6 @@ PY
 
 如果看到的是 `flag_gems import failed: …`，说明插件已装好，但所有计算都会走 torch 参考实现。
 
-## 构建参考容器
+## 关于 PPU 构建脚本
 
-`Dockerfile_ppu_flagos` 会构建完整镜像：固定版本的 LightX2V、可编辑安装的插件、导入自检，以及一条先导入插件再导入 LightX2V 的 `CMD`——也就是把回退激活路径固化进了镜像。
-
-| 构建参数 | 默认值 | 作用 |
-|---|---|---|
-| `LIGHTX2V_REPO` | `https://github.com/ModelTC/LightX2V.git` | 宿主框架源码 |
-| `LIGHTX2V_REF` | `00c9da5ee7b2bfd7b13e79a367f2a23eaba04c8a` | 固定 commit |
-| `INSTALL_FLAGGEMS` | `1` | 是否安装 FlagGems；设为 `0` 则沿用镜像内已有的厂商构建 |
-| `FLAGGEMS_SPEC` | `flag_gems` | `INSTALL_FLAGGEMS=1` 时使用的 pip 说明符 |
-| `INSTALL_FLAGCX` | `0` | 是否在镜像内从源码构建 FlagCX |
-| `FLAGCX_REPO` | `https://github.com/flagos-ai/FlagCX.git` | FlagCX 源码地址 |
-| `FLAGCX_REF` | `main` | FlagCX 分支 |
-
-```{code-block} shell
-docker build -f Dockerfile_ppu_flagos \
-    --build-arg INSTALL_FLAGGEMS=0 \
-    --build-arg INSTALL_FLAGCX=0 \
-    -t lightx2v-flagos:ppu .
-```
+仓库根目录的 `Dockerfile_ppu_flagos` 是 PPU-ZW810E 的参考环境：固定版本的 LightX2V、以可编辑模式安装的插件、上面那段三依赖自检，以及一条先导入插件再导入 LightX2V 的 `CMD`——也就是把回退激活路径固化进环境。应把它当作「已验证的版本组合」来读，而不是必须照做的部署步骤。

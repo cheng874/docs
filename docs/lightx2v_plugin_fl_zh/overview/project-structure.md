@@ -41,7 +41,7 @@ lightx2v-plugin-FL/
 | `lightx2v_fl/enable.py` | `enable_global_flaggems()`——进程级 aten 补丁 | 仅在 `LIGHTX2V_FL_GLOBAL_GEMS=1` 时由 `register()` 调用 |
 | `lightx2v_fl/configs/*.json` | 可直接使用的 LightX2V 配置，把所有算子字段指向 `flagos*` 键；作为包数据随包发布（`configs/**/*.json`） | 由用户传给 `infer.py` |
 | `tests/test_smoke.py` | 四个 CPU 测试：设备注册、算子键、注意力回退与 SDPA 对比、RMSNorm 回退 | `pytest -q` |
-| `Dockerfile_ppu_flagos` | 构建配方：固定 LightX2V 版本、torch 交由基础镜像提供、可选安装 FlagGems/FlagCX、内置导入自检 | `docker build` |
+| `Dockerfile_ppu_flagos` | 参考构建配方：固定 LightX2V 版本、torch 交由平台环境提供、可选安装 FlagGems/FlagCX、内置导入自检 | 仅在构建参考环境时使用 |
 
 ## 有意缺失的部分
 

@@ -7,7 +7,7 @@ lightx2v-plugin-FL 是插件而非独立发行版：它的代码只在已有的 
 | 组件 | 要求 | 插件是否声明 | 说明 |
 |---|---|---|---|
 | Python | >= 3.10 | 是——`pyproject.toml` 中的 `requires-python` | |
-| PyTorch | 对应芯片的厂商构建 | 否 | 插件导入 `torch` 但不锁定版本；参考镜像中为 `torch2.10`（见下方镜像标签） |
+| PyTorch | 对应芯片的厂商构建 | 否 | 插件导入 `torch` 但不锁定版本，用芯片的 FlagGems 与 LightX2V 栈所期望的构建即可 |
 | LightX2V | 包含 `lightx2v_platform` 与 `lightx2v.utils.registry_factory` 的代码副本 | 否 | `Dockerfile_ppu_flagos` 固定 commit `00c9da5ee7b2bfd7b13e79a367f2a23eaba04c8a` |
 | FlagGems | 对应芯片的构建，可 `import flag_gems` | 否 | 安装期可选；要真正跑在 FlagGems kernel 上则必需 |
 | FlagCX | 对应芯片的构建，可 `import flagcx` | 否 | 可选；仅多卡集合通信用到 |
@@ -22,7 +22,7 @@ lightx2v-plugin-FL 是插件而非独立发行版：它的代码只在已有的 
 
 这里没有可查的芯片清单。`flagos` 后端把 kernel 选择交给 FlagGems，后者在导入时识别厂商并通过 `flag_gems.device` / `flag_gems.vendor_name` 报告；由此可达的芯片就是 FlagOS 支持的芯片——NVIDIA、Ascend、Cambricon、MetaX、MUSA、Kunlun、Iluvatar 等，随 FlagOS 的扩展而增加。
 
-仓库中唯一提供构建工具的平台是 **PPU-ZW810E**，对应 `Dockerfile_ppu_flagos`，其基础镜像标签为 `...inference-xpu-pytorch:26.04-v2.1.0-vllm0.19.0-torch2.10-cu130-20260508`。请把该镜像视为已验证的参考环境，而不是设计的边界。
+仓库中唯一提供构建脚本的平台是 **PPU-ZW810E**，对应 `Dockerfile_ppu_flagos`。请把它视为已验证的版本组合，而不是设计的边界。
 
 单卡运行不需要 FlagCX；多 rank 运行则需要 FlagCX，或 torch 自带的厂商 CCL。
 

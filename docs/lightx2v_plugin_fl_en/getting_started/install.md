@@ -4,7 +4,7 @@ Four steps: the host framework, the plugin, FlagGems for your chip, and — only
 
 ## 1. Install LightX2V
 
-Follow the upstream instructions for your chip. The reference image installs it from source with a pinned commit and *without* letting its requirements file override the vendor torch stack:
+Follow the upstream instructions for your chip. The revision this plugin was validated against is pinned in the repository's PPU build recipe as `00c9da5ee7b2bfd7b13e79a367f2a23eaba04c8a`; a source install at that revision, keeping the vendor torch stack, is:
 
 ```{code-block} shell
 git clone --recursive https://github.com/ModelTC/LightX2V.git
@@ -46,12 +46,12 @@ python -c "import flag_gems; print(flag_gems.device, getattr(flag_gems, 'vendor_
 ```
 
 ```{note}
-If your platform image already contains a customized FlagGems build, skip this step. `Dockerfile_ppu_flagos` exposes the install as a build argument for that case: `INSTALL_FLAGGEMS=0`, or `FLAGGEMS_SPEC=<a specific wheel or VCS spec>` to pin a build.
+If your platform image already contains a customized FlagGems build, skip this step.
 ```
 
 ## 4. Optional: install FlagCX from source
 
-FlagCX has no universal pip wheel; the upstream method is a source build. The reference Dockerfile keeps it behind a build argument, defaulting to off:
+FlagCX has no universal pip wheel; the upstream method is a source build:
 
 ```{code-block} shell
 git clone --recursive --branch main https://github.com/flagos-ai/FlagCX.git
@@ -63,7 +63,7 @@ Skip this on a single card, or if the platform image already registers the `flag
 
 ## 5. Verify the installation
 
-The same self-check the Dockerfile runs at the end of the build:
+A quick self-check of the three imports:
 
 ```{code-block} shell
 python - <<'PY'
@@ -97,23 +97,6 @@ A healthy install prints `flag_gems.device` with a real device name and ends wit
 
 If instead you see `flag_gems import failed: …`, the plugin is installed but will run entirely on torch reference implementations.
 
-## Building the reference container
+## Notes on the PPU build recipe
 
-`Dockerfile_ppu_flagos` builds a complete image: pinned LightX2V, plugin in editable mode, import self-check, and a `CMD` that imports the plugin before LightX2V — the fallback activation path baked into the image.
-
-| Build argument | Default | Effect |
-|---|---|---|
-| `LIGHTX2V_REPO` | `https://github.com/ModelTC/LightX2V.git` | Host framework source |
-| `LIGHTX2V_REF` | `00c9da5ee7b2bfd7b13e79a367f2a23eaba04c8a` | Pinned commit |
-| `INSTALL_FLAGGEMS` | `1` | Install FlagGems; `0` keeps a preinstalled vendor build |
-| `FLAGGEMS_SPEC` | `flag_gems` | Pip spec to install when `INSTALL_FLAGGEMS=1` |
-| `INSTALL_FLAGCX` | `0` | Build FlagCX from source inside the image |
-| `FLAGCX_REPO` | `https://github.com/flagos-ai/FlagCX.git` | FlagCX source |
-| `FLAGCX_REF` | `main` | FlagCX branch |
-
-```{code-block} shell
-docker build -f Dockerfile_ppu_flagos \
-    --build-arg INSTALL_FLAGGEMS=0 \
-    --build-arg INSTALL_FLAGCX=0 \
-    -t lightx2v-flagos:ppu .
-```
+`Dockerfile_ppu_flagos` in the repository root is the reference environment for PPU-ZW810E: pinned LightX2V, the plugin installed in editable mode, the three-import self-check above, and a `CMD` that imports the plugin before LightX2V — the fallback activation path baked into the environment. Read it as the validated combination of versions, not as a required deployment step.

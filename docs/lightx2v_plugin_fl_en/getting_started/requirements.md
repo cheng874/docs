@@ -7,7 +7,7 @@ lightx2v-plugin-FL is a plugin, not a distribution: it supplies code that only r
 | Component | Requirement | Declared by the plugin? | Notes |
 |---|---|---|---|
 | Python | >= 3.10 | Yes — `requires-python` in `pyproject.toml` | |
-| PyTorch | The vendor build for your chip | No | The plugin imports `torch` but pins no version; the reference image ships `torch2.10` (see the image tag below) |
+| PyTorch | The vendor build for your chip | No | The plugin imports `torch` but pins no version — use whatever build your chip's FlagGems and LightX2V stack expect |
 | LightX2V | A checkout with `lightx2v_platform` and `lightx2v.utils.registry_factory` | No | `Dockerfile_ppu_flagos` pins commit `00c9da5ee7b2bfd7b13e79a367f2a23eaba04c8a` |
 | FlagGems | A build for your chip, installable as `flag_gems` | No | Optional at install time; required for anything to actually run on FlagGems kernels |
 | FlagCX | A build for your chip, importable as `flagcx` | No | Optional; only used for multi-rank collectives |
@@ -22,7 +22,7 @@ lightx2v-plugin-FL is a plugin, not a distribution: it supplies code that only r
 
 There is no per-chip list to check. The `flagos` backend delegates kernel selection to FlagGems, which detects the vendor at import time and reports it as `flag_gems.device` / `flag_gems.vendor_name`; the chips reached that way are the ones FlagOS supports — NVIDIA, Ascend, Cambricon, MetaX, MUSA, Kunlun, Iluvatar and others as FlagOS adds them.
 
-The one platform the repository ships build tooling for is **PPU-ZW810E**, via `Dockerfile_ppu_flagos`, which starts from a vendor image tagged `...inference-xpu-pytorch:26.04-v2.1.0-vllm0.19.0-torch2.10-cu130-20260508`. Treat that image as the validated reference, not as the limit of the design.
+The one platform the repository ships a build script for is **PPU-ZW810E** (`Dockerfile_ppu_flagos`). Treat it as the validated combination of versions, not as the limit of the design.
 
 A single card needs no FlagCX. Multi-rank runs need either FlagCX or the vendor CCL that ships with torch.
 

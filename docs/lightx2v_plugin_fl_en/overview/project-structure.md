@@ -41,7 +41,7 @@ lightx2v-plugin-FL/
 | `lightx2v_fl/enable.py` | `enable_global_flaggems()` — process-wide aten patching. | Only from `register()` when `LIGHTX2V_FL_GLOBAL_GEMS=1` |
 | `lightx2v_fl/configs/*.json` | Ready-to-use LightX2V configs pointing every op field at a `flagos*` key. Shipped as package data (`configs/**/*.json`). | Passed to `infer.py` by the user |
 | `tests/test_smoke.py` | Four CPU tests: device registration, op keys, attention fallback vs SDPA, RMSNorm fallback. | `pytest -q` |
-| `Dockerfile_ppu_flagos` | Build recipe: pinned LightX2V, torch left to the base image, optional FlagGems/FlagCX, import self-check. | `docker build` |
+| `Dockerfile_ppu_flagos` | Reference build recipe: pinned LightX2V, torch left to the platform environment, optional FlagGems/FlagCX, import self-check. | Only when building the reference environment |
 
 ## What is deliberately absent
 
