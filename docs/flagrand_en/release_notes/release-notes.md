@@ -33,8 +33,8 @@ The initial release of FlagRAND, version `0.1.0`.
 
 ### Ascend 910B CANN 9.0 runtime support
 
-- The MRG32K3A Ascend custom launcher and stream lookup now work with both
-  `triton_ascend 3.2.1` (CANN 9.0) and `triton_ascend 3.2.2` (CANN 9.1).
+- The MRG32K3A Ascend custom launcher and stream lookup work on the CANN 9.0 and
+  CANN 9.1 stacks; `conf/backends.yaml` pins `triton_ascend==3.2.1` for CANN 9.0.
 - The first 256 words of the MTGP32 Ascend state ring are mirrored so that
   unaligned `POS_TBL` loads stay contiguous under the CANN 9.0 `bishengir`
   compiler.

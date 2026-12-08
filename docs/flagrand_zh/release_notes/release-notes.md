@@ -28,8 +28,8 @@ FlagRAND 的首个发布版本，版本号 `0.1.0`。
 
 ### Ascend 910B CANN 9.0 运行时支持
 
-- MRG32K3A 的 Ascend 自定义 launcher 与 stream 查找同时适配 `triton_ascend 3.2.1`
-  （CANN 9.0）与 `triton_ascend 3.2.2`（CANN 9.1）。
+- MRG32K3A 的 Ascend 自定义 launcher 与 stream 查找在 CANN 9.0 与 CANN 9.1 软件栈上可用；
+  `conf/backends.yaml` 为 CANN 9.0 固定 `triton_ascend==3.2.1`。
 - 镜像 MTGP32 Ascend 状态环的前 256 字，使非对齐的 `POS_TBL` 读取在 CANN 9.0 的
   `bishengir` 编译器下保持连续。
 - Ascend 逐元素 FP64 与 MTGP32 Poisson 的 stage grid 上限设为 4096，并以 grid-stride
