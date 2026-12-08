@@ -62,16 +62,23 @@ LIGHTX2V_FL_GLOBAL_GEMS=1 PLATFORM=flagos python lightx2v/infer.py \
     --config_json lightx2v_fl/configs/wan_t2v_flagos_fp8.json
 ```
 
-## 在上游钩子缺失时激活
+## 激活插件
 
-上游 entry-point 钩子尚未合入，因此插件必须在 LightX2V 之前导入。Python 中写法如下：
+正常安装之后由 entry point 完成激活：`lightx2v_platform/set_ai_device.py` 在查找平台之前就会扫描 `lightx2v.platform_plugins` 组，无需手动导入任何东西。
+
+```{code-block} shell
+pip install -e .        # 注册 lightx2v.platform_plugins entry point
+PLATFORM=flagos python lightx2v/infer.py ...
+```
+
+如果是直接从源码目录运行（只有 `PYTHONPATH`、没有发行元数据），则在框架之前导入插件：
 
 ```{code-block} python
 import lightx2v_fl   # 注册 flagos 设备与全部 flagos* 算子键
 import lightx2v      # 此时 PLATFORM=flagos 已可解析
 ```
 
-如果只用脚本启动 `lightx2v/infer.py`，等价做法是写一个先导入插件、再以相同参数列表调用的小包装脚本。顺序为何重要见[插件工作原理](../overview/how-plugin-works.md)。
+两种方式都必须在环境变量里设置 `PLATFORM=flagos`；导入插件本身不会设置它。两条路径各自的保证见[插件工作原理](../overview/how-plugin-works.md)。
 
 ## 预期输出
 

@@ -48,7 +48,7 @@ Registry keys, the bundled config JSONs, every environment knob, and what each o
 :link: development/upstream-entrypoint-hook
 :link-type: doc
 
-The entry-point hook proposed for ModelTC/LightX2V that would remove the import-order requirement.
+The entry-point hook in ModelTC/LightX2V that makes the plugin discoverable, plus the registry-timing constraint behind it.
 
 ```{card-footer}
 [Learn more »](development/upstream-entrypoint-hook.md)

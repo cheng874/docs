@@ -62,16 +62,23 @@ LIGHTX2V_FL_GLOBAL_GEMS=1 PLATFORM=flagos python lightx2v/infer.py \
     --config_json lightx2v_fl/configs/wan_t2v_flagos_fp8.json
 ```
 
-## Activate without the upstream hook
+## Activating the plugin
 
-The upstream entry-point hook has not landed, so the plugin must be imported before LightX2V. From Python:
+With the package installed normally, the entry point does the work: `lightx2v_platform/set_ai_device.py` scans the `lightx2v.platform_plugins` group before it looks up the platform, so nothing has to be imported by hand.
+
+```{code-block} shell
+pip install -e .        # registers the lightx2v.platform_plugins entry point
+PLATFORM=flagos python lightx2v/infer.py ...
+```
+
+If you run the plugin from a source directory instead — `PYTHONPATH` only, no distribution metadata — import it before the framework:
 
 ```{code-block} python
 import lightx2v_fl   # registers the flagos device + all flagos* op keys
 import lightx2v      # host framework starts with PLATFORM=flagos resolvable
 ```
 
-For a script that only launches `lightx2v/infer.py`, the equivalent is a small wrapper that imports the plugin first and then runs the same argument list. See [How the plugin works](../overview/how-plugin-works.md) for why the order matters.
+Either way `PLATFORM=flagos` must be set in the environment; importing the plugin does not set it. See [How the plugin works](../overview/how-plugin-works.md) for what each path guarantees.
 
 ## Expected output
 

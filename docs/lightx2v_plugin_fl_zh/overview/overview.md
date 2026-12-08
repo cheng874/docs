@@ -2,7 +2,7 @@
 
 lightx2v-plugin-FL 是 [LightX2V](https://github.com/ModelTC/LightX2V) 的树外（OOT）后端，构建于 FlagOS 统一多芯片栈之上：计算交给统一算子库 [FlagGems](https://github.com/FlagOpen/FlagGems)，集合通信交给跨芯片通信库 [FlagCX](https://github.com/FlagOpen/FlagCX)。它向 LightX2V 贡献的东西只有一件——一个名为 `flagos` 的平台——以及在该平台之下、以 `flagos*` 为键注册的一组权重模板实现。
 
-LightX2V 本身没有被改动。插件是一个普通的 pip 包，在被导入或被自动发现之后，把设备类和算子模板写入 LightX2V 自己的注册表。此后同一条 `PLATFORM=flagos` 命令即可在所有 FlagOS 支持的芯片上运行。
+LightX2V 本身没有被改动。插件是一个普通的 pip 包，它把设备类和算子模板写入 LightX2V 自己的注册表——时机或是在 `import lightx2v_fl` 时，或是在 `import lightx2v` 期间经由上游 `set_ai_device()` 已在扫描的 `lightx2v.platform_plugins` entry point。此后同一条 `PLATFORM=flagos` 命令即可在所有 FlagOS 支持的芯片上运行。
 
 ## 为什么要一个 flagos 元平台
 

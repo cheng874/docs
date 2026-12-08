@@ -48,7 +48,7 @@
 :link: development/upstream-entrypoint-hook
 :link-type: doc
 
-提议合入 ModelTC/LightX2V 的 entry-point 钩子，用于取消对导入顺序的要求。
+LightX2V 中使插件可被自动发现的 entry-point 钩子，以及其背后的注册表时序约束。
 
 ```{card-footer}
 [了解更多 »](development/upstream-entrypoint-hook.md)

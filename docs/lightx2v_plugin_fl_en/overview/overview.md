@@ -2,7 +2,7 @@
 
 lightx2v-plugin-FL is an out-of-tree (OOT) backend for [LightX2V](https://github.com/ModelTC/LightX2V), built on the FlagOS unified multi-chip stack: the unified operator library [FlagGems](https://github.com/FlagOpen/FlagGems) for compute and the cross-chip collective communication library [FlagCX](https://github.com/FlagOpen/FlagCX) for distributed traffic. It contributes exactly one thing to LightX2V — a platform called `flagos` — and, behind that platform, a set of weight-template implementations registered under `flagos*` keys.
 
-Nothing in LightX2V is patched. The plugin is an ordinary pip package that, once imported or discovered, writes its device class and its operator templates into LightX2V's own registries. The same `PLATFORM=flagos` command then runs on every chip FlagOS supports.
+Nothing in LightX2V is patched. The plugin is an ordinary pip package that writes its device class and its operator templates into LightX2V's own registries — at `import lightx2v_fl` time, or during `import lightx2v` through the `lightx2v.platform_plugins` entry point that upstream's `set_ai_device()` already scans. The same `PLATFORM=flagos` command then runs on every chip FlagOS supports.
 
 ## Why a flagos meta-platform
 
