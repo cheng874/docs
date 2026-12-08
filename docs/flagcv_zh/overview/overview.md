@@ -13,7 +13,7 @@ FlagCV 建立在 [FlagTree](https://github.com/flagos-ai/flagtree) 之上，在�
 
 ## 在 FlagOS 中的位置
 
-FlagCV 位于 FlagTree 编译器栈之上，与其他 FlagOS 算子库并列。依赖关系是单向的：FlagCV 依赖 FlagTree 和所选硬件 SDK，而 FlagOS 中没有任何组件依赖 FlagCV。
+FlagCV 位于 FlagTree 编译器栈之上，与其他 FlagOS 算子库并列。依赖方向是单向的：FlagCV 依赖 FlagTree 和所选硬件 SDK，而不依赖其他算子库。
 
 | 层级 | 组件 | 对 FlagCV 的作用 |
 | --- | --- | --- |

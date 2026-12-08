@@ -13,7 +13,7 @@ Built on [FlagTree](https://github.com/flagos-ai/flagtree), FlagCV provides comm
 
 ## Position in FlagOS
 
-FlagCV sits above the FlagTree compiler stack and beside the other FlagOS operator libraries. The dependency order is one-way: FlagCV depends on FlagTree and on the selected hardware SDK, and nothing in FlagOS depends on FlagCV.
+FlagCV sits above the FlagTree compiler stack and beside the other FlagOS operator libraries. The dependency direction is one-way: FlagCV depends on FlagTree and on the selected hardware SDK, not on another operator library.
 
 | Layer | Component | Role for FlagCV |
 | --- | --- | --- |
