@@ -125,10 +125,14 @@ ops:
       - stable: '0.1'
 ```
 
-`tools/validate_operator_registry.py` checks that the seven stable APIs are
-present, that IDs are unique, and that the referenced test files and pytest
-markers exist. New families are added at stage `alpha: '0.2'` so that the stable
-set keeps its default coverage.
+The excerpt omits `labels`, `kind` and `platform_accuracy_tests`, which the real
+entry carries.
+
+`tools/validate_operator_registry.py` checks that the registry matches the public
+API inventory — the seven Philox operators, the 21 family distribution operators
+and the four Poisson operators — that IDs are unique, and that the referenced test
+files and pytest markers exist. New families are registered at stage
+`alpha: '0.2'` so that the stable set keeps its default coverage.
 
 ## Benchmarks and result schema
 

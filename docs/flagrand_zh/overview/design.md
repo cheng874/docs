@@ -110,9 +110,11 @@ ops:
       - stable: '0.1'
 ```
 
-`tools/validate_operator_registry.py` 检查七个稳定 API 是否完整、ID 是否唯一，以及引用的
-测试文件和 pytest marker 是否存在。新增生成器族以 `alpha: '0.2'` 登记，从而保持稳定集合的
-默认覆盖不变。
+上面的片段省略了真实条目中的 `labels`、`kind` 和 `platform_accuracy_tests`。
+
+`tools/validate_operator_registry.py` 核对注册表与公共 API 清单一致——七个 Philox 算子、
+21 个生成器族分布算子和 4 个 Poisson 算子——并检查 ID 唯一、引用的测试文件和 pytest marker
+存在。新增生成器族以 `alpha: '0.2'` 登记，从而保持稳定集合的默认覆盖不变。
 
 ## 性能矩阵与结果格式
 
