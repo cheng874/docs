@@ -200,9 +200,20 @@ def card_html(base, langs, titles, descs, failed):
             % (key, html.escape(title), html.escape(desc), "".join(links)))
 
 
-def render(out_dir, projects, failed):
+def render(out_dir, projects, failed, check_built=True):
     projects = [p for p in projects.split() if p]
     failed = set(failed.split())
+
+    if check_built:
+        # 只链接真正构建出来的目录：全量构建时全部存在；万一以后又回到增量，
+        # 也不会让着陆页指向从未构建过的 docset（点进去 404）。
+        present = [p for p in projects
+                   if p in failed or os.path.exists(os.path.join(out_dir, p, "index.html"))]
+        missing = [p for p in projects if p not in present]
+        if missing:
+            print("landing: skipped %d unbuilt project(s): %s"
+                  % (len(missing), " ".join(missing)))
+        projects = present
 
     groups = {}
     for p in projects:
@@ -274,7 +285,8 @@ def main(argv):
         projects = argv[2] if len(argv) > 2 else ""
         failed = argv[3] if len(argv) > 3 else ""
 
-    n_comp, n_proj, n_fail = render(out_dir, projects, failed)
+    n_comp, n_proj, n_fail = render(
+        out_dir, projects, failed, check_built=("--preview" not in argv))
     print("landing: %d document sets / %d builds / %d failed -> %s/index.html"
           % (n_comp, n_proj, n_fail, out_dir))
     return 0

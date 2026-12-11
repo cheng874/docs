@@ -117,20 +117,12 @@ jobs:
               done
             fi
           else
-            # push：从 git diff 提取改动的子项目，只增量构建它们（含其另一种语言版本）
-            BEFORE="${{ github.event.before }}"
-            if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-              BEFORE="HEAD~1"
-            fi
-            CHANGED=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- 'docs/*' || true)
-            declare -A SEEN=()
-            while IFS= read -r f; do
-              proj=$(echo "$f" | sed -n 's#^docs/\([^/]*\)/.*#\1#p')
-              if [ -n "$proj" ] && [ -n "${VALID[$proj]:-}" ] && [ -z "${SEEN[$proj]:-}" ]; then
-                SEEN[$proj]=1
-                SELECTED="$SELECTED $(expand "$proj")"
-              fi
-            done <<< "$CHANGED"
+            # push：全量构建。原来的 git-diff 增量方案会漏掉「从未构建过」的
+            # docset——着陆页按 conf.py 全量白名单生成，但目标目录不存在，
+            # 点进去就是 404（FlagCV / FlagRAND / LightX2V 就是这么缺的）。
+            # 全量一次约 3–5 分钟，换来落地页与产物永不脱节。
+            SELECTED="$ALL_VALID"
+            MODE="full"
           fi
 
           # 去重
