@@ -170,6 +170,9 @@ jobs:
           # 着陆页必须仍然列出全部文档集。
           python docs/scripts/gen_landing.py docs/_build/html \
             "${{ steps.select.outputs.all_valid }}" "${{ steps.select.outputs.failed }}"
+          # 组件架构图是普通静态目录（不在 html_static_path 里），手动放到站点根
+          rm -rf docs/_build/html/atlas
+          cp -r docs/atlas docs/_build/html/atlas
 
       - name: Post-process (landing page, preview banner, language switch)
         run: |
@@ -222,6 +225,9 @@ jobs:
 
           for f in root.rglob("*.html"):
               rel = f.relative_to(root)
+              # 组件架构图是独立主题（深色），不注入预览横幅与语言按钮
+              if rel.parts and rel.parts[0] == "atlas":
+                  continue
               html = f.read_text(encoding="utf-8", errors="ignore")
               changed = False
 
