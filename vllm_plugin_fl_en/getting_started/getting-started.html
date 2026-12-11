@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/getting-started.dbc615cd-6fe9-4da8-a6c8-0393442f2d4e.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/getting-started.beee2ea9-1156-43fb-9c9e-3cb5326fe3db.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/getting-started';</script>
@@ -384,8 +384,10 @@
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Getting Started</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="requirements.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="install.html">Install software for running an inference task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-deployment-vllm-0.32.html">Platform deployment guides for vLLM 0.32</a></li>
 <li class="toctree-l2"><a class="reference internal" href="run-inference-task.html">Run an inference task</a></li>
 <li class="toctree-l2"><a class="reference internal" href="adaptation-gate.html">Adaptation gate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operator-profiling.html">Operator profiling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="arm-cpu-inference.html">ARM CPU + empty vLLM 0.24.0 + vllm-plugin-FL</a></li>
 </ul>
 </details></li>
@@ -568,6 +570,15 @@
 <li class="toctree-l2"><a class="reference internal" href="install.html#install-from-docker-image">Install from docker image</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="platform-deployment-vllm-0.32.html">Platform deployment guides for vLLM 0.32</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="platform-deployment-vllm-0.32.html#before-you-start">Before you start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-deployment-vllm-0.32.html#supported-platforms">Supported platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-deployment-vllm-0.32.html#how-a-platform-guide-is-organized">How a platform guide is organized</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-deployment-vllm-0.32.html#validated-stacks">Validated stacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-deployment-vllm-0.32.html#execution-modes">Execution modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-deployment-vllm-0.32.html#flagcx-in-a-vllm-0-32-deployment">FlagCX in a vLLM 0.32 deployment</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="run-inference-task.html">Run an inference task</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="run-inference-task.html#run-an-offline-batched-inference">Run an offline batched inference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="run-inference-task.html#run-a-serving-inference-task">Run a serving inference task</a></li>
@@ -576,7 +587,17 @@
 <li class="toctree-l1"><a class="reference internal" href="adaptation-gate.html">Adaptation gate</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="adaptation-gate.html#test-matrix">Test matrix</a></li>
 <li class="toctree-l2"><a class="reference internal" href="adaptation-gate.html#run-the-gate">Run the gate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adaptation-gate.html#automated-coverage">Automated coverage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="adaptation-gate.html#results-and-quality-checks">Results and quality checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="operator-profiling.html">Operator profiling</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="operator-profiling.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operator-profiling.html#workflow">Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operator-profiling.html#run-a-profile">Run a profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operator-profiling.html#output-files">Output files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operator-profiling.html#compare-against-a-native-baseline">Compare against a native baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operator-profiling.html#optional-eager-references-for-graph-results">Optional eager references for graph results</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="arm-cpu-inference.html">ARM CPU + empty vLLM 0.24.0 + vllm-plugin-FL</a><ul>

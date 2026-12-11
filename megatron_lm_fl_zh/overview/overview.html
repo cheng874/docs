@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="overview/overview.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="Megatron-LM-FL 是 NVIDIA Megatron-LM 的一个分支，引入了 基于插件的架构 以支持多种 AI 芯片，构建在 FlagOS （统一开源 AI 系统软件栈）之上。 上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）和 NPU（Ascend）— 同时对核心库的代码侵入最小。" />
+<meta property="og:description" content="Megatron-LM-FL 是 NVIDIA Megatron-LM 的一个分支，引入了 基于插件的架构 以支持多种 AI 芯片，构建在 FlagOS （统一开源 AI 系统软件栈）之上。 上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）、NPU（Ascend）、燧原（Enflame）和昆仑芯（KunlunXin）— 同时对核心库的代码侵入最小。 2.3 计划: M..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="Megatron-LM-FL 是 NVIDIA Megatron-LM 的一个分支，引入了 基于插件的架构 以支持多种 AI 芯片，构建在 FlagOS （统一开源 AI 系统软件栈）之上。 上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）和 NPU（Ascend）— 同时对核心库的代码侵入最小。" />
+<meta name="description" content="Megatron-LM-FL 是 NVIDIA Megatron-LM 的一个分支，引入了 基于插件的架构 以支持多种 AI 芯片，构建在 FlagOS （统一开源 AI 系统软件栈）之上。 上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）、NPU（Ascend）、燧原（Enflame）和昆仑芯（KunlunXin）— 同时对核心库的代码侵入最小。 2.3 计划: M..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Megatron-LM-FL 概览 &#8212; Megatron-LM-FL 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.a4c98204-1f83-45f2-a1a3-91a7182bf5bd.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.07e7aec0-573e-4c72-b5cf-edff60f4e837.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -237,6 +237,10 @@
     </div>
   
 
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -514,7 +518,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -530,6 +536,14 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2.3 计划</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -542,7 +556,11 @@
   <section class="tex2jax_ignore mathjax_ignore" id="megatron-lm-fl">
 <h1>Megatron-LM-FL 概览<a class="headerlink" href="#megatron-lm-fl" title="Link to this heading">#</a></h1>
 <p>Megatron-LM-FL 是 <a class="reference external" href="https://github.com/NVIDIA/Megatron-LM">NVIDIA Megatron-LM</a> 的一个分支，引入了<strong>基于插件的架构</strong>以支持多种 AI 芯片，构建在 <a class="reference external" href="https://github.com/flagos-ai">FlagOS</a>（统一开源 AI 系统软件栈）之上。</p>
-<p>上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）和 NPU（Ascend）— 同时对核心库的代码侵入最小。</p>
+<p>上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）、NPU（Ascend）、燧原（Enflame）和昆仑芯（KunlunXin）— 同时对核心库的代码侵入最小。</p>
+<section id="id1">
+<h2>2.3 计划<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Megatron-LM-FL 2.3 面向三款模型 —— Qwen3.5-27B、Qwen3.5-35B-A3B 与 DeepSeek-V4-Flash-Base —— 在沐曦、昇腾、海光三家厂商平台上的适配与发版，并产出性能矩阵。同一版本配合 TransformerEngine-FL 向 TE-Plugin-FL 的架构升级，并新增面向多模态训练的 ViT Colocated 模式。详见<a class="reference internal" href="features.html"><span class="std std-doc">特性</span></a>与<a class="reference internal" href="../release_notes/release-notes.html"><span class="std std-doc">发布说明</span></a>。以上均为 2.3 计划项，不代表已交付能力。</p>
+</section>
 </section>
 
 
@@ -580,6 +598,23 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2.3 计划</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

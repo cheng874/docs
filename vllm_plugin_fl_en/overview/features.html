@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/features.b5742e0c-9f57-4849-8868-0bfe2813513c.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/features.3b729b76-9f7d-46e8-acc2-1c6c1be938d7.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/features';</script>
@@ -384,8 +384,10 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting-started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/requirements.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/install.html">Install software for running an inference task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/platform-deployment-vllm-0.32.html">Platform deployment guides for vLLM 0.32</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/run-inference-task.html">Run an inference task</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/adaptation-gate.html">Adaptation gate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/operator-profiling.html">Operator profiling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/arm-cpu-inference.html">ARM CPU + empty vLLM 0.24.0 + vllm-plugin-FL</a></li>
 </ul>
 </details></li>
@@ -571,6 +573,14 @@
 <li><p><strong>Extensible vendor backend</strong></p></li>
 </ul>
 <p>Supports built-in vendor backends, external plugin packages via setuptools entry points, and environment-based plugin modules.</p>
+<ul class="simple">
+<li><p><strong>Two vLLM release lines</strong></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">main</span></code> tracks vLLM 0.24.0, and <code class="docutils literal notranslate"><span class="pre">0.5.0-dev</span></code> tracks vLLM 0.32.0, the primary target of FlagOS 2.3. Each platform has a deployment guide that pins the image and dependency set validated on that chip. See <a class="reference internal" href="../getting_started/platform-deployment-vllm-0.32.html"><span class="std std-doc">Platform deployment guides for vLLM 0.32</span></a>.</p>
+<ul class="simple">
+<li><p><strong>Operator profiling</strong></p></li>
+</ul>
+<p>Exports the operator and kernel inventory a served model actually executes — input shape and dtype, call counts and kernel time — and compares a plugin deployment against a native vLLM baseline. See <a class="reference internal" href="../getting_started/operator-profiling.html"><span class="std std-doc">Operator profiling</span></a>.</p>
 <ul class="simple">
 <li><p><strong>Optional native extension</strong></p></li>
 </ul>

@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.1d76b778-3c5b-4ae6-82d4-41d7bf6022ab.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.21ea61be-7a6f-494a-8e26-10c3fea3963a.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/flir';</script>
@@ -377,6 +377,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">📑 发布说明</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../release_notes/release-notes.html">发布说明</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../release_notes/release_notes_v080.html">FlagTree 0.8.0 发布说明</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../release_notes/release_notes_v070.html">FlagTree 0.7.0 发布</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../release_notes/release_notes_v060.html">FlagTree 0.6.0 发布</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../release_notes/release_notes_v050.html">FlagTree 0.5.0 发布</a></li>
@@ -391,6 +392,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../FlagTree-overview.html">FlagTree 概述</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../features.html">特性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../flagmega.html">FlagMega</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="compilation-architecture.html">FlagTree 编译架构</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="common-architecture.html">通用架构</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flagtree-extensible-framework.html">FlagTree 可扩展框架</a></li>
@@ -601,6 +603,11 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">概述</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">在编译管线中的位置</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">核心能力</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagos-2-3">FlagOS 2.3 的平台升级</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">昇腾平台</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpgpu">GPGPU 平台</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -649,6 +656,27 @@
 </tbody>
 </table>
 </div>
+</section>
+<section id="flagos-2-3">
+<h2>FlagOS 2.3 的平台升级<a class="headerlink" href="#flagos-2-3" title="Link to this heading">#</a></h2>
+<p>2.3 在 FLIR 上的工作分两个方向：加深昇腾链路，以及把过去只存在于厂商编译器中的 Layout 与 Warp 级能力提供给国产 GPGPU 平台。两者都是 FLIR 内部的方言与 pass 增补，仍通过现有的 Hints 与 TLE 前端使用，不改变用户侧的 kernel 源码。</p>
+<section id="id4">
+<h3>昇腾平台<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Tensor View 方言与编译优化链路</strong>：Tensor View 是面向离散、非连续访存的方言。它把 gather/scatter 形式的索引以显式形式保留在 IR 中，而不是逐元素拆解，从而给后续 pass 留下可优化的对象；关键算子的性能工作建立在这一能力之上。</p></li>
+<li><p><strong>L1 Reuse 与片上内存管理</strong>：kernel 中反复读取的数据驻留在 L1 并在不同 tile 间复用，降低片上访存开销以及围绕它的分配与拷贝开销。</p></li>
+<li><p><strong>指令向量化</strong>：昇腾 lowering 中增强向量化，把连续的元素组折叠为单条指令。</p></li>
+<li><p>发布目标：在昇腾上关键算子相对当前 FlagGems 基线提升 30% 以上，并把优化经验沉淀为按平台的模板。</p></li>
+</ul>
+</section>
+<section id="gpgpu">
+<h3>GPGPU 平台<a class="headerlink" href="#gpgpu" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>国产平台 Layout 优化</strong>：扩展 Layout 推导与传播，使 kernel 的 layout 由访存模式推导而非由厂商编译器固定，从而提升访存合并效率与算子性能。</p></li>
+<li><p><strong>Layout 评估代价模型</strong>：候选项按 swizzle、convert layout 与访存合并的代价评分，layout 方案由评估决定而不是固定规则。</p></li>
+<li><p><strong>Warp 方言</strong>：构建 Tile Op 到 Warp Op 到 TTGIR 的全链路，使细粒度优化在 Warp 方言中完成、再进入 TTGIR 生成。目的是减少对厂商 TTGIR 优化的依赖，把性能收益交给 FlagTree 自己控制的 pass。</p></li>
+</ul>
+</section>
 </section>
 </section>
 
@@ -702,6 +730,11 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">概述</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">在编译管线中的位置</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">核心能力</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagos-2-3">FlagOS 2.3 的平台升级</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">昇腾平台</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpgpu">GPGPU 平台</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.9c367c81-56b2-47a7-bce0-cccbb19e5c46.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.99130664-4b15-4f92-b3db-3c1f743b0b02.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -237,6 +237,10 @@
     </div>
   
 
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -514,7 +518,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -530,6 +536,14 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plan">2.3 plan</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -542,7 +556,11 @@
   <section class="tex2jax_ignore mathjax_ignore" id="megatron-lm-fl-overview">
 <h1>Megatron-LM-FL Overview<a class="headerlink" href="#megatron-lm-fl-overview" title="Link to this heading">#</a></h1>
 <p>Megatron-LM-FL is a fork of <a class="reference external" href="https://github.com/NVIDIA/Megatron-LM">NVIDIA Megatron-LM</a> that introduces a <strong>plugin-based architecture</strong> for supporting diverse AI chips, built on top of <a class="reference external" href="https://github.com/flagos-ai">FlagOS</a>, a unified open-source AI system software stack.</p>
-<p>While upstream Megatron-LM is optimized exclusively for NVIDIA GPUs, Megatron-LM-FL extends it with a hardware abstraction layer that enables training on multiple platforms — including NVIDIA (CUDA), MetaX, Moore Threads (MUSA), TXDA (Tsingmicro), and NPU (Ascend) — with minimal code intrusion to the core library.</p>
+<p>While upstream Megatron-LM is optimized exclusively for NVIDIA GPUs, Megatron-LM-FL extends it with a hardware abstraction layer that enables training on multiple platforms — including NVIDIA (CUDA), MetaX, Moore Threads (MUSA), TXDA (Tsingmicro), NPU (Ascend), Enflame, and KunlunXin — with minimal code intrusion to the core library.</p>
+<section id="plan">
+<h2>2.3 plan<a class="headerlink" href="#plan" title="Link to this heading">#</a></h2>
+<p>Megatron-LM-FL 2.3 targets three models — Qwen3.5-27B, Qwen3.5-35B-A3B and DeepSeek-V4-Flash-Base — on three vendor platforms: MetaX, Ascend and Hygon, with a published performance matrix. The same release coordinates with the TransformerEngine-FL architecture upgrade to TE-Plugin-FL and adds a ViT Colocated mode for multimodal training. See <a class="reference internal" href="features.html"><span class="std std-doc">Features</span></a> and the <a class="reference internal" href="../release_notes/release-notes.html"><span class="std std-doc">release notes</span></a> for details. These are 2.3 plans, not shipped behaviour.</p>
+</section>
 </section>
 
 
@@ -580,6 +598,23 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plan">2.3 plan</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

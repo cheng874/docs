@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/features.b8ada90f-9ac1-4c42-a549-2ea0b74326b0.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/features.3dcafb2c-2518-4634-8b97-8e31f4184913.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/features';</script>
@@ -553,6 +553,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fp8">FP8 训练与推理</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">框架支持</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">FP8 收敛性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">稀疏注意力后端（2.3 计划）</a></li>
 </ul>
             </nav>
         </div>
@@ -599,6 +600,15 @@
 <h2>FP8 收敛性<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <p>FP8 已在不同模型架构和配置上进行了广泛测试，我们发现 FP8 和 BF16 训练损失曲线之间<strong>没有显著差异</strong>。FP8 在下游 LLM 任务（例如 LAMBADA 和 WikiText）上的准确性也已得到验证。</p>
 <p>已验证的模型：T5（770M、11B）、MPT（1.3B、13B）、GPT（5B、22B、175B）、LLama2（7B、70B）。</p>
+</section>
+<section id="id6">
+<h2>稀疏注意力后端（2.3 计划）<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>TransformerEngine-FL 2.3 计划新增 <strong>FSA</strong> 稀疏注意力后端，包含两种实现：</p>
+<ul class="simple">
+<li><p><strong>Triton 实现</strong> — 运行在 FlagOS 算子层（FlagTree + FlagGems）之上，覆盖该层支持的非 NVIDIA 平台。</p></li>
+<li><p><strong>CUDA 实现</strong> — 面向 NVIDIA GPU 的 CUDA 厂商层实现。</p></li>
+</ul>
+<p>两种实现均通过现有的注意力后端接口注册，模型侧的选择方式与稠密注意力后端一致。该特性属于 2.3 计划项：当前版本不包含稀疏注意力后端。</p>
 </section>
 </section>
 
@@ -654,6 +664,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fp8">FP8 训练与推理</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">框架支持</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">FP8 收敛性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">稀疏注意力后端（2.3 计划）</a></li>
 </ul>
   </nav></div>
 

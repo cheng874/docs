@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/use-tle-lite.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="本节介绍如何使用 TLE-Lite。TLE-Lite 在 trition_3.6.x 分支上可用。 内存管理: 您可以使用以下操作来管理内存。 tle.load: tle.load 从 GMEM 异步加载张量。它支持异步提示。 张量切片: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 GPU：支持提取到寄存器和共享内存中。 tle.extract_tile: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 支持提取到寄存器和共享内存中。 tle.insert_tile: 根据子切片形状将输入张量分割为子切片网格，并用新的切片更新指..." />
+<meta property="og:description" content="本节介绍如何使用 TLE-Lite。TLE-Lite 在 triton_v3.6.x 分支上可用。 内存管理: 您可以使用以下操作来管理内存。 tle.load: tle.load 从 GMEM 异步加载张量。它支持异步提示。 张量切片: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 GPU：支持提取到寄存器和共享内存中。 tle.extract_tile: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 支持提取到寄存器和共享内存中。 tle.insert_tile: 根据子切片形状将输入张量分割为子切片网格，并用新的切片更新指..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="本节介绍如何使用 TLE-Lite。TLE-Lite 在 trition_3.6.x 分支上可用。 内存管理: 您可以使用以下操作来管理内存。 tle.load: tle.load 从 GMEM 异步加载张量。它支持异步提示。 张量切片: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 GPU：支持提取到寄存器和共享内存中。 tle.extract_tile: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 支持提取到寄存器和共享内存中。 tle.insert_tile: 根据子切片形状将输入张量分割为子切片网格，并用新的切片更新指..." />
+<meta name="description" content="本节介绍如何使用 TLE-Lite。TLE-Lite 在 triton_v3.6.x 分支上可用。 内存管理: 您可以使用以下操作来管理内存。 tle.load: tle.load 从 GMEM 异步加载张量。它支持异步提示。 张量切片: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 GPU：支持提取到寄存器和共享内存中。 tle.extract_tile: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 支持提取到寄存器和共享内存中。 tle.insert_tile: 根据子切片形状将输入张量分割为子切片网格，并用新的切片更新指..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>使用 TLE-Lite &#8212; FlagTree 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.cae2c71a-1c3b-4627-9fe8-ec98c60b1469.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.bf2a606d-5084-4237-a2f7-86ab1b392e17.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-lite';</script>
@@ -377,6 +377,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">📑 发布说明</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../release_notes/release-notes.html">发布说明</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v080.html">FlagTree 0.8.0 发布说明</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v070.html">FlagTree 0.7.0 发布</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v060.html">FlagTree 0.6.0 发布</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v050.html">FlagTree 0.5.0 发布</a></li>
@@ -391,6 +392,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../FlagTree_overview/FlagTree-overview.html">FlagTree 概述</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/features.html">特性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/flagmega.html">FlagMega</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compilation-architecture.html">FlagTree 编译架构</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/common-architecture.html">通用架构</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flagtree-extensible-framework.html">FlagTree 可扩展框架</a></li>
@@ -621,22 +623,24 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">分布式</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">设备网格</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">跨后端的分布式原语</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-autotune">分布式 kernel 的 autotune</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">设备网格</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-device-mesh">tle.device_mesh</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">分片规范</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">同步</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">分片规范</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">同步</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-distributed-barrier">tle.distributed_barrier</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">远程访问</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">设备网格坐标与重分片</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">远程访问</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">设备网格坐标与重分片</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-shard-id">tle.shard_id</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-reshard">tle.reshard</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">远程访问的目标域</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">远程访问的目标域</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cluster-cluster-dsmem">Cluster 路径（Cluster 内通信，DSMEM）</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#device-gpu-nvlink-p2p">Device 路径（节点内跨 GPU 通信，NVLink P2P）</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#node-flagcx-rdma">Node 路径（节点间通信，FlagCX/RDMA）</a></li>
@@ -644,11 +648,11 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-signal-wait">tle.signal_wait</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">组合示例</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">异步过滤与压缩</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">组合示例</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">异步过滤与压缩</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tile">流水化 tile 后处理</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pipe-reader">多字段 Pipe 与选择性 Reader</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">分布式交换与重分片</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">分布式交换与重分片</a></li>
 </ul>
 </li>
 </ul>
@@ -667,7 +671,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="tle-lite">
 <h1>使用 TLE-Lite<a class="headerlink" href="#tle-lite" title="Link to this heading">#</a></h1>
-<p>本节介绍如何使用 TLE-Lite。TLE-Lite 在 trition_3.6.x 分支上可用。</p>
+<p>本节介绍如何使用 TLE-Lite。TLE-Lite 在 <code class="docutils literal notranslate"><span class="pre">triton_v3.6.x</span></code> 分支上可用。</p>
 <section id="id1">
 <h2>内存管理<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>您可以使用以下操作来管理内存。</p>
@@ -837,7 +841,17 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <p>Triton 分布式 API 由四个核心部分组成：设备网格定义、分片规范描述、同步和远程访问（点对点通信）。</p>
 <p>跨卡/跨节点的底层通信在不同层级上提供：TLE-Lite 和 TLE-Struct 的分布式原语通过 FlagCX 完成跨设备通信；TLE-Raw 则更底层，与 Raw 处于同一级别，通过 NVSHMEM 直接提供设备端通信接口（见<a class="reference internal" href="use-tle-raw.html"><span class="std std-doc">使用 TLE-Raw</span></a>），且 NVSHMEM 仅用于 NVIDIA 卡。</p>
 <section id="id12">
-<h3>设备网格<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<h3>跨后端的分布式原语<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p>由于 TLE-Lite 与 TLE-Struct 的分布式原语走 FlagCX 而不是某个厂商私有传输，同一份 kernel 源码可以同时到达 NVIDIA 与国产硬件。在 FlagOS 2.3 中，分布式原语集已支持至少四个国产后端。目标集合为天数智芯、海光、昆仑芯和达摩院；2.3 验证了天数智芯、海光与昆仑芯，因为验证环境中没有达摩院的机器。每个已验证后端覆盖至少三个通算融合算子，其性能与等价的 torch 实现对比测量，而不是对比理论峰值。</p>
+<p>构成这套能力的原语即下文所述的：<code class="docutils literal notranslate"><span class="pre">tle.device_mesh</span></code>（拓扑）、<code class="docutils literal notranslate"><span class="pre">tle.sharding</span></code>（分布状态）、<code class="docutils literal notranslate"><span class="pre">tle.remote</span></code>（点对点访问）、<code class="docutils literal notranslate"><span class="pre">tle.signal</span></code> / <code class="docutils literal notranslate"><span class="pre">tle.signal_wait</span></code>（信令）以及 <code class="docutils literal notranslate"><span class="pre">tle.distributed_barrier</span></code>（子网格同步）。实现了这些原语的后端，在 kernel 层面提供与 NVIDIA 相同的契约，只是底层硬件支持程度不同。</p>
+</section>
+<section id="kernel-autotune">
+<h3>分布式 kernel 的 autotune<a class="headerlink" href="#kernel-autotune" title="Link to this heading">#</a></h3>
+<p>分布式 kernel 也参与 autotune：搜索覆盖 kernel 的可调参数（block 与 tile 尺寸、流水深度、通信阶段的启动几何），并按 shape 记录最优配置。搜索既可由 graph 模式（<code class="docutils literal notranslate"><span class="pre">torch.compile</span></code> 下）触发，也可由 eager 模式触发，因此先在 eager 下运行、随后被编译的 kernel 会保留已调优的配置，而不会退回默认值。</p>
+<p>Autotune 按 kernel 选择启用：未配置 autotune 的 kernel 保持静态启动参数，这对配置已由外层调度固定的 kernel 是正确的选择。</p>
+</section>
+<section id="id13">
+<h3>设备网格<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
 <section id="tle-device-mesh">
 <h4>tle.device_mesh<a class="headerlink" href="#tle-device-mesh" title="Link to this heading">#</a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">tle.device_mesh</span></code> 定义物理设备的拓扑结构。它是所有分布式操作的基础上下文。</p>
@@ -904,8 +918,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </div>
 </section>
 </section>
-<section id="id13">
-<h3>分片规范<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<section id="id14">
+<h3>分片规范<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">tle.sharding</span></code> 用于声明张量在设备网格上的当前分布状态。splits 列表描述了张量的每个维度如何在网格上分区，而 partials 列表指示张量是否处于部分和状态。任何未显式提及的网格轴被视为广播（复制）。</p>
 <ul class="simple">
 <li><p>tle.S(axis): 分割 — 表示张量维度沿指定的网格轴分区。</p></li>
@@ -935,8 +949,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </pre></div>
 </div>
 </section>
-<section id="id14">
-<h3>同步<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<section id="id15">
+<h3>同步<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
 <p>在复杂的分布式算子中——例如 Ring-AllReduce 或具有独立行/列通信的流水线执行——我们通常只需要同步同一”行”或”列”内的线程块，而不是整个集群。全局同步会引入不必要的等待开销。
 此 API 支持子网格同步，这意味着在大型物理集群中，我们可以定义多个逻辑”通信组”，并在每个组内独立执行同步。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">distributed_barrier</span><span class="p">(</span><span class="n">mesh</span><span class="p">):</span>
@@ -962,8 +976,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </div>
 </section>
 </section>
-<section id="id15">
-<h3>远程访问<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<section id="id16">
+<h3>远程访问<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">tle.remote</span></code> 用于获取位于另一设备上的张量的句柄。这对应于点对点通信或直接内存访问（例如 RDMA/NVLink Load）。它使内核能够显式地从特定分片访问数据。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">remote</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">shard_id</span><span class="p">,</span> <span class="n">scope</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -986,8 +1000,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </pre></div>
 </div>
 </section>
-<section id="id16">
-<h3>设备网格坐标与重分片<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<section id="id17">
+<h3>设备网格坐标与重分片<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
 <section id="tle-shard-id">
 <h4>tle.shard_id<a class="headerlink" href="#tle-shard-id" title="Link to this heading">#</a></h4>
 <ul class="simple">
@@ -1010,8 +1024,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </div>
 </section>
 </section>
-<section id="id17">
-<h3>远程访问的目标域<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<section id="id18">
+<h3>远程访问的目标域<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">tle.remote</span></code> 获取其他设备上数据分片的访问句柄，对应点对点通信或直接内存访问（RDMA/NVLink Load）。当前实现按 <code class="docutils literal notranslate"><span class="pre">space</span></code> 区分三种目标域：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">remote</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">shard_id</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
            <span class="n">offset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">coopkind</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">netidx</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
@@ -1130,10 +1144,10 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <p><code class="docutils literal notranslate"><span class="pre">wait_kind</span></code> 选择等待模式：<code class="docutils literal notranslate"><span class="pre">&quot;signal&quot;</span></code> 等待 slot 值达到 <code class="docutils literal notranslate"><span class="pre">target</span></code>；<code class="docutils literal notranslate"><span class="pre">&quot;counter&quot;</span></code> 等待 slot 中的计数器达到 <code class="docutils literal notranslate"><span class="pre">target</span></code>；<code class="docutils literal notranslate"><span class="pre">&quot;shadow&quot;</span></code> 从运行时本地维护的 shadow buffer 读取目标值，因此必须省略 <code class="docutils literal notranslate"><span class="pre">target</span></code>。<code class="docutils literal notranslate"><span class="pre">slot_id</span></code> 与 <code class="docutils literal notranslate"><span class="pre">tle.signal</span></code> 共享同一信号 slot 命名空间。<code class="docutils literal notranslate"><span class="pre">group_kind</span></code> 和 <code class="docutils literal notranslate"><span class="pre">context_idx</span></code> 的语义与 <code class="docutils literal notranslate"><span class="pre">tle.signal</span></code> 一致。<code class="docutils literal notranslate"><span class="pre">order</span></code> 约束等待操作的内存序，由于 <code class="docutils literal notranslate"><span class="pre">tle.signal_wait</span></code> 是读取操作，仅允许 <code class="docutils literal notranslate"><span class="pre">&quot;relaxed&quot;</span></code> 和 <code class="docutils literal notranslate"><span class="pre">&quot;acquire&quot;</span></code>，大多数情况下默认值 <code class="docutils literal notranslate"><span class="pre">&quot;acquire&quot;</span></code> 是正确的选择。</p>
 </section>
 </section>
-<section id="id18">
-<h3>组合示例<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
 <section id="id19">
-<h4>异步过滤与压缩<a class="headerlink" href="#id19" title="Link to this heading">#</a></h4>
+<h3>组合示例<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<section id="id20">
+<h4>异步过滤与压缩<a class="headerlink" href="#id20" title="Link to this heading">#</a></h4>
 <p>组合 <code class="docutils literal notranslate"><span class="pre">tle.load</span></code> 和 <code class="docutils literal notranslate"><span class="pre">tle.cumsum</span></code>：先用带 mask 的异步加载读入一个 tile，再根据 predicate 生成 active flags，最后用 <code class="docutils literal notranslate"><span class="pre">tle.cumsum</span></code> 生成紧凑写回 offset 和当前 block 的 active 总数。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pid</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">program_id</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">offs</span> <span class="o">=</span> <span class="n">pid</span> <span class="o">*</span> <span class="n">BLOCK</span> <span class="o">+</span> <span class="n">tl</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BLOCK</span><span class="p">)</span>
@@ -1219,8 +1233,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </pre></div>
 </div>
 </section>
-<section id="id20">
-<h4>分布式交换与重分片<a class="headerlink" href="#id20" title="Link to this heading">#</a></h4>
+<section id="id21">
+<h4>分布式交换与重分片<a class="headerlink" href="#id21" title="Link to this heading">#</a></h4>
 <p>组合 <code class="docutils literal notranslate"><span class="pre">tle.device_mesh</span></code>、<code class="docutils literal notranslate"><span class="pre">tle.sharding</span></code>、<code class="docutils literal notranslate"><span class="pre">tle.shard_id</span></code>、<code class="docutils literal notranslate"><span class="pre">tle.remote</span></code>、<code class="docutils literal notranslate"><span class="pre">tle.distributed_barrier</span></code> 和 <code class="docutils literal notranslate"><span class="pre">tle.reshard</span></code>。当前 shard 读取相邻设备的 tile 完成 ring 风格交换，然后构造 replicated view 进入本地计算。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mesh</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">device_mesh</span><span class="p">({</span><span class="s2">"node"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"device"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>
 <span class="n">x_spec</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">sharding</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="p">[</span><span class="s2">"device"</span><span class="p">],</span> <span class="n">partial</span><span class="o">=</span><span class="p">[])</span>
@@ -1322,22 +1336,24 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">分布式</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">设备网格</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">跨后端的分布式原语</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-autotune">分布式 kernel 的 autotune</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">设备网格</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-device-mesh">tle.device_mesh</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">分片规范</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">同步</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">分片规范</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">同步</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-distributed-barrier">tle.distributed_barrier</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">远程访问</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">设备网格坐标与重分片</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">远程访问</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">设备网格坐标与重分片</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-shard-id">tle.shard_id</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-reshard">tle.reshard</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">远程访问的目标域</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">远程访问的目标域</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cluster-cluster-dsmem">Cluster 路径（Cluster 内通信，DSMEM）</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#device-gpu-nvlink-p2p">Device 路径（节点内跨 GPU 通信，NVLink P2P）</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#node-flagcx-rdma">Node 路径（节点间通信，FlagCX/RDMA）</a></li>
@@ -1345,11 +1361,11 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-signal-wait">tle.signal_wait</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">组合示例</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">异步过滤与压缩</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">组合示例</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">异步过滤与压缩</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tile">流水化 tile 后处理</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pipe-reader">多字段 Pipe 与选择性 Reader</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">分布式交换与重分片</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">分布式交换与重分片</a></li>
 </ul>
 </li>
 </ul>

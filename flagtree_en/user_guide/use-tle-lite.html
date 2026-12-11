@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/use-tle-lite.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="This section introduces how to use TLE-Lite. TLE-Lite is available on trition_3.6.x branch. Memory management: You can use the following operations to manage the memory. tle.load: tle.load loads a tensor asynchronously from GMEM. It supports asynchronously hint. Tensor slicing: Splits the input t..." />
+<meta property="og:description" content="This section introduces how to use TLE-Lite. TLE-Lite is available on triton_v3.6.x branch. Memory management: You can use the following operations to manage the memory. tle.load: tle.load loads a tensor asynchronously from GMEM. It supports asynchronously hint. Tensor slicing: Splits the input t..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="This section introduces how to use TLE-Lite. TLE-Lite is available on trition_3.6.x branch. Memory management: You can use the following operations to manage the memory. tle.load: tle.load loads a tensor asynchronously from GMEM. It supports asynchronously hint. Tensor slicing: Splits the input t..." />
+<meta name="description" content="This section introduces how to use TLE-Lite. TLE-Lite is available on triton_v3.6.x branch. Memory management: You can use the following operations to manage the memory. tle.load: tle.load loads a tensor asynchronously from GMEM. It supports asynchronously hint. Tensor slicing: Splits the input t..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Use TLE-Lite &#8212; FlagTree Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.af9ecdbd-42f9-45f1-a01b-da171af6e895.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.d30cf86a-4672-42d7-8bf1-569974cd1561.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-lite';</script>
@@ -377,6 +377,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">📑 Release Notes</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../release_notes/release-notes.html">Release Notes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v080.html">FlagTree 0.8.0 Release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v070.html">FlagTree 0.7.0 Release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v060.html">FlagTree 0.6.0 Release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v050.html">FlagTree 0.5.0 Release</a></li>
@@ -391,6 +392,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../FlagTree_overview/FlagTree-overview.html">FlagTree Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/flagmega.html">FlagMega</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compilation-architecture.html">FlagTree compilation architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/common-architecture.html">Common architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
@@ -621,6 +623,8 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distribution">Distribution</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#distributed-primitives-across-backends">Distributed primitives across backends</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#autotune-for-distributed-kernels">Autotune for distributed kernels</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#device-mesh">device mesh</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-device-mesh">tle.device_mesh</a></li>
 </ul>
@@ -667,7 +671,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="use-tle-lite">
 <h1>Use TLE-Lite<a class="headerlink" href="#use-tle-lite" title="Link to this heading">#</a></h1>
-<p>This section introduces how to use TLE-Lite. TLE-Lite is available on trition_3.6.x branch.</p>
+<p>This section introduces how to use TLE-Lite. TLE-Lite is available on <code class="docutils literal notranslate"><span class="pre">triton_v3.6.x</span></code> branch.</p>
 <section id="memory-management">
 <h2>Memory management<a class="headerlink" href="#memory-management" title="Link to this heading">#</a></h2>
 <p>You can use the following operations to manage the memory.</p>
@@ -836,6 +840,16 @@ GPU: Supports extraction into registers and shared memory.</p>
 <h2>Distribution<a class="headerlink" href="#distribution" title="Link to this heading">#</a></h2>
 <p>The Triton distributed API consists of four core parts: device mesh definition, sharding specification description, synchronization, and remote access (point-to-point communication).</p>
 <p>Low-level inter-GPU and inter-node communication is provided at different levels: the distributed primitives of TLE-Lite and TLE-Struct perform cross-device communication through FlagCX, whereas TLE-Raw is lower level, sitting at the same level as Raw, and provides device-side communication interfaces directly through NVSHMEM (see <a class="reference internal" href="use-tle-raw.html"><span class="std std-doc">Use TLE-Raw</span></a>); NVSHMEM is used only for NVIDIA GPUs.</p>
+<section id="distributed-primitives-across-backends">
+<h3>Distributed primitives across backends<a class="headerlink" href="#distributed-primitives-across-backends" title="Link to this heading">#</a></h3>
+<p>Because the distributed primitives of TLE-Lite and TLE-Struct go through FlagCX rather than through a vendor-specific transport, the same kernel source reaches both NVIDIA and domestic hardware. In FlagOS 2.3 the distributed primitive set is supported on at least four domestic backends. The target set is Iluvatar, HYGON, KLX and Damo Academy; the 2.3 release validates Iluvatar, HYGON and KLX, because no Damo Academy device was available in the validation environment. Each validated backend covers at least three compute-communication fusion operators, and their performance is measured against the equivalent torch implementation rather than against a theoretical peak.</p>
+<p>The primitives that make this up are the ones described below: <code class="docutils literal notranslate"><span class="pre">tle.device_mesh</span></code> for topology, <code class="docutils literal notranslate"><span class="pre">tle.sharding</span></code> for the distribution state, <code class="docutils literal notranslate"><span class="pre">tle.remote</span></code> for point-to-point access, <code class="docutils literal notranslate"><span class="pre">tle.signal</span></code> / <code class="docutils literal notranslate"><span class="pre">tle.signal_wait</span></code> for signalling, and <code class="docutils literal notranslate"><span class="pre">tle.distributed_barrier</span></code> for sub-mesh synchronization. A backend that implements these implements the same kernel-level contract as NVIDIA, at a different level of hardware support underneath.</p>
+</section>
+<section id="autotune-for-distributed-kernels">
+<h3>Autotune for distributed kernels<a class="headerlink" href="#autotune-for-distributed-kernels" title="Link to this heading">#</a></h3>
+<p>Distributed kernels take part in autotuning: the search covers the tunable parameters of the kernel (block and tile sizes, pipeline depth, and the launch geometry of the communication phase) and records the winning configuration per shape. The search can be triggered from both graph mode (under <code class="docutils literal notranslate"><span class="pre">torch.compile</span></code>) and eager mode, so a kernel that is first exercised eagerly and then compiled keeps a tuned configuration instead of falling back to defaults.</p>
+<p>Autotuning is opt-in per kernel: a kernel without autotune configuration keeps its static launch parameters, which is what you want for kernels whose configuration is already fixed by the surrounding schedule.</p>
+</section>
 <section id="device-mesh">
 <h3>device mesh<a class="headerlink" href="#device-mesh" title="Link to this heading">#</a></h3>
 <section id="tle-device-mesh">
@@ -1326,6 +1340,8 @@ This API supports sub-mesh synchronization, meaning that within a large physical
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distribution">Distribution</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#distributed-primitives-across-backends">Distributed primitives across backends</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#autotune-for-distributed-kernels">Autotune for distributed kernels</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#device-mesh">device mesh</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-device-mesh">tle.device_mesh</a></li>
 </ul>
