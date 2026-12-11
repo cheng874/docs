@@ -90,10 +90,9 @@ Iluvatar stay on the 2.2 baseline; vLLM 0.32.0 is released across the ten
 2.2-cycle vendors plus NVIDIA and AMD, which is the twelve-platform matrix in
 the table above.
 
-TODO: Horizon appears in the FEP but has no vendor backend, branch or
-deployment guide in the vllm-plugin-FL repository yet, so it is not listed in
-either table. Confirm its upstream branch and hardware model before
-documenting it.
+Horizon is named in the FEP as part of the 0.24.0-line adaptation scope; the
+vllm-plugin-FL repository has no vendor backend, branch or deployment guide for
+it yet, so it does not appear in either table.
 ```
 
 ## Supported models
