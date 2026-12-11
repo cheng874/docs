@@ -1,6 +1,6 @@
 # 使用 TLE-Lite
 
-本节介绍如何使用 TLE-Lite。TLE-Lite 在 trition_3.6.x 分支上可用。
+本节介绍如何使用 TLE-Lite。TLE-Lite 在 `triton_v3.6.x` 分支上可用。
 
 ## 内存管理
 
@@ -165,6 +165,18 @@ reader.release(k)
 Triton 分布式 API 由四个核心部分组成：设备网格定义、分片规范描述、同步和远程访问（点对点通信）。
 
 跨卡/跨节点的底层通信在不同层级上提供：TLE-Lite 和 TLE-Struct 的分布式原语通过 FlagCX 完成跨设备通信；TLE-Raw 则更底层，与 Raw 处于同一级别，通过 NVSHMEM 直接提供设备端通信接口（见[使用 TLE-Raw](use-tle-raw.md)），且 NVSHMEM 仅用于 NVIDIA 卡。
+
+### 跨后端的分布式原语
+
+由于 TLE-Lite 与 TLE-Struct 的分布式原语走 FlagCX 而不是某个厂商私有传输，同一份 kernel 源码可以同时到达 NVIDIA 与国产硬件。在 FlagOS 2.3 中，分布式原语集已支持至少四个国产后端。目标集合为天数智芯、海光、昆仑芯和达摩院；2.3 验证了天数智芯、海光与昆仑芯，因为验证环境中没有达摩院的机器。每个已验证后端覆盖至少三个通算融合算子，其性能与等价的 torch 实现对比测量，而不是对比理论峰值。
+
+构成这套能力的原语即下文所述的：`tle.device_mesh`（拓扑）、`tle.sharding`（分布状态）、`tle.remote`（点对点访问）、`tle.signal` / `tle.signal_wait`（信令）以及 `tle.distributed_barrier`（子网格同步）。实现了这些原语的后端，在 kernel 层面提供与 NVIDIA 相同的契约，只是底层硬件支持程度不同。
+
+### 分布式 kernel 的 autotune
+
+分布式 kernel 也参与 autotune：搜索覆盖 kernel 的可调参数（block 与 tile 尺寸、流水深度、通信阶段的启动几何），并按 shape 记录最优配置。搜索既可由 graph 模式（`torch.compile` 下）触发，也可由 eager 模式触发，因此先在 eager 下运行、随后被编译的 kernel 会保留已调优的配置，而不会退回默认值。
+
+Autotune 按 kernel 选择启用：未配置 autotune 的 kernel 保持静态启动参数，这对配置已由外层调度固定的 kernel 是正确的选择。
 
 
 ### 设备网格
