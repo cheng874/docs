@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.d1a7be52-529f-4480-8425-011502687889.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.230e5374-f8bb-4716-b993-9875f7ffbbb3.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -564,7 +564,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="flaggems-sglang-overview">
 <h1>FlagGems-sglang Overview<a class="headerlink" href="#flaggems-sglang-overview" title="Link to this heading">#</a></h1>
-<p>FlagGems-sglang is part of <a class="reference external" href="https://flagos.io/">FlagOS</a>. It is a high-performance operator library designed for multiple hardware backends. It provides optimized implementations of common SGLang operators and supports high-performance inference and deployment for a variety of widely used models.</p>
+<iframe class="flagos-arch" src="../../atlas/embed/flaggems-sglang.html" title="Component architecture" loading="lazy" style="width:100%;aspect-ratio:16/9;height:auto;border:1px solid #d8dde5;border-radius:10px;background:#0d1117;margin:0 0 20px;display:block"></iframe><p>FlagGems-sglang is part of <a class="reference external" href="https://flagos.io/">FlagOS</a>. It is a high-performance operator library designed for multiple hardware backends. It provides optimized implementations of common SGLang operators and supports high-performance inference and deployment for a variety of widely used models.</p>
 <p>FlagGems-sglang is a high-performance deep learning operator library implemented using the <a class="reference external" href="https://github.com/openai/triton">Triton programming language</a> launched by OpenAI.</p>
 <p>By integrating with SGLang, FlagGems-sglang accelerates inference workloads through optimized Triton kernels that replace default operator implementations, delivering significant performance gains across diverse hardware platforms.</p>
 <p>The library ships 40 generic operators. They cover activation and gating, attention, Mamba and SSM chunks and scans, chunked cumulative sums, Mixture-of-Experts routing and reduction, LoRA projections, normalization, INT8 quantization, rotary positional embedding, sampling and speculative decoding. See <a class="reference internal" href="../reference/operator_list.html"><span class="std std-doc">Operator List</span></a> for the full set.</p>
