@@ -17,9 +17,8 @@
 
 介绍 lightx2v-plugin-FL 是什么，以及 LightX2V 为什么需要一个 `flagos` 元平台，而不是再增加一个按芯片划分的目录。
 
-```{card-footer}
++++
 [了解更多 »](overview/overview.md)
-```
 :::
 
 :::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` 快速入门
@@ -28,9 +27,8 @@
 
 说明 lightx2v-plugin-FL 的安装要求，并提供从安装到首次运行 WAN 2.1 文生视频的分步指引。
 
-```{card-footer}
++++
 [了解更多 »](getting_started/quick-start.md)
-```
 :::
 
 :::{grid-item-card} {octicon}`broadcast;1.5em;sd-mr-1` 用户指南
@@ -39,9 +37,8 @@
 
 注册表键、随包提供的配置 JSON、全部环境变量，以及 FlagGems 缺失时各算子如何回退。
 
-```{card-footer}
++++
 [了解更多 »](user_guide/configuration.md)
-```
 :::
 
 :::{grid-item-card} {octicon}`code;1.5em;sd-mr-1` 开发
@@ -50,9 +47,8 @@
 
 LightX2V 中使插件可被自动发现的 entry-point 钩子，以及其背后的注册表时序约束。
 
-```{card-footer}
++++
 [了解更多 »](development/upstream-entrypoint-hook.md)
-```
 :::
 
 ::::

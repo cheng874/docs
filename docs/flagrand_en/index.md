@@ -8,54 +8,50 @@
 Install FlagRAND
 ```
 
-:::::{grid} 1 2 2 3
+::::{grid} 1 2 2 3
 :gutter: 1 1 1 2
 
-::::{grid-item-card} {octicon}`browser;1.5em;sd-mr-1` Overview
+:::{grid-item-card} {octicon}`browser;1.5em;sd-mr-1` Overview
 :link: overview/overview
 :link-type: doc
 
 What FlagRAND is, which generator families and outputs it exposes, and how the repository is organized.
 
-:::{card-footer}
++++
 [Learn more »](overview/overview.md)
 :::
-::::
 
-::::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` Getting Started
+:::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` Getting Started
 :link: getting_started/requirements
 :link-type: doc
 
 Requirements, installation, and the hardware acceptance procedure that produces `summary.json`.
 
-:::{card-footer}
++++
 [Learn more »](getting_started/install.md)
 :::
-::::
 
-::::{grid-item-card} {octicon}`broadcast;1.5em;sd-mr-1` User Guide
+:::{grid-item-card} {octicon}`broadcast;1.5em;sd-mr-1` User Guide
 :link: user_guide/api
 :link-type: doc
 
 The public host API surface, its outputs, and the platforms that have been exercised with it.
 
-:::{card-footer}
++++
 [Learn more »](user_guide/api.md)
 :::
-::::
 
-::::{grid-item-card} {octicon}`code;1.5em;sd-mr-1` Development
+:::{grid-item-card} {octicon}`code;1.5em;sd-mr-1` Development
 :link: development/development
 :link-type: doc
 
 Operator registration, correctness and performance conventions, and the CI layering.
 
-:::{card-footer}
++++
 [Learn more »](development/development.md)
 :::
-::::
 
-:::::
+::::
 
 ---
 

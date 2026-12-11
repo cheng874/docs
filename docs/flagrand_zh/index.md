@@ -8,54 +8,50 @@
 安装 FlagRAND
 ```
 
-:::::{grid} 1 2 2 3
+::::{grid} 1 2 2 3
 :gutter: 1 1 1 2
 
-::::{grid-item-card} {octicon}`browser;1.5em;sd-mr-1` 概览
+:::{grid-item-card} {octicon}`browser;1.5em;sd-mr-1` 概览
 :link: overview/overview
 :link-type: doc
 
 了解 FlagRAND 是什么、提供哪些随机数生成器族与输出，以及仓库的组织方式。
 
-:::{card-footer}
++++
 [了解更多 »](overview/overview.md)
 :::
-::::
 
-::::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` 快速上手
+:::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` 快速上手
 :link: getting_started/requirements
 :link-type: doc
 
 环境要求、安装步骤，以及产出 `summary.json` 的硬件验收流程。
 
-:::{card-footer}
++++
 [了解更多 »](getting_started/install.md)
 :::
-::::
 
-::::{grid-item-card} {octicon}`broadcast;1.5em;sd-mr-1` 用户指南
+:::{grid-item-card} {octicon}`broadcast;1.5em;sd-mr-1` 用户指南
 :link: user_guide/api
 :link-type: doc
 
 公共 Host API 的接口、输出约定，以及已经验证过的硬件平台。
 
-:::{card-footer}
++++
 [了解更多 »](user_guide/api.md)
 :::
-::::
 
-::::{grid-item-card} {octicon}`code;1.5em;sd-mr-1` 开发指南
+:::{grid-item-card} {octicon}`code;1.5em;sd-mr-1` 开发指南
 :link: development/development
 :link-type: doc
 
 算子登记、正确性与性能口径，以及 CI 分层约定。
 
-:::{card-footer}
++++
 [了解更多 »](development/development.md)
 :::
-::::
 
-:::::
+::::
 
 ---
 

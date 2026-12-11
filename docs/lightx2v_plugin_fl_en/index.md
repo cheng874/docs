@@ -17,9 +17,8 @@ Quick Start
 
 What lightx2v-plugin-FL is, why LightX2V gets a `flagos` meta-platform instead of another per-chip directory, and how the pieces are laid out.
 
-```{card-footer}
++++
 [Learn more »](overview/overview.md)
-```
 :::
 
 :::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` Getting Started
@@ -28,9 +27,8 @@ What lightx2v-plugin-FL is, why LightX2V gets a `flagos` meta-platform instead o
 
 Outlines the installation requirements for lightx2v-plugin-FL and provides step-by-step instructions from install to a first WAN 2.1 text-to-video run.
 
-```{card-footer}
++++
 [Learn more »](getting_started/quick-start.md)
-```
 :::
 
 :::{grid-item-card} {octicon}`broadcast;1.5em;sd-mr-1` User Guide
@@ -39,9 +37,8 @@ Outlines the installation requirements for lightx2v-plugin-FL and provides step-
 
 Registry keys, the bundled config JSONs, every environment knob, and what each operator does when FlagGems is missing.
 
-```{card-footer}
++++
 [Learn more »](user_guide/configuration.md)
-```
 :::
 
 :::{grid-item-card} {octicon}`code;1.5em;sd-mr-1` Development
@@ -50,9 +47,8 @@ Registry keys, the bundled config JSONs, every environment knob, and what each o
 
 The entry-point hook in ModelTC/LightX2V that makes the plugin discoverable, plus the registry-timing constraint behind it.
 
-```{card-footer}
++++
 [Learn more »](development/upstream-entrypoint-hook.md)
-```
 :::
 
 ::::
