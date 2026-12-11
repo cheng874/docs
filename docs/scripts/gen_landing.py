@@ -60,6 +60,20 @@ DESCRIPTIONS = {
 
 LANG_LABEL = {"en": "English", "zh": "中文"}
 
+# 组件架构图（由 docs/_static/atlas/ 提供，Sphinx 会把 _static 整体复制到
+# 输出目录）。文件名与 docset 目录名不完全一致，少数需要别名。
+ATLAS_ALIAS = {"transformer_engine_fl": "transformerengine-fl"}
+ATLAS_SUBDIR = os.path.join("_static", "atlas")
+
+
+def atlas_page(repo_docs, base):
+    """Return the atlas html path (relative to the site root) for a docset."""
+    name = ATLAS_ALIAS.get(base) or base.replace("_", "-")
+    rel = os.path.join(ATLAS_SUBDIR, "components", name + ".html")
+    if os.path.exists(os.path.join(repo_docs, rel)):
+        return rel.replace(os.sep, "/")
+    return ""
+
 
 # ---------------------------------------------------------------- helpers
 def split_project(name):
@@ -148,7 +162,13 @@ display:flex;flex-direction:column;gap:7px;transition:border-color .12s,box-shad
 .card:hover{border-color:#cdd6e2;box-shadow:0 2px 10px rgba(27,31,36,.06)}
 .ct{font-size:15px;font-weight:640;line-height:1.35}
 .cd{font-size:12.5px;color:var(--mut);line-height:1.55;flex:1}
-.langs{display:flex;gap:6px;margin-top:3px}
+.langs{display:flex;gap:6px;margin-top:3px;align-items:center;flex-wrap:wrap}
+.langs a.arch{margin-left:auto;border:0;background:none;padding:0 0 0 8px;
+color:var(--acc);text-decoration:none}
+.langs a.arch:hover{text-decoration:underline;background:none;border:0}
+.atlas-link{font-size:12.5px;text-decoration:none;border:1px solid var(--line);
+border-radius:999px;padding:4px 12px;background:#fff;color:var(--acc)}
+.atlas-link:hover{background:#eef4ff;border-color:#c5d8ff}
 .langs a,.langs span{font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none;
 border:1px solid var(--line);background:#fff;color:var(--acc)}
 .langs span{color:#a9b0b8;background:var(--soft)}
@@ -176,7 +196,7 @@ JS = """
 """
 
 
-def card_html(base, langs, titles, descs, failed):
+def card_html(base, langs, titles, descs, failed, repo_docs=""):
     title = titles.get(base) or humanize(base)
     # the preset line is a curated one-liner; page intros are mostly
     # "Have a quick view of X" boilerplate, so only fall back to them
@@ -194,6 +214,10 @@ def card_html(base, langs, titles, descs, failed):
             links.append('<span>%s · build failed</span>' % LANG_LABEL[lang])
         else:
             links.append('<a href="./%s/index.html">%s</a>' % (proj, LANG_LABEL[lang]))
+    arch = atlas_page(repo_docs, base) if repo_docs else ""
+    if arch:
+        links.append('<a class="arch" href="%s" title="Component architecture diagram">'
+                     '架构图 →</a>' % arch)
     key = html.escape((base + " " + title + " " + desc).lower())
     return ('<div class="card" data-k="%s"><div class="ct">%s</div>'
             '<div class="cd">%s</div><div class="langs">%s</div></div>'
@@ -228,7 +252,7 @@ def render(out_dir, projects, failed, check_built=True):
         titles[base] = t
         descs[base] = d
 
-    cards = "".join(card_html(b, groups[b], titles, descs, failed)
+    cards = "".join(card_html(b, groups[b], titles, descs, failed, repo_docs)
                     for b in sorted(groups))
     n_proj = sum(len([x for x in v if x != "root"]) for v in groups.values())
     n_fail = len(failed & set(projects))
@@ -246,6 +270,7 @@ def render(out_dir, projects, failed, check_built=True):
       <span class="stat"><b>{n_comp}</b> document sets</span>
       <span class="stat"><b>{n_proj}</b> builds</span>
       <span class="stat"><b>{n_fail}</b> failed</span>
+      <a class="atlas-link" href="_static/atlas/index.html">组件星图 · Component atlas →</a>
       <input id="q" type="search" placeholder="Filter document sets…" autocomplete="off">
     </div>
   </header>
@@ -287,6 +312,15 @@ def main(argv):
 
     n_comp, n_proj, n_fail = render(
         out_dir, projects, failed, check_built=("--preview" not in argv))
+
+    if "--preview" in argv:
+        # 本地预览没有 Sphinx 的 _static 复制，手动镜像一份，让架构图链接可点
+        import shutil
+        src = os.path.join(os.getcwd(), "docs", "_static", "atlas")
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(out_dir, "_static", "atlas"),
+                            dirs_exist_ok=True)
+            print("landing: copied atlas -> %s/_static/atlas" % out_dir)
     print("landing: %d document sets / %d builds / %d failed -> %s/index.html"
           % (n_comp, n_proj, n_fail, out_dir))
     return 0
