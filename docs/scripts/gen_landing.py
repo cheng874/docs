@@ -60,21 +60,9 @@ DESCRIPTIONS = {
 
 LANG_LABEL = {"en": "English", "zh": "中文"}
 
-# 组件架构图：docs/atlas/ 是普通静态目录（不是 html_static_path），工作流
-# 在 Landing 步骤把它复制到站点根的 atlas/，所以链接是根相对路径。
-# 文件名与 docset 目录名不完全一致，少数需要别名。
-ATLAS_ALIAS = {"transformer_engine_fl": "transformerengine-fl"}
-ATLAS_SUBDIR = "atlas"
-
-
-def atlas_page(repo_docs, base):
-    """Return the atlas html path (relative to the site root) for a docset."""
-    name = ATLAS_ALIAS.get(base) or base.replace("_", "-")
-    rel = os.path.join(ATLAS_SUBDIR, "components", name + ".html")
-    if os.path.exists(os.path.join(repo_docs, rel)):
-        return rel.replace(os.sep, "/")
-    return ""
-
+# 组件架构图只在各 docset 的 Overview 页里以内联 iframe 出现；docs/atlas/ 只是
+# 那些 iframe 的静态源（工作流在 Landing 步骤整体复制到站点根），着陆页不再
+# 暴露任何架构图入口。
 
 # ---------------------------------------------------------------- helpers
 def split_project(name):
@@ -164,12 +152,6 @@ display:flex;flex-direction:column;gap:7px;transition:border-color .12s,box-shad
 .ct{font-size:15px;font-weight:640;line-height:1.35}
 .cd{font-size:12.5px;color:var(--mut);line-height:1.55;flex:1}
 .langs{display:flex;gap:6px;margin-top:3px;align-items:center;flex-wrap:wrap}
-.langs a.arch{margin-left:auto;border:0;background:none;padding:0 0 0 8px;
-color:var(--acc);text-decoration:none}
-.langs a.arch:hover{text-decoration:underline;background:none;border:0}
-.atlas-link{font-size:12.5px;text-decoration:none;border:1px solid var(--line);
-border-radius:999px;padding:4px 12px;background:#fff;color:var(--acc)}
-.atlas-link:hover{background:#eef4ff;border-color:#c5d8ff}
 .langs a,.langs span{font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none;
 border:1px solid var(--line);background:#fff;color:var(--acc)}
 .langs span{color:#a9b0b8;background:var(--soft)}
@@ -215,10 +197,6 @@ def card_html(base, langs, titles, descs, failed, repo_docs=""):
             links.append('<span>%s · build failed</span>' % LANG_LABEL[lang])
         else:
             links.append('<a href="./%s/index.html">%s</a>' % (proj, LANG_LABEL[lang]))
-    arch = atlas_page(repo_docs, base) if repo_docs else ""
-    if arch:
-        links.append('<a class="arch" href="%s" title="Component architecture diagram">'
-                     '架构图 →</a>' % arch)
     key = html.escape((base + " " + title + " " + desc).lower())
     return ('<div class="card" data-k="%s"><div class="ct">%s</div>'
             '<div class="cd">%s</div><div class="langs">%s</div></div>'
@@ -271,7 +249,6 @@ def render(out_dir, projects, failed, check_built=True):
       <span class="stat"><b>{n_comp}</b> document sets</span>
       <span class="stat"><b>{n_proj}</b> builds</span>
       <span class="stat"><b>{n_fail}</b> failed</span>
-      <a class="atlas-link" href="atlas/index.html">组件星图 · Component atlas →</a>
       <input id="q" type="search" placeholder="Filter document sets…" autocomplete="off">
     </div>
   </header>
