@@ -25,6 +25,8 @@ For installing FlagTree on different backends from prebuilt Docker image, see th
 - [Tsingmicro](/getting_started/multi-backend-prebuilt-docker-image-install/install-tsingmicro.md)
 - [KLX](/getting_started/multi-backend-prebuilt-docker-image-install/install-xpu.md)
 
+Two further backends are integrated in the FlagTree repository for this release, and are built from source with the same procedure as the backends above: Intellifusion (云天励飞, `third_party/intellifusion`, based on Triton 3.8, branch `triton_v3.8.x`) and EVAS Intelligence (奕行智能, `third_party/evas`, based on Triton 3.6, branch `main`). Their build prerequisites are documented in the `README` of each backend directory.
+
 ## Option 2: Install from source
 
 1. Clone FlagTree and enter the FlagTree directory.

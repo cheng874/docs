@@ -63,7 +63,7 @@ Hints、TLE-Lite 和 TLE-Struct 最终将通过 FLIR（即 FlagTree IR）lowerin
   - 将布局和作用域抽象集中在 `types.py` 中，以便在不触及用户代码的情况下切换未来的硬件（例如张量内存），并在 `Passes.td` 中记录任何新的 Pass。
 ## 可选的 GPU CommonIR Lowering
 
-默认的 NVIDIA 构建保留原生 TLE GPU Lowering 路径。显式开启 CommonIR 后，前端先将结构化 buffer 操作保留为 CommonIR TileIR，再转换为原生 TTGIR：
+各后端在编译期决定 TLE GPU Lowering 是否经过 CommonIR。CommonIR 构建中，前端先将结构化 buffer 操作保留为 CommonIR TileIR，再转换为原生 TTGIR：
 
 ```{code-block} text
 tle.gpu.* -> tile.* / !tile.buf -> CommonIRToTTGIR -> 原生 TTGIR
@@ -71,14 +71,14 @@ tle.gpu.* -> tile.* / !tile.buf -> CommonIRToTTGIR -> 原生 TTGIR
 
 该路径显式表达前端 buffer 语义，不改变 NVIDIA 后端最终接收的 IR 约定。`CommonIRToTTGIR` pass 必须在进入后续 TTGIR 管线前，消除全部 `tile.*`、`!tile.buf` 以及临时的 buffer-to-memdesc 桥接。
 
-此路径在构建时选择，默认关闭，目前只支持默认 NVIDIA 后端。将官方 [FLIR](https://github.com/flagos-ai/flir) `main` 分支的兼容版本放到 `third_party/flir`，然后构建 FlagTree：
+`enflame`、`hcu`、`iluvatar`、`metax`、`mthreads` 构建默认自动下载 [FLIR](https://github.com/flagos-ai/flir) 到 `third_party/flir` 并编译 CommonIR 支持；`ascend` 与 `tsingmicro` 构建同样使用 FLIR。NVIDIA 与 AMD 构建默认不编译 CommonIR；在 NVIDIA 上需在安装时显式开启：
 
 ```{code-block} bash
-git clone https://github.com/flagos-ai/flir.git third_party/flir
 FLAGTREE_COMMON_IR=1 python -m pip install -e . --no-build-isolation
+python test/CommonIR/native_matmul_gpu.py
 ```
 
-环境变量 `FLAGTREE_COMMON_IR` 设置内部 CMake 变量 `FLAGTREE_COMMON_IR_ENABLED`。开启时，C++ 构建定义 `__FLAGTREE_COMMON_IR__`，向 Python 暴露一个统一的能力查询接口，并仅在此构建中注册 CommonIR dialect 和 conversion pass。不要同时设置 `FLAGTREE_BACKEND`。在原生路径和 CommonIR 路径之间切换需要重新构建 FlagTree，这不是逐 kernel 的运行时选项。
+环境变量 `FLAGTREE_COMMON_IR` 设置内部 CMake 变量 `FLAGTREE_COMMON_IR_ENABLED`。开启时，C++ 构建定义 `__FLAGTREE_COMMON_IR__`，向 Python 暴露一个统一的能力查询接口，并仅在此构建中注册 CommonIR dialect 和 conversion pass。不要同时设置 `FLAGTREE_BACKEND`。该变量同时作用于构建期与运行期。构建期设 `FLAGTREE_COMMON_IR=0` 跳过编译 CommonIR 支持，这也是 NVIDIA 与 AMD 的默认行为；运行期，含 CommonIR 支持的构建**默认走 CommonIR 路径**，在启动进程前设 `FLAGTREE_COMMON_IR=0` 可回退到原生 TTGIR 路径，不含 CommonIR 支持的构建始终走原生路径、该变量不起作用。开启或关闭编译支持仍需重新构建 FlagTree，因为它不是逐 kernel 的选项。NVIDIA 的 CommonIR 适配仍在进行中，尚未默认启用。
 
 支持的 GPU buffer 形式如下：
 
