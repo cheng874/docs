@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/features-tle.922d1ba8-7afc-44a2-97b2-22d031d17675.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/features-tle.bb535aad-7f1b-40f4-a20c-203d2fb30556.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/features-tle';</script>
@@ -633,7 +633,7 @@
 <li><p>TLE-Raw allows users to directly modify vendors’ native programming languages. It can be used by developers who have a good understanding of targeted hardware. These developers are mainly the performance optimization experts.</p></li>
 </ul>
 <p>Hints, TLE-Lite and TLE-Struct will eventually lower to LLVM (Low Level Virtual Machine) IR (Intermediate Representation) through FLIR (that is, FlagTree IR), while TLE-Raw will lower to LLVM IR through the corresponding compilation pipeline of the language, such as the vendor’s private compiler. Finally, they will be linked together to jointly generate a complete kernel for the runtime to load and execute.</p>
-<p>Low-level inter-GPU and inter-node communication is also split by level: the distributed primitives of TLE-Lite and TLE-Struct perform cross-device communication through FlagCX, while TLE-Raw is lower level, sitting at the same level as Raw, and provides device-side communication interfaces directly through NVSHMEM, which is used only for NVIDIA GPUs.</p>
+<p>Low-level inter-GPU and inter-node communication is also split by level: the distributed primitives of TLE-Lite and TLE-Struct perform cross-device communication through FlagCX, while TLE-Raw is lower level, sitting at the same level as Raw, and provides device-side communication interfaces directly through NVSHMEM, which is used only for NVIDIA GPUs. On the HCU backend, FlagCX/RDMA transfers additionally depend on the SHCA interfaces selected by each rank being mutually reachable; see <a class="reference internal" href="../../user_guide/use-tle-lite.html"><span class="std std-doc">Use TLE-Lite</span></a> for the interface-selection guidance.</p>
 <p>The following diagram illustrates the TLE-Raw’s compatibility with existing DSLs (TileLang and cuTile) as well as essential libraries and tools (PyCUDA and MLIR Pybind), and also the location in the AI ecosystem.</p>
 <p><a href="../../_images/tle-raw.png" data-lightbox="image-set">
 <img alt="alt text" src="../../_images/tle-raw.png" /></a>

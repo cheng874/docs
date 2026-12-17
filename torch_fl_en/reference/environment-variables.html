@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/environment-variables.89d209eb-8eb3-4467-8867-925ddc75641b.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/environment-variables.feb228e9-256b-441e-ba05-e0c516ffd34b.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/environment-variables';</script>
@@ -604,35 +604,39 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code>, <code class="docutils literal notranslate"><span class="pre">OFF</span></code> on <code class="docutils literal notranslate"><span class="pre">bpu</span></code></p></td>
 <td><p>Compile the FlagGems Python kernel wrappers</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_FLAGGEMS_CPP</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_NATIVE_HOST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OFF</span></code></p></td>
+<td><p>Generate and compile FlagGems host source into the NVIDIA (or experimental MetaX/Ascend) CPU-Torch wheel. Requires published FlagGems/FlagTree wheels, Cython and the platform SDK at build time, with FlagGems C++ and TileOps disabled</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_FLAGGEMS_CPP</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code> on <code class="docutils literal notranslate"><span class="pre">cuda</span></code>, <code class="docutils literal notranslate"><span class="pre">tsingmicro</span></code></p></td>
 <td><p>Compile the FlagGems C++ wrapper (<code class="docutils literal notranslate"><span class="pre">liboperators.so</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_BOXING</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code>, <code class="docutils literal notranslate"><span class="pre">OFF</span></code> on <code class="docutils literal notranslate"><span class="pre">ascend</span></code>, <code class="docutils literal notranslate"><span class="pre">gcu</span></code>, <code class="docutils literal notranslate"><span class="pre">musa</span></code></p></td>
-<td><p>Compile the generated CUDA-boxing kernels</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_BOXING</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OFF</span></code></p></td>
+<td><p>Retired: enabling this setting raises a build error. Use the platform’s ordinary wheel</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_TILEOPS</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_TILEOPS</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code> on <code class="docutils literal notranslate"><span class="pre">cuda</span></code></p></td>
 <td><p>Compile the TileOps kernel wrappers (TileLang, SM90 NVIDIA)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_JOBS</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_JOBS</span></code></p></td>
 <td><p>CPU count</p></td>
 <td><p>Parallel jobs for the CMake build; <code class="docutils literal notranslate"><span class="pre">MAX_JOBS</span></code> and <code class="docutils literal notranslate"><span class="pre">CMAKE_BUILD_PARALLEL_LEVEL</span></code> are honoured as lower-priority fallbacks</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_WHEEL_LOCAL</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_WHEEL_LOCAL</span></code></p></td>
 <td><p>SDK-derived</p></td>
 <td><p>Local version label, e.g. <code class="docutils literal notranslate"><span class="pre">maca3.8.1.3</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_SKIP_CUDA_ASSETS</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_SKIP_CUDA_ASSETS</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 <td><p>Do not bundle an external <code class="docutils literal notranslate"><span class="pre">libtorch_cuda.so</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_CUDA_ASSETS_DIR</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_CUDA_ASSETS_DIR</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.libtorch_cuda_assets</span></code></p></td>
 <td><p>Directory the external <code class="docutils literal notranslate"><span class="pre">libtorch_cuda.so</span></code> is copied from</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_DCU_VENDOR_CORE</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_DCU_VENDOR_CORE</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 <td><p>Use DTK’s forked core libraries instead of the official PyTorch core (must match at build and import time)</p></td>
 </tr>

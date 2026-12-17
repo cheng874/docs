@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="本节包含 vllm-plugin-FL 的发布信息。 v0.5.0: vllm-plugin-FL v0.5.0 需要 vllm v0.32.0 ，是 FlagOS 2.3 的主发布版本，通过 0.5.0-dev 分支交付； main 分支继续对应 vLLM 0.24.0。v0.5.0 之前是 0.4.0-dev （对应 vLLM 0.28.0），不在本文档集覆盖范围内。 新增功能- 在十二个平台上支持 vLLM 0.32.0：NVIDIA、Ascend 910C、MetaX C550、T-Head PPU ZW810E、天数智芯 Iluvatar CoreX BI-V150、燧原 S6..." />
+<meta property="og:description" content="本节包含 vllm-plugin-FL 的发布信息。 v0.5.0（未发布； 0.5.0-dev 分支，vLLM 0.32.0）: vllm-plugin-FL v0.5.0 面向 vllm v0.32.0 ，是 FlagOS 2.3 计划中的主发布版本，在 0.5.0-dev 分支上开发， 尚未打 tag 发布 ； main 分支继续对应 vLLM 0.24.0（v0.3.0）。v0.5.0 之前是 0.4.0-dev （对应 vLLM 0.28.0）， 同样是未发布的开发分支，不在本文档集覆盖范围内。 新增功能- 在十二个平台上支持 vLLM 0.32.0：NVIDIA、Ascend..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="本节包含 vllm-plugin-FL 的发布信息。 v0.5.0: vllm-plugin-FL v0.5.0 需要 vllm v0.32.0 ，是 FlagOS 2.3 的主发布版本，通过 0.5.0-dev 分支交付； main 分支继续对应 vLLM 0.24.0。v0.5.0 之前是 0.4.0-dev （对应 vLLM 0.28.0），不在本文档集覆盖范围内。 新增功能- 在十二个平台上支持 vLLM 0.32.0：NVIDIA、Ascend 910C、MetaX C550、T-Head PPU ZW810E、天数智芯 Iluvatar CoreX BI-V150、燧原 S6..." />
+<meta name="description" content="本节包含 vllm-plugin-FL 的发布信息。 v0.5.0（未发布； 0.5.0-dev 分支，vLLM 0.32.0）: vllm-plugin-FL v0.5.0 面向 vllm v0.32.0 ，是 FlagOS 2.3 计划中的主发布版本，在 0.5.0-dev 分支上开发， 尚未打 tag 发布 ； main 分支继续对应 vLLM 0.24.0（v0.3.0）。v0.5.0 之前是 0.4.0-dev （对应 vLLM 0.28.0）， 同样是未发布的开发分支，不在本文档集覆盖范围内。 新增功能- 在十二个平台上支持 vLLM 0.32.0：NVIDIA、Ascend..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>发布说明 &#8212; VLLM-Plugin-FL 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.89fec41d-f133-4e1d-b817-53cc9c54f763.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.beef6d31-3de8-405c-b6b7-6020623687a2.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -557,7 +557,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-5-0">v0.5.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-5-0-0-5-0-dev-vllm-0-32-0">v0.5.0（未发布；<code class="docutils literal notranslate"><span class="pre">0.5.0-dev</span></code> 分支，vLLM 0.32.0）</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-2">v0.2.2</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
@@ -575,9 +575,12 @@
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>发布说明<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <p>本节包含 vllm-plugin-FL 的发布信息。</p>
-<section id="v0-5-0">
-<h2>v0.5.0<a class="headerlink" href="#v0-5-0" title="Link to this heading">#</a></h2>
-<p>vllm-plugin-FL v0.5.0 需要 <a class="reference external" href="https://github.com/vllm-project/vllm/tree/v0.32.0">vllm v0.32.0</a>，是 FlagOS 2.3 的主发布版本，通过 <a class="reference external" href="https://github.com/flagos-ai/vllm-plugin-FL/tree/0.5.0-dev"><code class="docutils literal notranslate"><span class="pre">0.5.0-dev</span></code></a> 分支交付；<code class="docutils literal notranslate"><span class="pre">main</span></code> 分支继续对应 vLLM 0.24.0。v0.5.0 之前是 <code class="docutils literal notranslate"><span class="pre">0.4.0-dev</span></code>（对应 vLLM 0.28.0），不在本文档集覆盖范围内。</p>
+<section id="v0-5-0-0-5-0-dev-vllm-0-32-0">
+<h2>v0.5.0（未发布；<code class="docutils literal notranslate"><span class="pre">0.5.0-dev</span></code> 分支，vLLM 0.32.0）<a class="headerlink" href="#v0-5-0-0-5-0-dev-vllm-0-32-0" title="Link to this heading">#</a></h2>
+<p>vllm-plugin-FL v0.5.0 面向 <a class="reference external" href="https://github.com/vllm-project/vllm/tree/v0.32.0">vllm v0.32.0</a>，是 FlagOS 2.3
+计划中的主发布版本，在 <a class="reference external" href="https://github.com/flagos-ai/vllm-plugin-FL/tree/0.5.0-dev"><code class="docutils literal notranslate"><span class="pre">0.5.0-dev</span></code></a> 分支上开发，
+<strong>尚未打 tag 发布</strong>；<code class="docutils literal notranslate"><span class="pre">main</span></code> 分支继续对应 vLLM 0.24.0（v0.3.0）。v0.5.0 之前是 <code class="docutils literal notranslate"><span class="pre">0.4.0-dev</span></code>（对应 vLLM 0.28.0），
+同样是未发布的开发分支，不在本文档集覆盖范围内。</p>
 <ul class="simple">
 <li><p><strong>新增功能</strong></p>
 <ul>
@@ -713,7 +716,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-5-0">v0.5.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-5-0-0-5-0-dev-vllm-0-32-0">v0.5.0（未发布；<code class="docutils literal notranslate"><span class="pre">0.5.0-dev</span></code> 分支，vLLM 0.32.0）</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-2">v0.2.2</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>

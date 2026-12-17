@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/capabilities.201afb74-fb3d-4d76-89b8-a8cdea527d9a.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/capabilities.8a2f4542-5c3c-45b4-8fad-1bbbb0a5cdd6.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/capabilities';</script>
@@ -637,63 +637,67 @@ evidence. A stable public API does not promote an experimental backend.</p>
 <td><p>Release certified</p></td>
 <td><p>IR v1; incompatible schema changes require an explicit migration</p></td>
 </tr>
-<tr class="row-odd"><td><p>Local statevector simulation and training</p></td>
+<tr class="row-odd"><td><p>Program optimization and target-aware compilation</p></td>
+<td><p>Production supported</p></td>
+<td><p>In-process transformation of one FlagQuantum IR program on CPU: canonical optimization, logical layer scheduling and lowering onto a caller-supplied coupling topology; the compiler never executes a program or certifies hardware behavior</p></td>
+</tr>
+<tr class="row-even"><td><p>Local statevector simulation and training</p></td>
 <td><p>Production supported</p></td>
 <td><p>Capacity bounded by one device</p></td>
 </tr>
-<tr class="row-even"><td><p>Sharded statevector training</p></td>
+<tr class="row-odd"><td><p>Sharded statevector training</p></td>
 <td><p>Production supported</p></td>
 <td><p>Multi-node release certification depends on promoted audited hardware evidence</p></td>
 </tr>
-<tr class="row-odd"><td><p>Differentiable and sharded MPS training</p></td>
+<tr class="row-even"><td><p>Differentiable and sharded MPS training</p></td>
 <td><p>Development evidence</p></td>
 <td><p>Single-node and dual-node evidence; layer-parallel contraction and capacity soak remain incomplete</p></td>
 </tr>
-<tr class="row-even"><td><p>Tensor-network execution and training</p></td>
+<tr class="row-odd"><td><p>Tensor-network execution and training</p></td>
 <td><p>Experimental</p></td>
 <td><p>General reverse contraction and production distributed transport are not certified</p></td>
 </tr>
-<tr class="row-odd"><td><p>Constrained local MPS TEBD</p></td>
+<tr class="row-even"><td><p>Constrained local MPS TEBD</p></td>
 <td><p>Experimental</p></td>
 <td><p>Static real one- and two-site Pauli terms, batch one, second-order imaginary time only</p></td>
 </tr>
-<tr class="row-even"><td><p>Exact and trajectory-based noisy simulation</p></td>
+<tr class="row-odd"><td><p>Exact and trajectory-based noisy simulation</p></td>
 <td><p>Experimental</p></td>
 <td><p>Pulse overlap, crosstalk, leakage, provider calibration adapters and noisy gradients are unsupported</p></td>
 </tr>
-<tr class="row-odd"><td><p>Continuous-time Lindblad evolution</p></td>
+<tr class="row-even"><td><p>Continuous-time Lindblad evolution</p></td>
 <td><p>Production supported</p></td>
 <td><p>Time-independent dense Hamiltonians on CPU, complex64/complex128 only</p></td>
 </tr>
-<tr class="row-even"><td><p>Double-Single FP32 numerical primitives</p></td>
+<tr class="row-odd"><td><p>Double-Single FP32 numerical primitives</p></td>
 <td><p>Experimental</p></td>
 <td><p>Software-extended precision for FP32 hardware; not equivalent to FP64</p></td>
 </tr>
-<tr class="row-odd"><td><p>Split real/imag FP32 statevector (P0–P5)</p></td>
+<tr class="row-even"><td><p>Split real/imag FP32 statevector (P0–P5)</p></td>
 <td><p>Experimental</p></td>
 <td><p>Explicit forward, expectation and Double-Single paths that the default runtime never selects</p></td>
 </tr>
-<tr class="row-even"><td><p>Quantum state preparation</p></td>
+<tr class="row-odd"><td><p>Quantum state preparation</p></td>
 <td><p>Experimental</p></td>
 <td><p>Demonstration scale; input is already exponential in size</p></td>
 </tr>
-<tr class="row-odd"><td><p>Oracle building blocks and truth-table synthesis</p></td>
+<tr class="row-even"><td><p>Oracle building blocks and truth-table synthesis</p></td>
 <td><p>Experimental</p></td>
 <td><p>Reversible classical logic; ancillas must enter in the zero state</p></td>
 </tr>
-<tr class="row-even"><td><p>Grover search, amplitude estimation</p></td>
+<tr class="row-odd"><td><p>Grover search, amplitude estimation</p></td>
 <td><p>Experimental</p></td>
 <td><p>Advantage is in query complexity against a free oracle or state preparation</p></td>
 </tr>
-<tr class="row-odd"><td><p>Quantum PCA, k-medians, kernel estimation</p></td>
+<tr class="row-even"><td><p>Quantum PCA, k-medians, kernel estimation</p></td>
 <td><p>Experimental</p></td>
 <td><p>The advantage premise is the data-access model, which these units do not supply</p></td>
 </tr>
-<tr class="row-even"><td><p>Feature selection and QUBO-to-Ising mapping</p></td>
+<tr class="row-odd"><td><p>Feature selection and QUBO-to-Ising mapping</p></td>
 <td><p>Experimental</p></td>
 <td><p>Polynomial classical transformations; no solver and no advantage of their own</p></td>
 </tr>
-<tr class="row-odd"><td><p>QUBO to Ising and singular values by phase estimation</p></td>
+<tr class="row-even"><td><p>QUBO to Ising and singular values by phase estimation</p></td>
 <td><p>Experimental</p></td>
 <td><p>Demonstration scale; classical work is explicit</p></td>
 </tr>

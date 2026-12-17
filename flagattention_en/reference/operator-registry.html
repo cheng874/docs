@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/operator-registry.5b7a263f-8778-497c-b16a-0eba4784fad2.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/operator-registry.2ecadcab-efc2-4b71-897f-43a367bb8b9a.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/operator-registry';</script>
@@ -609,15 +609,45 @@
 <td><p>Alpha</p></td>
 </tr>
 <tr class="row-odd"><td><p>SageAttention</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.sage_attention.forward</span></code>, <code class="docutils literal notranslate"><span class="pre">per_block_int8</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.sage_attention</span></code>, <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">flag_attn.sageattention</span> <span class="pre">import</span> <span class="pre">per_block_int8</span></code></p></td>
 <td><p>Per-block INT8 Q/K quantization and attention; HND or NHD layout</p></td>
 <td><p>Forward</p></td>
 <td><p>Alpha</p></td>
 </tr>
 <tr class="row-even"><td><p>Parallel NSA</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.parallel_nsa.parallel_nsa</span></code>, <code class="docutils literal notranslate"><span class="pre">parallel_nsa_compression</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.parallel_nsa</span></code>, <code class="docutils literal notranslate"><span class="pre">parallel_nsa_compression</span></code></p></td>
 <td><p>Native sparse attention and compression; fixed or packed variable lengths</p></td>
 <td><p>Forward + backward</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hy3 attention</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.hy3_attention</span></code></p></td>
+<td><p>FP8 paged block-sparse prefill and six BF16/FP8 decode variants; prepare inputs through <code class="docutils literal notranslate"><span class="pre">flag_attn.hy3_attention_prepare()</span></code> using the <code class="docutils literal notranslate"><span class="pre">Hy3*Inputs</span></code> contracts</p></td>
+<td><p>Inference</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-even"><td><p>Inkling FA4 relative attention</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.inkling_fa4_rel_attention</span></code></p></td>
+<td><p>Paged varlen attention with relative-position logits; Triton and Hopper TLE backends</p></td>
+<td><p>Inference</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-odd"><td><p>DiffKV attention</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.diffkv_attention</span></code></p></td>
+<td><p>Paged decode with asymmetric K/V head dimensions; Triton and TLE paths</p></td>
+<td><p>Inference</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-even"><td><p>Forgetting Attention</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.parallel_forgetting_attn</span></code></p></td>
+<td><p>Attention with per-token log forget gates; Ascend, Hopper TLE, or portable Triton</p></td>
+<td><p>Forward</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fused AttnRes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.fused_attnres</span></code></p></td>
+<td><p>Softmax mixing of RMS-normalized residual sources, with optional fused output RMSNorm</p></td>
+<td><p>Inference</p></td>
 <td><p>Alpha</p></td>
 </tr>
 </tbody>

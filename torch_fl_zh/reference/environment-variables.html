@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/environment-variables.24a480c7-6c34-41dc-b5a7-31a9ae74192a.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/environment-variables.099d4aff-1bc4-46d1-b4c7-73f5a988e935.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/environment-variables';</script>
@@ -604,35 +604,39 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code>，<code class="docutils literal notranslate"><span class="pre">bpu</span></code> 上为 <code class="docutils literal notranslate"><span class="pre">OFF</span></code></p></td>
 <td><p>编译 FlagGems Python 内核包装</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_FLAGGEMS_CPP</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_NATIVE_HOST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OFF</span></code></p></td>
+<td><p>把 FlagGems host 源码生成并编译进 NVIDIA（或实验性的 MetaX/Ascend）CPU-Torch wheel；构建时需要已发布的 FlagGems/FlagTree wheel、Cython 与平台 SDK，且须关闭 FlagGems C++ 与 TileOps</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_FLAGGEMS_CPP</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code>、<code class="docutils literal notranslate"><span class="pre">tsingmicro</span></code> 上为 <code class="docutils literal notranslate"><span class="pre">ON</span></code></p></td>
 <td><p>编译 FlagGems C++ 包装（<code class="docutils literal notranslate"><span class="pre">liboperators.so</span></code>）</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_BOXING</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code>，<code class="docutils literal notranslate"><span class="pre">ascend</span></code>、<code class="docutils literal notranslate"><span class="pre">gcu</span></code>、<code class="docutils literal notranslate"><span class="pre">musa</span></code> 上为 <code class="docutils literal notranslate"><span class="pre">OFF</span></code></p></td>
-<td><p>编译生成的 CUDA boxing 内核</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_BOXING</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OFF</span></code></p></td>
+<td><p>已退役：启用该开关会直接报构建错误，请使用该平台的常规 wheel</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_TILEOPS</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_TILEOPS</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code> 上为 <code class="docutils literal notranslate"><span class="pre">ON</span></code></p></td>
 <td><p>编译 TileOps 内核包装（TileLang，NVIDIA SM90）</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_JOBS</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_JOBS</span></code></p></td>
 <td><p>CPU 核数</p></td>
 <td><p>CMake 构建并行任务数；<code class="docutils literal notranslate"><span class="pre">MAX_JOBS</span></code> 与 <code class="docutils literal notranslate"><span class="pre">CMAKE_BUILD_PARALLEL_LEVEL</span></code> 作为低优先级回退</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_WHEEL_LOCAL</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_WHEEL_LOCAL</span></code></p></td>
 <td><p>由 SDK 推导</p></td>
 <td><p>本地版本标记，例如 <code class="docutils literal notranslate"><span class="pre">maca3.8.1.3</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_SKIP_CUDA_ASSETS</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_SKIP_CUDA_ASSETS</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 <td><p>不打包外部 <code class="docutils literal notranslate"><span class="pre">libtorch_cuda.so</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_CUDA_ASSETS_DIR</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_CUDA_ASSETS_DIR</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.libtorch_cuda_assets</span></code></p></td>
 <td><p>外部 <code class="docutils literal notranslate"><span class="pre">libtorch_cuda.so</span></code> 的拷贝来源目录</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_DCU_VENDOR_CORE</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_DCU_VENDOR_CORE</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 <td><p>使用 DTK 分支版核心库替代官方 PyTorch 核心库（构建与导入期必须一致）</p></td>
 </tr>

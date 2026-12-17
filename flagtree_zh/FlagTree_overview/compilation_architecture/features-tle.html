@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/features-tle.82837747-9b4a-480c-b9eb-a024f6b8324b.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/features-tle.18412c13-14ba-4401-bf34-6de00ad31347.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/features-tle';</script>
@@ -633,7 +633,7 @@
 <li><p>TLE-Raw 允许用户直接修改厂商的原生编程语言。可供对目标硬件有深入了解的开发者使用，这些开发者主要是性能优化专家。</p></li>
 </ul>
 <p>Hints、TLE-Lite 和 TLE-Struct 最终将通过 FLIR（即 FlagTree IR）lowering 到 LLVM（低级虚拟机）IR（中间表示），而 TLE-Raw 将通过相应语言的编译管线（如厂商的私有编译器）lowering 到 LLVM IR。最终，它们将被链接在一起，共同生成一个完整的内核，供运行时加载和执行。</p>
-<p>跨卡/跨节点的底层通信也按层级划分：TLE-Lite 和 TLE-Struct 的分布式原语通过 FlagCX 完成跨设备通信；TLE-Raw 更底层，与 Raw 处于同一级别，通过 NVSHMEM 直接提供设备端通信接口，且 NVSHMEM 仅用于 NVIDIA 卡。</p>
+<p>跨卡/跨节点的底层通信也按层级划分：TLE-Lite 和 TLE-Struct 的分布式原语通过 FlagCX 完成跨设备通信；TLE-Raw 更底层，与 Raw 处于同一级别，通过 NVSHMEM 直接提供设备端通信接口，且 NVSHMEM 仅用于 NVIDIA 卡。在 HCU 后端，FlagCX/RDMA 传输还取决于各 rank 所选的 SHCA 接口之间能否互通；接口选择指引见<a class="reference internal" href="../../user_guide/use-tle-lite.html"><span class="std std-doc">使用 TLE-Lite</span></a>。</p>
 <p>下图展示了 TLE-Raw 与现有 DSL（TileLang 和 cuTile）以及必要的库和工具（PyCUDA 和 MLIR Pybind）的兼容性，以及其在 AI 生态系统中的位置。</p>
 <p><a href="../../_images/tle-raw.png" data-lightbox="image-set">
 <img alt="alt text" src="../../_images/tle-raw.png" /></a>
