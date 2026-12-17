@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.b9605033-5666-4f9b-b7fb-9c695145e745.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.81fa6e81-7f4e-4e81-aa96-3327d1a3af2d.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-lite';</script>
@@ -1080,6 +1080,44 @@ This API supports sub-mesh synchronization, meaning that within a large physical
 <h4>Node path (inter-node communication, FlagCX/RDMA)<a class="headerlink" href="#node-path-inter-node-communication-flagcx-rdma" title="Link to this heading">#</a></h4>
 <p>Targets point-to-point transfers across nodes, with the data plane based on FlagCX-registered memory (symmetric window).</p>
 <p><strong>HCU backend: communication interface selection and environment connectivity.</strong> When using FlagCX/RDMA on the HCU backend, ensure that the SHCA interfaces selected by each rank provide the network connectivity required by the workload. In deployments with isolated network planes, selecting communication interfaces solely by proximity to each GPU may select SHCAs that cannot reach each other, causing communication failures. If this happens, verify connectivity between the interfaces actually selected, then adjust interface selection or check the network configuration. Interface numbering and grouping must be determined from the actual environment; the grouping is deployment-specific and not a universal limitation of the HCU backend.</p>
+<p>For example, in a local test environment with network isolation configured, <code class="docutils literal notranslate"><span class="pre">{shca_0,</span> <span class="pre">shca_3}</span></code> and <code class="docutils literal notranslate"><span class="pre">{shca_1,</span> <span class="pre">shca_2}</span></code> each have connectivity within the group but not between groups. Rows are senders and columns are receivers (<code class="docutils literal notranslate"><span class="pre">PASS</span></code>: reachable; <code class="docutils literal notranslate"><span class="pre">FAIL</span></code>: unreachable).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sender / Receiver</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">shca_0</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">shca_1</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">shca_2</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">shca_3</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shca_0</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>FAIL</p></td>
+<td><p>FAIL</p></td>
+<td><p>PASS</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shca_1</span></code></p></td>
+<td><p>FAIL</p></td>
+<td><p>PASS</p></td>
+<td><p>PASS</p></td>
+<td><p>FAIL</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shca_2</span></code></p></td>
+<td><p>FAIL</p></td>
+<td><p>PASS</p></td>
+<td><p>PASS</p></td>
+<td><p>FAIL</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shca_3</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>FAIL</p></td>
+<td><p>FAIL</p></td>
+<td><p>PASS</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <p>The current version supports contiguous data transfers only; note the following before use:</p>
 <ul class="simple">
 <li><p>The host side must first register the communication buffer into the FlagCX symmetric-memory window with <code class="docutils literal notranslate"><span class="pre">tle.create_dist_tensor(comm_buf)</span></code>, and pass the returned <code class="docutils literal notranslate"><span class="pre">DistributedRtContext</span></code> into the kernel as a kernel argument; inter-device scatter and inter-node P2P can share the same registered window. The buffer used on the local side must be the same buffer registered by that context, passed to the kernel directly as a global pointer argument.</p></li>

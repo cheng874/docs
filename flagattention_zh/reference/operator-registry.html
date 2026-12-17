@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="reference/operator-registry.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="完整的算子注册表（含各算子阶段、测试与 benchmark 入口）维护在 FlagAttention conf/operators.yaml 。,,,,, 算子族, 公开导入入口, 主要布局/用途, 梯度支持, 阶段,,, FlashAttention, flag_attn.flash_attention, 稠密注意力； q: [B,Hq,M,D] 、 k/v: [B,Hkv,N,D] ；支持 MQA/GQA、dropout 与辅助输出, 前向 + 反向, Stable,, Piecewise Attention, flag_attn.piecewise_attention, 根据 to..." />
+<meta property="og:description" content="完整的算子注册表（含各算子阶段、测试与 benchmark 入口）维护在 FlagAttention conf/operators.yaml 。[!IMPORTANT] 当前仅有 FlashAttention 与 Piecewise Attention 标记为 stable ；其余算子族均为 alpha ，参数与后端约束仍可能变化。,,,,, 算子族, 公开导入入口, 主要布局/用途, 梯度支持, 阶段,,, FlashAttention, flag_attn.flash_attention, 稠密注意力； q: [B,Hq,M,D] 、 k/v: [B,Hkv,N,D] ；支持 MQA..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="完整的算子注册表（含各算子阶段、测试与 benchmark 入口）维护在 FlagAttention conf/operators.yaml 。,,,,, 算子族, 公开导入入口, 主要布局/用途, 梯度支持, 阶段,,, FlashAttention, flag_attn.flash_attention, 稠密注意力； q: [B,Hq,M,D] 、 k/v: [B,Hkv,N,D] ；支持 MQA/GQA、dropout 与辅助输出, 前向 + 反向, Stable,, Piecewise Attention, flag_attn.piecewise_attention, 根据 to..." />
+<meta name="description" content="完整的算子注册表（含各算子阶段、测试与 benchmark 入口）维护在 FlagAttention conf/operators.yaml 。[!IMPORTANT] 当前仅有 FlashAttention 与 Piecewise Attention 标记为 stable ；其余算子族均为 alpha ，参数与后端约束仍可能变化。,,,,, 算子族, 公开导入入口, 主要布局/用途, 梯度支持, 阶段,,, FlashAttention, flag_attn.flash_attention, 稠密注意力； q: [B,Hq,M,D] 、 k/v: [B,Hkv,N,D] ；支持 MQA..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>算子注册表 &#8212; FlagAttention 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/operator-registry.a47d6780-ffca-4a1a-b142-a3b1a56e5219.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/operator-registry.237709cc-76df-45e9-b136-304bb39663de.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/operator-registry';</script>
@@ -544,6 +544,10 @@
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>算子注册表<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <p>完整的算子注册表（含各算子阶段、测试与 benchmark 入口）维护在 <a class="reference external" href="https://github.com/flagos-ai/FlagAttention/blob/main/conf/operators.yaml">FlagAttention conf/operators.yaml</a>。</p>
+<blockquote>
+<div><p>[!IMPORTANT]
+当前仅有 FlashAttention 与 Piecewise Attention 标记为 <code class="docutils literal notranslate"><span class="pre">stable</span></code>；其余算子族均为 <code class="docutils literal notranslate"><span class="pre">alpha</span></code>，参数与后端约束仍可能变化。</p>
+</div></blockquote>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>算子族</p></th>
@@ -584,28 +588,76 @@
 <td><p>推理</p></td>
 <td><p>Alpha</p></td>
 </tr>
-<tr class="row-odd"><td><p>Chunk GLA</p></td>
+<tr class="row-odd"><td><p>Parallel NSA</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.parallel_nsa</span></code>、<code class="docutils literal notranslate"><span class="pre">flag_attn.parallel_nsa_compression</span></code></p></td>
+<td><p>Native Sparse Attention 及压缩；支持定长和 packed varlen</p></td>
+<td><p>前向 + 反向</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-even"><td><p>InfLLM-V2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.infllmv2_attention</span></code>、<code class="docutils literal notranslate"><span class="pre">infllmv2_decode</span></code></p></td>
+<td><p>带 block 选择的 continuous-packed causal prefill，以及变长 decode</p></td>
+<td><p>前向 + 反向（prefill）</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-odd"><td><p>Parallel MoBA</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.parallel_moba</span></code></p></td>
+<td><p>带 causal chunk routing 的变长 Mixture-of-Block-Attention</p></td>
+<td><p>前向 + 反向</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-even"><td><p>Hy3 attention</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.hy3_attention</span></code></p></td>
+<td><p>FP8 paged block-sparse prefill 与六种 BF16/FP8 decode 变体；通过 <code class="docutils literal notranslate"><span class="pre">flag_attn.hy3_attention_prepare()</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">Hy3*Inputs</span></code> 契约准备输入</p></td>
+<td><p>推理</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inkling FA4 relative attention</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.inkling_fa4_rel_attention</span></code></p></td>
+<td><p>带相对位置 logit 的 paged varlen attention；Triton 与 Hopper TLE 后端</p></td>
+<td><p>推理</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-even"><td><p>Chunk GLA</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.chunk_gla</span></code></p></td>
 <td><p>递归 gated linear attention；<code class="docutils literal notranslate"><span class="pre">[B,T,H,D]</span></code>，支持定长及 packed varlen</p></td>
 <td><p>前向 + 反向</p></td>
 <td><p>Alpha</p></td>
 </tr>
-<tr class="row-even"><td><p>Chunk Gated Delta Rule</p></td>
+<tr class="row-odd"><td><p>Chunk Gated Delta Rule</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.chunk_gated_delta_rule</span></code></p></td>
 <td><p>分块 delta-rule 递归；支持 head-first/sequence-first</p></td>
 <td><p>前向</p></td>
 <td><p>Alpha</p></td>
 </tr>
-<tr class="row-odd"><td><p>GDN2</p></td>
+<tr class="row-even"><td><p>GDN2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.chunk_gdn2</span></code></p></td>
 <td><p>原生 Triton/TLE 及厂商路径的分块 GDN2 prefill</p></td>
 <td><p>前向/推理</p></td>
 <td><p>Alpha</p></td>
 </tr>
-<tr class="row-even"><td><p>Kimi Delta Attention</p></td>
+<tr class="row-odd"><td><p>Kimi Delta Attention</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.chunk_kda</span></code></p></td>
 <td><p>特化的分块 KDA 推理；约束随当前后端变化</p></td>
 <td><p>推理</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-even"><td><p>Log-Linear Attention</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.log_linear_attn</span></code>、<code class="docutils literal notranslate"><span class="pre">chunk_log_linear_attn</span></code></p></td>
+<td><p>带多级 gate scale 的稠密 log-linear attention；TLE kernel，另在 Ascend 上有原生 Triton kernel</p></td>
+<td><p>前向</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-odd"><td><p>Parallax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.parallel_parallax</span></code></p></td>
+<td><p>参数化局部线性注意力；prefill、decode、KV-cache decode 三阶段</p></td>
+<td><p>前向 + 反向（prefill）</p></td>
+<td><p>Alpha</p></td>
+</tr>
+<tr class="row-even"><td><p>Wall Attention</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.parallel_wall_attn</span></code></p></td>
+<td><p>带可选 sink bias 的 gated 窗口注意力，支持 packed varlen</p></td>
+<td><p>前向 + 反向</p></td>
 <td><p>Alpha</p></td>
 </tr>
 <tr class="row-odd"><td><p>SageAttention</p></td>
@@ -614,37 +666,19 @@
 <td><p>前向</p></td>
 <td><p>Alpha</p></td>
 </tr>
-<tr class="row-even"><td><p>Parallel NSA</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.parallel_nsa</span></code>、<code class="docutils literal notranslate"><span class="pre">parallel_nsa_compression</span></code></p></td>
-<td><p>Native Sparse Attention 及压缩；支持定长和 packed varlen</p></td>
-<td><p>前向 + 反向</p></td>
-<td><p>Alpha</p></td>
-</tr>
-<tr class="row-odd"><td><p>Hy3 attention</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.hy3_attention</span></code></p></td>
-<td><p>FP8 paged block-sparse prefill 与六种 BF16/FP8 decode 变体；通过 <code class="docutils literal notranslate"><span class="pre">flag_attn.hy3_attention_prepare()</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">Hy3*Inputs</span></code> 契约准备输入</p></td>
-<td><p>推理</p></td>
-<td><p>Alpha</p></td>
-</tr>
-<tr class="row-even"><td><p>Inkling FA4 relative attention</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.inkling_fa4_rel_attention</span></code></p></td>
-<td><p>带相对位置 logit 的 paged varlen attention；Triton 与 Hopper TLE 后端</p></td>
-<td><p>推理</p></td>
-<td><p>Alpha</p></td>
-</tr>
-<tr class="row-odd"><td><p>DiffKV attention</p></td>
+<tr class="row-even"><td><p>DiffKV attention</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.diffkv_attention</span></code></p></td>
 <td><p>K/V 头维不对称的 paged decode；Triton 与 TLE 路径</p></td>
 <td><p>推理</p></td>
 <td><p>Alpha</p></td>
 </tr>
-<tr class="row-even"><td><p>Forgetting Attention</p></td>
+<tr class="row-odd"><td><p>Forgetting Attention</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.parallel_forgetting_attn</span></code></p></td>
 <td><p>带逐 token log forget gate 的注意力；Ascend、Hopper TLE 或便携 Triton</p></td>
 <td><p>前向</p></td>
 <td><p>Alpha</p></td>
 </tr>
-<tr class="row-odd"><td><p>Fused AttnRes</p></td>
+<tr class="row-even"><td><p>Fused AttnRes</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flag_attn.fused_attnres</span></code></p></td>
 <td><p>对 RMS 归一化后的残差源做 softmax 混合，可选融合输出 RMSNorm</p></td>
 <td><p>推理</p></td>
@@ -653,6 +687,7 @@
 </tbody>
 </table>
 </div>
+<p><strong>Inkling FA4 后端选择。</strong> <code class="docutils literal notranslate"><span class="pre">backend=</span></code> 接受 <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>（默认）、<code class="docutils literal notranslate"><span class="pre">&quot;triton&quot;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;tle&quot;</span></code>，<code class="docutils literal notranslate"><span class="pre">INKLING_FA4_BACKEND</span></code> 环境变量作用相同；<code class="docutils literal notranslate"><span class="pre">auto</span></code> 优先使用 TLE，当 TLE 不可用或布局不受支持时回退到 Triton。</p>
 </section>
 
 

@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.2e9d262a-fdd7-42d5-925a-8daaefb09de4.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.6bc8e286-6aeb-447f-b8e5-20e90a56e862.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-lite';</script>
@@ -1080,6 +1080,44 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <h4>Node 路径（节点间通信，FlagCX/RDMA）<a class="headerlink" href="#node-flagcx-rdma" title="Link to this heading">#</a></h4>
 <p>面向跨节点点对点传输，数据面基于 FlagCX 注册内存（对称窗口）。</p>
 <p><strong>HCU 后端：通信接口选择与环境连通性。</strong> 在 HCU 后端使用 FlagCX/RDMA 通信时，应确保各 rank 所选的 SHCA 接口之间具备任务所需的网络连通性。在采用网络平面隔离的部署环境中，仅按 GPU 就近选择通信接口，可能选到无法互通的 SHCA，从而导致通信失败。遇到此类问题时，应先核实实际所选接口之间的连通性，再调整接口选择或检查网络配置；接口编号与分组必须以实际环境为准，这种分组是特定部署的行为，并非 HCU 后端的通用限制。</p>
+<p>例如，在配置了网络隔离的本地测试环境中，<code class="docutils literal notranslate"><span class="pre">{shca_0,</span> <span class="pre">shca_3}</span></code> 与 <code class="docutils literal notranslate"><span class="pre">{shca_1,</span> <span class="pre">shca_2}</span></code> 各自组内互通、组间不通。下表行为发送方、列为接收方（<code class="docutils literal notranslate"><span class="pre">PASS</span></code>：可达；<code class="docutils literal notranslate"><span class="pre">FAIL</span></code>：不可达）。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>发送方 / 接收方</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">shca_0</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">shca_1</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">shca_2</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">shca_3</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shca_0</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>FAIL</p></td>
+<td><p>FAIL</p></td>
+<td><p>PASS</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shca_1</span></code></p></td>
+<td><p>FAIL</p></td>
+<td><p>PASS</p></td>
+<td><p>PASS</p></td>
+<td><p>FAIL</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shca_2</span></code></p></td>
+<td><p>FAIL</p></td>
+<td><p>PASS</p></td>
+<td><p>PASS</p></td>
+<td><p>FAIL</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shca_3</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>FAIL</p></td>
+<td><p>FAIL</p></td>
+<td><p>PASS</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <p>当前版本仅支持连续数据传输，使用前请注意：</p>
 <ul class="simple">
 <li><p>Host 侧必须先用 <code class="docutils literal notranslate"><span class="pre">tle.create_dist_tensor(comm_buf)</span></code> 把通信 buffer 注册到 FlagCX 对称内存窗口，返回的 <code class="docutils literal notranslate"><span class="pre">DistributedRtContext</span></code> 作为 kernel 参数传入；device 间 scatter 与 node 间 P2P 可共用同一注册窗口。本地侧使用的 buffer 必须是该 context 所注册的同一个 buffer，并作为全局指针参数直接传给 kernel。</p></li>
