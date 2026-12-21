@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/operator-registry.9476fbb4-2388-4d25-9e91-677b8f40c695.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/operator-registry.47661c1d-ff9e-4ede-9bcc-d4ad34a543cc.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/operator-registry';</script>
@@ -83,7 +83,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 18, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -236,6 +236,10 @@
     </div>
   
 
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -516,7 +520,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -532,6 +538,14 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vendor-backend-overrides">Vendor backend overrides</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -688,6 +702,55 @@ Only FlashAttention and Piecewise Attention are currently marked <code class="do
 </table>
 </div>
 <p><strong>Inkling FA4 backend selection.</strong> <code class="docutils literal notranslate"><span class="pre">backend=</span></code> accepts <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (default), <code class="docutils literal notranslate"><span class="pre">&quot;triton&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;tle&quot;</span></code>; <code class="docutils literal notranslate"><span class="pre">INKLING_FA4_BACKEND</span></code> sets the same choice. Auto prefers TLE and falls back to Triton when TLE is unavailable or the layout is unsupported.</p>
+<section id="vendor-backend-overrides">
+<h2>Vendor backend overrides<a class="headerlink" href="#vendor-backend-overrides" title="Link to this heading">#</a></h2>
+<p>Backend routing is operator-specific and name-based. Each vendor package declares an <code class="docutils literal notranslate"><span class="pre">_OPERATOR_EXPORTS</span></code> table; a public API resolves to the vendor implementation when that table names it, and otherwise keeps the generic Triton implementation. A declared override that fails to import or run is an error rather than a silent fallback. The generic implementations target NVIDIA, so <code class="docutils literal notranslate"><span class="pre">_nvidia</span></code> declares no overrides and supplies only tuning configuration.</p>
+<p>The two <code class="docutils literal notranslate"><span class="pre">stable</span></code> dense families (FlashAttention and Piecewise Attention) have no vendor overrides and run their generic Triton kernels on every backend.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Backend package</p></th>
+<th class="head"><p>Device</p></th>
+<th class="head"><p>Operator families with vendor implementations</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_nvidia</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code></p></td>
+<td><p>None; generic Triton paths plus <code class="docutils literal notranslate"><span class="pre">tune_configs.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">_metax</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code></p></td>
+<td><p>MiniMax M3, SageAttention, NSA, GLA, KDA, GDN2, AttnRes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_hygon</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code></p></td>
+<td><p>MiniMax M3, SageAttention, NSA, GLA, KDA, AttnRes, and a private <code class="docutils literal notranslate"><span class="pre">mla</span></code> family</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">_mthreads</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">musa</span></code></p></td>
+<td><p>MiniMax M3, SageAttention, NSA, GLA, KDA, GDN2, MoBA</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_enflame</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcu</span></code></p></td>
+<td><p>MiniMax M3, SageAttention, NSA, GLA, KDA, GDN2, AttnRes, Parallax</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">_ascend</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">npu</span></code></p></td>
+<td><p>Gated Delta Rule, Parallax, GDN2, SageAttention, Log-Linear Attention, Forgetting Attention, InfLLM-V2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_thead</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code></p></td>
+<td><p>MiniMax M3, Wall Attention</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">_iluvatar</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code></p></td>
+<td><p>None declared yet</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Vendor-specific development interfaces under <code class="docutils literal notranslate"><span class="pre">flag_attn.runtime.backend._*</span></code> are not treated as stable public APIs.</p>
+</section>
 </section>
 
 
@@ -717,6 +780,23 @@ Only FlashAttention and Piecewise Attention are currently marked <code class="do
             
             
               
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vendor-backend-overrides">Vendor backend overrides</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
             
           </div>
           <footer class="bd-footer-content">
@@ -745,7 +825,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 18, 2026.
+  Last updated on Dec 21, 2026.
   <br/>
 </p>
   </div>
