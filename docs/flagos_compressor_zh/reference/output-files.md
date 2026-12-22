@@ -28,7 +28,7 @@ output-directory/
 单文件源可能生成 `model.safetensors` 而不是索引和分片文件。compressed-tensors 路径会生成：
 
 - 带有 `quantization_config` 声明的 `config.json`
-- the 标准 safetensors index and 分片， or a single safetensors file
+- 标准 safetensors 索引和分片，或单个 safetensors 文件
 - `quantization_manifest.json`
 - `quantization_report.json`
 - tokenizer and other 源 support files when present
