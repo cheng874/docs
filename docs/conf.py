@@ -337,6 +337,20 @@ multiproject_projects = {
             "html_title": "sglang-Plugin-FL 文档中心",
         },
     },
+    "flagcv_en": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagCV Documentation",
+            "html_title": "FlagCV Documentation",
+        },
+    },
+    "flagcv_zh": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagCV 文档中心",
+            "html_title": "FlagCV 文档中心",
+        },
+    },
     "flagquantum_en": {
         "use_config_file": False,
         "config": {
@@ -349,6 +363,20 @@ multiproject_projects = {
         "config": {
             "project": "FlagQuantum 文档中心",
             "html_title": "FlagQuantum 文档中心",
+        },
+    },
+    "flagrand_en": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagRAND Documentation",
+            "html_title": "FlagRAND Documentation",
+        },
+    },
+    "flagrand_zh": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagRAND 文档中心",
+            "html_title": "FlagRAND 文档中心",
         },
     },
     "kernelgenbench_en": {
@@ -377,6 +405,48 @@ multiproject_projects = {
         "config": {
             "project": "FlagPrism 文档中心",
             "html_title": "FlagPrism 文档中心",
+        },
+    },
+    "flagmega_en": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagMega Documentation",
+            "html_title": "FlagMega Documentation",
+        },
+    },
+    "flagos_compressor_en": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagOS-Compressor Documentation",
+            "html_title": "FlagOS-Compressor Documentation",
+        },
+    },
+    "flagos_compressor_zh": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagOS-Compressor 文档中心",
+            "html_title": "FlagOS-Compressor 文档中心",
+        },
+    },
+    "flagmega_zh": {
+        "use_config_file": False,
+        "config": {
+            "project": "FlagMega 文档中心",
+            "html_title": "FlagMega 文档中心",
+        },
+    },
+    "lightx2v_plugin_fl_en": {
+        "use_config_file": False,
+        "config": {
+            "project": "LightX2V-Plugin-FL Documentation",
+            "html_title": "LightX2V-Plugin-FL Documentation",
+        },
+    },
+    "lightx2v_plugin_fl_zh": {
+        "use_config_file": False,
+        "config": {
+            "project": "LightX2V-Plugin-FL 文档中心",
+            "html_title": "LightX2V-Plugin-FL 文档中心",
         },
     },
     "flagtree_en": {

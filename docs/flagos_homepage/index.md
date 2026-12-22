@@ -65,6 +65,8 @@ Optimized vLLM operators for multiple backends.
 - **FlagSparse** — Sparse computation. [View Documentation →](https://docs.flagos.io/projects/FlagSparse/en/latest/)
 - **FlagTensor** — Tensor primitives. [View Documentation →](https://docs.flagos.io/projects/FlagTensor/en/latest/)
 - **FlagAudio** — Audio processing. [View Documentation →](https://docs.flagos.io/projects/FlagAudio/en/latest/)
+- **FlagCV** — Computer vision operators. [View Documentation →](https://docs.flagos.io/projects/FlagCV/en/latest/)
+- **FlagRAND** — Random number generation. [View Documentation →](https://docs.flagos.io/projects/FlagRAND/en/latest/)
 :::
 ```
 ````
@@ -82,6 +84,17 @@ An open-source, unified compiler for multiple AI chips, advancing and expanding 
 
 +++
 [View Documentation →](https://docs.flagos.io/projects/FlagTree/en/latest/){ .card-link-sd }
+```
+
+```{grid-item-card} Compiler · Megakernel
+:class-card: flagos-card-sd
+
+**FlagMega**
+
+A staged, agent-driven AI compiler that turns a model checkpoint into optimized megakernels — with an IR you can stop, edit, and resume at every stage boundary.
+
++++
+[View Documentation →](https://docs.flagos.io/projects/FlagMega/en/latest/){ .card-link-sd }
 ```
 
 ```{grid-item-card} Training & Inference Framework
@@ -167,6 +180,15 @@ An out-of-tree (OOT) plugin for SGLang, built on FlagOS's unified multi-chip bac
 
 +++
 [View Documentation →](https://docs.flagos.io/projects/sglang-plugin-FL/en/latest/){ .card-link-sd }
+```
+
+```{grid-item-card} LightX2V-plugin-FL
+:class-card: flagos-card-sd
+
+A pluggable LightX2V backend built on FlagOS's unified multi-chip stack: one `flagos` meta-platform covering every chip FlagOS supports, with compute delegated to FlagGems and communication to FlagCX.
+
++++
+[View Documentation →](https://docs.flagos.io/projects/LightX2V-plugin-FL/en/latest/){ .card-link-sd }
 ```
 ````
 
