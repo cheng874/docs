@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/features.0ba0ed87-a847-4e8d-9f13-65f32b8dc42d.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/features.9b3cc03e-a9b3-4887-96d6-03fa09744c82.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/features';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -653,8 +653,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">convert</span></code>、<code class="docutils literal notranslate"><span class="pre">FormatSpec</span></code>、<code class="docutils literal notranslate"><span class="pre">LowPrecisionFormat</span></code>、<code class="docutils literal notranslate"><span class="pre">get_format_spec</span></code>、<code class="docutils literal notranslate"><span class="pre">normalize_format</span></code>、<code class="docutils literal notranslate"><span class="pre">supported_formats</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SoftLowpLinear</span></code> — 在矩阵乘之前解码低精度权重的线性层</p></li>
 </ul>
-<p>在 DCU 与 MetaX 共用的 CUDA boxing 路径上，软件低精度矩阵路径（<code class="docutils literal notranslate"><span class="pre">soft_lowp</span></code>）为 <code class="docutils literal notranslate"><span class="pre">mm</span></code>、<code class="docutils literal notranslate"><span class="pre">bmm</span></code>、<code class="docutils literal notranslate"><span class="pre">addmm</span></code> 提供标量 FP8 格式（<code class="docutils literal notranslate"><span class="pre">float8_e4m3fn</span></code>、<code class="docutils literal notranslate"><span class="pre">float8_e5m2</span></code>、<code class="docutils literal notranslate"><span class="pre">float8_e4m3fnuz</span></code>、<code class="docutils literal notranslate"><span class="pre">float8_e5m2fnuz</span></code>、<code class="docutils literal notranslate"><span class="pre">float8_e8m0fnu</span></code>）与 packed FP4（<code class="docutils literal notranslate"><span class="pre">float4_e2m1fn_x2</span></code>）支持。数值以 BF16 解码并累加：未指定输出 dtype 时默认 BF16，显式指定时遵循指定值。块缩放元数据格式（MXFP4、NVFP4、block FP4）不在该路径范围内。</p>
-<p>海光与 MetaX 的 FlagGems 构建另外提供软件实现的 <code class="docutils literal notranslate"><span class="pre">torch._scaled_mm</span></code> 及其 <code class="docutils literal notranslate"><span class="pre">out=</span></code> 变体：两个 <code class="docutils literal notranslate"><span class="pre">float8_e4m3fn</span></code> 输入、每个输入一个设备端 FP32 scale，经由 FlagTree 提供的 Triton TLE 内核写出 FP8、FP16、BF16 或 FP32 输出。这是软件路径，并非硬件原生 FP8 GEMM，详见 <a class="reference internal" href="../reference/dtype-support.html"><span class="doc">数据类型支持</span></a>。</p>
+<p>在 DCU 与 MetaX 共用的 CUDA boxing 路径上，软件低精度矩阵路径（<code class="docutils literal notranslate"><span class="pre">soft_lowp</span></code>）为 <code class="docutils literal notranslate"><span class="pre">mm</span></code>、<code class="docutils literal notranslate"><span class="pre">bmm</span></code>、<code class="docutils literal notranslate"><span class="pre">addmm</span></code> 提供标量 FP8 格式（<code class="docutils literal notranslate"><span class="pre">float8_e4m3fn</span></code>、<code class="docutils literal notranslate"><span class="pre">float8_e5m2</span></code>、<code class="docutils literal notranslate"><span class="pre">float8_e4m3fnuz</span></code>、<code class="docutils literal notranslate"><span class="pre">float8_e5m2fnuz</span></code>、<code class="docutils literal notranslate"><span class="pre">float8_e8m0fnu</span></code>）与 packed FP4（<code class="docutils literal notranslate"><span class="pre">float4_e2m1fn_x2</span></code>）支持。数值以 BF16 解码并累加：未指定输出 dtype 时默认 BF16，显式指定时遵循指定值。块缩放元数据格式（MXFP4、NVFP4、block FP4）与 <code class="docutils literal notranslate"><span class="pre">_scaled_mm</span></code> 系列不在该路径范围内。</p>
 </section>
 <section id="id6">
 <h2>框架与生态兼容<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
@@ -827,7 +826,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>

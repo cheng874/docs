@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/architecture/torch-compile.9addf07f-d803-4605-8817-c3415d988d58.js"></script>
+    <script defer="defer" src="../_static/tippy/architecture/torch-compile.fdc50a2d-de9c-4986-909b-7996ffa9fc0e.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'architecture/torch-compile';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -602,7 +602,7 @@
 <li><p>安装它会卸载官方 <code class="docutils literal notranslate"><span class="pre">triton</span></code> 并取而代之。</p></li>
 <li><p>因此 Inductor 自身的 <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">triton</span></code> 在安装后就已经指向 FlagTree，Torch-FL 不需要对 <code class="docutils literal notranslate"><span class="pre">sys.modules</span></code> 做任何补丁。</p></li>
 </ul>
-<p>后端编译器在 FlagTree 构建期通过 <code class="docutils literal notranslate"><span class="pre">FLAGTREE_BACKEND</span></code> 选择（NVIDIA 与 AMD 不设置），而不是运行期：同一份 Triton 内核代码为不同厂商后端编译。<code class="docutils literal notranslate"><span class="pre">is_flagtree_active()</span></code> 用于检测 FlagTree 构建，<code class="docutils literal notranslate"><span class="pre">FLAGOS_USE_FLAGTREE=1</span></code> 断言当前 Triton 必须是 FlagTree —— 不满足时直接报错，而不是静默使用官方 Triton 编译。检测会检查当前 Triton 包中的 <code class="docutils literal notranslate"><span class="pre">triton._flagtree_spec</span></code> 或旧的 <code class="docutils literal notranslate"><span class="pre">triton.flagtree_spec</span></code> marker；对没有 marker 的 wheel，<code class="docutils literal notranslate"><span class="pre">flagtree</span></code> 或 <code class="docutils literal notranslate"><span class="pre">flagtree_metax</span></code> 发行版的文件清单必须指向当前生效的 <code class="docutils literal notranslate"><span class="pre">triton/__init__.py</span></code>。NVIDIA 与 AMD 构建可以把厂商 marker <code class="docutils literal notranslate"><span class="pre">triton._flagtree_backend.FLAGTREE_BACKEND</span></code> 留空。</p>
+<p>后端编译器在 FlagTree 构建期通过 <code class="docutils literal notranslate"><span class="pre">FLAGTREE_BACKEND</span></code> 选择（NVIDIA 与 AMD 不设置），而不是运行期：同一份 Triton 内核代码为不同厂商后端编译。<code class="docutils literal notranslate"><span class="pre">is_flagtree_active()</span></code> 用于检测 FlagTree 构建，<code class="docutils literal notranslate"><span class="pre">FLAGOS_USE_FLAGTREE=1</span></code> 断言当前 Triton 必须是 FlagTree —— 不满足时直接报错，而不是静默使用官方 Triton 编译。</p>
 <p>由于安装 FlagTree 会移除既有 <code class="docutils literal notranslate"><span class="pre">triton</span></code>，在 <code class="docutils literal notranslate"><span class="pre">triton</span></code> 已被 FlagGems 使用的机器上应将其构建到独立的虚拟环境中。较新的 FlagTree wheel 还会安装真实的 <code class="docutils literal notranslate"><span class="pre">flagtree</span></code> 包（FlagPrism 调试器/profiler 的宿主）；访问 FlagTree 仍然通过 <code class="docutils literal notranslate"><span class="pre">triton</span></code>。</p>
 </section>
 <section id="id2">
@@ -806,7 +806,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>
