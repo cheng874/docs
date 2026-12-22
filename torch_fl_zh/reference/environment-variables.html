@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/environment-variables.3d4e08d0-efb2-4ad4-a28f-d8c002e28f2c.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/environment-variables.2f7386a0-cee7-4ec5-8af5-a9cc0561c94e.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/environment-variables';</script>
@@ -604,13 +604,21 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code>，<code class="docutils literal notranslate"><span class="pre">bpu</span></code> 上为 <code class="docutils literal notranslate"><span class="pre">OFF</span></code></p></td>
 <td><p>编译 FlagGems Python 内核包装</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_NATIVE_HOST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OFF</span></code></p></td>
+<td><p>把 FlagGems host 源码生成并编译进 NVIDIA（或实验性的 MetaX/Ascend）CPU-Torch wheel；构建时需要已发布的 FlagGems/FlagTree wheel、Cython 与平台 SDK，且须关闭 FlagGems C++ 与 TileOps</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_NATIVE_HOST_STRICT_ROUTES</span></code></p></td>
+<td><p>Native Host 构建为 <code class="docutils literal notranslate"><span class="pre">ON</span></code></p></td>
+<td><p>在 import 期拒绝数值 CPU 回退；设为 <code class="docutils literal notranslate"><span class="pre">0</span></code> 可在加速路由上使用打包 host 的同时，对未覆盖算子保留默认的平台回退。<code class="docutils literal notranslate"><span class="pre">FLAGOS_DISABLE_CPU_FALLBACK=1</span></code> 仍然强制严格运行</p></td>
+</tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_FLAGGEMS_CPP</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code>、<code class="docutils literal notranslate"><span class="pre">tsingmicro</span></code> 上为 <code class="docutils literal notranslate"><span class="pre">ON</span></code></p></td>
 <td><p>编译 FlagGems C++ 包装（<code class="docutils literal notranslate"><span class="pre">liboperators.so</span></code>）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_BOXING</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code>，<code class="docutils literal notranslate"><span class="pre">ascend</span></code>、<code class="docutils literal notranslate"><span class="pre">gcu</span></code>、<code class="docutils literal notranslate"><span class="pre">musa</span></code> 上为 <code class="docutils literal notranslate"><span class="pre">OFF</span></code></p></td>
-<td><p>编译生成的 CUDA boxing 内核</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OFF</span></code></p></td>
+<td><p>已退役：启用该开关会直接报构建错误，请使用该平台的常规 wheel</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_BUILD_TILEOPS</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cuda</span></code> 上为 <code class="docutils literal notranslate"><span class="pre">ON</span></code></p></td>
