@@ -88,6 +88,19 @@ with profiler.scope("test"):
             foo1[1,](x, y)
 ```
 
+## 采集硬件计数器
+
+在 NVIDIA、昇腾、海光（HCU）和燧原上，CLI 可以采集设备属性、活动采样以及可用的硬件计数器。选择后端（`nvidia`、`cann`、`hcu` 或 `enflame`）以及脚本使用的设备：
+
+```bash
+flagtree-profiler -b nvidia --device 0 --counters --counter-metrics coverage \
+  --replay-mode independent -n run workload.py
+```
+
+`coverage` 预设会在新进程中重新运行脚本；请使用可重复的 workload。打开 `run/report/index.html` 或读取 `run/ai/counters.json` 可查看每个指标的来源、作用域与采集状态。设备采样覆盖整卡。在 NVIDIA 上，SASS 计数聚合函数调用次数，CUPTI PMU 计数器描述各个被 profile 的 range；L2 命中率使用同一 range 的命中与未命中计算，当两者之和为零时不可用。`run/raw/pmu/ranges.json` 列出 replay 遍次与 range ID。launch 名称要求在单线程单流上的有序直接启动序列。
+
+可用指标取决于 SDK 与计数器权限。NVIDIA 侧需要使用 CUPTI SASS 与 Range Profiler 头文件和库构建；非标准 SDK 位置请设置 `CUPTI_ROOT`。在海光与昇腾上，添加 `-k instrumentation` 以启用同步主机间隔与 IR 内存字节估算。设备、超时与计数器选项见 `flagtree-profiler --help`。
+
 ## 后端与模式
 
 FlagTree Profiler 支持七个后端：
@@ -108,11 +121,11 @@ FlagTree Profiler 支持七个后端：
 profiler.start(name="profile_name", context="shadow", backend="cupti_pcsampling")
 ```
 
-### 指令采样
+### 指令采样（Instruction sampling）
 
 NVIDIA GPU 可通过 `cupti_pcsampling` 使用指令采样；端到端开销约 20 倍（主要来自 CPU 侧传输与处理），但单个 kernel 的开销可以忽略。`flagtree-profiler-viewer` 的 `-i <regex> -d <depth> -t <threshold>` 选项可帮助过滤关注的 op。
 
-### Instrumentation
+### 插桩（Instrumentation）
 
 `instrumentation` 后端提供细粒度的 kernel 内分析，生成 trace 或 tree 视图，默认分析 kernel cycles，可能需要共享内存。DSL 级插桩默认只支持 Gluon kernel；高阶用户可改为对 `ttir` 或 `ttgir` IR 插桩。
 
@@ -127,7 +140,7 @@ profiler.start(name="profile_name1", context="shadow", backend="instrumentation"
 profiler.finalize()
 ```
 
-## Launch metadata hook
+## 启动元数据钩子（Launch metadata hook）
 
 使用 `hook="triton"` 时，profiler 会在每个 kernel 启动前调用 `launch_metadata` 函数，以便提供逐 kernel 的元数据：
 
