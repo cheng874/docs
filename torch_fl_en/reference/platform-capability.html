@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/platform-capability.24314adf-0604-4dd2-a955-7fdfba54a5d6.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/platform-capability.679e2859-2281-4434-9895-4ca78e731f25.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/platform-capability';</script>
@@ -652,10 +652,42 @@
 <td><p>2045</p></td>
 <td><p>Runtime only</p></td>
 </tr>
+<tr class="row-odd"><td><p>Kunlunxin (Kunlun P800)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kunlunxin</span></code></p></td>
+<td><p>Vendor-native (xdnn op library)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kunlunxin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kunlunxin</span></code></p></td>
+<td><p>2045</p></td>
+<td><p>CI yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Iluvatar BI-V150</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">iluvatar</span></code></p></td>
+<td><p>FlagGems-primary + native vendor kernels</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">iluvatar</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">iluvatar</span></code> (FlagGems register + ixdnn/ixblas native kernels)</p></td>
+<td><p>2045</p></td>
+<td><p>CI yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cambricon MLU</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cambricon</span></code></p></td>
+<td><p>Vendor-native (cnrt runtime; FlagGems-primary, CNNL kernels pending)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cambricon</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cambricon</span></code> (FlagGems register only; CNNL kernels pending)</p></td>
+<td><p>2045</p></td>
+<td><p>CI no</p></td>
+</tr>
+<tr class="row-even"><td><p>Apple Silicon (MPS)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apple</span></code></p></td>
+<td><p>Vendor-native (Metal / MPSGraph)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apple</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apple</span></code> (MPSGraph-first: 37 native routes)</p></td>
+<td><p>2045</p></td>
+<td><p>CI yes</p></td>
+</tr>
 </tbody>
 </table>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">conf</span> <span class="pre">routes</span></code> column is the upstream Torch-FL <code class="docutils literal notranslate"><span class="pre">conf</span></code> route count for the matching lane: <code class="docutils literal notranslate"><span class="pre">cuda</span></code>→<code class="docutils literal notranslate"><span class="pre">nvidia</span></code>, <code class="docutils literal notranslate"><span class="pre">ppu</span></code>→<code class="docutils literal notranslate"><span class="pre">thead</span></code>, <code class="docutils literal notranslate"><span class="pre">metax</span></code>→<code class="docutils literal notranslate"><span class="pre">metax</span></code>, <code class="docutils literal notranslate"><span class="pre">dcu</span></code>→<code class="docutils literal notranslate"><span class="pre">hygon</span></code>, <code class="docutils literal notranslate"><span class="pre">ascend</span></code>→<code class="docutils literal notranslate"><span class="pre">ascend</span></code>, <code class="docutils literal notranslate"><span class="pre">gcu</span></code>→<code class="docutils literal notranslate"><span class="pre">enflame</span></code>, <code class="docutils literal notranslate"><span class="pre">musa</span></code>→<code class="docutils literal notranslate"><span class="pre">mthreads</span></code>, <code class="docutils literal notranslate"><span class="pre">tsingmicro</span></code>→<code class="docutils literal notranslate"><span class="pre">tsingmicro</span></code>, <code class="docutils literal notranslate"><span class="pre">bpu</span></code>→<code class="docutils literal notranslate"><span class="pre">drobotics</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">conf</span> <span class="pre">routes</span></code> column is the upstream Torch-FL <code class="docutils literal notranslate"><span class="pre">conf</span></code> route count for the matching lane: <code class="docutils literal notranslate"><span class="pre">cuda</span></code>→<code class="docutils literal notranslate"><span class="pre">nvidia</span></code>, <code class="docutils literal notranslate"><span class="pre">ppu</span></code>→<code class="docutils literal notranslate"><span class="pre">thead</span></code>, <code class="docutils literal notranslate"><span class="pre">metax</span></code>→<code class="docutils literal notranslate"><span class="pre">metax</span></code>, <code class="docutils literal notranslate"><span class="pre">dcu</span></code>→<code class="docutils literal notranslate"><span class="pre">hygon</span></code>, <code class="docutils literal notranslate"><span class="pre">ascend</span></code>→<code class="docutils literal notranslate"><span class="pre">ascend</span></code>, <code class="docutils literal notranslate"><span class="pre">gcu</span></code>→<code class="docutils literal notranslate"><span class="pre">enflame</span></code>, <code class="docutils literal notranslate"><span class="pre">musa</span></code>→<code class="docutils literal notranslate"><span class="pre">mthreads</span></code>, <code class="docutils literal notranslate"><span class="pre">tsingmicro</span></code>→<code class="docutils literal notranslate"><span class="pre">tsingmicro</span></code>, <code class="docutils literal notranslate"><span class="pre">bpu</span></code>→<code class="docutils literal notranslate"><span class="pre">drobotics</span></code>, <code class="docutils literal notranslate"><span class="pre">kunlunxin</span></code>→<code class="docutils literal notranslate"><span class="pre">kunlunxin</span></code>, <code class="docutils literal notranslate"><span class="pre">iluvatar</span></code>→<code class="docutils literal notranslate"><span class="pre">iluvatar</span></code>, <code class="docutils literal notranslate"><span class="pre">apple</span></code>→<code class="docutils literal notranslate"><span class="pre">apple</span></code>, <code class="docutils literal notranslate"><span class="pre">cambricon</span></code>→<code class="docutils literal notranslate"><span class="pre">cambricon</span></code>. For the four lanes added at the end of the table the status column carries the upstream CI result (<code class="docutils literal notranslate"><span class="pre">CI</span> <span class="pre">yes</span></code> / <code class="docutils literal notranslate"><span class="pre">CI</span> <span class="pre">no</span></code>): upstream documents no maturity tier for them.</p>
 </section>
 <section id="kernel-sets">
 <h2>Kernel sets<a class="headerlink" href="#kernel-sets" title="Link to this heading">#</a></h2>

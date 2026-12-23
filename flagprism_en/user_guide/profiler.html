@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/profiler.431d6624-52a9-41d6-be1b-17c83260a448.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/profiler.088a3571-c598-4224-8c4c-f2e37ed3bfb5.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/profiler';</script>
@@ -537,10 +537,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capture-and-read-a-kernel-timeline">Capture and read a kernel timeline</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collect-hardware-counters">Collect hardware counters</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capture-and-read-a-kernel-timeline">Capture and read a kernel timeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#collect-hardware-counters">Collect hardware counters</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-usage">Basic usage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-and-metrics">Scope and metrics</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#backends-and-modes">Backends and modes</a><ul class="nav section-nav flex-column">
@@ -602,9 +600,9 @@ flagtree-profiler<span class="w"> </span>timeline-view<span class="w"> </span>pr
 </table>
 </div>
 <p>A wait interval has timestamps at both ends. A gap is time between observations. Compare timestamps across execution units only when the export identifies a shared clock. On NVIDIA, each selected thread block is captured at its compiled size. Omit <code class="docutils literal notranslate"><span class="pre">--views</span> <span class="pre">both</span></code> to export a standalone HTML page without the dual Perfetto traces.</p>
-<p>Source-linked means that Triton source lines are linked directly to the recorded device operations in the timeline, so you can navigate from a slow kernel region in Perfetto back to the exact Triton statement that produced it. The dual Perfetto export (<code class="docutils literal notranslate"><span class="pre">--views</span> <span class="pre">both</span></code>) lets you switch between execution-unit and pipeline-role perspectives without recapturing.</p>
+</section>
 <section id="collect-hardware-counters">
-<h3>Collect hardware counters<a class="headerlink" href="#collect-hardware-counters" title="Link to this heading">#</a></h3>
+<h2>Collect hardware counters<a class="headerlink" href="#collect-hardware-counters" title="Link to this heading">#</a></h2>
 <p>On NVIDIA, Ascend, Hygon (HCU) and Enflame, the CLI can collect device properties, activity samples and available hardware counters. Select the backend (<code class="docutils literal notranslate"><span class="pre">nvidia</span></code>, <code class="docutils literal notranslate"><span class="pre">cann</span></code>, <code class="docutils literal notranslate"><span class="pre">hcu</span></code> or <code class="docutils literal notranslate"><span class="pre">enflame</span></code>) and the device your script uses:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>flagtree-profiler<span class="w"> </span>-b<span class="w"> </span>nvidia<span class="w"> </span>--device<span class="w"> </span><span class="m">0</span><span class="w"> </span>--counters<span class="w"> </span>--counter-metrics<span class="w"> </span>coverage<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--replay-mode<span class="w"> </span>independent<span class="w"> </span>-n<span class="w"> </span>run<span class="w"> </span>workload.py
@@ -612,7 +610,6 @@ flagtree-profiler<span class="w"> </span>timeline-view<span class="w"> </span>pr
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">coverage</span></code> preset reruns the script in fresh processes; use a repeatable workload. Open <code class="docutils literal notranslate"><span class="pre">run/report/index.html</span></code> or read <code class="docutils literal notranslate"><span class="pre">run/ai/counters.json</span></code> for each metric’s source, scope and collection status. Device samples cover the whole card. On NVIDIA, SASS counts aggregate invocations of a function, while CUPTI PMU counters describe individual profiled ranges. L2 hit rate uses hits and misses from the same range and is unavailable when their sum is zero. <code class="docutils literal notranslate"><span class="pre">run/raw/pmu/ranges.json</span></code> lists replay passes and range IDs. Launch names require an ordered sequence of direct launches on one thread and stream.</p>
 <p>The available metrics depend on the SDK and counter permissions. For NVIDIA, build with the CUPTI SASS and Range Profiler headers and library; set <code class="docutils literal notranslate"><span class="pre">CUPTI_ROOT</span></code> for a nonstandard SDK location. On HCU and Ascend, add <code class="docutils literal notranslate"><span class="pre">-k</span> <span class="pre">instrumentation</span></code> for a synchronized host interval and an IR estimate of memory bytes. See <code class="docutils literal notranslate"><span class="pre">flagtree-profiler</span> <span class="pre">--help</span></code> for device, timeout and counter options.</p>
-</section>
 </section>
 <section id="basic-usage">
 <h2>Basic usage<a class="headerlink" href="#basic-usage" title="Link to this heading">#</a></h2>
@@ -835,10 +832,8 @@ flagtree-profiler-viewer<span class="w"> </span>-m<span class="w"> </span>time/n
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capture-and-read-a-kernel-timeline">Capture and read a kernel timeline</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collect-hardware-counters">Collect hardware counters</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capture-and-read-a-kernel-timeline">Capture and read a kernel timeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#collect-hardware-counters">Collect hardware counters</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-usage">Basic usage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-and-metrics">Scope and metrics</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#backends-and-modes">Backends and modes</a><ul class="nav section-nav flex-column">

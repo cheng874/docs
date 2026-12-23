@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/operators.5c2a95e7-8669-4678-92fe-6802f477868d.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/operators.183dec7e-d180-4125-907f-5f6ba4c79c59.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/operators';</script>
@@ -589,17 +589,30 @@
 <td><p>All <code class="docutils literal notranslate"><span class="pre">Depth</span></code> values</p></td>
 <td><p>Bitwise operations on stored values, optional mask, in-place</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bitwise_not</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bitwise_or</span></code></p></td>
 <td><p>All <code class="docutils literal notranslate"><span class="pre">Depth</span></code> values</p></td>
 <td><p>Bitwise operations on stored values, optional mask, in-place</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flip</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bitwise_xor</span></code></p></td>
+<td><p>All <code class="docutils literal notranslate"><span class="pre">Depth</span></code> values</p></td>
+<td><p>Bitwise operations on stored values, optional mask, in-place</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max</span></code></p></td>
+<td><p>8U, 8S, 16U, 16S, 32S, 32F, 64F</p></td>
+<td><p>Elementwise extrema, in-place</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bitwise_not</span></code></p></td>
+<td><p>All <code class="docutils literal notranslate"><span class="pre">Depth</span></code> values</p></td>
+<td><p>Bitwise operations on stored values, optional mask, in-place</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flip</span></code></p></td>
 <td><p>All <code class="docutils literal notranslate"><span class="pre">Depth</span></code> values</p></td>
 <td><p>Bit-for-bit movement, in-place. Positive reverses columns, zero reverses rows, negative reverses both.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>Floating-point <code class="docutils literal notranslate"><span class="pre">max</span></code> selects the non-NaN operand when exactly one input is NaN, and returns NaN when both are NaN. Mixed signed zeros produce <code class="docutils literal notranslate"><span class="pre">+0</span></code>; two zeros with the same sign retain that sign. Finite results are compared exactly, including the sign of zero. NaN payloads may differ.</p>
 <p>See <a class="reference internal" href="../user_guide/testing.html#numerical-accuracy"><span class="std std-ref">Numerical Accuracy</span></a> for reference rules and <a class="reference internal" href="../user_guide/benchmarking.html"><span class="std std-doc">Benchmarking</span></a> for performance workloads.</p>
 </section>
 <section id="hardware-support">

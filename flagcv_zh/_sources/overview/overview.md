@@ -6,7 +6,7 @@ FlagCV 建立在 [FlagTree](https://github.com/flagos-ai/flagtree) 之上，在�
 
 ## FlagCV 提供什么
 
-- **六个算子，沿用与 OpenCV 兼容的函数签名。** `add`、`subtract`、`multiply`、`bitwise_and`、`bitwise_not` 与 `flip` 保留 OpenCV 的名称和参数顺序，可选在首位带一个 `Handle`，并在末尾带一个原生 stream。参见[受支持的算子与硬件](operators.md#operators)。
+- **九个算子，沿用与 OpenCV 兼容的函数签名。** `add`、`subtract`、`multiply`、`bitwise_and`、`bitwise_or`、`bitwise_xor`、`max`、`bitwise_not` 与 `flip` 保留 OpenCV 的名称和参数顺序，可选在首位带一个 `Handle`，并在末尾带一个原生 stream。参见[受支持的算子与硬件](operators.md#operators)。
 - **调用方管理缓冲区。** `flagcv::GpuMat` 是设备内存的非拥有视图，内存由调用方分配、设置 pitch 并释放。FlagCV 从不分配图像，也从不代替调用方同步 stream。
 - **即时模式配合内核缓存。** 每次调用都会对操作数与参数做降级，在 `Handle` 的内核缓存中查找结果，未命中时编译，然后启动。已编译的内核会被后续签名匹配的调用复用。
 - **后端以插件形式提供。** 后端是运行时加载的共享库。核心库不链接任何厂商 SDK，也不链接 Python，因此新增一个平台不需要重新链接应用程序。

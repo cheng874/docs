@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="overview/overview.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="Megatron-LM-FL 是 NVIDIA Megatron-LM 的一个分支，引入了 基于插件的架构 以支持多种 AI 芯片，构建在 FlagOS （统一开源 AI 系统软件栈）之上。 上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）、NPU（Ascend）、燧原（Enflame）和昆仑芯（KunlunXin）— 同时对核心库的代码侵入最小。 2.3 计划: M..." />
+<meta property="og:description" content="Megatron-LM-FL 是 NVIDIA Megatron-LM 的一个分支，引入了 基于插件的架构 以支持多种 AI 芯片，构建在 FlagOS （统一开源 AI 系统软件栈）之上。 上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）、NPU（Ascend）、燧原（Enflame）和昆仑芯（KunlunXin）— 同时对核心库的代码侵入最小。 支持的芯片: 插件..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="Megatron-LM-FL 是 NVIDIA Megatron-LM 的一个分支，引入了 基于插件的架构 以支持多种 AI 芯片，构建在 FlagOS （统一开源 AI 系统软件栈）之上。 上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）、NPU（Ascend）、燧原（Enflame）和昆仑芯（KunlunXin）— 同时对核心库的代码侵入最小。 2.3 计划: M..." />
+<meta name="description" content="Megatron-LM-FL 是 NVIDIA Megatron-LM 的一个分支，引入了 基于插件的架构 以支持多种 AI 芯片，构建在 FlagOS （统一开源 AI 系统软件栈）之上。 上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）、NPU（Ascend）、燧原（Enflame）和昆仑芯（KunlunXin）— 同时对核心库的代码侵入最小。 支持的芯片: 插件..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Megatron-LM-FL 概览 &#8212; Megatron-LM-FL 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.19a9f9a7-5113-454e-8035-eccce2c69dc6.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.c72d6fae-35aa-40cb-8a69-86f581d2f7c1.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -541,7 +541,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2.3 计划</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">支持的芯片</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2.3 计划</a></li>
 </ul>
             </nav>
         </div>
@@ -558,7 +559,54 @@
 <iframe class="flagos-arch" src="../../atlas/embed/megatron-lm-fl.html" title="Component architecture" style="width:100%;aspect-ratio:16/9;height:auto;border:1px solid #d8dde5;border-radius:10px;background:#0d1117;margin:0 0 20px;display:block"></iframe><p>Megatron-LM-FL 是 <a class="reference external" href="https://github.com/NVIDIA/Megatron-LM">NVIDIA Megatron-LM</a> 的一个分支，引入了<strong>基于插件的架构</strong>以支持多种 AI 芯片，构建在 <a class="reference external" href="https://github.com/flagos-ai">FlagOS</a>（统一开源 AI 系统软件栈）之上。</p>
 <p>上游 Megatron-LM 专为 NVIDIA GPU 优化，而 Megatron-LM-FL 通过硬件抽象层将其扩展，使其能够在多个平台上进行训练 — 包括 NVIDIA（CUDA）、MetaX、Moore Threads（MUSA）、TXDA（Tsingmicro）、NPU（Ascend）、燧原（Enflame）和昆仑芯（KunlunXin）— 同时对核心库的代码侵入最小。</p>
 <section id="id1">
-<h2>2.3 计划<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<h2>支持的芯片<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>插件架构覆盖上游 <code class="docutils literal notranslate"><span class="pre">README.md</span></code>「Supported Chips」表中列出的厂商平台。下表各条上游均标为支持；具体模型与特性的验证情况仍以对应平台的发行说明为准。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片厂商</p></th>
+<th class="head"><p>状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NVIDIA</p></td>
+<td><p>支持</p></td>
+</tr>
+<tr class="row-odd"><td><p>昇腾（Ascend）</p></td>
+<td><p>支持</p></td>
+</tr>
+<tr class="row-even"><td><p>摩尔线程（Moore Threads）</p></td>
+<td><p>支持</p></td>
+</tr>
+<tr class="row-odd"><td><p>平头哥（T-Head）</p></td>
+<td><p>支持</p></td>
+</tr>
+<tr class="row-even"><td><p>燧原（Enflame）</p></td>
+<td><p>支持</p></td>
+</tr>
+<tr class="row-odd"><td><p>海光（Hygon）</p></td>
+<td><p>支持</p></td>
+</tr>
+<tr class="row-even"><td><p>沐曦（MetaX）</p></td>
+<td><p>支持</p></td>
+</tr>
+<tr class="row-odd"><td><p>天数智芯（Iluvatar）</p></td>
+<td><p>支持</p></td>
+</tr>
+<tr class="row-even"><td><p>昆仑芯（KunLunXin）</p></td>
+<td><p>支持</p></td>
+</tr>
+<tr class="row-odd"><td><p>清微（Tsingmicro）</p></td>
+<td><p>支持</p></td>
+</tr>
+<tr class="row-even"><td><p>壁仞（Biren）</p></td>
+<td><p>支持</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id2">
+<h2>2.3 计划<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>Megatron-LM-FL 2.3 面向三款模型 —— Qwen3.5-27B、Qwen3.5-35B-A3B 与 DeepSeek-V4-Flash-Base —— 在沐曦、昇腾、海光三家厂商平台上的适配与发版，并产出性能矩阵。同一版本配合 TransformerEngine-FL 向 TE-Plugin-FL 的架构升级，并新增面向多模态训练的 ViT Colocated 模式。详见<a class="reference internal" href="features.html"><span class="std std-doc">特性</span></a>与<a class="reference internal" href="../release_notes/release-notes.html"><span class="std std-doc">发布说明</span></a>。以上均为 2.3 计划项，不代表已交付能力。</p>
 </section>
 </section>
@@ -610,7 +658,8 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2.3 计划</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">支持的芯片</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2.3 计划</a></li>
 </ul>
   </nav></div>
 

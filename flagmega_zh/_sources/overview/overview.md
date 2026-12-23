@@ -45,6 +45,8 @@ FlagMega 是面向 FlagTree 的分阶段模型编译器与运行时。它把模�
 | `amd-gfx1100` | RDNA3 | RX 7900 / W7900 | AMD |
 | `amd-gfx1201` | RDNA4 | RX 9070 | AMD |
 | `iluvatar-bi-v150` | BI-V150 | 天数 BI-V150 | Iluvatar |
+| `ascend-910` | Ascend 910 | 昇腾 910B / 910C | CANN + torch-npu |
+| `esp32-p4` | ESP32-P4 微控制器 | 乐鑫 ESP32-P4（边缘部署） | ESP-IDF / TLE micro |
 
 两种代码生成后端消费同一份 package descriptor：Triton（默认，`--codegen-backend triton`）与 C++（`--codegen-backend cpp`，基于 FTT 头文件库构建）。一个 package 完全属于单一后端；没有 C++ 模板的 kernel 族会在编译期失败，而不是悄悄回退。细节见[目标](../user_guide/targets.md)。
 

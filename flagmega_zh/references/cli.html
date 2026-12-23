@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/references/cli.7794cb6a-2f14-4c1b-acff-ef673a13234d.js"></script>
+    <script defer="defer" src="../_static/tippy/references/cli.f8d4f3fb-2953-4ffa-aec3-65ad104416e5.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'references/cli';</script>
@@ -544,6 +544,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">共享编译选项</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">代码生成选项</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">常用形式</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagmega-serve"><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">serve</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagmega-opt"><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">下一步</a></li>
 </ul>
@@ -676,10 +677,13 @@
 <td><p>在设备上运行可执行产物；可选导出 TTGIR。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">analyze</span></code></p></td>
-<td><p>分析产物的每个 kernel；收集已固定的 TTGIR 证据。</p></td>
+<td><p>分析产物的每个 kernel；收集已固定的 TTGIR 证据、cubin 反汇编与构建间源码级 diff。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">opt</span></code></p></td>
 <td><p>驱动优化运行（任务契约、循环、作业、关口、图表）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">serve</span></code></p></td>
+<td><p>从已编译产物启动 Ollama 兼容的 API 服务器。</p></td>
 </tr>
 </tbody>
 </table>
@@ -772,6 +776,33 @@ flagmega<span class="w"> </span>artifact<span class="w"> </span>run<span class="
 </pre></div>
 </div>
 </section>
+<section id="flagmega-serve">
+<h2><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">serve</span></code><a class="headerlink" href="#flagmega-serve" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">serve</span></code> 从已编译产物启动 Ollama 兼容的 HTTP API 服务器，无需额外服务栈即可提供对话与补全请求。关键选项：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>选项</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--artifact</span> <span class="pre">DIR</span></code></p></td>
+<td><p>已编译可执行产物的路径（来自 <code class="docutils literal notranslate"><span class="pre">compile</span> <span class="pre">--emit-executable</span></code>）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--host</span> <span class="pre">HOST</span></code></p></td>
+<td><p>绑定主机；默认 <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">PORT</span></code></p></td>
+<td><p>绑定端口；默认 <code class="docutils literal notranslate"><span class="pre">8080</span></code>。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--model</span> <span class="pre">NAME</span></code></p></td>
+<td><p>Ollama API 中暴露的模型名；默认取产物记录的模型 id。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>服务器暴露 Ollama <code class="docutils literal notranslate"><span class="pre">/api/generate</span></code>、<code class="docutils literal notranslate"><span class="pre">/api/chat</span></code>、<code class="docutils literal notranslate"><span class="pre">/api/tags</span></code> 端点，使用产物已编译 kernel 和运行时提供 <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> 解码；prefill 与多批次路径在 v0.1 中未覆盖。</p>
+</section>
 <section id="flagmega-opt">
 <h2><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code><a class="headerlink" href="#flagmega-opt" title="Link to this heading">#</a></h2>
 <p>优化工作流将事件日志（）<code class="docutils literal notranslate"><span class="pre">state/events.jsonl</span></code>)、修复后的快照（）<code class="docutils literal notranslate"><span class="pre">state/run.json</span></code>)、冻结的任务契约（）<code class="docutils literal notranslate"><span class="pre">task.frozen.yaml</span></code>)、作业目录（）<code class="docutils literal notranslate"><span class="pre">jobs/</span></code>)与派生图表（）<code class="docutils literal notranslate"><span class="pre">figures/</span></code>)保存在运行目录中。关键子命令包括：<code class="docutils literal notranslate"><span class="pre">init</span></code>、<code class="docutils literal notranslate"><span class="pre">brief</span></code>、<code class="docutils literal notranslate"><span class="pre">status</span></code>、<code class="docutils literal notranslate"><span class="pre">measure</span></code>、<code class="docutils literal notranslate"><span class="pre">start</span></code>、<code class="docutils literal notranslate"><span class="pre">loop</span></code>、<code class="docutils literal notranslate"><span class="pre">profile</span> <span class="pre">capture</span></code>、<code class="docutils literal notranslate"><span class="pre">kernel</span> <span class="pre">trace</span></code>、<code class="docutils literal notranslate"><span class="pre">kernel</span> <span class="pre">record</span></code>、<code class="docutils literal notranslate"><span class="pre">analyze</span></code>、<code class="docutils literal notranslate"><span class="pre">plan</span></code>、<code class="docutils literal notranslate"><span class="pre">gate</span></code>、<code class="docutils literal notranslate"><span class="pre">dispatch</span></code>、<code class="docutils literal notranslate"><span class="pre">wait</span></code>、<code class="docutils literal notranslate"><span class="pre">figures</span></code>、<code class="docutils literal notranslate"><span class="pre">artifact</span> <span class="pre">publish</span></code>、<code class="docutils literal notranslate"><span class="pre">finish</span></code>、<code class="docutils literal notranslate"><span class="pre">report</span></code>。JSON 输出使用 <code class="docutils literal notranslate"><span class="pre">flagmega.optimize.cli/v1</span></code> 信封。</p>
@@ -830,6 +861,7 @@ flagmega<span class="w"> </span>artifact<span class="w"> </span>run<span class="
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">共享编译选项</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">代码生成选项</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">常用形式</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagmega-serve"><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">serve</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagmega-opt"><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">下一步</a></li>
 </ul>

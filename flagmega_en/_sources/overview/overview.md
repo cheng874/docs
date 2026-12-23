@@ -45,6 +45,8 @@ The pipeline registers 46 stages in total, with intermediate states such as `cal
 | `amd-gfx1100` | RDNA3 | RX 7900 / W7900 | AMD |
 | `amd-gfx1201` | RDNA4 | RX 9070 | AMD |
 | `iluvatar-bi-v150` | BI-V150 | Iluvatar BI-V150 | Iluvatar |
+| `ascend-910` | Ascend 910 | Ascend 910B / 910C | CANN with torch-npu |
+| `esp32-p4` | ESP32-P4 | Espressif ESP32-P4 (edge) | ESP-IDF / TLE micro |
 
 Two codegen backends consume the same package descriptor: Triton (default, `--codegen-backend triton`) and C++ (`--codegen-backend cpp`, built against the FTT header library). A package is entirely one backend; a kernel family without a C++ template fails at compile time rather than silently falling back. Details in [Targets](../user_guide/targets.md).
 

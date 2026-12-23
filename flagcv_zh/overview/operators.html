@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/operators.155ee3f5-0ddb-4309-a315-bce09f8a5852.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/operators.7eadb3f4-de43-42cd-b515-3591914f7b0b.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/operators';</script>
@@ -589,17 +589,30 @@
 <td><p>所有 <code class="docutils literal notranslate"><span class="pre">Depth</span></code> 取值</p></td>
 <td><p>对存储的比特做位运算，可选掩码，支持原地</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bitwise_not</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bitwise_or</span></code></p></td>
 <td><p>所有 <code class="docutils literal notranslate"><span class="pre">Depth</span></code> 取值</p></td>
 <td><p>对存储的比特做位运算，可选掩码，支持原地</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flip</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bitwise_xor</span></code></p></td>
+<td><p>所有 <code class="docutils literal notranslate"><span class="pre">Depth</span></code> 取值</p></td>
+<td><p>对存储的比特做位运算，可选掩码，支持原地</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max</span></code></p></td>
+<td><p>8U、8S、16U、16S、32S、32F、64F</p></td>
+<td><p>逐元素求极值，支持原地</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bitwise_not</span></code></p></td>
+<td><p>所有 <code class="docutils literal notranslate"><span class="pre">Depth</span></code> 取值</p></td>
+<td><p>对存储的比特做位运算，可选掩码，支持原地</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flip</span></code></p></td>
 <td><p>所有 <code class="docutils literal notranslate"><span class="pre">Depth</span></code> 取值</p></td>
 <td><p>逐比特搬移，支持原地。正数翻转列，零翻转行，负数同时翻转两者。</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>浮点 <code class="docutils literal notranslate"><span class="pre">max</span></code> 在两个输入中只有一个为 NaN 时选择非 NaN 的那个操作数，两者都为 NaN 时返回 NaN。符号不同的两个零产生 <code class="docutils literal notranslate"><span class="pre">+0</span></code>；符号相同的两个零保留该符号。有限值结果按精确比较，包括零的符号。NaN payload 可能不同。</p>
 <p>参考规则见<a class="reference internal" href="../user_guide/testing.html#numerical-accuracy"><span class="std std-ref">数值精度</span></a>，性能测试负载见<a class="reference internal" href="../user_guide/benchmarking.html"><span class="std std-doc">性能基准测试</span></a>。</p>
 </section>
 <section id="hardware-support">

@@ -6,7 +6,7 @@ FlagCV 0.2.0 是本套文档所描述的发行版本。它提供基于 Triton �
 
 ### 算子库
 
-通过 `<flagcv/flagcv.hpp>` 中的 C++ API 提供六个算子：
+0.2.0 发布通过 `<flagcv/flagcv.hpp>` 中的 C++ API 提供六个算子：
 
 - `add` 与 `subtract`：8U、16U、16F 与 32F，包含 8U/16U 饱和运算、可选掩码与原地形式。
 - `multiply`：8U、16U、16F 与 32F，包含 8U/16U 饱和运算，默认单位缩放，32F 支持有限的非单位缩放。

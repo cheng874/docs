@@ -35,7 +35,7 @@ evidence. A stable public API does not promote an experimental backend.
 | Local statevector simulation and training | Production supported | Capacity bounded by one device |
 | Sharded statevector training | Production supported | Multi-node release certification depends on promoted audited hardware evidence |
 | Differentiable and sharded MPS training | Development evidence | Single-node and dual-node evidence; layer-parallel contraction and capacity soak remain incomplete |
-| Tensor-network execution and training | Experimental | General reverse contraction and production distributed transport are not certified |
+| Tensor-network execution and training | Experimental | General reverse contraction and production distributed transport are not certified; the experimental Triton CUDA route runs complex64/complex128 on one GPU, batch one, full-state output and first-order gradients, and does not support shots, external initial states or noise |
 | Constrained local MPS TEBD | Experimental | Static real one- and two-site Pauli terms, batch one, second-order imaginary time only |
 | Exact and trajectory-based noisy simulation | Experimental | Pulse overlap, crosstalk, leakage, provider calibration adapters and noisy gradients are unsupported |
 | Continuous-time Lindblad evolution | Production supported | Time-independent dense Hamiltonians on CPU, complex64/complex128 only |

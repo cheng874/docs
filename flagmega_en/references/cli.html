@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/references/cli.5277e907-6735-4165-a1b6-ed62c9505cbd.js"></script>
+    <script defer="defer" src="../_static/tippy/references/cli.4bf7ebb5-e77a-4610-bb8b-b581a6423fbf.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'references/cli';</script>
@@ -544,6 +544,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-compiler-options">Shared compiler options</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#codegen-options">Codegen options</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-forms">Common forms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagmega-serve"><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">serve</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagmega-opt"><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next">Next</a></li>
 </ul>
@@ -676,10 +677,13 @@
 <td><p>Run an executable artifact on a device; optionally dump TTGIR.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">analyze</span></code></p></td>
-<td><p>Analyze every kernel of an artifact; collect pinned TTGIR evidence.</p></td>
+<td><p>Analyze every kernel of an artifact; collect pinned TTGIR evidence, cubin disassembly, and source-level diffs between builds.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">opt</span></code></p></td>
 <td><p>Drive an optimization run (task contract, loops, jobs, gates, figures).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">serve</span></code></p></td>
+<td><p>Start an Ollama-compatible API server from a compiled artifact.</p></td>
 </tr>
 </tbody>
 </table>
@@ -772,6 +776,33 @@ flagmega<span class="w"> </span>artifact<span class="w"> </span>run<span class="
 </pre></div>
 </div>
 </section>
+<section id="flagmega-serve">
+<h2><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">serve</span></code><a class="headerlink" href="#flagmega-serve" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">serve</span></code> starts an Ollama-compatible HTTP API server from a compiled artifact, enabling chat and completion requests without a separate serving stack. Key options:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--artifact</span> <span class="pre">DIR</span></code></p></td>
+<td><p>Path to a compiled executable artifact (from <code class="docutils literal notranslate"><span class="pre">compile</span> <span class="pre">--emit-executable</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--host</span> <span class="pre">HOST</span></code></p></td>
+<td><p>Bind host; default <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">PORT</span></code></p></td>
+<td><p>Bind port; default <code class="docutils literal notranslate"><span class="pre">8080</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--model</span> <span class="pre">NAME</span></code></p></td>
+<td><p>Model name exposed in the Ollama API; defaults to the artifact’s recorded model id.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The server exposes the Ollama <code class="docutils literal notranslate"><span class="pre">/api/generate</span></code>, <code class="docutils literal notranslate"><span class="pre">/api/chat</span></code>, and <code class="docutils literal notranslate"><span class="pre">/api/tags</span></code> endpoints. It serves <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> decode using the artifact’s compiled kernels and runtime; prefill and multi-batch paths are not covered in v0.1.</p>
+</section>
 <section id="flagmega-opt">
 <h2><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code><a class="headerlink" href="#flagmega-opt" title="Link to this heading">#</a></h2>
 <p>The optimization workflow keeps its event log (<code class="docutils literal notranslate"><span class="pre">state/events.jsonl</span></code>), repaired snapshot (<code class="docutils literal notranslate"><span class="pre">state/run.json</span></code>), frozen task contract (<code class="docutils literal notranslate"><span class="pre">task.frozen.yaml</span></code>), job directories (<code class="docutils literal notranslate"><span class="pre">jobs/</span></code>), and derived figures (<code class="docutils literal notranslate"><span class="pre">figures/</span></code>) in the run directory. Key subcommands: <code class="docutils literal notranslate"><span class="pre">init</span></code>, <code class="docutils literal notranslate"><span class="pre">brief</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">measure</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">loop</span></code>, <code class="docutils literal notranslate"><span class="pre">profile</span> <span class="pre">capture</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span> <span class="pre">trace</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span> <span class="pre">record</span></code>, <code class="docutils literal notranslate"><span class="pre">analyze</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span></code>, <code class="docutils literal notranslate"><span class="pre">gate</span></code>, <code class="docutils literal notranslate"><span class="pre">dispatch</span></code>, <code class="docutils literal notranslate"><span class="pre">wait</span></code>, <code class="docutils literal notranslate"><span class="pre">figures</span></code>, <code class="docutils literal notranslate"><span class="pre">artifact</span> <span class="pre">publish</span></code>, <code class="docutils literal notranslate"><span class="pre">finish</span></code>, <code class="docutils literal notranslate"><span class="pre">report</span></code>. JSON output uses the <code class="docutils literal notranslate"><span class="pre">flagmega.optimize.cli/v1</span></code> envelope.</p>
@@ -830,6 +861,7 @@ flagmega<span class="w"> </span>artifact<span class="w"> </span>run<span class="
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-compiler-options">Shared compiler options</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#codegen-options">Codegen options</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-forms">Common forms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagmega-serve"><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">serve</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagmega-opt"><code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next">Next</a></li>
 </ul>

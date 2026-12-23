@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/capabilities.d1c58e6c-3790-480a-a731-939efd95a654.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/capabilities.ac6a3ea0-056e-49b8-b087-dfaf0253fd5a.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/capabilities';</script>
@@ -666,7 +666,7 @@ evidence. A stable public API does not promote an experimental backend.</p>
 </tr>
 <tr class="row-odd"><td><p>Tensor-network execution and training</p></td>
 <td><p>Experimental</p></td>
-<td><p>General reverse contraction and production distributed transport are not certified</p></td>
+<td><p>General reverse contraction and production distributed transport are not certified; the experimental Triton CUDA route runs complex64/complex128 on one GPU, batch one, full-state output and first-order gradients, and does not support shots, external initial states or noise</p></td>
 </tr>
 <tr class="row-even"><td><p>Constrained local MPS TEBD</p></td>
 <td><p>Experimental</p></td>

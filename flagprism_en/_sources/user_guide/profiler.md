@@ -32,9 +32,7 @@ Open `timeline-views/index.html` to choose a capture and navigate between source
 
 A wait interval has timestamps at both ends. A gap is time between observations. Compare timestamps across execution units only when the export identifies a shared clock. On NVIDIA, each selected thread block is captured at its compiled size. Omit `--views both` to export a standalone HTML page without the dual Perfetto traces.
 
-Source-linked means that Triton source lines are linked directly to the recorded device operations in the timeline, so you can navigate from a slow kernel region in Perfetto back to the exact Triton statement that produced it. The dual Perfetto export (`--views both`) lets you switch between execution-unit and pipeline-role perspectives without recapturing.
-
-### Collect hardware counters
+## Collect hardware counters
 
 On NVIDIA, Ascend, Hygon (HCU) and Enflame, the CLI can collect device properties, activity samples and available hardware counters. Select the backend (`nvidia`, `cann`, `hcu` or `enflame`) and the device your script uses:
 

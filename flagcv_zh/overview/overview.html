@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="overview/overview.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagCV 是 FlagOS 的一部分，后者是一套完全开源的系统软件栈，用于统一模型层、系统层与芯片层。FlagCV 是用 Triton 实现的高性能、跨平台计算机视觉算子库，通过统一的 C++ API 对外提供常用计算机视觉算子的优化实现。 FlagCV 建立在 FlagTree 之上，在多种硬件平台上提供通用内核以及针对具体硬件的优化。同一份 C++ 源码可在所有受支持的后端上运行；后端在构建时和调用时按名称选择，而不是换一套 API。 FlagCV 提供什么: 六个算子，沿用与 OpenCV 兼容的函数签名。 add 、 subtract 、 multiply 、 bitwise..." />
+<meta property="og:description" content="FlagCV 是 FlagOS 的一部分，后者是一套完全开源的系统软件栈，用于统一模型层、系统层与芯片层。FlagCV 是用 Triton 实现的高性能、跨平台计算机视觉算子库，通过统一的 C++ API 对外提供常用计算机视觉算子的优化实现。 FlagCV 建立在 FlagTree 之上，在多种硬件平台上提供通用内核以及针对具体硬件的优化。同一份 C++ 源码可在所有受支持的后端上运行；后端在构建时和调用时按名称选择，而不是换一套 API。 FlagCV 提供什么: 九个算子，沿用与 OpenCV 兼容的函数签名。 add 、 subtract 、 multiply 、 bitwise..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagCV 是 FlagOS 的一部分，后者是一套完全开源的系统软件栈，用于统一模型层、系统层与芯片层。FlagCV 是用 Triton 实现的高性能、跨平台计算机视觉算子库，通过统一的 C++ API 对外提供常用计算机视觉算子的优化实现。 FlagCV 建立在 FlagTree 之上，在多种硬件平台上提供通用内核以及针对具体硬件的优化。同一份 C++ 源码可在所有受支持的后端上运行；后端在构建时和调用时按名称选择，而不是换一套 API。 FlagCV 提供什么: 六个算子，沿用与 OpenCV 兼容的函数签名。 add 、 subtract 、 multiply 、 bitwise..." />
+<meta name="description" content="FlagCV 是 FlagOS 的一部分，后者是一套完全开源的系统软件栈，用于统一模型层、系统层与芯片层。FlagCV 是用 Triton 实现的高性能、跨平台计算机视觉算子库，通过统一的 C++ API 对外提供常用计算机视觉算子的优化实现。 FlagCV 建立在 FlagTree 之上，在多种硬件平台上提供通用内核以及针对具体硬件的优化。同一份 C++ 源码可在所有受支持的后端上运行；后端在构建时和调用时按名称选择，而不是换一套 API。 FlagCV 提供什么: 九个算子，沿用与 OpenCV 兼容的函数签名。 add 、 subtract 、 multiply 、 bitwise..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagCV 概览 &#8212; FlagCV 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.78bc7bc8-b6d9-45ca-9858-e369a3b02feb.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.8608252c-3985-4049-80b4-7f716cdc8eff.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -569,7 +569,7 @@
 <section id="id1">
 <h2>FlagCV 提供什么<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>六个算子，沿用与 OpenCV 兼容的函数签名。</strong> <code class="docutils literal notranslate"><span class="pre">add</span></code>、<code class="docutils literal notranslate"><span class="pre">subtract</span></code>、<code class="docutils literal notranslate"><span class="pre">multiply</span></code>、<code class="docutils literal notranslate"><span class="pre">bitwise_and</span></code>、<code class="docutils literal notranslate"><span class="pre">bitwise_not</span></code> 与 <code class="docutils literal notranslate"><span class="pre">flip</span></code> 保留 OpenCV 的名称和参数顺序，可选在首位带一个 <code class="docutils literal notranslate"><span class="pre">Handle</span></code>，并在末尾带一个原生 stream。参见<a class="reference internal" href="operators.html#operators"><span class="std std-ref">受支持的算子与硬件</span></a>。</p></li>
+<li><p><strong>九个算子，沿用与 OpenCV 兼容的函数签名。</strong> <code class="docutils literal notranslate"><span class="pre">add</span></code>、<code class="docutils literal notranslate"><span class="pre">subtract</span></code>、<code class="docutils literal notranslate"><span class="pre">multiply</span></code>、<code class="docutils literal notranslate"><span class="pre">bitwise_and</span></code>、<code class="docutils literal notranslate"><span class="pre">bitwise_or</span></code>、<code class="docutils literal notranslate"><span class="pre">bitwise_xor</span></code>、<code class="docutils literal notranslate"><span class="pre">max</span></code>、<code class="docutils literal notranslate"><span class="pre">bitwise_not</span></code> 与 <code class="docutils literal notranslate"><span class="pre">flip</span></code> 保留 OpenCV 的名称和参数顺序，可选在首位带一个 <code class="docutils literal notranslate"><span class="pre">Handle</span></code>，并在末尾带一个原生 stream。参见<a class="reference internal" href="operators.html#operators"><span class="std std-ref">受支持的算子与硬件</span></a>。</p></li>
 <li><p><strong>调用方管理缓冲区。</strong> <code class="docutils literal notranslate"><span class="pre">flagcv::GpuMat</span></code> 是设备内存的非拥有视图，内存由调用方分配、设置 pitch 并释放。FlagCV 从不分配图像，也从不代替调用方同步 stream。</p></li>
 <li><p><strong>即时模式配合内核缓存。</strong> 每次调用都会对操作数与参数做降级，在 <code class="docutils literal notranslate"><span class="pre">Handle</span></code> 的内核缓存中查找结果，未命中时编译，然后启动。已编译的内核会被后续签名匹配的调用复用。</p></li>
 <li><p><strong>后端以插件形式提供。</strong> 后端是运行时加载的共享库。核心库不链接任何厂商 SDK，也不链接 Python，因此新增一个平台不需要重新链接应用程序。</p></li>
