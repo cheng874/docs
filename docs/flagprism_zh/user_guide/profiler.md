@@ -1,6 +1,51 @@
 # Profiler
 
-FlagTree Profiler 是面向 Triton 的轻量级性能分析器，提供从 Python 调用的 GPU kernel 的程序上下文、metadata 和硬件性能指标，并将记录聚合为调用树、时间线、Hatchet、元数据及厂商相关输出。
+FlagTree Profiler 记录 Python 工作负载的 GPU kernel 活动。使用 Detail 模式可查看 Triton kernel 的耗时分布以及产生所记录操作的源码行；CLI 还可在受支持的后端上采集厂商硬件计数器。记录被聚合为调用树、时间线、Hatchet、元数据、厂商特定输出，以及带双 Perfetto 轨迹的源码关联 HTML 时间线查看器。
+
+## 采集并查看 kernel 时间线
+
+从 **level 1** 开始查看源码关联的阶段；使用 **level 2** 查看各个观测点以及后端记录的额外字段。在已安装后端采集器的 FlagTree 环境中，执行：
+
+```bash
+flagtree-profiler --name profile-run --mode detail:level=1 workload.py
+flagtree-profiler timeline-view profile-run --views both -o timeline-views
+```
+
+请使用新的采集与导出路径。若只需采集 workload 的一部分，可在 Python 中手动启动和结束会话：
+
+```python
+from flagtree import profiler
+
+session = profiler.start("kernel-run", mode=profiler.mode.Detail(level=2))
+try:
+    run_kernel()
+finally:
+    profiler.finalize(session)
+```
+
+打开 `timeline-views/index.html` 选择一次采集并在源码行与设备事件之间导航。每次采集作用域还会导出两份 Perfetto 轨迹，可从两个互补视角查看同一批观测：
+
+| 文件 | 查看内容 |
+| --- | --- |
+| `execution.pftrace` | 按执行单元跟踪所记录的操作。 |
+| `pipeline.pftrace` | 按流水线角色（如 producer、consumer、wait）跟踪同一批观测。 |
+
+wait 间隔两端均有时间戳；gap 是两次观测之间的时间。仅当导出标识了共享时钟时才可跨执行单元比较时间戳。在 NVIDIA 上，每个选中的 thread block 按其编译后的大小被采集。省略 `--views both` 可导出不含双 Perfetto 轨迹的独立 HTML 页面。
+
+源码关联意味着 Triton 源码行直接链接到时间线中记录的设备操作，因此可以从 Perfetto 中耗时较长的 kernel 区域导航回产生该操作的精确 Triton 语句。双 Perfetto 导出（`--views both`）允许在执行单元视角与流水线角色视角之间切换，无需重新采集。
+
+### 采集硬件计数器
+
+在 NVIDIA、昇腾、海光（HCU）与燧原上，CLI 可采集设备属性、活动样本以及可用的硬件计数器。选择后端（`nvidia`、`cann`、`hcu` 或 `enflame`）以及脚本使用的设备：
+
+```bash
+flagtree-profiler -b nvidia --device 0 --counters --counter-metrics coverage \
+  --replay-mode independent -n run workload.py
+```
+
+`coverage` 预设会在新进程中重跑脚本，请使用可重复的 workload。打开 `run/report/index.html` 或读取 `run/ai/counters.json` 查看每个指标的来源、作用域与采集状态。设备样本覆盖整张卡。在 NVIDIA 上，SASS 计数聚合函数的调用次数，而 CUPTI PMU 计数器描述各个被分析的区间。L2 命中率使用同一区间的命中与未命中次数，当二者之和为零时不可用。`run/raw/pmu/ranges.json` 列出回放轮次与区间 ID。Launch 名称要求在单线程、单流上按顺序直接发起 launch。
+
+可用指标取决于 SDK 与计数器权限。对于 NVIDIA，需使用 CUPTI SASS 与 Range Profiler 头文件和库构建；非标准 SDK 位置请设置 `CUPTI_ROOT`。在 HCU 与昇腾上，添加 `-k instrumentation` 可获得同步的宿主机区间与 IR 估算的内存字节数。设备、超时与计数器选项见 `flagtree-profiler --help`。
 
 ## 基本用法
 
@@ -68,19 +113,22 @@ with profiler.scope("test"):
 
 ## 后端与模式
 
-FlagTree Profiler 支持七个后端：
+FlagTree Profiler 根据活动的 Triton 设备选择采集器。可在 CLI 上使用 `--backend` 或在 Python 中使用 `backend=` 显式指定。源码关联时间线请选择 Detail 模式（见[采集并查看 kernel 时间线](#采集并查看-kernel-时间线)）；单独运行采集厂商计数器见[采集硬件计数器](#采集硬件计数器)。
 
 | 后端 | 目标 | 说明 |
 | --- | --- | --- |
-| `nvidia` | NVIDIA GPU | 默认 NVIDIA 后端；进程内 CUPTI 活动流，提供 launch 几何信息、kernel 时长、数据传输及硬件计数器指标。 |
-| `cupti` | NVIDIA GPU | 旧版 NVIDIA 采集器；支持 `pcsampling`（指令采样）。 |
-| `roctracer` | AMD GPU | 仅默认分析模式。 |
+| `nvidia` | NVIDIA GPU | 默认 NVIDIA 后端；进程内 CUPTI 活动流，提供 launch 几何信息、kernel 时长、数据传输、指令采样以及硬件计数器指标（占用率、吞吐、带宽、instruction_count）。 |
+| `cupti` | NVIDIA GPU | 旧版 NVIDIA 采集器；支持 `pcsampling`（指令采样），用于兼容已有 trace。 |
+| `hcu`（别名 `hygon`） | 海光 DCU | 原生 DTK ROCtracer 设备时序、会话归属、模块 launch/资源指标、理论占用率以及内存/API 活动；共享 IR 钩子补充操作与逻辑字节计数。`--rocprof` 按 dispatch 采集硬件计数器。 |
+| `roctracer` | AMD GPU（含 MI300X） | 通过 ROCtracer 采集 AMD kernel 活动；Detail 模式在 AMD 上使用独立的 LLVM 采集器。 |
 | `instrumentation` | NVIDIA 与 AMD | 自定义指标与细粒度 kernel 内 trace。 |
-| `cann` | 昇腾 | 使用昇腾厂商适配器与 CANN 运行时/导入路径。 |
+| `cann` | 华为昇腾 | 使用昇腾厂商适配器与 CANN 运行时/导入路径；支持 Detail 与硬件计数器。 |
 | `mthreads` | 摩尔线程 | 使用原生 MUPTI 接口；报告 launch 几何信息、占用率、资源使用与峰值显存带宽。 |
-| `tianshu` | 天数/CoreX | 通过 CoreX 兼容驱动复用 Debugger instrumentation；从 ixKN CSV 导入指标。 |
+| `metax`（别名 `maca`） | MetaX | MCPTI 活动记录提供设备 kernel 时间；适配器可采集受支持的 MCPTI 计数器区间；Detail 使用 MACA LLVM 采集器。 |
+| `tianshu` | 天数智芯 Tianshu/CoreX | Triton IR 钩子报告操作与内存摘要；Detail 记录设备时间戳；使用 `--ixkn` 获取厂商 CSV 指标。 |
+| `enflame` | 燧原 GCU300 | TOPSPTI 记录活动；GCU300 Detail 使用 GCU 采集器；TCU 提供厂商计数器。 |
 
-默认情况下，profiler 根据活动目标后端自动选择 `nvidia`、`roctracer`、`cann`、`mthreads` 或 `tianshu`。可显式指定后端：
+默认情况下，profiler 自动选择与活动 Triton 设备匹配的后端。可显式指定后端：
 
 ```python
 profiler.start(name="profile_name", context="shadow", backend="cupti_pcsampling")
@@ -88,11 +136,11 @@ profiler.start(name="profile_name", context="shadow", backend="cupti_pcsampling"
 
 ### 指令采样
 
-NVIDIA GPU 可通过 `cupti_pcsampling` 使用指令采样；端到端开销约 20 倍（主要来自 CPU 侧传输与处理），但单个 kernel 的开销可以忽略。`flagtree-profiler-viewer` 的 `-i <regex> -d <depth> -t <threshold>` 选项可帮助过滤关注的 op。
+NVIDIA GPU 可通过 `cupti_pcsampling` 使用指令采样（也可在默认 `nvidia` 后端上将 `pcsampling` 作为模式令牌与 `vendor_metrics` 一同传入）；端到端开销约 20 倍（主要来自 CPU 侧传输与处理），但单个 kernel 的开销可以忽略。`flagtree-profiler-viewer` 的 `-i <regex> -d <depth> -t <threshold>` 选项可帮助过滤关注的 op。若驱动拒绝性能计数器访问（例如 CUPTI 错误 35），基础活动 profile 仍会被终结，原因记录在 `*.vendor.json` 中。
 
 ### Instrumentation
 
-`instrumentation` 后端提供细粒度的 kernel 内分析，生成 trace 或 tree 视图，默认分析 kernel cycles，可能需要共享内存。DSL 级插桩默认只支持 Gluon kernel；高阶用户可改为对 `ttir` 或 `ttgir` IR 插桩。
+`instrumentation` 后端提供细粒度的 kernel 内分析，生成 trace 或 tree 视图，默认分析 kernel cycles，可能需要共享内存。DSL 级插桩默认只启用 Gluon kernel（Triton DSL kernel 因高层 IR 激进重写可能使朴素插桩失效而被禁用）；高阶用户可改用 `proton.record start` / `proton.record end` 并配合 `TRITON_KERNEL_OVERRIDE=1` 对 `ttir` 或 `ttgir` IR 插桩。
 
 ### 合并 profile
 
@@ -127,10 +175,11 @@ def foo(x, y):
 ```bash
 flagtree-profiler [options] script.py [script_args] [script_options]
 flagtree-profiler [options] pytest [pytest_args] [script_options]
+flagtree-profiler timeline-view <session> --views both -o <outdir>
 python -m flagtree.profiler.cli [options] script.py [script_args] [script_options]
 ```
 
-命令行模式下会自动调用 `profiler.start` 和 `profiler.finalize`，且只支持单个 session。天数/ixKN 工作流请使用 `flagtree-profiler --ixkn` 包装器，因为 ixKN 需要从进程启动时开始分析目标进程。
+命令行模式下会自动调用 `profiler.start` 和 `profiler.finalize`，且只支持单个 session。`profiler.deactivate(session_id=0)` 有效，其他 session ID 会被忽略。天数/ixKN 工作流请使用 `flagtree-profiler --ixkn`，因为 ixKN 需要从进程启动时开始分析目标进程。使用 `flagtree-profiler timeline-view` 可从已采集的会话导出源码关联 HTML 查看器与双 Perfetto 轨迹。
 
 ## 结果可视化
 
@@ -142,10 +191,12 @@ flagtree-profiler-viewer -m time/ns,time/% <profile.hatchet> --print-sorted
 flagtree-profiler-viewer -m time/ns,cpu_time/ns <profile.hatchet>
 ```
 
-若要导出完整 trace 而非聚合数据，启动 profiler 时设置 `data="trace"`。输出为 Chrome trace 格式，可用 `chrome://tracing` 或 [Perfetto](https://perfetto.dev) 查看。
+源码关联 kernel 时间线与双 Perfetto 轨迹请使用 `flagtree-profiler timeline-view`（见[采集并查看 kernel 时间线](#采集并查看-kernel-时间线)）。
 
-全部选项见 `flagtree-profiler-viewer -h`。
+若要导出原始 Chrome trace 而非聚合数据，启动 profiler 时设置 `data="trace"`。输出为 Chrome trace 格式，可用 `chrome://tracing` 或 [Perfetto](https://perfetto.dev) 查看。
+
+全部选项见 `flagtree-profiler-viewer -h` 与 `flagtree-profiler timeline-view --help`。
 
 ## 环境变量
 
-运行时环境变量使用 `FLAGTREE_PROFILER_*` 前缀。公开 Python 入口为 `flagtree.profiler`，native 模块为 `flagtree.profiler._native`；CLI 工具为 `flagtree-profiler` 和 `flagtree-profiler-viewer`。
+运行时环境变量使用 `FLAGTREE_PROFILER_*` 前缀。公开 Python 入口为 `flagtree.profiler`，native 模块为 `flagtree.profiler._native`；CLI 工具为 `flagtree-profiler`、`flagtree-profiler timeline-view` 与 `flagtree-profiler-viewer`。
