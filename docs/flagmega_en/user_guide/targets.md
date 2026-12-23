@@ -14,6 +14,8 @@ The target is selected once per compiler invocation with `--target`; the default
 | `amd-gfx1100` | RDNA3 | RX 7900 / W7900 | AMD |
 | `amd-gfx1201` | RDNA4 | RX 9070 | AMD |
 | `iluvatar-bi-v150` | BI-V150 | Iluvatar BI-V150 | Iluvatar |
+| `ascend-910` | Ascend 910 | Ascend 910B / 910C | CANN with torch-npu |
+| `esp32-p4` | ESP32-P4 microcontroller | Espressif ESP32-P4 (edge deployment) | ESP-IDF / TLE micro |
 
 The registered names are authoritative: `python -m flagmega --help` prints the choices for `--target`. A target name that exists in another FlagTree revision but not this build is still an error, not an alias.
 

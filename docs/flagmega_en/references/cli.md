@@ -51,8 +51,9 @@ On failure:
 | `resume` / `replay` | Continue from a Python checkpoint. |
 | `artifact verify` | Verify an artifact directory. |
 | `artifact run` | Run an executable artifact on a device; optionally dump TTGIR. |
-| `analyze` | Analyze every kernel of an artifact; collect pinned TTGIR evidence. |
+| `analyze` | Analyze every kernel of an artifact; collect pinned TTGIR evidence, cubin disassembly, and source-level diffs between builds. |
 | `opt` | Drive an optimization run (task contract, loops, jobs, gates, figures). |
+| `serve` | Start an Ollama-compatible API server from a compiled artifact. |
 
 ## Shared compiler options
 
@@ -99,6 +100,19 @@ flagmega artifact verify "$WORK/artifact"
 # Run two steps, reusing one input tensor
 flagmega artifact run "$WORK/artifact" --input step.pt --steps 2 --output out.pt
 ```
+
+## `flagmega serve`
+
+`flagmega serve` starts an Ollama-compatible HTTP API server from a compiled artifact, enabling chat and completion requests without a separate serving stack. Key options:
+
+| Option | Meaning |
+| --- | --- |
+| `--artifact DIR` | Path to a compiled executable artifact (from `compile --emit-executable`). |
+| `--host HOST` | Bind host; default `127.0.0.1`. |
+| `--port PORT` | Bind port; default `8080`. |
+| `--model NAME` | Model name exposed in the Ollama API; defaults to the artifact's recorded model id. |
+
+The server exposes the Ollama `/api/generate`, `/api/chat`, and `/api/tags` endpoints. It serves `bs=1` decode using the artifact's compiled kernels and runtime; prefill and multi-batch paths are not covered in v0.1.
 
 ## `flagmega opt`
 

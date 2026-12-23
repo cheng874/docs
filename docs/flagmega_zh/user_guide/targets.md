@@ -14,6 +14,8 @@ target 不只是一个芯片名称。它持有机器模型以及将架构无关�
 | `amd-gfx1100` | RDNA3 | RX 7900 / W7900 | AMD |
 | `amd-gfx1201` | RDNA4 | RX 9070 | AMD |
 | `iluvatar-bi-v150` | BI-V150 | 天数智芯 BI-V150 | Iluvatar |
+| `ascend-910` | Ascend 910 | 昇腾 910B / 910C | CANN + torch-npu |
+| `esp32-p4` | ESP32-P4 微控制器 | 乐鑫 ESP32-P4（边缘部署） | ESP-IDF / TLE micro |
 
 已注册的名称是权威的：`python -m flagmega --help` 会列出 `--target` 的可选值。存在于其他 FlagTree 版本但不在当前构建中的 target 名称仍然是错误，不会被当作别名。
 
