@@ -6,7 +6,7 @@ FlagCV 0.2.0 is the release described by this documentation set. It provides a T
 
 ### Operator library
 
-Six operators are available through the C++ API in `<flagcv/flagcv.hpp>`:
+Six operators ship in the 0.2.0 release through the C++ API in `<flagcv/flagcv.hpp>`:
 
 - `add` and `subtract`: 8U, 16U, 16F and 32F, with saturating 8U/16U arithmetic, optional mask and in-place forms.
 - `multiply`: 8U, 16U, 16F and 32F, with saturating 8U/16U arithmetic, unit scale by default and a finite non-unit scale for 32F.

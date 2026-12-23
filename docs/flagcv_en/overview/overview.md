@@ -6,7 +6,7 @@ Built on [FlagTree](https://github.com/flagos-ai/flagtree), FlagCV provides comm
 
 ## What FlagCV provides
 
-- **Six operators behind OpenCV-compatible signatures.** `add`, `subtract`, `multiply`, `bitwise_and`, `bitwise_not` and `flip` keep the OpenCV name and argument order, with an optional leading `Handle` and an optional trailing native stream. See [Supported Operators and Hardware](operators.md#operators).
+- **Nine operators behind OpenCV-compatible signatures.** `add`, `subtract`, `multiply`, `bitwise_and`, `bitwise_or`, `bitwise_xor`, `max`, `bitwise_not` and `flip` keep the OpenCV name and argument order, with an optional leading `Handle` and an optional trailing native stream. See [Supported Operators and Hardware](operators.md#operators).
 - **Caller-managed buffers.** `flagcv::GpuMat` is a non-owning view of device memory that the caller allocates, pitches and releases. FlagCV never allocates an image and never synchronizes a stream on the caller's behalf.
 - **Immediate mode with a kernel cache.** Each call lowers its operands and parameters, looks the result up in the `Handle`'s kernel cache, compiles on a miss, and then launches. Compiled kernels are reused for subsequent calls with a matching signature.
 - **Backends as plugins.** A backend is a shared library loaded at runtime. The core library links no vendor SDK and no Python, so adding a platform does not relink an application.
