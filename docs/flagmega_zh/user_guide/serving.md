@@ -133,9 +133,9 @@ flagmega artifact verify "$ARTIFACT"
 
 按上述桶区间，聊天 CLI 会以最多 64 token 为一块消费提示词。运行时将每个实际块长度分派到匹配的桶。20 token 的提示词使用 `[17, 64]` 桶并选中一行 logit，后续每个解码步在 CUDA 上使用 `[1, 1]` CUDA Graph 桶。纯注意力模型复用下一回合精确缓存的前缀并预填充剩余后缀；混合模型重放提示词以重建循环状态。编译单 token 产物时使用 `--bucket decode`。
 
-## 标志
+## 选项
 
-| 标志 | 含义 |
+| 选项 | 含义 |
 | --- | --- |
 | `--artifact PATH` | 已编译的产物目录。 |
 | `--checkpoint PATH` | 用于分词器/配置文件的检查点。 |
