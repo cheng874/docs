@@ -51,8 +51,9 @@
 | `resume` / `replay` | 从 Python 检查点继续。 |
 | `artifact verify` | 验证产物目录。 |
 | `artifact run` | 在设备上运行可执行产物；可选导出 TTGIR。 |
-| `analyze` | 分析产物的每个 kernel；收集已固定的 TTGIR 证据。 |
+| `analyze` | 分析产物的每个 kernel；收集已固定的 TTGIR 证据、cubin 反汇编与构建间源码级 diff。 |
 | `opt` | 驱动优化运行（任务契约、循环、作业、关口、图表）。 |
+| `serve` | 从已编译产物启动 Ollama 兼容的 API 服务器。 |
 
 ## 共享编译选项
 
@@ -99,6 +100,19 @@ flagmega artifact verify "$WORK/artifact"
 # 运行两步,复用同一个输入 tensor
 flagmega artifact run "$WORK/artifact" --input step.pt --steps 2 --output out.pt
 ```
+
+## `flagmega serve`
+
+`flagmega serve` 从已编译产物启动 Ollama 兼容的 HTTP API 服务器，无需额外服务栈即可提供对话与补全请求。关键选项：
+
+| 选项 | 含义 |
+| --- | --- |
+| `--artifact DIR` | 已编译可执行产物的路径（来自 `compile --emit-executable`）。 |
+| `--host HOST` | 绑定主机；默认 `127.0.0.1`。 |
+| `--port PORT` | 绑定端口；默认 `8080`。 |
+| `--model NAME` | Ollama API 中暴露的模型名；默认取产物记录的模型 id。 |
+
+服务器暴露 Ollama `/api/generate`、`/api/chat`、`/api/tags` 端点，使用产物已编译 kernel 和运行时提供 `bs=1` 解码；prefill 与多批次路径在 v0.1 中未覆盖。
 
 ## `flagmega opt`
 
