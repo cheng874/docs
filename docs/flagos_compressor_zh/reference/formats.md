@@ -7,12 +7,12 @@
 | 格式 | 处理 | 备注 |
 |--------|------------|-------|
 | BF16 / FP16 / FP32 | 直接 选择 and 量化 | 标准 浮点数 检查点 权重 |
-| MXFP4 E2M1 + E8M0 | Convert to BF16 or quantize through the 已识别的 layout | 缩放 组 use the supported MXFP4 layout |
-| 块 FP8 + E8M0 | Convert to BF16 or quantize through the 已识别的 layout | 仅 strict 128 × 128 块 layout is 已识别的 |
+| MXFP4 E2M1 + E8M0 | 转换为 BF16 或通过识别的布局量化 | 缩放组使用受支持的 MXFP4 布局 |
+| 块 FP8 + E8M0 | 转换为 BF16 或通过识别的布局量化 | 仅 strict 128 × 128 块 layout is 已识别的 |
 | 未知低精度布局 | 拒绝 | 转换器不会猜测 ABI |
-| Existing compressed-tensors 产物 | Not recommended for re-量化 | Start from the 原始 源 检查点 |
+| Existing compressed-tensors 产物 | 不推荐用于再次量化 | 从原始源检查点开始 |
 
-The loader accepts a single `model.safetensors` file or an 带索引的 分片的 检查点 with `model.safetensors.index.json` and its referenced 分片。 PyTorch `.bin` 检查点 are not an 接受的 输入 format。 The documented 验证 工作流 primarily covers 带索引的 分片的 检查点； single-file 输入 is implemented but should still be checked in the 目标 代码 and 运行时 环境。
+加载器接受单个 `model.safetensors` 文件或带有 `model.safetensors.index.json` 及其引用分片的带索引分片检查点。PyTorch `.bin` 检查点不是可接受的输入格式。文档中的验证工作流主要涵盖带索引分片检查点；单文件输入已实现，但仍应在目标代码和运行时环境中进行检查。
 
 A 源 目录 normally 包含：
 
@@ -24,11 +24,11 @@ model-directory/
 └── ...
 ```
 
-For a single-file 检查点， use `model.safetensors` instead of the index and shard set。 Keep 输入 and 输出 目录 单独。 For a 正式 运行， use a new 空 输出 目录 so stale 分片， indexes， manifests， or 配置 files cannot be mixed with the new 结果。
+对于单文件检查点，使用 `model.safetensors` 而不是索引和分片集。保持输入和输出目录分离。对于正式运行，使用新的空输出目录，以避免过期的分片、索引、清单或配置文件与新结果混合。
 
 ### MXFP4 识别
 
-An MXFP4 权重 必须 be a two-dimensional byte-sized tensor with a 匹配的 缩放 行 数量。 The layout 必须 满足：
+MXFP4 权重必须是二维字节大小的张量，具有匹配的缩放行数。布局必须满足：
 
 ```text
 weight_cols * 2 = scale_cols * 32
@@ -38,7 +38,7 @@ The 逻辑 输入 dimension is twice the 打包 byte-列 数量。 A byte tensor
 
 ### Block FP8 识别
 
-For a two-dimensional 权重 with `rows` and `cols`， the E8M0 缩放 tensor 必须 contain exactly：
+对于具有 `rows` 和 `cols` 的二维权重，E8M0 缩放张量必须恰好包含：
 
 ```text
 ceil(rows / 128) * ceil(cols / 128)
@@ -53,16 +53,16 @@ This 数量 includes 填充 tiles。 数据类型 alone is not sufficient to cla
 | BF16 | BF16 | BF16 | None | Not applicable |
 | W4A16 | INT4 | 16-位 | 分组 | 32 for MSE |
 | W8A16 分组 | INT8 | 16-位 | 分组 | MSE 和校准方法使用 128 |
-| W8A16 通道 | INT8 | 16-位 | 输出 channel | 普通 Linear， 注意力， and shared-expert 权重 |
+| W8A16 通道 | INT8 | 16-位 | 输出 channel | 普通 Linear、注意力和共享专家权重 |
 | W8A8 | INT8 | 动态 per-token INT8 | 输出 channel | Not applicable |
 
-量化 reduces 权重-related 存储 仅。 KV cache， 运行时 工作区， communication 缓冲区， graph capture， and 框架 开销 do not shrink proportionally with 权重 位 宽度。
+量化仅减少与权重相关的存储。KV 缓存、运行时工作区、通信缓冲区、图捕获和框架开销不会随权重位宽成比例缩小。
 
 ## compressed-tensors 存储
 
-MSE W4A16 and W8A16 use the `compressed-tensors` `pack-quantized` scheme。 打包 权重 use `torch.int32` 存储。 The 逻辑 权重 形状 is 记录 separately as an `int64[2]` `<weight>_shape` tensor。
+MSE W4A16 和 W8A16 使用 `compressed-tensors` `pack-quantized` 方案。打包权重使用 `torch.int32` 存储。逻辑权重形状单独记录为 `int64[2]` `<weight>_shape` 张量。
 
-For INT4， 有符号 值 are 编码 as 无符号 nibble codes by adding `8`。 Each `int32` 字 存储 连续 输入 值 from low to high 顺序。 The 打包 输入 dimension is：
+对于 INT4，有符号值通过加 `8` 编码为无符号半字节码。每个 `int32` 字从低到高存储连续的输入值。打包输入维度为：
 
 ```text
 ceil(in_features * bits / 32)
@@ -105,13 +105,13 @@ The pack 因子 is：
 pack_factor = 32 // bits
 ```
 
-The 输入 and 输出 维度 必须 满足 the corresponding pack-因子 divisibility constraints。 AutoGPTQ zero codes use：
+输入和输出维度必须满足相应的打包因子可整除性约束。AutoGPTQ 零代码使用：
 
 ```text
 (zero_point - 1) mod 2**bits
 ```
 
-原生 GPTQ and AutoRound 移除 the 原始 `.weight` tensor and 导出 the 原生 tensors。 AutoRound 使用 this GPTQ ABI and retains `algorithm： autoround` 来源 in 元数据。 It does not define a 单独 AutoRound 存储 ABI。
+原生 GPTQ 和 AutoRound 移除原始的 `.weight` 张量并导出生理张量。AutoRound 使用此 GPTQ ABI 并在元数据中保留 `algorithm: autoround` 溯源。它不定义单独的 AutoRound 存储 ABI。
 
 选择器局部 AWQ 也对 W4/W8 混合使用此 GPTQ 兼容 ABI，在 `flagos_module_quantization` 中带有 `algorithm: awq` 溯源和逐模块的 `bits`、`group_size` 和 `sym` 设置。校准仍使用 AWQ 的缩放和裁剪搜索。AWQ W8 是对称的；当目标运行时也要求对称 W4 时使用 `--no-awq-zero-point`。
 
@@ -135,14 +135,14 @@ The 选中的 layer's `in_features` 必须 be divisible by the 分组 大小， 
 
 ## 融合专家命名
 
-Fused expert banks may be expanded into loader-facing per-expert 名称 such as：
+融合专家组可以扩展为面向加载器的逐专家名称，例如：
 
 ```text
 experts.<id>.<projection>.weight
 experts.<id>.<projection>.weight_scale
 ```
 
-Do not infer a fused layout from 名称 alone。 Use layout recognition， 形状 推理， and dry-运行 输出。 A fused `gate_up_proj` 必须 be 划分 along the model-defined 输出 dimension， and the 完整 gate， up， and down bank 必须 remain 选中的 as one 推理 unit。
+不要仅从名称推断融合布局。请使用布局识别、形状推断和试运行输出。融合的 `gate_up_proj` 必须沿模型定义的输出维度拆分，且完整的 gate、up 和 down 组必须作为一个推理单元保持选中。
 
 ## 约束
 
@@ -155,9 +155,9 @@ Do not infer a fused layout from 名称 alone。 Use layout recognition， 形�
 
 - Channel 策略 必须 omit `group_size`。
 - Channel 策略 is 当前 valid for INT8 policies 仅。
-- W8A16 通道 量化 is supported for 普通 Linear， 注意力， and shared-expert 权重， but cannot be used for routed experts。
-- Routed experts can use 分组 策略 for W4A16 or W8A16。
-- W8A8 channel routed-MoE 量化 is allowed when the full W8A8 parameter combination is used。
+- W8A16 通道量化支持普通 Linear、注意力和共享专家权重，但不能用于路由专家。
+- 路由专家可以对 W4A16 或 W8A16 使用分组策略。
+- 当使用完整 W8A8 参数组合时，允许 W8A8 通道路由 MoE 量化。
 
 ### W8A8 固定参数
 
@@ -167,8 +167,8 @@ W8A8 需要 exactly：
 --bits 8 --activation-bits 8 --strategy channel
 ```
 
-Do not pass `--group-size`。 W8A8 权重 are raw 有符号 INT8 and activations are 动态， 对称， per-token INT8。
+不要传递 `--group-size`。W8A8 权重是原始有符号 INT8，激活是动态、对称、逐 token INT8。
 
 ```{warning}
-A structurally valid 存储 format does not guarantee a 运行时 kernel。 Check the 目标 loader and 硬件 独立。
+结构有效的存储格式不能保证运行时内核的存在。请独立检查目标加载器和硬件。
 ```

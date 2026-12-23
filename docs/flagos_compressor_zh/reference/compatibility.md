@@ -4,24 +4,24 @@
 
 ## 源检查点兼容性
 
-The loader 支持 safetensors 检查点 in either single-file or 带索引的-分片的 形式。 It does not accept arbitrary low-precision 布局 or PyTorch `.bin` files。 BF16， FP16， and FP32 权重 can be 选中的 directly。 已识别的 MXFP4 E2M1 with E8M0 scales and strict 128 × 128 块 FP8 with E8M0 scales can be converted to BF16 or processed through the 已识别的 路径。 Unknown low-precision 布局 are 拒绝。 The documented 验证 工作流 emphasizes 带索引的 分片的 检查点； verify single-file behavior in the 目标 代码 and 运行时 环境 before relying on it for a release 工作流。
+加载器支持单文件或带索引分片形式的 safetensors 检查点。它不接受任意低精度布局或 PyTorch `.bin` 文件。BF16、FP16 和 FP32 权重可以直接选择。识别到的带 E8M0 缩放的 MXFP4 E2M1 和严格 128×128 块 FP8（带 E8M0 缩放）可以转换为 BF16 或通过识别路径处理。未知的低精度布局将被拒绝。文档中的验证工作流以带索引分片检查点为重点；在发布工作流中依赖单文件行为之前，请在目标代码和运行时环境中进行验证。
 
-Do not use a generated compressed-tensors 产物 as the recommended 源 for another 量化 运行。 Start from the 原始 检查点 and apply one 量化 策略。 Keep 输入 and 输出 目录 单独。
+不要将生成的 compressed-tensors 产物作为另一次量化运行的推荐源。请从原始检查点开始并应用一个量化策略。保持输入和输出目录分离。
 
 ## 模型系列兼容性
 
 | 系列 | 支持的结构 | 选择指南 |
 |--------|----------------------|--------------------|
-| 稠密 | 标准 注意力， MLP， and linear 层 | Start with `linear` |
+| 稠密 | 标准注意力、MLP 和线性层 | Start with `linear` |
 | 标准 MoE | 二维路由专家库和共享专家 | 使用 `moe.routed`、`moe.shared` 或 `moe` |
-| 融合 MoE | 已识别的 three-dimensional expert 布局 with 完整， consistent 形状 pairs | Use built-in MoE selectors and keep each bank 完整 |
+| 融合 MoE | 识别到的三维专家布局，具有完整一致的形状对 | 使用内置 MoE 选择器并保持每个组完整 |
 | Qwen3.5 MoE | `qwen3_5_moe` 和 `qwen3_5_moe_text` 定义，包括受支持的融合专家布局 | Confirm layout and counts with inspect and dry-运行 |
-| DeepSeek 类 | MLA-style 注意力 plus MLP or MoE variants， including DeepSeek-V2/V3/V4 校准 structures | Use 注意力 and MoE selectors and verify projection closure |
+| DeepSeek 类 | MLA 风格注意力加上 MLP 或 MoE 变体，包括 DeepSeek-V2/V3/V4 校准结构 | 使用注意力和 MoE 选择器并验证投影闭包 |
 | DSV4 融合注意力 | Fused 注意力 and shared-expert 运行时 aliases， including `attn.wo_a` handling in per-选择器 mode | Verify the resolved mixed-precision 计划 and 运行时 loader mapping |
-| GLM-4 MoE | Architecture-aware calibrated 注意力 and MoE execution | Verify Transformers model 加载 and 校准 coverage |
-| 索引器变体 | Auxiliary `self_attn.indexer` 权重 and， for some variants， compressor modules | 排除 unintended indexer 权重 and inspect special modules |
+| GLM-4 MoE | 架构感知的校准注意力和 MoE 执行 | 验证 Transformers 模型加载和校准覆盖 |
+| 索引器变体 | 辅助 `self_attn.indexer` 权重，以及某些变体中的压缩器模块 | 排除 unintended indexer 权重 and inspect special modules |
 
-Fused Qwen3.5-style expert banks use the 逻辑 形状 `[num_experts， out_features， in_features]`。 `gate_up_proj` is 划分 along the 输出 dimension。 Other fused three-dimensional banks 必须 not be treated as Qwen3.5 布局 solely because of a model name。 Incomplete or inconsistent 形状 pairs are rejected。
+融合的 Qwen3.5 风格专家组使用逻辑形状 `[num_experts, out_features, in_features]`。`gate_up_proj` 沿输出维度拆分。其他融合三维组不得仅因模型名称而被视为 Qwen3.5 布局。不完整或不一致的形状对将被拒绝。
 
 ## 量化兼容性
 
@@ -30,7 +30,7 @@ Fused Qwen3.5-style expert banks use the 逻辑 形状 `[num_experts， out_feat
 | BF16 | 目标 loader accepts BF16 or a supported 浮点数 回退 | Safetensors 和模型定义支持 |
 | W4A16 | INT4 `in_features` divisible by 8 and by the 分组 大小 | INT4 权重-仅 kernel or verified 回退 |
 | W8A16 分组 | 选中的 `in_features` divisible by the 分组 大小 | INT8 权重-仅 kernel or verified 回退 |
-| W8A16 通道 | Channel 策略 is INT8 仅； 普通 Linear， 注意力， and shared experts are supported， routed experts require 分组 策略 | Channel-wise INT8 权重 support |
+| W8A16 通道 | 通道策略仅支持 INT8；支持普通 Linear、注意力和共享专家，路由专家需要分组策略 | Channel-wise INT8 权重 support |
 | W8A8 | `bits=8`， `activation_bits=8`， `strategy=channel`， no 分组 大小 | 动态 per-token INT8 激活 and 权重 support |
 | GPTQ | Calibrated A16 分组 量化 and GPTQ ABI | GPTQ loader and 匹配的 打包 kernels |
 | AWQ | 经校准的分组式 W4A16/W8A16；传统 AWQ GEMM 需要 W4 和零点 | 传统导出使用 AWQ GEMM；混合导出需要支持逐模块覆盖和匹配对称的 GPTQ 兼容加载 |
@@ -50,7 +50,7 @@ The CLI accepts 后端 名称 exposed by the 本地 PyTorch 环境。
 | `mlu` | PyTorch MLU 扩展环境 |
 | `musa` | PyTorch MUSA 扩展环境 |
 
-CUDA normally resolves the 默认 设备 to `cuda：0`。 Other 注册的 后端 名称 normally resolve to `<backend>：0` unless `--device` supplies an 显式 标识符。 For PPU， DCU， or another vendor extension， use the actual 后端 name 注册的 with PyTorch rather than guessing from the vendor name。
+CUDA 通常将默认设备解析为 `cuda:0`。其他已注册后端名称通常解析为 `<backend>:0`，除非 `--device` 提供显式标识符。对于 PPU、DCU 或其他厂商扩展，请使用在 PyTorch 中注册的实际后端名称，而不是根据厂商名称猜测。
 
 转换 and non-calibrated MSE 量化 may warn and perform operation-level CPU 回退 when the requested accelerator is unavailable。 Calibrated GPTQ， AWQ， and AutoRound execution 需要 an available 后端 and fails rather than silently falling back。 Any 回退 is 功能 证据 仅， not 证据 of 目标-设备 性能。
 
@@ -58,14 +58,14 @@ CUDA normally resolves the 默认 设备 to `cuda：0`。 Other 注册的 后端
 
 A 目标 运行时 必须 support all of the following：
 
-1. reading the model's `quantization_config` and 方法-specific 元数据 from `config.json`
+1. 从 `config.json` 读取模型的 `quantization_config` 和方法特定元数据
 1. 加载 the declared compressed-tensors， GPTQ， AWQ， or AutoRound ABI
-1. executing the 必需 Linear or MoE kernel 路径， or a verified 回退
-1. mapping the exact model architecture and layer 名称
-1. fitting tensor parallelism， KV cache， 工作区， communication 缓冲区， graph capture， and 框架 开销 into available 内存
+1. 执行所需的 Linear 或 MoE 内核路径，或经过验证的回退
+1. 映射确切的模型架构和层名称
+1. 将张量并行、KV 缓存、工作区、通信缓冲区、图捕获和框架开销纳入可用内存
 
-`compressed-tensors` describes and 存储 quantized 权重。 It does not provide a kernel for every 框架， model， or accelerator。 vLLM can support compressed-tensors for particular combinations， but the exact vLLM version， model， 硬件， and kernel 路径 必须 be tested。
+`compressed-tensors` 描述并存储量化权重。它不为每个框架、模型或加速器提供内核。vLLM 可以为特定组合支持 compressed-tensors，但必须测试确切的 vLLM 版本、模型、硬件和内核路径。
 
 ## 可移植性和证据边界
 
-Generated artifacts can be copied between platforms， but each 目标 platform needs independent 加载， 精度， 内存， and 性能 验证。 `validate` proves structural and 元数据 consistency 仅。 It does not prove 推理 加载， 精度， 内存 capacity， 吞吐量， production readiness， or kernel availability。 CUDA generation success and CPU 回退 do not establish deployment support on NVIDIA， PPU， DCU， or another accelerator。
+生成的产物可以在平台之间复制，但每个目标平台需要独立的加载、精度、内存和性能验证。`validate` 仅证明结构和元数据一致性。它不能证明推理加载、精度、内存容量、吞吐量、生产就绪性或内核可用性。CUDA 生成成功和 CPU 回退不能建立在 NVIDIA、PPU、DCU 或其他加速器上的部署支持。

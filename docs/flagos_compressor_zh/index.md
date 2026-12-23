@@ -10,14 +10,14 @@ FlagOS-Compressor 是一个用于转换检查点和量化本地 [Hugging Face](h
 :gutter: 2
 :class-container: flagos-home-grid flagos-home-grid-primary
 
-:::{grid-item-card} Run your first quantization
+:::{grid-item-card} 执行第一次量化
 :link: tutorial/index
 :link-type: doc
 
 按照一条完整的检查 -> 量化 -> 验证流程处理本地模型目录。
 :::
 
-:::{grid-item-card} Install and prepare the CLI
+:::{grid-item-card} 安装并准备命令行工具
 :link: how-to/install
 :link-type: doc
 
@@ -32,42 +32,42 @@ FlagOS-Compressor 是一个用于转换检查点和量化本地 [Hugging Face](h
 :gutter: 2
 :class-container: flagos-home-grid
 
-:::{grid-item-card} Quantize weights
+:::{grid-item-card} 量化权重
 :link: how-to/quantize-weights
 :link-type: doc
 
 使用配方或显式的命令行选项执行仅权重量化。
 :::
 
-:::{grid-item-card} Calibrate models
+:::{grid-item-card} 校准模型
 :link: how-to/calibrate-models
 :link-type: doc
 
 收集校准数据，并将其用于量化工作流。
 :::
 
-:::{grid-item-card} Select layers
+:::{grid-item-card} 选择层
 :link: how-to/select-layers
 :link-type: doc
 
 使用选择器、正则表达式规则和策略约束定位模块。
 :::
 
-:::{grid-item-card} Validate outputs
+:::{grid-item-card} 验证输出
 :link: how-to/validate-outputs
 :link-type: doc
 
 在加载或发布压缩模型前检查生成的产物。
 :::
 
-:::{grid-item-card} Convert FP4 and FP8
+:::{grid-item-card} 转换 FP4 和 FP8
 :link: how-to/convert-fp4-fp8-to-bf16
 :link-type: doc
 
 根据需要将低精度检查点格式转换回 BF16。
 :::
 
-:::{grid-item-card} Troubleshoot failures
+:::{grid-item-card} 排查故障
 :link: how-to/troubleshoot
 :link-type: doc
 
@@ -89,7 +89,7 @@ tutorial/index
 :maxdepth: 2
 :hidden:
 
-Overview <explanation/index>
+概览 <explanation/index>
 explanation/what-is-flagos-compressor
 explanation/architecture
 explanation/processing-pipeline
