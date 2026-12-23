@@ -50,6 +50,13 @@ target 矩阵、target 拥有哪些策略，以及两种代码生成后端。
 
 用编码 agent 驱动 FlagMega：JSON 契约、退出码、约束。
 :::
+
+:::{grid-item-card} 服务化部署
+:link: user_guide/serving
+:link-type: doc
+
+从模型 Hub 拉取与硬件匹配的产物，启动 Ollama 兼容 HTTP API 或运行交互式聊天 CLI。
+:::
 ::::
 
 ## 项目链接
@@ -81,5 +88,6 @@ user_guide/pipeline.md
 user_guide/ir.md
 user_guide/targets.md
 user_guide/agent.md
+user_guide/serving.md
 references/cli.md
 ```
