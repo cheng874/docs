@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="reference/recipes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="配方是用于可重复量化设置的 YAML 文件。它们将方法、位宽、策略、选择器、校准输入和输出行为集中在一起，便于审查和重新运行。 版本 1 配方还支持逐选择器 MSE 策略。当同一检查点的不同部分需要不同权重格式或激活策略时，请使用逐选择器条目。 配方版本: version： 1 is the 原始 检查点-仅 MSE schema。 version： 2 is the extended schema for calibrated methods， nested 校准 settings， 方法-specific mappings， and 输出-format settings。 If ve..." />
+<meta property="og:description" content="配方是用于可重复量化设置的 YAML 文件。它们将方法、位宽、策略、选择器、校准输入和输出行为集中在一起，便于审查和重新运行。 版本 1 配方还支持逐选择器 MSE 策略。当同一检查点的不同部分需要不同权重格式或激活策略时，请使用逐选择器条目。 配方版本: version: 1 是原始的仅检查点 MSE 模式。 version: 2 是扩展模式，用于校准方法、嵌套校准设置、方法特定映射和输出格式设置。如果省略 version ，加载器使用版本 1。版本 1 拒绝仅版本 2 的键，如 format 、 calibration 、 gptq 、 awq 和 autoround 。 对于仅检查..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="配方是用于可重复量化设置的 YAML 文件。它们将方法、位宽、策略、选择器、校准输入和输出行为集中在一起，便于审查和重新运行。 版本 1 配方还支持逐选择器 MSE 策略。当同一检查点的不同部分需要不同权重格式或激活策略时，请使用逐选择器条目。 配方版本: version： 1 is the 原始 检查点-仅 MSE schema。 version： 2 is the extended schema for calibrated methods， nested 校准 settings， 方法-specific mappings， and 输出-format settings。 If ve..." />
+<meta name="description" content="配方是用于可重复量化设置的 YAML 文件。它们将方法、位宽、策略、选择器、校准输入和输出行为集中在一起，便于审查和重新运行。 版本 1 配方还支持逐选择器 MSE 策略。当同一检查点的不同部分需要不同权重格式或激活策略时，请使用逐选择器条目。 配方版本: version: 1 是原始的仅检查点 MSE 模式。 version: 2 是扩展模式，用于校准方法、嵌套校准设置、方法特定映射和输出格式设置。如果省略 version ，加载器使用版本 1。版本 1 拒绝仅版本 2 的键，如 format 、 calibration 、 gptq 、 awq 和 autoround 。 对于仅检查..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>配方参考 &#8212; FlagOS-Compressor 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/recipes.76a7b1f5-0a42-4df8-8522-abac440771e6.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/recipes.5a0acc27-da74-47dc-b040-90a9e3b8ecd8.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/recipes';</script>
@@ -380,7 +380,7 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">说明</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">概览</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/what-is-flagos-compressor.html">什么是 FlagOS-Compressor？</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/processing-pipeline.html">处理流水线</a></li>
@@ -594,8 +594,8 @@
 <p>版本 1 配方还支持逐选择器 MSE 策略。当同一检查点的不同部分需要不同权重格式或激活策略时，请使用逐选择器条目。</p>
 <section id="id2">
 <h2>配方版本<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">version：</span> <span class="pre">1</span></code> is the 原始 检查点-仅 MSE schema。 <code class="docutils literal notranslate"><span class="pre">version：</span> <span class="pre">2</span></code> is the extended schema for calibrated methods， nested 校准 settings， 方法-specific mappings， and 输出-format settings。 If <code class="docutils literal notranslate"><span class="pre">version</span></code> is omitted， the loader 使用 version 1。 Version 1 rejects version-2-仅 keys such as <code class="docutils literal notranslate"><span class="pre">format</span></code>， <code class="docutils literal notranslate"><span class="pre">calibration</span></code>， <code class="docutils literal notranslate"><span class="pre">gptq</span></code>， <code class="docutils literal notranslate"><span class="pre">awq</span></code>， and <code class="docutils literal notranslate"><span class="pre">autoround</span></code>。</p>
-<p>Use version 1 for 检查点-仅 MSE recipes。 Use version 2 for GPTQ， AWQ， AutoRound， nested 校准， or 显式 输出 ABI settings。</p>
+<p><code class="docutils literal notranslate"><span class="pre">version:</span> <span class="pre">1</span></code> 是原始的仅检查点 MSE 模式。<code class="docutils literal notranslate"><span class="pre">version:</span> <span class="pre">2</span></code> 是扩展模式，用于校准方法、嵌套校准设置、方法特定映射和输出格式设置。如果省略 <code class="docutils literal notranslate"><span class="pre">version</span></code>，加载器使用版本 1。版本 1 拒绝仅版本 2 的键，如 <code class="docutils literal notranslate"><span class="pre">format</span></code>、<code class="docutils literal notranslate"><span class="pre">calibration</span></code>、<code class="docutils literal notranslate"><span class="pre">gptq</span></code>、<code class="docutils literal notranslate"><span class="pre">awq</span></code> 和 <code class="docutils literal notranslate"><span class="pre">autoround</span></code>。</p>
+<p>对于仅检查点 MSE 配方使用版本 1。对于 GPTQ、AWQ、AutoRound、嵌套校准或显式输出 ABI 设置使用版本 2。</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
 <span class="nt">bits</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 <span class="nt">activation_bits</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
@@ -675,7 +675,7 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
 <td><p>字符串</p></td>
 <td><p>推断值</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">compressed-tensors</span></code>， <code class="docutils literal notranslate"><span class="pre">gptq</span></code>， or <code class="docutils literal notranslate"><span class="pre">awq</span></code>， inferred from 方法 when omitted</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compressed-tensors</span></code>、<code class="docutils literal notranslate"><span class="pre">gptq</span></code> 或 <code class="docutils literal notranslate"><span class="pre">awq</span></code>，省略时根据方法推断</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">group_size</span></code></p></td>
 <td><p>整数</p></td>
@@ -695,12 +695,12 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">select</span></code></p></td>
 <td><p>list</p></td>
 <td><p>无</p></td>
-<td><p>Built-in selectors or exact name mappings to 包含</p></td>
+<td><p>要包含的内置选择器或精确名称映射</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">exclude</span></code></p></td>
 <td><p>list</p></td>
 <td><p>无</p></td>
-<td><p>Built-in selectors or exact name mappings to 排除</p></td>
+<td><p>要排除的内置选择器或精确名称映射</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">unselected.strategy</span></code></p></td>
 <td><p>字符串</p></td>
@@ -715,7 +715,7 @@
 </tbody>
 </table>
 </div>
-<p>The 策略 layer derives 分组 大小 as <code class="docutils literal notranslate"><span class="pre">32</span></code> for MSE INT4， <code class="docutils literal notranslate"><span class="pre">128</span></code> for MSE INT8， and <code class="docutils literal notranslate"><span class="pre">128</span></code> for GPTQ， AWQ， or AutoRound when 分组 策略 is used。 It derives chunk 大小 as <code class="docutils literal notranslate"><span class="pre">4096</span></code> for INT4 and <code class="docutils literal notranslate"><span class="pre">1024</span></code> for INT8。 W8A8 需要 <code class="docutils literal notranslate"><span class="pre">bits：</span> <span class="pre">8</span></code>， <code class="docutils literal notranslate"><span class="pre">activation_bits：</span> <span class="pre">8</span></code>， and <code class="docutils literal notranslate"><span class="pre">strategy：</span> <span class="pre">channel</span></code>， with no <code class="docutils literal notranslate"><span class="pre">group_size</span></code>。</p>
+<p>策略层推导的组大小为：MSE INT4 为 <code class="docutils literal notranslate"><span class="pre">32</span></code>，MSE INT8 为 <code class="docutils literal notranslate"><span class="pre">128</span></code>，使用分组策略时 GPTQ、AWQ 或 AutoRound 为 <code class="docutils literal notranslate"><span class="pre">128</span></code>。它推导的块大小为：INT4 为 <code class="docutils literal notranslate"><span class="pre">4096</span></code>，INT8 为 <code class="docutils literal notranslate"><span class="pre">1024</span></code>。W8A8 需要 <code class="docutils literal notranslate"><span class="pre">bits:</span> <span class="pre">8</span></code>、<code class="docutils literal notranslate"><span class="pre">activation_bits:</span> <span class="pre">8</span></code> 和 <code class="docutils literal notranslate"><span class="pre">strategy:</span> <span class="pre">channel</span></code>，不设 <code class="docutils literal notranslate"><span class="pre">group_size</span></code>。</p>
 <p>The 方法 and format 必须 agree：</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -751,11 +751,11 @@
 </pre></div>
 </div>
 <p>The mapping 形式 is the 配方 equivalent of the CLI <code class="docutils literal notranslate"><span class="pre">--select-name</span></code> and <code class="docutils literal notranslate"><span class="pre">--exclude-name</span></code> 选项。 The CLI <code class="docutils literal notranslate"><span class="pre">--select</span></code> and <code class="docutils literal notranslate"><span class="pre">--exclude</span></code> 选项 accept 仅 built-in 选择器 名称。 配方 and CLI selectors are merged as a 并集 before 排除项 are 应用。 正则表达式 patterns match 检查点 权重 名称。</p>
-<p>Do not use a 正则表达式 to 划分 a fused 推理 unit。 A fused 注意力 pair or fused expert bank 必须 be 选中的 as a 完整 unit。 A routed expert bank 必须 包含 every 选中的 expert and its 完整 gate， up， and down projection set。</p>
+<p>不要使用正则表达式拆分融合推理单元。融合注意力对或融合专家组必须作为完整单元选中。路由专家组必须包含每个选中的专家及其完整的 gate、up 和 down 投影集。</p>
 </section>
 <section id="id5">
 <h2>逐选择器字段<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
-<p>Per-选择器 entries use exactly one <code class="docutils literal notranslate"><span class="pre">target</span></code> built-in 选择器 or <code class="docutils literal notranslate"><span class="pre">name</span></code> 正则表达式， plus an 显式 <code class="docutils literal notranslate"><span class="pre">weight_format</span></code>， <code class="docutils literal notranslate"><span class="pre">activation_bits</span></code>， and <code class="docutils literal notranslate"><span class="pre">strategy</span></code>：</p>
+<p>按选择器条目使用恰好一个 <code class="docutils literal notranslate"><span class="pre">target</span></code> 内置选择器或 <code class="docutils literal notranslate"><span class="pre">name</span></code> 正则表达式，加上显式的 <code class="docutils literal notranslate"><span class="pre">weight_format</span></code>、<code class="docutils literal notranslate"><span class="pre">activation_bits</span></code> 和 <code class="docutils literal notranslate"><span class="pre">strategy</span></code>：</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="nt">select</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">moe</span>
@@ -775,8 +775,8 @@
 <span class="w">    </span><span class="nt">group_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">64</span>
 </pre></div>
 </div>
-<p>Per-选择器 entries may use <code class="docutils literal notranslate"><span class="pre">group_size</span></code>， <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code>， and W8A8 <code class="docutils literal notranslate"><span class="pre">scale_dtype</span></code>。 The supported <code class="docutils literal notranslate"><span class="pre">weight_format</span></code> 值 are <code class="docutils literal notranslate"><span class="pre">int4</span></code> and <code class="docutils literal notranslate"><span class="pre">int8</span></code>。 Rules are evaluated in 顺序 and the last 匹配的 rule wins。 CLI rules follow 配方 rules， and CLI <code class="docutils literal notranslate"><span class="pre">--select-name</span></code> rules follow CLI <code class="docutils literal notranslate"><span class="pre">--select</span></code> rules。 Global 排除项 are 应用 after 本地 rules。</p>
-<p>Per-选择器 mode 支持 MSE W4A16， W8A16， and W8A8。 Do not combine per-选择器 entries with the top-level global <code class="docutils literal notranslate"><span class="pre">bits</span></code>， <code class="docutils literal notranslate"><span class="pre">activation_bits</span></code>， <code class="docutils literal notranslate"><span class="pre">scale_dtype</span></code>， <code class="docutils literal notranslate"><span class="pre">strategy</span></code>， <code class="docutils literal notranslate"><span class="pre">group_size</span></code>， or <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code> settings for the same 策略。 The 旧版 homogeneous 配方 形式 remains available。</p>
+<p>按选择器条目可以使用 <code class="docutils literal notranslate"><span class="pre">group_size</span></code>、<code class="docutils literal notranslate"><span class="pre">chunk_size</span></code> 和 W8A8 <code class="docutils literal notranslate"><span class="pre">scale_dtype</span></code>。支持的 <code class="docutils literal notranslate"><span class="pre">weight_format</span></code> 值为 <code class="docutils literal notranslate"><span class="pre">int4</span></code> 和 <code class="docutils literal notranslate"><span class="pre">int8</span></code>。规则按顺序评估，最后匹配的规则生效。CLI 规则遵循配方规则，CLI <code class="docutils literal notranslate"><span class="pre">--select-name</span></code> 规则遵循 CLI <code class="docutils literal notranslate"><span class="pre">--select</span></code> 规则。全局排除项在局部规则之后应用。</p>
+<p>按选择器模式支持 MSE W4A16、W8A16 和 W8A8。不要在同一策略中将按选择器条目与顶层全局 <code class="docutils literal notranslate"><span class="pre">bits</span></code>、<code class="docutils literal notranslate"><span class="pre">activation_bits</span></code>、<code class="docutils literal notranslate"><span class="pre">scale_dtype</span></code>、<code class="docutils literal notranslate"><span class="pre">strategy</span></code>、<code class="docutils literal notranslate"><span class="pre">group_size</span></code> 或 <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code> 设置组合使用。旧版同质配方形式仍然可用。</p>
 </section>
 <section id="id6">
 <h2>校准映射<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
@@ -789,7 +789,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calibration.data</span></code></p></td>
-<td><p>本地 <code class="docutils literal notranslate"><span class="pre">.txt</span></code>， <code class="docutils literal notranslate"><span class="pre">.text</span></code>， JSON， or JSONL 路径， or a Hugging Face 数据集 name</p></td>
+<td><p>本地 <code class="docutils literal notranslate"><span class="pre">.txt</span></code>、<code class="docutils literal notranslate"><span class="pre">.text</span></code>、JSON 或 JSONL 路径，或 Hugging Face 数据集名称</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calibration.samples</span></code></p></td>
 <td><p>最大 number of valid 样本， 默认 <code class="docutils literal notranslate"><span class="pre">128</span></code></p></td>
@@ -843,7 +843,7 @@
 <span class="w">  </span><span class="nt">official_config</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/data/autoround/config.json</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">official_config</span></code> imports an 官方 AutoRound JSON 配置 at lower priority。 The bridge 识别 <code class="docutils literal notranslate"><span class="pre">scheme</span></code>， <code class="docutils literal notranslate"><span class="pre">bits</span></code>， <code class="docutils literal notranslate"><span class="pre">group_size</span></code>， <code class="docutils literal notranslate"><span class="pre">iters</span></code>， <code class="docutils literal notranslate"><span class="pre">nsamples</span></code>， <code class="docutils literal notranslate"><span class="pre">seqlen</span></code>， and both <code class="docutils literal notranslate"><span class="pre">enable_quantized_input</span></code> and the historical <code class="docutils literal notranslate"><span class="pre">enable_quanted_input</span></code> spelling。 显式 CLI 值 override 配方 值。 配方 值 override imported 值。 Built-in 策略 defaults fill remaining fields。 The 输出 retains AutoRound 算法 来源 even though its tensor ABI is GPTQ-兼容 and identifies <code class="docutils literal notranslate"><span class="pre">flagos-compressor</span></code> as the provider。 Ready-made recipes are available under <code class="docutils literal notranslate"><span class="pre">examples/recipes/</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">official_config</span></code> 以较低优先级导入官方 AutoRound JSON 配置。桥接层识别 <code class="docutils literal notranslate"><span class="pre">scheme</span></code>、<code class="docutils literal notranslate"><span class="pre">bits</span></code>、<code class="docutils literal notranslate"><span class="pre">group_size</span></code>、<code class="docutils literal notranslate"><span class="pre">iters</span></code>、<code class="docutils literal notranslate"><span class="pre">nsamples</span></code>、<code class="docutils literal notranslate"><span class="pre">seqlen</span></code>，以及 <code class="docutils literal notranslate"><span class="pre">enable_quantized_input</span></code> 和历史拼写 <code class="docutils literal notranslate"><span class="pre">enable_quanted_input</span></code>。显式 CLI 值覆盖配方值。配方值覆盖导入值。内置策略默认值填充其余字段。输出保留 AutoRound 算法溯源，即使其张量 ABI 是 GPTQ 兼容的，并标识 <code class="docutils literal notranslate"><span class="pre">flagos-compressor</span></code> 为提供者。现成的配方在 <code class="docutils literal notranslate"><span class="pre">examples/recipes/</span></code> 下提供。</p>
 </section>
 <section id="id8">
 <h2>未选中权重<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
@@ -859,7 +859,7 @@
 <span class="w">  </span><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preserve</span>
 </pre></div>
 </div>
-<p>The 策略 parser accepts <code class="docutils literal notranslate"><span class="pre">preserve</span></code> as a 策略 形状， but the planner rejects it because preserving a 源 low-precision format 需要 a 兼容 运行时 配置 and 推理 kernel。 <code class="docutils literal notranslate"><span class="pre">preserve</span></code> is therefore not an executable 输出 策略 in the current implementation。 <code class="docutils literal notranslate"><span class="pre">convert</span></code> 需要 <code class="docutils literal notranslate"><span class="pre">format：</span> <span class="pre">bf16</span></code>。</p>
+<p>策略解析器接受 <code class="docutils literal notranslate"><span class="pre">preserve</span></code> 作为策略形式，但规划器拒绝它，因为保留源低精度格式需要兼容的运行时配置和推理内核。因此在当前实现中 <code class="docutils literal notranslate"><span class="pre">preserve</span></code> 不是可执行的输出策略。<code class="docutils literal notranslate"><span class="pre">convert</span></code> 需要 <code class="docutils literal notranslate"><span class="pre">format:</span> <span class="pre">bf16</span></code>。</p>
 </section>
 <section id="mse">
 <h2>MSE 配方<a class="headerlink" href="#mse" title="Link to this heading">#</a></h2>

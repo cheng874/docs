@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="how-to/install.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="在运行检查、转换、量化或验证命令之前，请先安装 FlagOS-Compressor。 前提条件: 安装前请准备以下内容： Python 3.10 或更高版本, 为仓库、依赖项和生成的模型输出预留足够的本地存储空间, 与目标后端匹配的 PyTorch 安装, 如果从仓库检出安装，则需要 Git. 从 PyPI 安装: 使用已发布的 wheel 安装： 从源码检出安装: 当你需要可编辑代码、文档更新或固定提交时，请使用源码检出。 使用相同的可选依赖名称安装源码额外依赖： 对于基于 Hugging Face 数据集的校准输入，请使用 datasets 。仅在需要官方 AutoRound 包路径..." />
+<meta property="og:description" content="在运行检查、转换、量化或验证命令之前，请先安装 FlagOS-Compressor。 前提条件: 安装前请准备以下内容： Python 3.10 或更高版本, 为仓库、依赖项和生成的模型输出预留足够的本地存储空间, 与目标后端匹配的 PyTorch 安装, 如果从仓库检出安装，则需要 Git. 从源码检出安装: 当你需要可编辑代码、文档更新或固定提交时，请使用源码检出。 使用相同的可选依赖名称安装源码额外依赖： 对于基于 Hugging Face 数据集的校准输入，请使用 datasets 。仅在需要官方 AutoRound 包路径时使用 official-autoround 。原生 A..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="在运行检查、转换、量化或验证命令之前，请先安装 FlagOS-Compressor。 前提条件: 安装前请准备以下内容： Python 3.10 或更高版本, 为仓库、依赖项和生成的模型输出预留足够的本地存储空间, 与目标后端匹配的 PyTorch 安装, 如果从仓库检出安装，则需要 Git. 从 PyPI 安装: 使用已发布的 wheel 安装： 从源码检出安装: 当你需要可编辑代码、文档更新或固定提交时，请使用源码检出。 使用相同的可选依赖名称安装源码额外依赖： 对于基于 Hugging Face 数据集的校准输入，请使用 datasets 。仅在需要官方 AutoRound 包路径..." />
+<meta name="description" content="在运行检查、转换、量化或验证命令之前，请先安装 FlagOS-Compressor。 前提条件: 安装前请准备以下内容： Python 3.10 或更高版本, 为仓库、依赖项和生成的模型输出预留足够的本地存储空间, 与目标后端匹配的 PyTorch 安装, 如果从仓库检出安装，则需要 Git. 从源码检出安装: 当你需要可编辑代码、文档更新或固定提交时，请使用源码检出。 使用相同的可选依赖名称安装源码额外依赖： 对于基于 Hugging Face 数据集的校准输入，请使用 datasets 。仅在需要官方 AutoRound 包路径时使用 official-autoround 。原生 A..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>安装 FlagOS-Compressor &#8212; FlagOS-Compressor 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/how-to/install.d0e73f0b-a7ba-4680-833b-f41e8d47d826.js"></script>
+    <script defer="defer" src="../_static/tippy/how-to/install.302a6b4e-0252-4f10-a32f-5730918777d4.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'how-to/install';</script>
@@ -380,7 +380,7 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">说明</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">概览</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/what-is-flagos-compressor.html">什么是 FlagOS-Compressor？</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/processing-pipeline.html">处理流水线</a></li>
@@ -563,7 +563,6 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">前提条件</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pypi">从 PyPI 安装</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">从源码检出安装</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">验证安装</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">选择后端</a></li>
@@ -592,13 +591,6 @@
 <li><p>与目标后端匹配的 PyTorch 安装</p></li>
 <li><p>如果从仓库检出安装，则需要 Git</p></li>
 </ul>
-</section>
-<section id="pypi">
-<h2>从 PyPI 安装<a class="headerlink" href="#pypi" title="Link to this heading">#</a></h2>
-<p>使用已发布的 wheel 安装：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>flagos-compressor<span class="o">==</span><span class="m">0</span>.1.0
-</pre></div>
-</div>
 </section>
 <section id="id2">
 <h2>从源码检出安装<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
@@ -751,7 +743,6 @@ flagos-compressor<span class="w"> </span>quantize<span class="w"> </span>--help
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">前提条件</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pypi">从 PyPI 安装</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">从源码检出安装</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">验证安装</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">选择后端</a></li>

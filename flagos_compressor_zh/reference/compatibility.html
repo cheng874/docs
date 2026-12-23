@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="reference/compatibility.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="兼容性取决于源检查点格式、已识别的模型结构、量化策略、输出 ABI、后端可用性以及运行时加载器支持。仅凭模型名称不能确定兼容性。 源检查点兼容性: The loader 支持 safetensors 检查点 in either single-file or 带索引的-分片的 形式。 It does not accept arbitrary low-precision 布局 or PyTorch.bin files。 BF16， FP16， and FP32 权重 can be 选中的 directly。 已识别的 MXFP4 E2M1 with E8M0 scales and stric..." />
+<meta property="og:description" content="兼容性取决于源检查点格式、已识别的模型结构、量化策略、输出 ABI、后端可用性以及运行时加载器支持。仅凭模型名称不能确定兼容性。 源检查点兼容性: 加载器支持单文件或带索引分片形式的 safetensors 检查点。它不接受任意低精度布局或 PyTorch.bin 文件。BF16、FP16 和 FP32 权重可以直接选择。识别到的带 E8M0 缩放的 MXFP4 E2M1 和严格 128×128 块 FP8（带 E8M0 缩放）可以转换为 BF16 或通过识别路径处理。未知的低精度布局将被拒绝。文档中的验证工作流以带索引分片检查点为重点；在发布工作流中依赖单文件行为之前，请在目标代码和运..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="兼容性取决于源检查点格式、已识别的模型结构、量化策略、输出 ABI、后端可用性以及运行时加载器支持。仅凭模型名称不能确定兼容性。 源检查点兼容性: The loader 支持 safetensors 检查点 in either single-file or 带索引的-分片的 形式。 It does not accept arbitrary low-precision 布局 or PyTorch.bin files。 BF16， FP16， and FP32 权重 can be 选中的 directly。 已识别的 MXFP4 E2M1 with E8M0 scales and stric..." />
+<meta name="description" content="兼容性取决于源检查点格式、已识别的模型结构、量化策略、输出 ABI、后端可用性以及运行时加载器支持。仅凭模型名称不能确定兼容性。 源检查点兼容性: 加载器支持单文件或带索引分片形式的 safetensors 检查点。它不接受任意低精度布局或 PyTorch.bin 文件。BF16、FP16 和 FP32 权重可以直接选择。识别到的带 E8M0 缩放的 MXFP4 E2M1 和严格 128×128 块 FP8（带 E8M0 缩放）可以转换为 BF16 或通过识别路径处理。未知的低精度布局将被拒绝。文档中的验证工作流以带索引分片检查点为重点；在发布工作流中依赖单文件行为之前，请在目标代码和运..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>兼容性参考 &#8212; FlagOS-Compressor 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/compatibility.63b8bec3-09f9-40b6-b20f-dc2ddeae8079.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/compatibility.5b924efd-808f-423b-8f83-2868ff9e1488.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/compatibility';</script>
@@ -379,7 +379,7 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">说明</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">概览</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/what-is-flagos-compressor.html">什么是 FlagOS-Compressor？</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/processing-pipeline.html">处理流水线</a></li>
@@ -583,8 +583,8 @@
 <p>兼容性取决于源检查点格式、已识别的模型结构、量化策略、输出 ABI、后端可用性以及运行时加载器支持。仅凭模型名称不能确定兼容性。</p>
 <section id="id2">
 <h2>源检查点兼容性<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<p>The loader 支持 safetensors 检查点 in either single-file or 带索引的-分片的 形式。 It does not accept arbitrary low-precision 布局 or PyTorch <code class="docutils literal notranslate"><span class="pre">.bin</span></code> files。 BF16， FP16， and FP32 权重 can be 选中的 directly。 已识别的 MXFP4 E2M1 with E8M0 scales and strict 128 × 128 块 FP8 with E8M0 scales can be converted to BF16 or processed through the 已识别的 路径。 Unknown low-precision 布局 are 拒绝。 The documented 验证 工作流 emphasizes 带索引的 分片的 检查点； verify single-file behavior in the 目标 代码 and 运行时 环境 before relying on it for a release 工作流。</p>
-<p>Do not use a generated compressed-tensors 产物 as the recommended 源 for another 量化 运行。 Start from the 原始 检查点 and apply one 量化 策略。 Keep 输入 and 输出 目录 单独。</p>
+<p>加载器支持单文件或带索引分片形式的 safetensors 检查点。它不接受任意低精度布局或 PyTorch <code class="docutils literal notranslate"><span class="pre">.bin</span></code> 文件。BF16、FP16 和 FP32 权重可以直接选择。识别到的带 E8M0 缩放的 MXFP4 E2M1 和严格 128×128 块 FP8（带 E8M0 缩放）可以转换为 BF16 或通过识别路径处理。未知的低精度布局将被拒绝。文档中的验证工作流以带索引分片检查点为重点；在发布工作流中依赖单文件行为之前，请在目标代码和运行时环境中进行验证。</p>
+<p>不要将生成的 compressed-tensors 产物作为另一次量化运行的推荐源。请从原始检查点开始并应用一个量化策略。保持输入和输出目录分离。</p>
 </section>
 <section id="id3">
 <h2>模型系列兼容性<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
@@ -597,7 +597,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>稠密</p></td>
-<td><p>标准 注意力， MLP， and linear 层</p></td>
+<td><p>标准注意力、MLP 和线性层</p></td>
 <td><p>Start with <code class="docutils literal notranslate"><span class="pre">linear</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>标准 MoE</p></td>
@@ -605,33 +605,33 @@
 <td><p>使用 <code class="docutils literal notranslate"><span class="pre">moe.routed</span></code>、<code class="docutils literal notranslate"><span class="pre">moe.shared</span></code> 或 <code class="docutils literal notranslate"><span class="pre">moe</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>融合 MoE</p></td>
-<td><p>已识别的 three-dimensional expert 布局 with 完整， consistent 形状 pairs</p></td>
-<td><p>Use built-in MoE selectors and keep each bank 完整</p></td>
+<td><p>识别到的三维专家布局，具有完整一致的形状对</p></td>
+<td><p>使用内置 MoE 选择器并保持每个组完整</p></td>
 </tr>
 <tr class="row-odd"><td><p>Qwen3.5 MoE</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">qwen3_5_moe</span></code> 和 <code class="docutils literal notranslate"><span class="pre">qwen3_5_moe_text</span></code> 定义，包括受支持的融合专家布局</p></td>
 <td><p>Confirm layout and counts with inspect and dry-运行</p></td>
 </tr>
 <tr class="row-even"><td><p>DeepSeek 类</p></td>
-<td><p>MLA-style 注意力 plus MLP or MoE variants， including DeepSeek-V2/V3/V4 校准 structures</p></td>
-<td><p>Use 注意力 and MoE selectors and verify projection closure</p></td>
+<td><p>MLA 风格注意力加上 MLP 或 MoE 变体，包括 DeepSeek-V2/V3/V4 校准结构</p></td>
+<td><p>使用注意力和 MoE 选择器并验证投影闭包</p></td>
 </tr>
 <tr class="row-odd"><td><p>DSV4 融合注意力</p></td>
 <td><p>Fused 注意力 and shared-expert 运行时 aliases， including <code class="docutils literal notranslate"><span class="pre">attn.wo_a</span></code> handling in per-选择器 mode</p></td>
 <td><p>Verify the resolved mixed-precision 计划 and 运行时 loader mapping</p></td>
 </tr>
 <tr class="row-even"><td><p>GLM-4 MoE</p></td>
-<td><p>Architecture-aware calibrated 注意力 and MoE execution</p></td>
-<td><p>Verify Transformers model 加载 and 校准 coverage</p></td>
+<td><p>架构感知的校准注意力和 MoE 执行</p></td>
+<td><p>验证 Transformers 模型加载和校准覆盖</p></td>
 </tr>
 <tr class="row-odd"><td><p>索引器变体</p></td>
-<td><p>Auxiliary <code class="docutils literal notranslate"><span class="pre">self_attn.indexer</span></code> 权重 and， for some variants， compressor modules</p></td>
+<td><p>辅助 <code class="docutils literal notranslate"><span class="pre">self_attn.indexer</span></code> 权重，以及某些变体中的压缩器模块</p></td>
 <td><p>排除 unintended indexer 权重 and inspect special modules</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Fused Qwen3.5-style expert banks use the 逻辑 形状 <code class="docutils literal notranslate"><span class="pre">[num_experts，</span> <span class="pre">out_features，</span> <span class="pre">in_features]</span></code>。 <code class="docutils literal notranslate"><span class="pre">gate_up_proj</span></code> is 划分 along the 输出 dimension。 Other fused three-dimensional banks 必须 not be treated as Qwen3.5 布局 solely because of a model name。 Incomplete or inconsistent 形状 pairs are rejected。</p>
+<p>融合的 Qwen3.5 风格专家组使用逻辑形状 <code class="docutils literal notranslate"><span class="pre">[num_experts,</span> <span class="pre">out_features,</span> <span class="pre">in_features]</span></code>。<code class="docutils literal notranslate"><span class="pre">gate_up_proj</span></code> 沿输出维度拆分。其他融合三维组不得仅因模型名称而被视为 Qwen3.5 布局。不完整或不一致的形状对将被拒绝。</p>
 </section>
 <section id="id4">
 <h2>量化兼容性<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
@@ -656,7 +656,7 @@
 <td><p>INT8 权重-仅 kernel or verified 回退</p></td>
 </tr>
 <tr class="row-odd"><td><p>W8A16 通道</p></td>
-<td><p>Channel 策略 is INT8 仅； 普通 Linear， 注意力， and shared experts are supported， routed experts require 分组 策略</p></td>
+<td><p>通道策略仅支持 INT8；支持普通 Linear、注意力和共享专家，路由专家需要分组策略</p></td>
 <td><p>Channel-wise INT8 权重 support</p></td>
 </tr>
 <tr class="row-even"><td><p>W8A8</p></td>
@@ -708,24 +708,24 @@
 </tbody>
 </table>
 </div>
-<p>CUDA normally resolves the 默认 设备 to <code class="docutils literal notranslate"><span class="pre">cuda：0</span></code>。 Other 注册的 后端 名称 normally resolve to <code class="docutils literal notranslate"><span class="pre">&lt;backend&gt;：0</span></code> unless <code class="docutils literal notranslate"><span class="pre">--device</span></code> supplies an 显式 标识符。 For PPU， DCU， or another vendor extension， use the actual 后端 name 注册的 with PyTorch rather than guessing from the vendor name。</p>
+<p>CUDA 通常将默认设备解析为 <code class="docutils literal notranslate"><span class="pre">cuda:0</span></code>。其他已注册后端名称通常解析为 <code class="docutils literal notranslate"><span class="pre">&lt;backend&gt;:0</span></code>，除非 <code class="docutils literal notranslate"><span class="pre">--device</span></code> 提供显式标识符。对于 PPU、DCU 或其他厂商扩展，请使用在 PyTorch 中注册的实际后端名称，而不是根据厂商名称猜测。</p>
 <p>转换 and non-calibrated MSE 量化 may warn and perform operation-level CPU 回退 when the requested accelerator is unavailable。 Calibrated GPTQ， AWQ， and AutoRound execution 需要 an available 后端 and fails rather than silently falling back。 Any 回退 is 功能 证据 仅， not 证据 of 目标-设备 性能。</p>
 </section>
 <section id="id6">
 <h2>运行时兼容性<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <p>A 目标 运行时 必须 support all of the following：</p>
 <ol class="arabic simple">
-<li><p>reading the model’s <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code> and 方法-specific 元数据 from <code class="docutils literal notranslate"><span class="pre">config.json</span></code></p></li>
+<li><p>从 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 读取模型的 <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code> 和方法特定元数据</p></li>
 <li><p>加载 the declared compressed-tensors， GPTQ， AWQ， or AutoRound ABI</p></li>
-<li><p>executing the 必需 Linear or MoE kernel 路径， or a verified 回退</p></li>
-<li><p>mapping the exact model architecture and layer 名称</p></li>
-<li><p>fitting tensor parallelism， KV cache， 工作区， communication 缓冲区， graph capture， and 框架 开销 into available 内存</p></li>
+<li><p>执行所需的 Linear 或 MoE 内核路径，或经过验证的回退</p></li>
+<li><p>映射确切的模型架构和层名称</p></li>
+<li><p>将张量并行、KV 缓存、工作区、通信缓冲区、图捕获和框架开销纳入可用内存</p></li>
 </ol>
-<p><code class="docutils literal notranslate"><span class="pre">compressed-tensors</span></code> describes and 存储 quantized 权重。 It does not provide a kernel for every 框架， model， or accelerator。 vLLM can support compressed-tensors for particular combinations， but the exact vLLM version， model， 硬件， and kernel 路径 必须 be tested。</p>
+<p><code class="docutils literal notranslate"><span class="pre">compressed-tensors</span></code> 描述并存储量化权重。它不为每个框架、模型或加速器提供内核。vLLM 可以为特定组合支持 compressed-tensors，但必须测试确切的 vLLM 版本、模型、硬件和内核路径。</p>
 </section>
 <section id="id7">
 <h2>可移植性和证据边界<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
-<p>Generated artifacts can be copied between platforms， but each 目标 platform needs independent 加载， 精度， 内存， and 性能 验证。 <code class="docutils literal notranslate"><span class="pre">validate</span></code> proves structural and 元数据 consistency 仅。 It does not prove 推理 加载， 精度， 内存 capacity， 吞吐量， production readiness， or kernel availability。 CUDA generation success and CPU 回退 do not establish deployment support on NVIDIA， PPU， DCU， or another accelerator。</p>
+<p>生成的产物可以在平台之间复制，但每个目标平台需要独立的加载、精度、内存和性能验证。<code class="docutils literal notranslate"><span class="pre">validate</span></code> 仅证明结构和元数据一致性。它不能证明推理加载、精度、内存容量、吞吐量、生产就绪性或内核可用性。CUDA 生成成功和 CPU 回退不能建立在 NVIDIA、PPU、DCU 或其他加速器上的部署支持。</p>
 </section>
 </section>
 

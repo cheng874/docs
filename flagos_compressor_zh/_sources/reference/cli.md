@@ -39,7 +39,7 @@ flagos-compressor convert \
   --device cuda:0
 ```
 
-For backward compatibility， a command line beginning with 旧版 `--input` or another non-command option is treated as `convert`。 The 显式 `convert` 形式 is 优先。
+为了向后兼容，以旧版 `--input` 或其他非命令选项开头的命令行被视为 `convert`。推荐使用显式的 `convert` 形式。
 
 ## `quantize`
 
@@ -58,18 +58,18 @@ flagos-compressor quantize [OPTIONS]
 | `--exclude` | repeatable 选择器 | 无 | 排除 a built-in 选择器 from the 选中的 set |
 | `--select-name` | repeatable 正则表达式 | 无 | 包含 权重 whose 检查点 名称 match |
 | `--exclude-name` | repeatable 正则表达式 | 无 | 排除 匹配的 检查点 权重 名称 |
-| `--dry-run` | 标志 | false | Build and print the 计划 without writing 输出 |
+| `--dry-run` | 标志 | false | 构建并打印计划而不写入输出 |
 
-至少需要一个选择来源。内置选择器和名称模式会合并为并集，然后应用排除项。请参阅[选择器参考](selectors.md)。
+至少需要一个选择源。内置选择器和名称模式取并集，然后应用排除。参见[选择器参考](selectors.md)。
 
-Per-选择器 mode is an 替代 选择 形式。 It 使用 子句 such as：
+按选择器模式是一种替代选择形式。它使用如下子句：
 
 ```text
 --select moe=int4 activation-bits=16 strategy=group group-size=32
 --select attention=int8 activation-bits=8 strategy=channel scale-dtype=fp32
 ```
 
-Each clause starts with `SELECTOR=WEIGHT_FORMAT`， where the 权重 format is `int4` or `int8`。 选择器-本地 选项 reuse CLI 名称 without `--`： `activation-bits`， `strategy`， `group-size`， `scale-dtype`， and `chunk-size`。 本地 `activation-bits` and `strategy` are 必需。 Built-in and name rules are ordered， with the last 匹配的 rule winning； global 排除项 are 应用 afterward。 Do not mix 选择器-本地 子句 with the 旧版 homogeneous 选择 形式。
+每个子句以 `SELECTOR=WEIGHT_FORMAT` 开头，其中权重格式为 `int4` 或 `int8`。选择器局部选项复用不带 `--` 的 CLI 名称：`activation-bits`、`strategy`、`group-size`、`scale-dtype` 和 `chunk-size`。必须指定局部 `activation-bits` 和 `strategy`。内置规则和名称规则按顺序评估，最后匹配的规则生效；全局排除项在之后应用。不要将选择器局部子句与旧版同质选择形式混用。
 
 GPTQ、AWQ 和 AutoRound 接受选择器局部分组式 W4A16/W8A16 子句，并导出带有校准溯源的 GPTQ 兼容张量。混合校准示例请参见[按选择器量化](../how-to/per-selector-quantization.md#calibrate-mixed-int4-and-int8-weights)。
 
@@ -96,7 +96,7 @@ GPTQ、AWQ 和 AutoRound 接受选择器局部分组式 W4A16/W8A16 子句，并
 | `awq` | `awq` |
 | `autoround` | `gptq` |
 
-`--activation-bits 8` 需要 `--bits 8 --strategy channel`。 Channel 策略 当前 支持 INT8 仅， and `--group-size` 必须 be omitted。 W8A16 通道 is valid for 普通 Linear， 注意力， and shared-expert 权重， but routed-expert 权重 require W8A16 分组 or the 完整 W8A8 策略。 GPTQ， AWQ， and AutoRound 当前 support 权重-仅 A16 and require 分组 策略。 原生 AutoAWQ GEMM 当前 支持 仅 4-位 权重 and 需要 zero points。
+`--activation-bits 8` 需要 `--bits 8 --strategy channel`。通道策略目前仅支持 INT8，且必须省略 `--group-size`。W8A16 通道适用于普通 Linear、注意力和共享专家权重，但路由专家权重需要 W8A16 分组或完整 W8A8 策略。GPTQ、AWQ 和 AutoRound 目前支持仅权重 A16 并需要分组策略。原生 AutoAWQ GEMM 目前仅支持 4-bit 权重且需要零点。
 
 ### 校准选项
 
@@ -109,7 +109,7 @@ GPTQ、AWQ 和 AutoRound 接受选择器局部分组式 W4A16/W8A16 子句，并
 | `--calibration-split` | 字符串 | `train` | 数据集划分 |
 | `--calibration-text-column` | 字符串 | `text` | 文本字段或数据集列 |
 | `--calibration-unobserved-policy` | `error` or `rtn` | `error` | 在未覆盖的路由专家上失败，或显式记录 RTN 回退权重 |
-| `--trust-remote-code` / `--no-trust-remote-code` | 标志 | false | 允许 远程 Transformers model or tokenizer 代码 when 必需； this is not passed to 数据集 加载 |
+| `--trust-remote-code` / `--no-trust-remote-code` | 标志 | false | 需要时允许远程 Transformers 模型或分词器代码；此设置不会传递给数据集加载 |
 
 The `datasets` 可选 依赖项 is 需要 for Hugging Face 数据集 名称。 本地 files do not require it。 See [calibrate models](../how-to/calibrate-models.md)。
 
@@ -151,7 +151,7 @@ AWQ 需要分组策略和 A16 激活。传统 GEMM 导出需要 4-bit 权重和�
 | `--autoround-minmax-tuning` / `--no-autoround-minmax-tuning` | 标志 | true | 启用最小值/最大值调优 |
 | `--autoround-quantized-input` / `--no-autoround-quantized-input` | 标志 | true | 启用量化输入级联 |
 
-AutoRound 使用 the GPTQ tensor ABI while retaining `autoround` 算法 来源。 The 可选 `official-autoround` extra provides the 官方 包 集成。 When importing an 官方 AutoRound JSON 配置， the bridge 识别 `scheme`， `bits`， `group_size`， `iters`， `nsamples`， `seqlen`， and both `enable_quantized_input` and the 官方 historical spelling `enable_quanted_input`。 显式 CLI and 配方 值 take precedence over imported 值。
+AutoRound 在保留 `autoround` 算法溯源的同时使用 GPTQ 张量 ABI。可选的 `official-autoround` 额外依赖提供官方包集成。导入官方 AutoRound JSON 配置时，桥接层识别 `scheme`、`bits`、`group_size`、`iters`、`nsamples`、`seqlen`，以及 `enable_quantized_input` 和官方历史拼写 `enable_quanted_input`。显式 CLI 和配方值优先于导入值。
 
 ### 后端选项
 
@@ -160,7 +160,7 @@ AutoRound 使用 the GPTQ tensor ABI while retaining `autoround` 算法 来源�
 | `--backend` | 字符串 | `cpu` | 本地 PyTorch 环境公开的后端名称 |
 | `--device` | 字符串 | 后端默认值 | 设备标识符 |
 
-The built-in 示例 are `cpu`， `cuda`， `npu`， `mlu`， and `musa`。 Other 注册的 PyTorch 设备 扩展 may be used with their actual 后端 name。 An unavailable accelerator can trigger CPU 回退 in the non-calibrated execution 路径。 Treat 回退 as 功能 证据， not 目标-设备 性能 证据。
+内置示例为 `cpu`、`cuda`、`npu`、`mlu` 和 `musa`。其他已注册的 PyTorch 设备扩展可以使用其实际后端名称。不可用的加速器会在非校准执行路径中触发 CPU 回退。请将回退视为功能性证据，而非目标设备性能证据。
 
 ### 量化示例
 
@@ -197,7 +197,7 @@ flagos-compressor inspect --input /data/model
 flagos-compressor inspect --input /data/model --json > inspect-result.json
 ```
 
-`inspect` 报告 已识别的 源 格式， tensor 组， 形状， and 选择 信息。 Use its JSON 输出 when archiving an audit or investigating an unfamiliar model。
+`inspect` 报告识别到的源格式、张量组、形状和选择信息。在归档审计或调查不熟悉的模型时，请使用其 JSON 输出。
 
 ## `validate`
 
@@ -206,4 +206,4 @@ flagos-compressor validate --input /data/output
 flagos-compressor validate --input /data/output --json > validate-result.json
 ```
 
-`validate` checks 产物 结构 and 元数据。 It does not prove 推理 加载， 精度， 内存， 吞吐量， or production readiness。 See [output validation](../how-to/validate-outputs.md)。
+`validate` 检查产物结构和元数据。它不能证明推理加载、精度、内存、吞吐量或生产就绪性。参见[输出验证](../how-to/validate-outputs.md)。

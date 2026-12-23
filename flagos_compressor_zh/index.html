@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="index.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagOS-Compressor 是一个用于转换检查点和量化本地 Hugging Face safetensors 模型目录的工具。 使用本文档安装工具、量化模型权重、转换检查点、校准输出，并验证生成的产物。 从这里开始: Run your first quantization 按照一条完整的检查 -&gt; 量化 -&gt; 验证流程处理本地模型目录。 完成第一次量化运行 Install and prepare the CLI 在运行任务前配置依赖、可选扩展和命令行入口。 安装 FlagOS-Compressor 常见工作流: Quantize weights 使用配方或显式的命令行..." />
+<meta property="og:description" content="FlagOS-Compressor 是一个用于转换检查点和量化本地 Hugging Face safetensors 模型目录的工具。 使用本文档安装工具、量化模型权重、转换检查点、校准输出，并验证生成的产物。 从这里开始: 执行第一次量化 按照一条完整的检查 -&gt; 量化 -&gt; 验证流程处理本地模型目录。 完成第一次量化运行 安装并准备命令行工具 在运行任务前配置依赖、可选扩展和命令行入口。 安装 FlagOS-Compressor 常见工作流: 量化权重 使用配方或显式的命令行选项执行仅权重量化。 量化权重 校准模型 收集校准数据，并将其用于量化工作流。 校准模型 选择层 ..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagOS-Compressor 是一个用于转换检查点和量化本地 Hugging Face safetensors 模型目录的工具。 使用本文档安装工具、量化模型权重、转换检查点、校准输出，并验证生成的产物。 从这里开始: Run your first quantization 按照一条完整的检查 -&gt; 量化 -&gt; 验证流程处理本地模型目录。 完成第一次量化运行 Install and prepare the CLI 在运行任务前配置依赖、可选扩展和命令行入口。 安装 FlagOS-Compressor 常见工作流: Quantize weights 使用配方或显式的命令行..." />
+<meta name="description" content="FlagOS-Compressor 是一个用于转换检查点和量化本地 Hugging Face safetensors 模型目录的工具。 使用本文档安装工具、量化模型权重、转换检查点、校准输出，并验证生成的产物。 从这里开始: 执行第一次量化 按照一条完整的检查 -&gt; 量化 -&gt; 验证流程处理本地模型目录。 完成第一次量化运行 安装并准备命令行工具 在运行任务前配置依赖、可选扩展和命令行入口。 安装 FlagOS-Compressor 常见工作流: 量化权重 使用配方或显式的命令行选项执行仅权重量化。 量化权重 校准模型 收集校准数据，并将其用于量化工作流。 校准模型 选择层 ..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagOS-Compressor 文档 &#8212; FlagOS-Compressor 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="_static/tippy/index.8b5b2b4e-45b4-48c7-b7b3-95b8f34c0b68.js"></script>
+    <script defer="defer" src="_static/tippy/index.f19138e4-6061-4cf7-b4d9-ef11c424d41f.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
@@ -381,7 +381,7 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">说明</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="explanation/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="explanation/index.html">概览</a></li>
 <li class="toctree-l1"><a class="reference internal" href="explanation/what-is-flagos-compressor.html">什么是 FlagOS-Compressor？</a></li>
 <li class="toctree-l1"><a class="reference internal" href="explanation/architecture.html">架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="explanation/processing-pipeline.html">处理流水线</a></li>
@@ -590,7 +590,7 @@
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Run your first quantization</div>
+执行第一次量化</div>
 <p class="sd-card-text">按照一条完整的检查 -&gt; 量化 -&gt; 验证流程处理本地模型目录。</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="tutorial/index.html"><span class="doc">完成第一次量化运行</span></a></div>
@@ -599,7 +599,7 @@ Run your first quantization</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Install and prepare the CLI</div>
+安装并准备命令行工具</div>
 <p class="sd-card-text">在运行任务前配置依赖、可选扩展和命令行入口。</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="how-to/install.html"><span class="doc">安装 FlagOS-Compressor</span></a></div>
@@ -615,7 +615,7 @@ Install and prepare the CLI</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Quantize weights</div>
+量化权重</div>
 <p class="sd-card-text">使用配方或显式的命令行选项执行仅权重量化。</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="how-to/quantize-weights.html"><span class="doc">量化权重</span></a></div>
@@ -624,7 +624,7 @@ Quantize weights</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Calibrate models</div>
+校准模型</div>
 <p class="sd-card-text">收集校准数据，并将其用于量化工作流。</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="how-to/calibrate-models.html"><span class="doc">校准模型</span></a></div>
@@ -633,7 +633,7 @@ Calibrate models</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Select layers</div>
+选择层</div>
 <p class="sd-card-text">使用选择器、正则表达式规则和策略约束定位模块。</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="how-to/select-layers.html"><span class="doc">选择层</span></a></div>
@@ -642,7 +642,7 @@ Select layers</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Validate outputs</div>
+验证输出</div>
 <p class="sd-card-text">在加载或发布压缩模型前检查生成的产物。</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="how-to/validate-outputs.html"><span class="doc">验证输出</span></a></div>
@@ -651,7 +651,7 @@ Validate outputs</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Convert FP4 and FP8</div>
+转换 FP4 和 FP8</div>
 <p class="sd-card-text">根据需要将低精度检查点格式转换回 BF16。</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="how-to/convert-fp4-fp8-to-bf16.html"><span class="doc">将 FP4 和 FP8 检查点转换为 BF16</span></a></div>
@@ -660,7 +660,7 @@ Convert FP4 and FP8</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Troubleshoot failures</div>
+排查故障</div>
 <p class="sd-card-text">解决常见的配置、验证和模型系列问题。</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="how-to/troubleshoot.html"><span class="doc">排查常见故障</span></a></div>

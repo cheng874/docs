@@ -11,14 +11,6 @@
 - 与目标后端匹配的 PyTorch 安装
 - 如果从仓库检出安装，则需要 Git
 
-## 从 PyPI 安装
-
-使用已发布的 wheel 安装：
-
-```bash
-python -m pip install flagos-compressor==0.1.0
-```
-
 ## 从源码检出安装
 
 当你需要可编辑代码、文档更新或固定提交时，请使用源码检出。

@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/cli.809ecf2c-ab20-40bb-85d2-657e75f74b7d.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/cli.4d1fe995-4d86-430c-9850-e2ca691040f0.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/cli';</script>
@@ -380,7 +380,7 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">说明</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/index.html">概览</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/what-is-flagos-compressor.html">什么是 FlagOS-Compressor？</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">架构</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../explanation/processing-pipeline.html">处理流水线</a></li>
@@ -673,7 +673,7 @@
 <span class="w">  </span>--device<span class="w"> </span>cuda:0
 </pre></div>
 </div>
-<p>For backward compatibility， a command line beginning with 旧版 <code class="docutils literal notranslate"><span class="pre">--input</span></code> or another non-command option is treated as <code class="docutils literal notranslate"><span class="pre">convert</span></code>。 The 显式 <code class="docutils literal notranslate"><span class="pre">convert</span></code> 形式 is 优先。</p>
+<p>为了向后兼容，以旧版 <code class="docutils literal notranslate"><span class="pre">--input</span></code> 或其他非命令选项开头的命令行被视为 <code class="docutils literal notranslate"><span class="pre">convert</span></code>。推荐使用显式的 <code class="docutils literal notranslate"><span class="pre">convert</span></code> 形式。</p>
 </section>
 <section id="quantize">
 <h2><code class="docutils literal notranslate"><span class="pre">quantize</span></code><a class="headerlink" href="#quantize" title="Link to this heading">#</a></h2>
@@ -729,18 +729,18 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--dry-run</span></code></p></td>
 <td><p>标志</p></td>
 <td><p>false</p></td>
-<td><p>Build and print the 计划 without writing 输出</p></td>
+<td><p>构建并打印计划而不写入输出</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>至少需要一个选择来源。内置选择器和名称模式会合并为并集，然后应用排除项。请参阅<a class="reference internal" href="selectors.html"><span class="std std-doc">选择器参考</span></a>。</p>
-<p>Per-选择器 mode is an 替代 选择 形式。 It 使用 子句 such as：</p>
+<p>至少需要一个选择源。内置选择器和名称模式取并集，然后应用排除。参见<a class="reference internal" href="selectors.html"><span class="std std-doc">选择器参考</span></a>。</p>
+<p>按选择器模式是一种替代选择形式。它使用如下子句：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>--select moe=int4 activation-bits=16 strategy=group group-size=32
 --select attention=int8 activation-bits=8 strategy=channel scale-dtype=fp32
 </pre></div>
 </div>
-<p>Each clause starts with <code class="docutils literal notranslate"><span class="pre">SELECTOR=WEIGHT_FORMAT</span></code>， where the 权重 format is <code class="docutils literal notranslate"><span class="pre">int4</span></code> or <code class="docutils literal notranslate"><span class="pre">int8</span></code>。 选择器-本地 选项 reuse CLI 名称 without <code class="docutils literal notranslate"><span class="pre">--</span></code>： <code class="docutils literal notranslate"><span class="pre">activation-bits</span></code>， <code class="docutils literal notranslate"><span class="pre">strategy</span></code>， <code class="docutils literal notranslate"><span class="pre">group-size</span></code>， <code class="docutils literal notranslate"><span class="pre">scale-dtype</span></code>， and <code class="docutils literal notranslate"><span class="pre">chunk-size</span></code>。 本地 <code class="docutils literal notranslate"><span class="pre">activation-bits</span></code> and <code class="docutils literal notranslate"><span class="pre">strategy</span></code> are 必需。 Built-in and name rules are ordered， with the last 匹配的 rule winning； global 排除项 are 应用 afterward。 Do not mix 选择器-本地 子句 with the 旧版 homogeneous 选择 形式。</p>
+<p>每个子句以 <code class="docutils literal notranslate"><span class="pre">SELECTOR=WEIGHT_FORMAT</span></code> 开头，其中权重格式为 <code class="docutils literal notranslate"><span class="pre">int4</span></code> 或 <code class="docutils literal notranslate"><span class="pre">int8</span></code>。选择器局部选项复用不带 <code class="docutils literal notranslate"><span class="pre">--</span></code> 的 CLI 名称：<code class="docutils literal notranslate"><span class="pre">activation-bits</span></code>、<code class="docutils literal notranslate"><span class="pre">strategy</span></code>、<code class="docutils literal notranslate"><span class="pre">group-size</span></code>、<code class="docutils literal notranslate"><span class="pre">scale-dtype</span></code> 和 <code class="docutils literal notranslate"><span class="pre">chunk-size</span></code>。必须指定局部 <code class="docutils literal notranslate"><span class="pre">activation-bits</span></code> 和 <code class="docutils literal notranslate"><span class="pre">strategy</span></code>。内置规则和名称规则按顺序评估，最后匹配的规则生效；全局排除项在之后应用。不要将选择器局部子句与旧版同质选择形式混用。</p>
 <p>GPTQ、AWQ 和 AutoRound 接受选择器局部分组式 W4A16/W8A16 子句，并导出带有校准溯源的 GPTQ 兼容张量。混合校准示例请参见<a class="reference internal" href="../how-to/per-selector-quantization.html#calibrate-mixed-int4-and-int8-weights"><span class="std std-ref">按选择器量化</span></a>。</p>
 </section>
 <section id="id3">
@@ -825,7 +825,7 @@
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">--activation-bits</span> <span class="pre">8</span></code> 需要 <code class="docutils literal notranslate"><span class="pre">--bits</span> <span class="pre">8</span> <span class="pre">--strategy</span> <span class="pre">channel</span></code>。 Channel 策略 当前 支持 INT8 仅， and <code class="docutils literal notranslate"><span class="pre">--group-size</span></code> 必须 be omitted。 W8A16 通道 is valid for 普通 Linear， 注意力， and shared-expert 权重， but routed-expert 权重 require W8A16 分组 or the 完整 W8A8 策略。 GPTQ， AWQ， and AutoRound 当前 support 权重-仅 A16 and require 分组 策略。 原生 AutoAWQ GEMM 当前 支持 仅 4-位 权重 and 需要 zero points。</p>
+<p><code class="docutils literal notranslate"><span class="pre">--activation-bits</span> <span class="pre">8</span></code> 需要 <code class="docutils literal notranslate"><span class="pre">--bits</span> <span class="pre">8</span> <span class="pre">--strategy</span> <span class="pre">channel</span></code>。通道策略目前仅支持 INT8，且必须省略 <code class="docutils literal notranslate"><span class="pre">--group-size</span></code>。W8A16 通道适用于普通 Linear、注意力和共享专家权重，但路由专家权重需要 W8A16 分组或完整 W8A8 策略。GPTQ、AWQ 和 AutoRound 目前支持仅权重 A16 并需要分组策略。原生 AutoAWQ GEMM 目前仅支持 4-bit 权重且需要零点。</p>
 </section>
 <section id="id4">
 <h3>校准选项<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
@@ -876,7 +876,7 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--trust-remote-code</span></code> / <code class="docutils literal notranslate"><span class="pre">--no-trust-remote-code</span></code></p></td>
 <td><p>标志</p></td>
 <td><p>false</p></td>
-<td><p>允许 远程 Transformers model or tokenizer 代码 when 必需； this is not passed to 数据集 加载</p></td>
+<td><p>需要时允许远程 Transformers 模型或分词器代码；此设置不会传递给数据集加载</p></td>
 </tr>
 </tbody>
 </table>
@@ -1033,7 +1033,7 @@
 </tbody>
 </table>
 </div>
-<p>AutoRound 使用 the GPTQ tensor ABI while retaining <code class="docutils literal notranslate"><span class="pre">autoround</span></code> 算法 来源。 The 可选 <code class="docutils literal notranslate"><span class="pre">official-autoround</span></code> extra provides the 官方 包 集成。 When importing an 官方 AutoRound JSON 配置， the bridge 识别 <code class="docutils literal notranslate"><span class="pre">scheme</span></code>， <code class="docutils literal notranslate"><span class="pre">bits</span></code>， <code class="docutils literal notranslate"><span class="pre">group_size</span></code>， <code class="docutils literal notranslate"><span class="pre">iters</span></code>， <code class="docutils literal notranslate"><span class="pre">nsamples</span></code>， <code class="docutils literal notranslate"><span class="pre">seqlen</span></code>， and both <code class="docutils literal notranslate"><span class="pre">enable_quantized_input</span></code> and the 官方 historical spelling <code class="docutils literal notranslate"><span class="pre">enable_quanted_input</span></code>。 显式 CLI and 配方 值 take precedence over imported 值。</p>
+<p>AutoRound 在保留 <code class="docutils literal notranslate"><span class="pre">autoround</span></code> 算法溯源的同时使用 GPTQ 张量 ABI。可选的 <code class="docutils literal notranslate"><span class="pre">official-autoround</span></code> 额外依赖提供官方包集成。导入官方 AutoRound JSON 配置时，桥接层识别 <code class="docutils literal notranslate"><span class="pre">scheme</span></code>、<code class="docutils literal notranslate"><span class="pre">bits</span></code>、<code class="docutils literal notranslate"><span class="pre">group_size</span></code>、<code class="docutils literal notranslate"><span class="pre">iters</span></code>、<code class="docutils literal notranslate"><span class="pre">nsamples</span></code>、<code class="docutils literal notranslate"><span class="pre">seqlen</span></code>，以及 <code class="docutils literal notranslate"><span class="pre">enable_quantized_input</span></code> 和官方历史拼写 <code class="docutils literal notranslate"><span class="pre">enable_quanted_input</span></code>。显式 CLI 和配方值优先于导入值。</p>
 </section>
 <section id="id5">
 <h3>后端选项<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
@@ -1059,7 +1059,7 @@
 </tbody>
 </table>
 </div>
-<p>The built-in 示例 are <code class="docutils literal notranslate"><span class="pre">cpu</span></code>， <code class="docutils literal notranslate"><span class="pre">cuda</span></code>， <code class="docutils literal notranslate"><span class="pre">npu</span></code>， <code class="docutils literal notranslate"><span class="pre">mlu</span></code>， and <code class="docutils literal notranslate"><span class="pre">musa</span></code>。 Other 注册的 PyTorch 设备 扩展 may be used with their actual 后端 name。 An unavailable accelerator can trigger CPU 回退 in the non-calibrated execution 路径。 Treat 回退 as 功能 证据， not 目标-设备 性能 证据。</p>
+<p>内置示例为 <code class="docutils literal notranslate"><span class="pre">cpu</span></code>、<code class="docutils literal notranslate"><span class="pre">cuda</span></code>、<code class="docutils literal notranslate"><span class="pre">npu</span></code>、<code class="docutils literal notranslate"><span class="pre">mlu</span></code> 和 <code class="docutils literal notranslate"><span class="pre">musa</span></code>。其他已注册的 PyTorch 设备扩展可以使用其实际后端名称。不可用的加速器会在非校准执行路径中触发 CPU 回退。请将回退视为功能性证据，而非目标设备性能证据。</p>
 </section>
 <section id="id6">
 <h3>量化示例<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
@@ -1095,7 +1095,7 @@
 flagos-compressor<span class="w"> </span>inspect<span class="w"> </span>--input<span class="w"> </span>/data/model<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>inspect-result.json
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">inspect</span></code> 报告 已识别的 源 格式， tensor 组， 形状， and 选择 信息。 Use its JSON 输出 when archiving an audit or investigating an unfamiliar model。</p>
+<p><code class="docutils literal notranslate"><span class="pre">inspect</span></code> 报告识别到的源格式、张量组、形状和选择信息。在归档审计或调查不熟悉的模型时，请使用其 JSON 输出。</p>
 </section>
 <section id="validate">
 <h2><code class="docutils literal notranslate"><span class="pre">validate</span></code><a class="headerlink" href="#validate" title="Link to this heading">#</a></h2>
@@ -1103,7 +1103,7 @@ flagos-compressor<span class="w"> </span>inspect<span class="w"> </span>--input<
 flagos-compressor<span class="w"> </span>validate<span class="w"> </span>--input<span class="w"> </span>/data/output<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>validate-result.json
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">validate</span></code> checks 产物 结构 and 元数据。 It does not prove 推理 加载， 精度， 内存， 吞吐量， or production readiness。 See <a class="reference internal" href="../how-to/validate-outputs.html"><span class="std std-doc">output validation</span></a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">validate</span></code> 检查产物结构和元数据。它不能证明推理加载、精度、内存、吞吐量或生产就绪性。参见<a class="reference internal" href="../how-to/validate-outputs.html"><span class="std std-doc">输出验证</span></a>。</p>
 </section>
 </section>
 
