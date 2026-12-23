@@ -45,28 +45,6 @@ The `coverage` preset reruns the script in fresh processes; use a repeatable wor
 
 The available metrics depend on the SDK and counter permissions. For NVIDIA, build with the CUPTI SASS and Range Profiler headers and library; set `CUPTI_ROOT` for a nonstandard SDK location. On HCU and Ascend, add `-k instrumentation` for a synchronized host interval and an IR estimate of memory bytes. See `flagtree-profiler --help` for device, timeout and counter options.
 
-## Capturing a source-linked kernel timeline
-
-Start with **level 1** to see source-linked phases. Use **level 2** to inspect individual observation sites and any additional fields the backend records. From a FlagTree installation with the backend's recorder, run:
-
-```bash
-flagtree-profiler -n profile-run --mode detail:level=1 workload.py
-flagtree-profiler timeline-view profile-run --views both -o timeline-views
-```
-
-Choose fresh capture and export paths. To capture only part of the workload, start and finish the session in Python.
-
-Open `timeline-views/index.html` to choose a capture and navigate between source lines and events. Each capture scope also exports two Perfetto trace files for different views of the same data:
-
-| File | What to look for |
-| --- | --- |
-| `execution.pftrace` | Follow the recorded operations on each observed execution unit. |
-| `pipeline.pftrace` | Follow the same observations by role, such as producer, consumer or wait. |
-
-A wait interval has timestamps at both ends. A gap is time between observations. Compare timestamps across execution units only when the export identifies a shared clock. On NVIDIA, each selected thread block is captured at its compiled size. For standalone HTML, omit `--views both`.
-
-Source-linked means that Triton source lines are linked directly to the recorded device operations in the timeline, so you can navigate from a slow kernel region in Perfetto back to the exact Triton statement that produced it. The dual Perfetto export (`--views both`) lets you switch between execution-unit and pipeline-role perspectives without recapturing.
-
 ## Basic usage
 
 Profile a function:
