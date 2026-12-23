@@ -2,6 +2,28 @@
 
 FlagTree Profiler 是面向 Triton 的轻量级性能分析器，提供从 Python 调用的 GPU kernel 的程序上下文、metadata 和硬件性能指标，并将记录聚合为调用树、时间线、Hatchet、元数据及厂商相关输出。
 
+## 采集源码关联的 kernel 时间线
+
+从 **level 1** 开始查看源码关联的阶段；使用 **level 2** 查看各个观测点以及后端记录的额外字段。在已安装后端采集器的 FlagTree 环境中，执行：
+
+```bash
+flagtree-profiler -n profile-run --mode detail:level=1 workload.py
+flagtree-profiler timeline-view profile-run --views both -o timeline-views
+```
+
+请使用新的采集与导出路径。若只需采集 workload 的一部分，可在 Python 中手动启动和结束会话。
+
+打开 `timeline-views/index.html` 选择一次采集并在源码行与事件之间导航。每次采集作用域还会导出两份 Perfetto 轨迹文件，提供同一数据的不同视角：
+
+| 文件 | 查看内容 |
+| --- | --- |
+| `execution.pftrace` | 按执行单元跟踪所记录的操作。 |
+| `pipeline.pftrace` | 按角色（如 producer、consumer、wait）跟踪同一批观测。 |
+
+wait 间隔两端均有时间戳；gap 是两次观测之间的时间。仅当导出标识了共享时钟时才可跨执行单元比较时间戳。在 NVIDIA 上，每个选中的 thread block 按其编译后的大小被采集。生成独立 HTML 时省略 `--views both`。
+
+源码关联意味着 Triton 源码行直接链接到时间线中记录的设备操作，因此可以从 Perfetto 中耗时较长的 kernel 区域导航回产生该操作的精确 Triton 语句。双 Perfetto 导出（`--views both`）允许在执行单元视角与流水线角色视角之间切换，无需重新采集。
+
 ## 基本用法
 
 分析一个函数：
