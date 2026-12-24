@@ -34,5 +34,6 @@ For L0 core invariants — zero host dereferences on device memory, memory capab
 :maxdepth: 2
 
 features.md
+supported-hardware.md
 
 ```
