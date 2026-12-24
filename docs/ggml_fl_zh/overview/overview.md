@@ -1,6 +1,6 @@
 # ggml-fl 概览
 
-ggml-fl 是面向 [llama.cpp](https://github.com/ggml-org/llama.cpp) 的 ggml 后端，构建在 [FlagOS](https://flagos.io) 之上——FlagOS 是统一的开源 AI 系统软件栈。ggml-fl 为 llama.cpp 提供 FlagOS 所支持硬件的加速能力：无需改动 llama.cpp 原有接口与使用方式，同一条 llama.cpp 命令即可在不同芯片上完成模型推理。ggml-fl 与 FlagOS 其他组件协同工作，包括 [FlagMega](https://github.com/flagos-ai/FlagMega)——面向 FlagTree 的分阶段（staged）模型编译器与运行时——在 SpacemiT K3 上 ggml-fl 可与 FlagMega 一起使用。
+ggml-fl 是面向 [llama.cpp](https://github.com/ggml-org/llama.cpp) 的 ggml 后端，构建在 [FlagOS](https://flagos.io) 之上——FlagOS 是统一的开源 AI 系统软件栈。ggml-fl 为 llama.cpp 提供 FlagOS 所支持硬件的加速能力：无需改动 llama.cpp 原有接口与使用方式，同一条 llama.cpp 命令即可在不同芯片上完成模型推理。ggml-fl 与 FlagOS 其他组件协同工作，包括 [FlagMega](https://github.com/flagos-ai/FlagMega)——面向 FlagTree 的分阶段（staged）模型编译器与运行时；在 SpacemiT K3 上，ggml-fl 可与 FlagMega 一起使用。
 
 ggml-fl 以树外（out-of-tree）方式针对未修改的上游 `llama.cpp`（固定在发布标签 `v1.2.0`，即 `b13368`）构建，通过 `GGML_BACKEND_PATH` 在运行时加载，因此原版 `llama.cpp` 可执行程序（`llama-bench`、`llama-completion`、`llama-perplexity`、`llama-server`、`test-backend-ops`）无需任何补丁。这里没有 fork 运行时，也没有自定义模型加载器：该后端就是普通的 ggml 后端，接入未修改 `llama.cpp` 构建的调度器。构建流程见[环境要求](../getting_started/requirements.md)与[安装](../getting_started/install.md)，后端提供的能力见[功能特性](features.md)。
 
