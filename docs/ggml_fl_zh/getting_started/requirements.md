@@ -2,7 +2,7 @@
 
 `ggml-fl` 基于未修改的上游 `llama.cpp`（固定在发布标签 `v1.2.0`，即 `b13368`）树外构建：核心 `libggml-fl.so` 不链接任何厂商 SDK，各硬件运行时、驱动与 AOT 算子包都隔离在纯 C11 `dlopen` 插件之后。因此通用工具链要求很低，厂商相关的部分只在对应 provider 上生效。
 
-> **FlagOS 2.3 的真机测试仅覆盖云端 SpacemiT K3。** 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。
+> **ggml-fl v0.1.0 的真机测试仅覆盖云端 SpacemiT K3。** 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。
 
 ## 通用要求
 
@@ -22,7 +22,7 @@ SpacemiT K3（`riscv64`）通过 `spine-runtime` 在 A100 AI 核上执行 RVV 1.
 | 要求 | 说明 |
 | --- | --- |
 | 工具链 | 支持 SpacemiT IME2 指令集的 GCC >= 15（`-march=rv64gcv_zfh_zvfh_zba_zicbop_xsmtvdotii`）。 |
-| 运行时 | FlagOS 2.3 使用 [SpacemiT spine-runtime 0.7.2](https://github.com/spacemit-com/spine-runtime/releases/tag/0.7.2)（`libspert`），历史测试也使用过 `0.6.3`。 |
+| 运行时 | ggml-fl v0.1.0 使用 [SpacemiT spine-runtime 0.7.2](https://github.com/spacemit-com/spine-runtime/releases/tag/0.7.2)（`libspert`），历史测试也使用过 `0.6.3`。 |
 | `FLAGOS_SPACEMIT_SPERT_DIR` | 指向 SDK 安装目录。示例假设已将 Linux riscv64 SDK 解压到 `$HOME`；如已在系统中安装，请将 `FLAGOS_SPACEMIT_SPERT_DIR` 改为安装目录（如 `/usr/local`）。详见 [SDK 下载与校验](https://github.com/flagos-ai/ggml-fl/blob/main/TESTING_cn.md#2-环境准备)。 |
 | 互斥选项 | 请勿在同一次构建中同时开启 `GGML_FLAGOS_SPACEMIT=ON` 与 `GGML_CPU_RISCV64_SPACEMIT=ON`（两者均会占用 K3 的 TCM 资源）。 |
 

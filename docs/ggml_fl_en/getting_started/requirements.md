@@ -2,7 +2,7 @@
 
 `ggml-fl` builds a single dynamically loaded ggml backend (`libggml-fl.so`) plus per-vendor hardware provider plugins against unmodified upstream `llama.cpp`. Stock `llama.cpp` binaries load it at runtime through `GGML_BACKEND_PATH`, so no fork of the runtime or the model loader is needed.
 
-> **FlagOS 2.3 hardware testing covered cloud SpacemiT K3 only.** The release includes the Iluvatar CoreX provider for BI-V150 as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside this round.
+> **ggml-fl v0.1.0 hardware testing covered cloud SpacemiT K3 only.** The release includes the Iluvatar CoreX provider for BI-V150 as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside this round.
 
 ## Common requirements
 
@@ -22,13 +22,13 @@ Every build of `ggml-fl` needs the following, regardless of which provider you e
 | Requirement | Notes |
 | --- | --- |
 | GCC | GCC >= 15 with SpacemiT IME2 instructions (`-march=rv64gcv_zfh_zvfh_zba_zicbop_xsmtvdotii`). |
-| spine-runtime | [SpacemiT spine-runtime 0.7.2](https://github.com/spacemit-com/spine-runtime/releases/tag/0.7.2) (`libspert`) for FlagOS 2.3. Earlier tests also used `0.6.3`. |
+| spine-runtime | [SpacemiT spine-runtime 0.7.2](https://github.com/spacemit-com/spine-runtime/releases/tag/0.7.2) (`libspert`) for ggml-fl v0.1.0. Earlier tests also used `0.6.3`. |
 | `FLAGOS_SPACEMIT_SPERT_DIR` | Set to the SDK installation prefix. The build example assumes you extracted the Linux riscv64 SDK under `$HOME`; for a system installation, set it to the prefix, such as `/usr/local`. |
 | Mutually exclusive option | Do not combine `GGML_FLAGOS_SPACEMIT=ON` with `GGML_CPU_RISCV64_SPACEMIT=ON` in the same build: both claim K3 TCM resources. |
 
 ## Iluvatar BI-V150
 
-**Status:** the Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside the FlagOS 2.3 round.
+**Status:** the Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside the ggml-fl v0.1.0 round.
 
 | Requirement | Notes |
 | --- | --- |

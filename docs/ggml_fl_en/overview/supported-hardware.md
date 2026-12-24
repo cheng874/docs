@@ -8,7 +8,7 @@
 | **Iluvatar BI-V150** (`ivcore11`, WIP) | `FlagOS:Iluvatar:0` | CoreX Driver API (`libcuda.so` only) + FlagGems (`_iluvatar`), `FlagGems-vllm` and `tools/kernels/` AOT `.cubin` (`triton.compile` + CoreX SME + autotune) + CoreX graph capture | `F32`, `F16`, `BF16` (`linear_kernel` with CoreX SME, `mv_ws` small-M GEMV, `mv_kernel`, `bmm_kernel`), plus `Q4_0` (W4A16 decode and 2-step dequant+linear prefill) and `Q8_0` (W8A16) via load-time lossless repacking (and 3-D expert `MUL_MAT_ID` for MoE) | Dense FP16 (`Qwen3-0.6B/4B-F16`), Dense `Q4_0`/`Q8_0` (`Qwen3-0.6B/4B-Q4_0`, `Qwen3-0.6B-Q8_0`), MoE `Q4_0` (`OLMoE-1B-7B-Q4_0`), Hybrid GDN (`Qwen3.5-0.8B-Q8_0`) |
 
 :::{note}
-**FlagOS 2.3 hardware testing covered cloud SpacemiT K3 only.** The release includes the Iluvatar CoreX provider for BI-V150 as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside this round. All BI-V150 measurements come from earlier hardware tests.
+**ggml-fl v0.1.0 hardware testing covered cloud SpacemiT K3 only.** The release includes the Iluvatar CoreX provider for BI-V150 as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside this round. All BI-V150 measurements come from earlier hardware tests.
 :::
 
 ## Operator coverage

@@ -30,6 +30,6 @@
 
 - **两个 provider，两种成熟度**
 
-SpacemiT K3 已通过 FlagOS 2.3 真机验收；面向 BI-V150 的 Iluvatar CoreX 插件仍在开发中（WIP）。provider 与算子覆盖见[支持的硬件与算子](supported-hardware.md)。
+SpacemiT K3 已通过 ggml-fl v0.1.0 真机验收；面向 BI-V150 的 Iluvatar CoreX 插件仍在开发中（WIP）。provider 与算子覆盖见[支持的硬件与算子](supported-hardware.md)。
 
 构建与安装流程见[安装](../getting_started/install.md)，核心与 provider 开关见[运行时配置](../user_guide/runtime-configuration.md)。

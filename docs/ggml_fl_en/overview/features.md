@@ -30,6 +30,6 @@ On SpacemiT K3, ggml-fl can be used together with [FlagMega](https://github.com/
 
 - **Two providers, two maturity levels**
 
-SpacemiT K3 passed FlagOS 2.3 hardware acceptance; the Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP). See [Supported hardware](supported-hardware.md) for provider and operator coverage.
+SpacemiT K3 passed ggml-fl v0.1.0 hardware acceptance; the Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP). See [Supported hardware](supported-hardware.md) for provider and operator coverage.
 
 For the build and install flow, see [Installation](../getting_started/install.md). For core and provider switches, see [Runtime configuration](../user_guide/runtime-configuration.md).
