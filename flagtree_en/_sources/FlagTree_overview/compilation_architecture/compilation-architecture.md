@@ -9,5 +9,6 @@ flagtree-extensible-framework.md
 features-hints.md
 features-tle.md
 flir.md
+compiler-optimizations.md
 
 ```

@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.89261332-53e4-4bec-85cf-046b7ea49fd1.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.d2c06862-b2f8-4594-91e0-b4e1275afca4.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-lite';</script>
@@ -399,6 +399,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR: Unified intermediate layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compiler-optimizations.html">Compiler optimizations and FlagTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -851,6 +852,36 @@ GPU: Supports extraction into registers and shared memory.</p>
 <h3>Autotune for distributed kernels<a class="headerlink" href="#autotune-for-distributed-kernels" title="Link to this heading">#</a></h3>
 <p>Distributed kernels take part in autotuning: the search covers the tunable parameters of the kernel (block and tile sizes, pipeline depth, and the launch geometry of the communication phase) and records the winning configuration per shape. The search can be triggered from both graph mode (under <code class="docutils literal notranslate"><span class="pre">torch.compile</span></code>) and eager mode, so a kernel that is first exercised eagerly and then compiled keeps a tuned configuration instead of falling back to defaults.</p>
 <p>Autotuning is opt-in per kernel: a kernel without autotune configuration keeps its static launch parameters, which is what you want for kernels whose configuration is already fixed by the surrounding schedule.</p>
+<p>The autotuner itself is <code class="docutils literal notranslate"><span class="pre">flagtree.tune.autotune</span></code>. It wraps a Python function whose keyword arguments are the tunable parameters, so the same wrapper covers a kernel launch and a fused operator built from several launches:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">flagtree.tune</span><span class="w"> </span><span class="kn">import</span> <span class="n">autotune</span><span class="p">,</span> <span class="n">to_hashable</span>
+
+<span class="nd">@autotune</span><span class="p">(</span>
+    <span class="n">config_space</span><span class="o">=</span><span class="p">[{</span><span class="s2">"block_size"</span><span class="p">:</span> <span class="mi">32</span><span class="p">},</span> <span class="p">{</span><span class="s2">"block_size"</span><span class="p">:</span> <span class="mi">64</span><span class="p">}],</span>
+    <span class="n">key_fn</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">to_hashable</span><span class="p">(</span><span class="n">x</span><span class="p">),</span>
+    <span class="n">prune_fn</span><span class="o">=</span><span class="k">lambda</span> <span class="n">config</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">config</span><span class="p">[</span><span class="s2">"block_size"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">x</span><span class="o">.</span><span class="n">numel</span><span class="p">(),</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">operation</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">block_size</span><span class="p">):</span>
+    <span class="o">...</span>  <span class="c1"># launch the kernel(s) with block_size</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config_space</span></code> holds the candidate configurations, one keyword-argument dictionary each; every dictionary must be callable on the wrapped function.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key_fn</span></code> returns a hashable workload key, for example <code class="docutils literal notranslate"><span class="pre">to_hashable(tensor)</span></code>, which returns the shape, strides and dtype. Tunable arguments are injected after the key is computed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prune_fn</span></code> is an optional filter that drops candidates the current workload cannot run.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cache_dir</span></code> / <code class="docutils literal notranslate"><span class="pre">cache_version</span></code> set the tune-cache location and its invalidation key. The cache defaults to <code class="docutils literal notranslate"><span class="pre">FLAGTREE_AUTOTUNE_CACHE_DIR</span></code> when that is set, otherwise to <code class="docutils literal notranslate"><span class="pre">&lt;Triton</span> <span class="pre">cache</span> <span class="pre">directory&gt;/autotune</span></code>; change <code class="docutils literal notranslate"><span class="pre">cache_version</span></code> when the topology changes so entries from the previous topology are not reused.</p></li>
+<li><p>At the call site, <code class="docutils literal notranslate"><span class="pre">autotune=False</span></code> runs the first configuration without tuning, and <code class="docutils literal notranslate"><span class="pre">autotune_allow_arg_overwrite=True</span></code> lets an explicit argument override a tuned one.</p></li>
+</ul>
+<p>Distributed tuning is selected per call with <code class="docutils literal notranslate"><span class="pre">autotune_pg</span></code>, the <code class="docutils literal notranslate"><span class="pre">torch.distributed</span></code> process group shared by the participating ranks:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">operation</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">autotune_pg</span><span class="o">=</span><span class="n">autotune_group</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Every participating rank must be a member of <code class="docutils literal notranslate"><span class="pre">autotune_pg</span></code>, and <code class="docutils literal notranslate"><span class="pre">torch.distributed</span></code> must be initialized.</p></li>
+<li><p>Each rank prunes its own candidate list, and the ranks tune only the intersection in the same order, so all ranks evaluate a common candidate set.</p></li>
+<li><p>A candidate’s latency is the maximum over the group, so the slowest rank decides the selection. Group rank 0 performs the cache lookup and broadcasts the selected configuration, and the result is written to the tune cache by the local rank 0 of each node.</p></li>
+<li><p>All ranks must pass the same <code class="docutils literal notranslate"><span class="pre">autotune</span></code> setting. A differing setting, an empty common candidate set, or a preparation failure on any rank raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> on every rank instead of leaving the other ranks waiting.</p></li>
+<li><p>Each candidate is benchmarked with 5 warmup iterations followed by 10 timed iterations, and the winning configuration is then executed to produce the result.</p></li>
+</ul>
 </section>
 <section id="device-mesh">
 <h3>device mesh<a class="headerlink" href="#device-mesh" title="Link to this heading">#</a></h3>

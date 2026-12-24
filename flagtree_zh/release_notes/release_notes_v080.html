@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.9221ba82-79e3-47a5-a68e-4ba4bd36c207.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.8e6fd812-a9e1-484c-b5bf-a29c6bbf5cb9.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v080';</script>
@@ -395,6 +395,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite、TLE-Struct 和 TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR：统一中间层</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compiler-optimizations.html">编译器优化与 FlagTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -641,6 +642,13 @@
 <ul>
 <li><p>昇腾平台：引入 Tensor View 方言及其编译优化链路、L1 Reuse 与片上内存管理、增强的指令向量化。参见 <a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html"><span class="std std-doc">FLIR</span></a>。</p></li>
 <li><p>GPGPU 平台：面向国产 GPGPU 平台的 Layout 推导与优化、Layout 评估代价模型，以及 Tile Op 到 Warp Op 到 TTGIR 全链路的 Warp 方言。</p></li>
+</ul>
+</li>
+<li><p>编译器优化与 FlagTune：</p>
+<ul>
+<li><p>FlagTune 用该平台上该 kernel 的模型对已适配 kernel 的合法配置排序，只测量保留的候选：在已适配 kernel 上用 <code class="docutils literal notranslate"><span class="pre">triton.flagtune.flagtune</span></code> 替代 <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>，通过 <code class="docutils literal notranslate"><span class="pre">FLAGTUNE_ENABLE=1</span></code> 启用；调优成本与选中 kernel 的延迟作为两项独立测量分别报告。参见<a class="reference internal" href="../FlagTree_overview/compilation_architecture/compiler-optimizations.html"><span class="std std-doc">编译器优化与 FlagTune</span></a>。</p></li>
+<li><p>NVIDIA 上增强的冗余 Layout 转换去除，由 <code class="docutils literal notranslate"><span class="pre">FLAGTREE_RLC_ENHANCE</span></code> 控制（默认开启）；另有 warp 特化任务的显式 barrier 控制、所选国产加速器上的指令重排与融合、低精度格式与累加器复用，以及冗余 barrier 与等待的去除。</p></li>
+<li><p>这些优化累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程，每个组合只计一次。</p></li>
 </ul>
 </li>
 </ul>

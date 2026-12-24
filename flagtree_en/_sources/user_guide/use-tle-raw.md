@@ -20,6 +20,18 @@ FlagOS 2.3 completes TLE-Raw primitive support on five domestic backends, and T-
 
 The distributed side of TLE-Raw is the exception to this table: device-side communication interfaces are provided through NVSHMEM, which exists only for NVIDIA GPUs. On every other backend, use the distributed primitives of TLE-Lite and TLE-Struct, which go through FlagCX (see [Use TLE-Lite](use-tle-lite.md)).
 
+Each backend exposes Raw through its own interface, and the scope differs per backend. The table below states what a Raw call can do on each target; it defines each backend's interface scope rather than requiring identical capabilities across backends.
+
+|Backend / target|Raw interface in 2.3|
+|:---------------|:--------------------|
+|Enflame GCU400|TOPS device functions with pointer/scalar and tensor arguments, and deferred compilation targeting GCU400.|
+|Iluvatar BI150|CoreX device functions through `call`/`call_smem`, with tensor results, shared-memory buffers and eager/deferred compilation.|
+|Huawei Ascend 910B|AscendC device functions through the `cann` dialect and `tle_raw.call`, with UB buffers and explicit output operands.|
+|HYGON BW1000|HIP/MLIR device code through `call`/`call_smem`, with shared-memory buffers and eager/deferred compilation.|
+|KLX P800|XPU3 device code with pointer/scalar arguments, and source or precompiled-object payloads linked through the XPU backend.|
+
+`call_smem` keeps results in shared buffers where the backend supports it, and argument lowering and output aliasing follow the backend ABI. Eager/deferred describes when the Raw code is compiled, not eager/graph execution of the kernel. Raw supplements TLE where a workload needs vendor-native code; layout and pipeline optimization of the surrounding kernel is outside its scope.
+
 ## Verified backends and test entry points
 
 The following table records what the 2.3 TLE-Raw tests actually run on each backend, with the branch or CI workflow the test needs and the entry script to start from.

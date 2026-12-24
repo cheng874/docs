@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.acfc5087-1baf-44f9-9304-fdb5dda78d08.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.045c5a2d-3c15-4d29-8ab1-4c72d6d10c0f.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v080';</script>
@@ -395,6 +395,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR: Unified intermediate layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compiler-optimizations.html">Compiler optimizations and FlagTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -641,6 +642,13 @@
 <ul>
 <li><p>Ascend platform: a Tensor View dialect and its compilation-optimization path, L1 reuse and on-chip memory management, and stronger instruction vectorization. See <a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html"><span class="std std-doc">FLIR</span></a>.</p></li>
 <li><p>GPGPU platform: layout inference and optimization for domestic GPGPU platforms, a layout cost model, and a Warp dialect with a Tile Op to Warp Op to TTGIR chain.</p></li>
+</ul>
+</li>
+<li><p>Compiler optimizations and FlagTune:</p>
+<ul>
+<li><p>FlagTune ranks the legal configurations of adapted kernels with a model of the kernel on that platform and measures only the kept candidates: <code class="docutils literal notranslate"><span class="pre">triton.flagtune.flagtune</span></code> replaces <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code> on adapted kernels and is enabled with <code class="docutils literal notranslate"><span class="pre">FLAGTUNE_ENABLE=1</span></code>, while tuning cost and selected-kernel latency are reported as separate measurements. See <a class="reference internal" href="../FlagTree_overview/compilation_architecture/compiler-optimizations.html"><span class="std std-doc">Compiler optimizations and FlagTune</span></a>.</p></li>
+<li><p>Enhanced removal of unnecessary layout conversions on NVIDIA, controlled by <code class="docutils literal notranslate"><span class="pre">FLAGTREE_RLC_ENHANCE</span></code> (enabled by default), plus explicit barrier control for warp-specialized tasks, instruction reordering and fusion on selected domestic accelerators, low-precision formats with accumulator reuse, and removal of redundant barriers and waits.</p></li>
+<li><p>The optimizations cover a cumulative twenty operator/device combinations across NVIDIA, T-Head PPU, Hygon, MetaX and Moore Threads, each pair counted once.</p></li>
 </ul>
 </li>
 </ul>

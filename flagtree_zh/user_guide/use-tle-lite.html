@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.3a9bf28b-ad46-435b-90b1-e5fc6b73c84f.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.117cb09f-7ca5-41d4-a12f-a20ed3ab252a.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-lite';</script>
@@ -399,6 +399,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite、TLE-Struct 和 TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR：统一中间层</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compiler-optimizations.html">编译器优化与 FlagTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -851,6 +852,36 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <h3>分布式 kernel 的 autotune<a class="headerlink" href="#kernel-autotune" title="Link to this heading">#</a></h3>
 <p>分布式 kernel 也参与 autotune：搜索覆盖 kernel 的可调参数（block 与 tile 尺寸、流水深度、通信阶段的启动几何），并按 shape 记录最优配置。搜索既可由 graph 模式（<code class="docutils literal notranslate"><span class="pre">torch.compile</span></code> 下）触发，也可由 eager 模式触发，因此先在 eager 下运行、随后被编译的 kernel 会保留已调优的配置，而不会退回默认值。</p>
 <p>Autotune 按 kernel 选择启用：未配置 autotune 的 kernel 保持静态启动参数，这对配置已由外层调度固定的 kernel 是正确的选择。</p>
+<p>autotune 本身由 <code class="docutils literal notranslate"><span class="pre">flagtree.tune.autotune</span></code> 提供。它包装一个 Python 函数，函数的关键字参数即可调参数，因此同一个包装器既覆盖单次 kernel 启动，也覆盖由多次启动组成的融合算子：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">flagtree.tune</span><span class="w"> </span><span class="kn">import</span> <span class="n">autotune</span><span class="p">,</span> <span class="n">to_hashable</span>
+
+<span class="nd">@autotune</span><span class="p">(</span>
+    <span class="n">config_space</span><span class="o">=</span><span class="p">[{</span><span class="s2">"block_size"</span><span class="p">:</span> <span class="mi">32</span><span class="p">},</span> <span class="p">{</span><span class="s2">"block_size"</span><span class="p">:</span> <span class="mi">64</span><span class="p">}],</span>
+    <span class="n">key_fn</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">to_hashable</span><span class="p">(</span><span class="n">x</span><span class="p">),</span>
+    <span class="n">prune_fn</span><span class="o">=</span><span class="k">lambda</span> <span class="n">config</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">config</span><span class="p">[</span><span class="s2">"block_size"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">x</span><span class="o">.</span><span class="n">numel</span><span class="p">(),</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">operation</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">block_size</span><span class="p">):</span>
+    <span class="o">...</span>  <span class="c1"># 用 block_size 启动 kernel</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config_space</span></code> 为候选配置，每个候选是一个关键字参数字典；每个字典都必须能作为被包装函数的一次调用。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key_fn</span></code> 返回可哈希的 workload key，例如 <code class="docutils literal notranslate"><span class="pre">to_hashable(tensor)</span></code>，它返回 shape、stride 与 dtype。可调参数在算出 key 之后才注入。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prune_fn</span></code> 为可选过滤器，用于剔除当前 workload 无法运行的候选。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cache_dir</span></code> / <code class="docutils literal notranslate"><span class="pre">cache_version</span></code> 指定调优缓存位置与失效键。缓存默认取 <code class="docutils literal notranslate"><span class="pre">FLAGTREE_AUTOTUNE_CACHE_DIR</span></code>（若已设置），否则为 <code class="docutils literal notranslate"><span class="pre">&lt;Triton</span> <span class="pre">缓存目录&gt;/autotune</span></code>；拓扑变化时应修改 <code class="docutils literal notranslate"><span class="pre">cache_version</span></code>，避免复用上一拓扑的缓存条目。</p></li>
+<li><p>调用侧可传 <code class="docutils literal notranslate"><span class="pre">autotune=False</span></code> 表示不调优、直接运行第一个配置；传 <code class="docutils literal notranslate"><span class="pre">autotune_allow_arg_overwrite=True</span></code> 允许显式参数覆盖被调优的参数。</p></li>
+</ul>
+<p>分布式调优按调用通过 <code class="docutils literal notranslate"><span class="pre">autotune_pg</span></code> 选择，它是参与各 rank 共享的 <code class="docutils literal notranslate"><span class="pre">torch.distributed</span></code> 进程组：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">operation</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">autotune_pg</span><span class="o">=</span><span class="n">autotune_group</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>每个参与的 rank 都必须是 <code class="docutils literal notranslate"><span class="pre">autotune_pg</span></code> 的成员，且 <code class="docutils literal notranslate"><span class="pre">torch.distributed</span></code> 已初始化。</p></li>
+<li><p>各 rank 先各自裁剪候选，再只对交集按相同顺序调优，因此所有 rank 评估的是同一组候选。</p></li>
+<li><p>某候选的延迟取组内最大值，即最慢的 rank 决定选型。由组内 rank 0 查询缓存并广播选中的配置，调优结果由每个节点的本地 rank 0 写入调优缓存。</p></li>
+<li><p>所有 rank 必须使用相同的 <code class="docutils literal notranslate"><span class="pre">autotune</span></code> 设置。设置不一致、公共候选为空，或任一 rank 准备失败时，会在每个 rank 上抛出 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>，而不是让其他 rank 继续等待。</p></li>
+<li><p>每个候选先跑 5 次预热，再跑 10 次计时，最后执行选中的配置以产生结果。</p></li>
+</ul>
 </section>
 <section id="id13">
 <h3>设备网格<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>

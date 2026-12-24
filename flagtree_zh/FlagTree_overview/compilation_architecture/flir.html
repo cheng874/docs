@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.63090012-2a28-4bbb-b845-74ae3e686d22.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.9c1635f9-070d-4285-941c-b1c13c3f9e19.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/flir';</script>
@@ -79,7 +79,7 @@
     <link rel="icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="开始使用" href="../../getting_started/getting-started.html" />
+    <link rel="next" title="编译器优化与 FlagTune" href="compiler-optimizations.html" />
     <link rel="prev" title="TLE-Lite、TLE-Struct 和 TLE-Raw" href="features-tle.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -399,6 +399,7 @@
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite、TLE-Struct 和 TLE-Raw</a></li>
 <li class="toctree-l3 current active"><a class="current reference internal" href="#">FLIR：统一中间层</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compiler-optimizations.html">编译器优化与 FlagTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -608,6 +609,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagos-2-3">FlagOS 2.3 的平台升级</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">昇腾平台</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpgpu">GPGPU 平台</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#layout">检查 Layout 与向量化的决策过程</a></li>
 </ul>
 </li>
 </ul>
@@ -679,6 +681,15 @@
 <li><p><strong>Warp 方言</strong>：构建 Tile Op 到 Warp Op 到 TTGIR 的全链路，使细粒度优化在 Warp 方言中完成、再进入 TTGIR 生成。目的是减少对厂商 TTGIR 优化的依赖，把性能收益交给 FlagTree 自己控制的 pass。</p></li>
 </ul>
 </section>
+<section id="layout">
+<h3>检查 Layout 与向量化的决策过程<a class="headerlink" href="#layout" title="Link to this heading">#</a></h3>
+<p>2.3 的优化可以在真实 kernel 上直接观察，靠两个编译侧开关：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MLIR_ENABLE_DUMP=1</span></code> 会在每个 pass 后 dump MLIR，<code class="docutils literal notranslate"><span class="pre">TRITON_ALWAYS_COMPILE=1</span></code> 强制重新编译，避免 dump 命中缓存。两者一起设置，用来对比 lane 向量化之前与下一个 pass 之前的 IR，确认可向量化的算子已按前导 lane 维打包。</p></li>
+<li><p>评估自动调优候选项时保留 <code class="docutils literal notranslate"><span class="pre">commonir-candidates.json</span></code>；同时计时多个候选项时再保留 <code class="docutils literal notranslate"><span class="pre">commonir-autolayout.json</span></code>。layout 方案只有连同它被选出时的候选项一起才可复现。</p></li>
+</ul>
+<p>MetaX 侧的 layout 能力仍处于<strong>提议阶段</strong>：<code class="docutils literal notranslate"><span class="pre">tle.gpu.set_layout</span></code> 与 <code class="docutils literal notranslate"><span class="pre">&#64;triton.layout_tune()</span></code> 的集成尚未定稿，layout 代价模型、L1 Reuse 模型与 Warp 集成用例同样待定（FEP-0166 状态为 <code class="docutils literal notranslate"><span class="pre">Provisional</span></code>）。在这些能力落地之前，上面的开关只说明现有 pass 如何被观察，不构成受支持的调优接口。</p>
+</section>
 </section>
 </section>
 
@@ -703,11 +714,11 @@
       </div>
     </a>
     <a class="right-next"
-       href="../../getting_started/getting-started.html"
+       href="compiler-optimizations.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">开始使用</p>
+        <p class="prev-next-title">编译器优化与 FlagTune</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -735,6 +746,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagos-2-3">FlagOS 2.3 的平台升级</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">昇腾平台</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpgpu">GPGPU 平台</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#layout">检查 Layout 与向量化的决策过程</a></li>
 </ul>
 </li>
 </ul>

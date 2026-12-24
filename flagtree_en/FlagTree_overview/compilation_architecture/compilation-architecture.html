@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compilation-architecture.1c8e3b2c-3ec9-41d9-b861-6077140ac45c.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compilation-architecture.67ff057d-9bbb-4fe0-9397-7c294fe49bd2.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/compilation-architecture';</script>
@@ -395,6 +395,7 @@
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html">FLIR: Unified intermediate layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compiler-optimizations.html">Compiler optimizations and FlagTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -625,8 +626,18 @@
 <li class="toctree-l2"><a class="reference internal" href="flir.html#platform-upgrades-in-flagos-2-3">Platform upgrades in FlagOS 2.3</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="flir.html#ascend-platform">Ascend platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html#gpgpu-platform">GPGPU platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flir.html#inspecting-layout-and-vectorization-decisions">Inspecting layout and vectorization decisions</a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="compiler-optimizations.html">Compiler optimizations and FlagTune</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="compiler-optimizations.html#flagtune-model-guided-autotuning">FlagTune: model-guided autotuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compiler-optimizations.html#layout-conversion">Layout conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compiler-optimizations.html#scheduling">Scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compiler-optimizations.html#mixed-precision">Mixed precision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compiler-optimizations.html#synchronization">Synchronization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compiler-optimizations.html#measuring-the-effect">Measuring the effect</a></li>
 </ul>
 </li>
 </ul>

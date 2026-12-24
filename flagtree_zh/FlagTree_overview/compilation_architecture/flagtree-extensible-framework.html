@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flagtree-extensible-framework.f5659e60-37bf-495b-b09f-0a9bbfefae7e.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flagtree-extensible-framework.5c5b288c-71bd-4ea4-b896-9c4468683b29.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/flagtree-extensible-framework';</script>
@@ -395,6 +395,7 @@
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite、TLE-Struct 和 TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html">FLIR：统一中间层</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compiler-optimizations.html">编译器优化与 FlagTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -609,6 +610,13 @@
 <ul>
 <li><p>对现有 Triton 文件的修改：FlagTree 通过修改现有文件来增量扩展 Triton 的编译管线。例如，<code class="docutils literal notranslate"><span class="pre">python/triton/runtime/jit.py</span></code> 被扩展以解析 <code class="docutils literal notranslate"><span class="pre">#&#64;hint:</span></code> 注释并路由 TLE 语法，将提示附加到 AST 节点。TTIR 方言定义文件（<code class="docutils literal notranslate"><span class="pre">.td</span></code>）被扩展了新的属性定义，以将提示编码为 <code class="docutils literal notranslate"><span class="pre">tt.load</span></code> 等操作上的 MLIR 属性。后端编译器文件（例如 <code class="docutils literal notranslate"><span class="pre">backend/compiler.py</span></code>）被扩展以注册处理提示和 TLE 操作的新优化 Pass，并与现有的 Pass 管理基础设施集成。</p></li>
 <li><p>新增文件：FlagTree 在 <code class="docutils literal notranslate"><span class="pre">third_party/tle/</span></code> 中以新文件的形式引入了完整的 TLE 模块，包括方言定义（如 <code class="docutils literal notranslate"><span class="pre">tle.dsl_region</span></code> 等操作）、转换 Pass 实现（内存空间分配、异步加载 lowering 等）、LLVM 转换 Pass 以及 Python 语言绑定。这种模块化设计使 TLE 独立于核心 Triton，同时通过扩展的 TTIR 属性和后端 Pass 注册机制进行集成，从而在不修改通用架构的情况下实现共享内存管理和流水线优化等功能。</p></li>
+</ul>
+</li>
+<li><p><strong>统一的 Python/C++ 后端特化</strong>：FlagOS 2.3 完成了 <code class="docutils literal notranslate"><span class="pre">hcu</span></code>、<code class="docutils literal notranslate"><span class="pre">iluvatar</span></code>、<code class="docutils literal notranslate"><span class="pre">metax</span></code>、<code class="docutils literal notranslate"><span class="pre">mthreads</span></code>、<code class="docutils literal notranslate"><span class="pre">ppu</span></code>、<code class="docutils literal notranslate"><span class="pre">xpu</span></code>、<code class="docutils literal notranslate"><span class="pre">enflame</span></code>、<code class="docutils literal notranslate"><span class="pre">rpu</span></code>、<code class="docutils literal notranslate"><span class="pre">spacemit</span></code> 与 <code class="docutils literal notranslate"><span class="pre">sunrise</span></code> 十个后端计划中的特化迁移，使后端专有实现留在后端目录中，而未被覆盖的部分继续复用共享代码：</p>
+<ul>
+<li><p>Python 特化：后端专有的模块路径与函数覆盖通过 <code class="docutils literal notranslate"><span class="pre">python/triton/_flagtree_spec.py</span></code> 中的共享机制加载，安装后的包会选用预期的后端实现。</p></li>
+<li><p>C++ 特化：后端源码覆盖放在 <code class="docutils literal notranslate"><span class="pre">spec_cpp/lib</span></code> 下，通过 <code class="docutils literal notranslate"><span class="pre">cmake/FlagTreeBackendSpec.cmake</span></code> 为对应的构建目标选用；没有共享对应文件的纯后端源码需在后端自己的 CMake 文件中显式注册。</p></li>
+<li><p>已记录的按后端例外仍然适用。每个迁移项以构建与回归结果验收，而不是以机制本身存在为准；共享改动若涉及被覆盖的组件，仍需审阅并更新该后端实现。</p></li>
 </ul>
 </li>
 </ul>

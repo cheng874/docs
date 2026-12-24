@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.045767ea-892e-4c37-b44d-fc69a9d36054.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.9babf853-6ee6-43f6-9f60-d680b817fd39.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-raw';</script>
@@ -399,6 +399,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR: Unified intermediate layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compiler-optimizations.html">Compiler optimizations and FlagTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -677,6 +678,33 @@
 </table>
 </div>
 <p>The distributed side of TLE-Raw is the exception to this table: device-side communication interfaces are provided through NVSHMEM, which exists only for NVIDIA GPUs. On every other backend, use the distributed primitives of TLE-Lite and TLE-Struct, which go through FlagCX (see <a class="reference internal" href="use-tle-lite.html"><span class="std std-doc">Use TLE-Lite</span></a>).</p>
+<p>Each backend exposes Raw through its own interface, and the scope differs per backend. The table below states what a Raw call can do on each target; it defines each backend’s interface scope rather than requiring identical capabilities across backends.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Backend / target</p></th>
+<th class="head text-left"><p>Raw interface in 2.3</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Enflame GCU400</p></td>
+<td class="text-left"><p>TOPS device functions with pointer/scalar and tensor arguments, and deferred compilation targeting GCU400.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Iluvatar BI150</p></td>
+<td class="text-left"><p>CoreX device functions through <code class="docutils literal notranslate"><span class="pre">call</span></code>/<code class="docutils literal notranslate"><span class="pre">call_smem</span></code>, with tensor results, shared-memory buffers and eager/deferred compilation.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Huawei Ascend 910B</p></td>
+<td class="text-left"><p>AscendC device functions through the <code class="docutils literal notranslate"><span class="pre">cann</span></code> dialect and <code class="docutils literal notranslate"><span class="pre">tle_raw.call</span></code>, with UB buffers and explicit output operands.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>HYGON BW1000</p></td>
+<td class="text-left"><p>HIP/MLIR device code through <code class="docutils literal notranslate"><span class="pre">call</span></code>/<code class="docutils literal notranslate"><span class="pre">call_smem</span></code>, with shared-memory buffers and eager/deferred compilation.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>KLX P800</p></td>
+<td class="text-left"><p>XPU3 device code with pointer/scalar arguments, and source or precompiled-object payloads linked through the XPU backend.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">call_smem</span></code> keeps results in shared buffers where the backend supports it, and argument lowering and output aliasing follow the backend ABI. Eager/deferred describes when the Raw code is compiled, not eager/graph execution of the kernel. Raw supplements TLE where a workload needs vendor-native code; layout and pipeline optimization of the surrounding kernel is outside its scope.</p>
 </section>
 <section id="verified-backends-and-test-entry-points">
 <h2>Verified backends and test entry points<a class="headerlink" href="#verified-backends-and-test-entry-points" title="Link to this heading">#</a></h2>

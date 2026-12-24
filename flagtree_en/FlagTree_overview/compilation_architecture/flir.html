@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.a741c95a-c62d-4f6d-beb7-6fe012d9d39e.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.23d09f6b-a781-4e9e-ba1b-2fac17ab2cf1.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/flir';</script>
@@ -79,7 +79,7 @@
     <link rel="icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Getting Started" href="../../getting_started/getting-started.html" />
+    <link rel="next" title="Compiler optimizations and FlagTune" href="compiler-optimizations.html" />
     <link rel="prev" title="TLE-Lite, TLE-Struct, and TLE-Raw" href="features-tle.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -399,6 +399,7 @@
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3 current active"><a class="current reference internal" href="#">FLIR: Unified intermediate layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compiler-optimizations.html">Compiler optimizations and FlagTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -608,6 +609,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-upgrades-in-flagos-2-3">Platform upgrades in FlagOS 2.3</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-platform">Ascend platform</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpgpu-platform">GPGPU platform</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-layout-and-vectorization-decisions">Inspecting layout and vectorization decisions</a></li>
 </ul>
 </li>
 </ul>
@@ -680,6 +682,15 @@ position of the FLIR in the compilation pipeline.</p>
 <li><p><strong>Warp dialect</strong>: a Tile Op to Warp Op to TTGIR chain is built so that fine-grained optimization happens in the Warp dialect before TTGIR generation. The point is to reduce dependence on the vendor’s TTGIR optimizer and to get the performance gain from passes that FlagTree controls.</p></li>
 </ul>
 </section>
+<section id="inspecting-layout-and-vectorization-decisions">
+<h3>Inspecting layout and vectorization decisions<a class="headerlink" href="#inspecting-layout-and-vectorization-decisions" title="Link to this heading">#</a></h3>
+<p>Two compiler-side switches make the 2.3 optimizations observable on a real kernel:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MLIR_ENABLE_DUMP=1</span></code> dumps the MLIR of every pass, and <code class="docutils literal notranslate"><span class="pre">TRITON_ALWAYS_COMPILE=1</span></code> forces a recompilation so a dump is never served from cache. Set both to compare the IR before lane vectorization with the IR before the following pass, and check that eligible operations were packed along the leading lane dimension.</p></li>
+<li><p>When an autotuning candidate is being evaluated, keep <code class="docutils literal notranslate"><span class="pre">commonir-candidates.json</span></code>; when several candidates are timed, keep <code class="docutils literal notranslate"><span class="pre">commonir-autolayout.json</span></code> as well. A layout plan is only reproducible together with the candidates it was selected from.</p></li>
+</ul>
+<p>The MetaX layout surface is still proposed: <code class="docutils literal notranslate"><span class="pre">tle.gpu.set_layout</span></code> and the <code class="docutils literal notranslate"><span class="pre">&#64;triton.layout_tune()</span></code> integration are pending design, together with the layout cost model, the L1 reuse model and the Warp integration case (FEP-0166 is <code class="docutils literal notranslate"><span class="pre">Provisional</span></code>). Until those land, the switches above describe how the existing passes are inspected — they are not a supported tuning API.</p>
+</section>
 </section>
 </section>
 
@@ -704,11 +715,11 @@ position of the FLIR in the compilation pipeline.</p>
       </div>
     </a>
     <a class="right-next"
-       href="../../getting_started/getting-started.html"
+       href="compiler-optimizations.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Getting Started</p>
+        <p class="prev-next-title">Compiler optimizations and FlagTune</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -736,6 +747,7 @@ position of the FLIR in the compilation pipeline.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-upgrades-in-flagos-2-3">Platform upgrades in FlagOS 2.3</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-platform">Ascend platform</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpgpu-platform">GPGPU platform</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-layout-and-vectorization-decisions">Inspecting layout and vectorization decisions</a></li>
 </ul>
 </li>
 </ul>

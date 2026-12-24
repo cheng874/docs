@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.6613b963-781d-4a35-8a5d-ec9663c87851.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.3afb18a1-baa5-45f3-8196-4d82c3c38efd.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-raw';</script>
@@ -399,6 +399,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite、TLE-Struct 和 TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR：统一中间层</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compiler-optimizations.html">编译器优化与 FlagTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -677,6 +678,33 @@
 </table>
 </div>
 <p>TLE-Raw 的分布式能力是该表的一个例外：设备侧通信接口通过 NVSHMEM 提供，仅存在于 NVIDIA GPU。其他后端请使用 TLE-Lite 与 TLE-Struct 的分布式原语，它们经 FlagCX 完成跨设备通信（参见<a class="reference internal" href="use-tle-lite.html"><span class="std std-doc">使用 TLE-Lite</span></a>）。</p>
+<p>每个后端通过自己的接口提供 Raw，能力范围各不相同。下表说明 Raw 调用在各目标上能做什么；它定义的是各后端的接口范围，而不是要求所有后端具备完全相同的能力。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>后端 / 目标</p></th>
+<th class="head text-left"><p>2.3 中的 Raw 接口</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>燧原 GCU400</p></td>
+<td class="text-left"><p>TOPS 设备函数，支持指针/标量与张量参数，并按 GCU400 做延迟编译。</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>天数智芯 BI150</p></td>
+<td class="text-left"><p>通过 <code class="docutils literal notranslate"><span class="pre">call</span></code>/<code class="docutils literal notranslate"><span class="pre">call_smem</span></code> 调用 CoreX 设备函数，支持张量返回值、共享内存缓冲，以及 eager/延迟编译。</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>华为昇腾 910B</p></td>
+<td class="text-left"><p>通过 <code class="docutils literal notranslate"><span class="pre">cann</span></code> 方言与 <code class="docutils literal notranslate"><span class="pre">tle_raw.call</span></code> 调用 AscendC 设备函数，支持 UB 缓冲与显式输出操作数。</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>海光 BW1000</p></td>
+<td class="text-left"><p>通过 <code class="docutils literal notranslate"><span class="pre">call</span></code>/<code class="docutils literal notranslate"><span class="pre">call_smem</span></code> 调用 HIP/MLIR 设备代码，支持共享内存缓冲，以及 eager/延迟编译。</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>昆仑芯 P800</p></td>
+<td class="text-left"><p>XPU3 设备代码，支持指针/标量参数，并可通过 XPU 后端链接源码或预编译目标文件载荷。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>在后端支持的情况下，<code class="docutils literal notranslate"><span class="pre">call_smem</span></code> 将结果保留在共享内存缓冲中；参数降级与输出别名遵循后端 ABI。eager/延迟描述的是 Raw 代码的编译时机，不是 kernel 的 eager/graph 执行方式。Raw 用于在需要厂商原生代码的 workload 中补充 TLE；对周边 kernel 的 layout 与流水优化不在其范围内。</p>
 </section>
 <section id="id2">
 <h2>已验证的后端与测试入口<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
