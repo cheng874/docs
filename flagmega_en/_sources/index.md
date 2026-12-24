@@ -50,6 +50,13 @@ The target matrix, what a target owns, and the two codegen backends.
 
 Drive FlagMega from a coding agent: JSON contract, exit codes, guardrails.
 :::
+
+:::{grid-item-card} Serving
+:link: user_guide/serving
+:link-type: doc
+
+Pull hardware-matched artifacts and serve an Ollama-compatible HTTP API or run the interactive chat CLI.
+:::
 ::::
 
 ## Project links
@@ -81,5 +88,6 @@ user_guide/pipeline.md
 user_guide/ir.md
 user_guide/targets.md
 user_guide/agent.md
+user_guide/serving.md
 references/cli.md
 ```
