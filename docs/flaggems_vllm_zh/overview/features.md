@@ -43,7 +43,16 @@ EVAS/EPOCH100 后端支持**规划中（FEP-0218，Provisional）**，当前版�
 - **alpha**：早期原型或实验性质（常由 AI 生成）；API 可能变更。
 - **removed（已移除）**：已从当前版本移除。
 
-若发现重大缺陷，算子可降级（stable → beta/alpha）。
+若发现重大缺陷,算子可降级(stable → beta/alpha)。
+
+当前阶段分布(根据 `conf/operators.yaml` 机械计算,以每个算子 `stages` 列表最后一项为当前成熟度):
+
+- **stable**:33 个算子
+- **beta**:100 个算子
+- **alpha**:120 个算子
+- **removed**:1 个算子
+
+合计 254 个算子。每个算子的阶段历史见[算子列表](../reference/operator_list.md)。
 
 ## 设计规则
 
