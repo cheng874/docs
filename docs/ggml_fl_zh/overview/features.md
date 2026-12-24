@@ -26,7 +26,7 @@
 
 - **在 SpacemiT K3 上可与 FlagMega 一起使用**
 
-在 SpacemiT K3 上，ggml-fl 可与 [FlagMega](https://github.com/flagos-ai/FlagMega) 一起使用。
+在 SpacemiT K3 上，ggml-fl 可与 [FlagMega](https://github.com/flagos-ai/FlagMega)（面向 FlagTree 的分阶段模型编译器与运行时）一起使用。
 
 - **两个 provider，两种成熟度**
 

@@ -26,7 +26,7 @@ Provider scripts (`spacemit_check.py`, `spacemit_ttft.py`, `iluvatar_check.py`) 
 
 - **Works together with FlagMega on SpacemiT K3**
 
-On SpacemiT K3, ggml-fl can be used together with [FlagMega](https://github.com/flagos-ai/FlagMega).
+On SpacemiT K3, ggml-fl can be used together with [FlagMega](https://github.com/flagos-ai/FlagMega), the staged model compiler and runtime for FlagTree.
 
 - **Two providers, two maturity levels**
 
