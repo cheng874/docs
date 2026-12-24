@@ -35,3 +35,12 @@ FLIR 是一个多后端统一的中间层，作为将 Triton 扩展中间表示�
 - **国产平台 Layout 优化**：扩展 Layout 推导与传播，使 kernel 的 layout 由访存模式推导而非由厂商编译器固定，从而提升访存合并效率与算子性能。
 - **Layout 评估代价模型**：候选项按 swizzle、convert layout 与访存合并的代价评分，layout 方案由评估决定而不是固定规则。
 - **Warp 方言**：构建 Tile Op 到 Warp Op 到 TTGIR 的全链路，使细粒度优化在 Warp 方言中完成、再进入 TTGIR 生成。目的是减少对厂商 TTGIR 优化的依赖，把性能收益交给 FlagTree 自己控制的 pass。
+
+### 检查 Layout 与向量化的决策过程
+
+2.3 的优化可以在真实 kernel 上直接观察，靠两个编译侧开关：
+
+- `MLIR_ENABLE_DUMP=1` 会在每个 pass 后 dump MLIR，`TRITON_ALWAYS_COMPILE=1` 强制重新编译，避免 dump 命中缓存。两者一起设置，用来对比 lane 向量化之前与下一个 pass 之前的 IR，确认可向量化的算子已按前导 lane 维打包。
+- 评估自动调优候选项时保留 `commonir-candidates.json`；同时计时多个候选项时再保留 `commonir-autolayout.json`。layout 方案只有连同它被选出时的候选项一起才可复现。
+
+MetaX 侧的 layout 能力仍处于**提议阶段**：`tle.gpu.set_layout` 与 `@triton.layout_tune()` 的集成尚未定稿，layout 代价模型、L1 Reuse 模型与 Warp 集成用例同样待定（FEP-0166 状态为 `Provisional`）。在这些能力落地之前，上面的开关只说明现有 pass 如何被观察，不构成受支持的调优接口。

@@ -178,6 +178,38 @@ Triton 分布式 API 由四个核心部分组成：设备网格定义、分片�
 
 Autotune 按 kernel 选择启用：未配置 autotune 的 kernel 保持静态启动参数，这对配置已由外层调度固定的 kernel 是正确的选择。
 
+autotune 本身由 `flagtree.tune.autotune` 提供。它包装一个 Python 函数，函数的关键字参数即可调参数，因此同一个包装器既覆盖单次 kernel 启动，也覆盖由多次启动组成的融合算子：
+
+```{code-block} python
+from flagtree.tune import autotune, to_hashable
+
+@autotune(
+    config_space=[{"block_size": 32}, {"block_size": 64}],
+    key_fn=lambda x: to_hashable(x),
+    prune_fn=lambda config, x: config["block_size"] <= x.numel(),
+)
+def operation(x, block_size):
+    ...  # 用 block_size 启动 kernel
+```
+
+- `config_space` 为候选配置，每个候选是一个关键字参数字典；每个字典都必须能作为被包装函数的一次调用。
+- `key_fn` 返回可哈希的 workload key，例如 `to_hashable(tensor)`，它返回 shape、stride 与 dtype。可调参数在算出 key 之后才注入。
+- `prune_fn` 为可选过滤器，用于剔除当前 workload 无法运行的候选。
+- `cache_dir` / `cache_version` 指定调优缓存位置与失效键。缓存默认取 `FLAGTREE_AUTOTUNE_CACHE_DIR`（若已设置），否则为 `<Triton 缓存目录>/autotune`；拓扑变化时应修改 `cache_version`，避免复用上一拓扑的缓存条目。
+- 调用侧可传 `autotune=False` 表示不调优、直接运行第一个配置；传 `autotune_allow_arg_overwrite=True` 允许显式参数覆盖被调优的参数。
+
+分布式调优按调用通过 `autotune_pg` 选择，它是参与各 rank 共享的 `torch.distributed` 进程组：
+
+```{code-block} python
+operation(x, autotune_pg=autotune_group)
+```
+
+- 每个参与的 rank 都必须是 `autotune_pg` 的成员，且 `torch.distributed` 已初始化。
+- 各 rank 先各自裁剪候选，再只对交集按相同顺序调优，因此所有 rank 评估的是同一组候选。
+- 某候选的延迟取组内最大值，即最慢的 rank 决定选型。由组内 rank 0 查询缓存并广播选中的配置，调优结果由每个节点的本地 rank 0 写入调优缓存。
+- 所有 rank 必须使用相同的 `autotune` 设置。设置不一致、公共候选为空，或任一 rank 准备失败时，会在每个 rank 上抛出 `ValueError`，而不是让其他 rank 继续等待。
+- 每个候选先跑 5 次预热，再跑 10 次计时，最后执行选中的配置以产生结果。
+
 
 ### 设备网格
 

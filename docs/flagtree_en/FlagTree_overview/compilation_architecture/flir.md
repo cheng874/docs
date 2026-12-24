@@ -36,3 +36,12 @@ The 2.3 work on FLIR goes in two directions: deepening the Ascend path, and givi
 - **Layout optimization for domestic GPGPU platforms**: layout inference and propagation is extended so that a kernel's layout is derived from the access pattern rather than fixed by the vendor compiler, which improves memory coalescing and operator performance.
 - **Layout cost model**: candidate layouts are scored across swizzle, convert-layout and access-coalescing costs, so the layout plan is chosen by evaluation rather than by a fixed rule.
 - **Warp dialect**: a Tile Op to Warp Op to TTGIR chain is built so that fine-grained optimization happens in the Warp dialect before TTGIR generation. The point is to reduce dependence on the vendor's TTGIR optimizer and to get the performance gain from passes that FlagTree controls.
+
+### Inspecting layout and vectorization decisions
+
+Two compiler-side switches make the 2.3 optimizations observable on a real kernel:
+
+- `MLIR_ENABLE_DUMP=1` dumps the MLIR of every pass, and `TRITON_ALWAYS_COMPILE=1` forces a recompilation so a dump is never served from cache. Set both to compare the IR before lane vectorization with the IR before the following pass, and check that eligible operations were packed along the leading lane dimension.
+- When an autotuning candidate is being evaluated, keep `commonir-candidates.json`; when several candidates are timed, keep `commonir-autolayout.json` as well. A layout plan is only reproducible together with the candidates it was selected from.
+
+The MetaX layout surface is still proposed: `tle.gpu.set_layout` and the `@triton.layout_tune()` integration are pending design, together with the layout cost model, the L1 reuse model and the Warp integration case (FEP-0166 is `Provisional`). Until those land, the switches above describe how the existing passes are inspected — they are not a supported tuning API.
