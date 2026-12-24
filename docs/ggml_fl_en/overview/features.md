@@ -24,6 +24,10 @@ Both providers ship host test devices — a multi-tile K3 simulator and a below-
 
 Provider scripts (`spacemit_check.py`, `spacemit_ttft.py`, `iluvatar_check.py`) run operator checks, compare perplexity and KLD against CPU results, check multi-slot `llama-server` responses and measure throughput. See [Testing](../user_guide/testing.md) for the pass criteria.
 
+- **Works together with FlagMega on SpacemiT K3**
+
+On SpacemiT K3, ggml-fl can be used together with [FlagMega](https://github.com/flagos-ai/FlagMega).
+
 - **Two providers, two maturity levels**
 
 SpacemiT K3 passed FlagOS 2.3 hardware acceptance; the Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP). See [Supported hardware](supported-hardware.md) for provider and operator coverage.

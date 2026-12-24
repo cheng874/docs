@@ -24,6 +24,10 @@
 
 各 provider 自带零外部依赖（Python 标准库）的验收脚本（`spacemit_check.py`、`spacemit_ttft.py`、`iluvatar_check.py`），覆盖算子检查、相对 CPU 的困惑度与 KLD 对比、多槽位 `llama-server` 响应检查及吞吐评测。判据见[测试](../user_guide/testing.md)。
 
+- **在 SpacemiT K3 上可与 FlagMega 一起使用**
+
+在 SpacemiT K3 上，ggml-fl 可与 [FlagMega](https://github.com/flagos-ai/FlagMega) 一起使用。
+
 - **两个 provider，两种成熟度**
 
 SpacemiT K3 已通过 FlagOS 2.3 真机验收；面向 BI-V150 的 Iluvatar CoreX 插件仍在开发中（WIP）。provider 与算子覆盖见[支持的硬件与算子](supported-hardware.md)。
