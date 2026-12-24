@@ -1,0 +1,38 @@
+# ggml-fl Overview
+
+*Hardware acceleration for llama.cpp in the FlagOS ecosystem*
+
+ggml-fl is an out-of-tree backend for ggml, the tensor library behind [llama.cpp](https://github.com/ggml-org/llama.cpp). It implements ggml's backend interface — device registration, buffer types, graph planning and per-split execution — and registers FlagOS devices as `FlagOS:<Vendor>:<Index>` (for example `FlagOS:SpacemiT:0`), so the unmodified llama.cpp scheduler can place tensors on them and dispatch each graph split to the device that supports it; operators a provider does not implement fall back to `ggml-cpu` through `ggml_backend_sched`. Kernels come from each target's own stack: RVV 1.0 + IME2 on SpacemiT K3 through `spine-runtime`, FlagGems kernels compiled offline by FlagTree on Iluvatar BI-V150. Vendor runtimes are reached only through `dlopen` provider plugins, so the shared core links no vendor SDK. ggml-fl also works with other FlagOS components, including [FlagMega](https://github.com/flagos-ai/FlagMega), the staged model compiler and runtime for FlagTree; on SpacemiT K3, ggml-fl can be used together with FlagMega.
+
+ggml-fl is built out-of-tree against unmodified `llama.cpp` (pinned to release tag `v1.2.0`, `b13368`) and injected at runtime through `GGML_BACKEND_PATH`, so the stock `llama.cpp` binaries — `llama-bench`, `llama-completion`, `llama-perplexity`, `llama-server` and `test-backend-ops` — need no patches. You can load a GGUF model, generate text locally with `llama-completion`, or serve requests through `llama-server`; hardware developers can add and optimize kernels independently of upstream `llama.cpp`. See [Requirements](../getting_started/requirements.md) and [Installation](../getting_started/install.md) for the build flow, and [Features](features.md) for what the backend provides.
+
+ggml-fl v0.1.0 acceptance covered cloud SpacemiT K3; the Iluvatar CoreX provider for BI-V150 is a work in progress (WIP); this round used a mock CoreX driver on the host, and the BI-V150 measurements come from earlier hardware tests. [Supported hardware, models and operators](supported-hardware.md) lists the providers, operator coverage and load-time weight conversion.
+
+## How a graph runs
+
+When you send a chat message, the model processes the prompt (prefill) and then generates one token at a time (decode). Both stages follow the same path.
+
+1. **llama.cpp builds a computation graph.** It uses ggml to describe operations such as matrix multiplication and attention, along with the tensors each operation needs.
+2. **ggml schedules the work.** The scheduler assigns parts of the graph to available backends, including ggml-fl and the CPU, based on device configuration, tensor placement and operator support.
+3. **ggml-fl executes its part of the graph.** A hardware adapter selects kernels and prepares an execution plan. Its provider plugin submits the work to the device. llama.cpp uses the results to generate the next token.
+
+## Architecture
+
+The architectural contract is the **plugin boundary**: `libggml-fl.so` links zero vendor SDKs. Hardware runtimes, drivers and AOT kernel bundles live strictly behind C11 `dlopen` plugin ABIs, so new FlagOS hardware targets can be added without modifying `llama.cpp` or coupling the shared core to vendor toolchains.
+
+![ggml-fl architecture](../assets/architecture-light.svg)
+
+| Layer | Contents |
+| --- | --- |
+| Stock `llama.cpp` binaries | `llama-bench`, `llama-completion`, `llama-perplexity`, `llama-server` and `test-backend-ops` — zero patches, loading the backend at runtime through `GGML_BACKEND_PATH`. |
+| `libggml-fl.so` | The FlagOS registry, the shared L0 backend/plan cache/diagnostics/loader layer and thin vendor adapters. |
+| `libflagos-provider-<vendor>.{so,dylib}` | Vendor runtimes, drivers and AOT kernel bundles behind the pure-C11 `dlopen` plugin ABI (`libspert`, CoreX `libcuda`, FlagGems `.cubin` bundles). |
+
+For L0 core invariants — zero host dereferences on device memory, memory capability flags, tensor-view addressing, synchronization and teardown ordering — see the upstream [core README](https://github.com/flagos-ai/ggml-fl/blob/main/ggml-fl/core/README.md).
+
+```{toctree}
+:maxdepth: 2
+
+features.md
+
+```
