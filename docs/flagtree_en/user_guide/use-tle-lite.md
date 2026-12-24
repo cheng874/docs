@@ -177,6 +177,38 @@ Distributed kernels take part in autotuning: the search covers the tunable param
 
 Autotuning is opt-in per kernel: a kernel without autotune configuration keeps its static launch parameters, which is what you want for kernels whose configuration is already fixed by the surrounding schedule.
 
+The autotuner itself is `flagtree.tune.autotune`. It wraps a Python function whose keyword arguments are the tunable parameters, so the same wrapper covers a kernel launch and a fused operator built from several launches:
+
+```{code-block} python
+from flagtree.tune import autotune, to_hashable
+
+@autotune(
+    config_space=[{"block_size": 32}, {"block_size": 64}],
+    key_fn=lambda x: to_hashable(x),
+    prune_fn=lambda config, x: config["block_size"] <= x.numel(),
+)
+def operation(x, block_size):
+    ...  # launch the kernel(s) with block_size
+```
+
+- `config_space` holds the candidate configurations, one keyword-argument dictionary each; every dictionary must be callable on the wrapped function.
+- `key_fn` returns a hashable workload key, for example `to_hashable(tensor)`, which returns the shape, strides and dtype. Tunable arguments are injected after the key is computed.
+- `prune_fn` is an optional filter that drops candidates the current workload cannot run.
+- `cache_dir` / `cache_version` set the tune-cache location and its invalidation key. The cache defaults to `FLAGTREE_AUTOTUNE_CACHE_DIR` when that is set, otherwise to `<Triton cache directory>/autotune`; change `cache_version` when the topology changes so entries from the previous topology are not reused.
+- At the call site, `autotune=False` runs the first configuration without tuning, and `autotune_allow_arg_overwrite=True` lets an explicit argument override a tuned one.
+
+Distributed tuning is selected per call with `autotune_pg`, the `torch.distributed` process group shared by the participating ranks:
+
+```{code-block} python
+operation(x, autotune_pg=autotune_group)
+```
+
+- Every participating rank must be a member of `autotune_pg`, and `torch.distributed` must be initialized.
+- Each rank prunes its own candidate list, and the ranks tune only the intersection in the same order, so all ranks evaluate a common candidate set.
+- A candidate's latency is the maximum over the group, so the slowest rank decides the selection. Group rank 0 performs the cache lookup and broadcasts the selected configuration, and the result is written to the tune cache by the local rank 0 of each node.
+- All ranks must pass the same `autotune` setting. A differing setting, an empty common candidate set, or a preparation failure on any rank raises `ValueError` on every rank instead of leaving the other ranks waiting.
+- Each candidate is benchmarked with 5 warmup iterations followed by 10 timed iterations, and the winning configuration is then executed to produce the result.
+
 
 ### device mesh
 
