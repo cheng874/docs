@@ -23,7 +23,7 @@ SpacemiT K3（`riscv64`）通过 `spine-runtime` 在 A100 AI 核上执行 RVV 1.
 | --- | --- |
 | 工具链 | 支持 SpacemiT IME2 指令集的 GCC >= 15（`-march=rv64gcv_zfh_zvfh_zba_zicbop_xsmtvdotii`）。 |
 | 运行时 | FlagOS 2.3 使用 [SpacemiT spine-runtime 0.7.2](https://github.com/spacemit-com/spine-runtime/releases/tag/0.7.2)（`libspert`），历史测试也使用过 `0.6.3`。 |
-| `FLAGOS_SPACEMIT_SPERT_DIR` | 指向 SDK 安装目录。示例假设已将 Linux riscv64 SDK 解压到 `$HOME`；如已在系统中安装，请将 `FLAGOS_SPACEMIT_SPERT_DIR` 改为安装目录（如 `/usr/local`）。详见 [SDK 下载与校验](https://github.com/flagos-ai/ggml-flagos/blob/main/TESTING_cn.md#2-环境准备)。 |
+| `FLAGOS_SPACEMIT_SPERT_DIR` | 指向 SDK 安装目录。示例假设已将 Linux riscv64 SDK 解压到 `$HOME`；如已在系统中安装，请将 `FLAGOS_SPACEMIT_SPERT_DIR` 改为安装目录（如 `/usr/local`）。详见 [SDK 下载与校验](https://github.com/flagos-ai/ggml-fl/blob/main/TESTING_cn.md#2-环境准备)。 |
 | 互斥选项 | 请勿在同一次构建中同时开启 `GGML_FLAGOS_SPACEMIT=ON` 与 `GGML_CPU_RISCV64_SPACEMIT=ON`（两者均会占用 K3 的 TCM 资源）。 |
 
 ## Iluvatar BI-V150

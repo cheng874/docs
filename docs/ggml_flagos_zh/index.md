@@ -73,7 +73,7 @@ SpacemiT K3 与 Iluvatar BI-V150 的实测吞吐与服务数据。
 
 ## 项目链接
 
-- **仓库**：[flagos-ai/ggml-flagos](https://github.com/flagos-ai/ggml-flagos)
+- **仓库**：[flagos-ai/ggml-fl](https://github.com/flagos-ai/ggml-fl)
 - **FlagOS**：[flagos-ai](https://github.com/flagos-ai)
 - **FlagTree**：[flagos-ai/FlagTree](https://github.com/flagos-ai/FlagTree)
 - **FlagGems**：[flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems)

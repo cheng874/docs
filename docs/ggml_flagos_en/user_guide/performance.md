@@ -56,6 +56,6 @@ The Iluvatar CoreX provider for BI-V150 remains a work in progress (WIP) in Flag
 
 Full results, reproduction commands and historical comparisons are in the upstream reports:
 
-- [Cloud K3 benchmarks](https://github.com/flagos-ai/ggml-flagos/blob/main/docs/spacemit-k3-benchmarks.md)
-- [Qwen4 on physical K3](https://github.com/flagos-ai/ggml-flagos/blob/main/docs/spacemit-qwen4-results.md)
-- [Historical BI-V150 serving and model acceptance results](https://github.com/flagos-ai/ggml-flagos/blob/main/docs/iluvatar-mentor-w4a16-exp-20261215.md)
+- [Cloud K3 benchmarks](https://github.com/flagos-ai/ggml-fl/blob/main/docs/spacemit-k3-benchmarks.md)
+- [Qwen4 on physical K3](https://github.com/flagos-ai/ggml-fl/blob/main/docs/spacemit-qwen4-results.md)
+- [Historical BI-V150 serving and model acceptance results](https://github.com/flagos-ai/ggml-fl/blob/main/docs/iluvatar-mentor-w4a16-exp-20261215.md)

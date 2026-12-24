@@ -52,6 +52,6 @@
 
 ## 上游报告
 
-- [云端 K3 实测、历史对比及复现命令](https://github.com/flagos-ai/ggml-flagos/blob/main/docs/spacemit-k3-benchmarks.md)
-- [实体 K3 的 Qwen4 研究](https://github.com/flagos-ai/ggml-flagos/blob/main/docs/spacemit-qwen4-results.md)
-- [BI-V150 历史服务及模型验收结果](https://github.com/flagos-ai/ggml-flagos/blob/main/docs/iluvatar-mentor-w4a16-exp-20261215.md)
+- [云端 K3 实测、历史对比及复现命令](https://github.com/flagos-ai/ggml-fl/blob/main/docs/spacemit-k3-benchmarks.md)
+- [实体 K3 的 Qwen4 研究](https://github.com/flagos-ai/ggml-fl/blob/main/docs/spacemit-qwen4-results.md)
+- [BI-V150 历史服务及模型验收结果](https://github.com/flagos-ai/ggml-fl/blob/main/docs/iluvatar-mentor-w4a16-exp-20261215.md)

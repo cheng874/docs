@@ -7,8 +7,8 @@
 No accelerator hardware is required. Build both providers in host test mode on Linux or macOS and inspect the devices through stock `llama.cpp` tools:
 
 ```bash
-git clone --recurse-submodules https://github.com/flagos-ai/ggml-flagos.git
-cd ggml-flagos
+git clone --recurse-submodules https://github.com/flagos-ai/ggml-fl.git
+cd ggml-fl
 
 cmake -S . -B build-host -DCMAKE_BUILD_TYPE=Release \
   -DGGML_FLAGOS_SPACEMIT=ON  -DFLAGOS_SPACEMIT_HOST_TEST_DEVICE=ON \

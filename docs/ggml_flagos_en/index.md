@@ -73,7 +73,7 @@ Repository layout, community channels and license terms.
 
 ## Project links
 
-- **Repository**: [flagos-ai/ggml-flagos](https://github.com/flagos-ai/ggml-flagos)
+- **Repository**: [flagos-ai/ggml-fl](https://github.com/flagos-ai/ggml-fl)
 - **FlagOS**: [flagos-ai](https://github.com/flagos-ai)
 - **FlagTree**: [flagos-ai/FlagTree](https://github.com/flagos-ai/FlagTree)
 - **FlagGems**: [flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems)

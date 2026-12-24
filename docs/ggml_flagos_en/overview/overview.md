@@ -25,4 +25,4 @@ The architectural contract is the **plugin boundary**: `libggml-flagos.so` links
 - **Plugins.** A provider plugin is loaded as a sibling library beside the backend (`libflagos-provider-<vendor>.{so,dylib}`); the backend locates sibling plugins automatically, or through an explicit path override.
 - **Host-side loading.** Stock `llama.cpp` binaries load the backend through `GGML_BACKEND_PATH`, with no patches applied to `llama.cpp`.
 
-For L0 core invariants — zero host dereferences on device memory, memory capability flags, tensor-view addressing, synchronization and teardown ordering — see the upstream [core README](https://github.com/flagos-ai/ggml-flagos/blob/main/ggml-flagos/core/README.md).
+For L0 core invariants — zero host dereferences on device memory, memory capability flags, tensor-view addressing, synchronization and teardown ordering — see the upstream [core README](https://github.com/flagos-ai/ggml-fl/blob/main/ggml-flagos/core/README.md).
