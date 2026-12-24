@@ -34,5 +34,6 @@ ggml-fl v0.1.0 的验收覆盖云端 SpacemiT K3；面向 BI-V150 的 Iluvatar C
 :maxdepth: 2
 
 features.md
+supported-hardware.md
 
 ```
