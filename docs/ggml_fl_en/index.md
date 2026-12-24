@@ -7,67 +7,104 @@
 ::::{grid} 1 1 2 2
 :gutter: 2
 
-:::{grid-item-card} Overview
+:::{grid-item-card} {octicon}`browser;1.5em;sd-mr-1` Overview
 :link: overview/overview
 :link-type: doc
 
 What ggml-fl is, why it exists, and how the plugin boundary is drawn.
+
++++
+[Learn more »](overview/overview.md)
 :::
 
-:::{grid-item-card} Supported hardware
+:::{grid-item-card} {octicon}`cpu;1.5em;sd-mr-1` Supported hardware, models and operators
 :link: overview/supported-hardware
 :link-type: doc
 
-Hardware providers, operator coverage, and load-time weight conversion.
+Hardware providers, supported models, operator coverage, and load-time weight conversion.
+
++++
+[Learn more »](overview/supported-hardware.md)
 :::
 
-:::{grid-item-card} Requirements
+:::{grid-item-card} {octicon}`checklist;1.5em;sd-mr-1` Requirements
 :link: getting_started/requirements
 :link-type: doc
 
 Toolchain, SDK and runtime prerequisites for each provider.
+
++++
+[Learn more »](getting_started/requirements.md)
 :::
 
-:::{grid-item-card} Install
+:::{grid-item-card} {octicon}`download;1.5em;sd-mr-1` Install
 :link: getting_started/install
 :link-type: doc
 
 Build the backend and its provider plugins, then install them.
+
++++
+[Learn more »](getting_started/install.md)
 :::
 
-:::{grid-item-card} Quick start
+:::{grid-item-card} {octicon}`rocket;1.5em;sd-mr-1` Quick start
 :link: user_guide/quick-start
 :link-type: doc
 
 Load the backend into stock llama.cpp binaries and run a first model.
+
++++
+[Learn more »](user_guide/quick-start.md)
 :::
 
-:::{grid-item-card} Runtime configuration
+:::{grid-item-card} {octicon}`sliders;1.5em;sd-mr-1` Runtime configuration
 :link: user_guide/runtime-configuration
 :link-type: doc
 
 Core and provider environment switches that control loading and scheduling.
+
++++
+[Learn more »](user_guide/runtime-configuration.md)
 :::
 
-:::{grid-item-card} Testing
+:::{grid-item-card} {octicon}`beaker;1.5em;sd-mr-1` Testing
 :link: user_guide/testing
 :link-type: doc
 
 Validation harnesses, acceptance criteria and CI coverage.
+
++++
+[Learn more »](user_guide/testing.md)
 :::
 
-:::{grid-item-card} Performance
+:::{grid-item-card} {octicon}`graph;1.5em;sd-mr-1` Performance
 :link: user_guide/performance
 :link-type: doc
 
 Measured throughput, serving latency and quality results per provider.
+
++++
+[Learn more »](user_guide/performance.md)
 :::
 
-:::{grid-item-card} Reference
+:::{grid-item-card} {octicon}`tag;1.5em;sd-mr-1` Release notes
+:link: release_notes/release-notes
+:link-type: doc
+
+Version history of the backend, its providers and their acceptance results.
+
++++
+[Learn more »](release_notes/release-notes.md)
+:::
+
+:::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` Reference
 :link: references/reference
 :link-type: doc
 
 Repository layout, community channels and license terms.
+
++++
+[Learn more »](references/reference.md)
 :::
 ::::
 
@@ -81,6 +118,14 @@ Repository layout, community channels and license terms.
 - **License**: Apache License 2.0
 
 ---
+
+```{toctree}
+:caption: 📑 Release Notes
+:maxdepth: 5
+:hidden:
+
+release_notes/release-notes.md
+```
 
 ```{toctree}
 :caption: 📚 Guides

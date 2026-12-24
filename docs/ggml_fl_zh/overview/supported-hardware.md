@@ -1,4 +1,4 @@
-# 支持的硬件与算子
+# 支持的硬件、模型与算子
 
 ## 硬件 Provider
 
@@ -9,6 +9,21 @@
 
 > **ggml-fl v0.1.0 的真机测试仅覆盖云端 SpacemiT K3。** 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。
 > 本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。本页的 BI-V150 数据来自历史实测。
+
+## 支持的模型
+
+ggml-fl 通过 `llama.cpp` 加载标准 GGUF 文件；某个架构能否在 provider 上运行，取决于该 provider 的算子覆盖——未实现的算子会回退到 `ggml-cpu`。下表列出真机测试实际跑过的模型家族。
+
+| 模型 | 结构 | 量化 | 覆盖 provider | 状态 |
+| --- | --- | --- | --- | --- |
+| Qwen3-0.6B / 4B | 稠密（Llama / Qwen3） | `Q4_0`、`Q4_K_M`、`Q8_0`、`F16` | SpacemiT K3、Iluvatar BI-V150 | 两个 provider 均已实测 |
+| Qwen3.5 | 混合 GDN | `Q4_0`、`Q4_K_M` | SpacemiT K3 | 已实测 |
+| Qwen3.5-0.8B | 混合 GDN | `Q8_0` | Iluvatar BI-V150 | 已实测 |
+| Qwen3.6-35B-A3B | MoE | `Q4_0`、`UD-Q4_K_M` | SpacemiT K3 | 每种量化 2 次短请求（`d0`）实测 |
+| Qwen4-35B-A3B | QSA + 混合 GDN + MoE | `Q4_0`、`Q4_K_M` | SpacemiT K3 | 已实测；MTP replay 在 `splits = 1` 下功能可用 |
+| OLMoE-1B-7B | MoE | `Q4_0` | Iluvatar BI-V150 | 已实测 |
+
+稠密、混合 GDN 与 MoE 三类计算图均已覆盖；不在表内的模型只要所需算子在 provider 上已实现即可运行，其余算子由 `ggml-cpu` 执行。
 
 ## 算子覆盖
 

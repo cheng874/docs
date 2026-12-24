@@ -6,7 +6,7 @@ ggml-fl is an out-of-tree backend for ggml, the tensor library behind [llama.cpp
 
 ggml-fl is built out-of-tree against unmodified `llama.cpp` (pinned to release tag `v1.2.0`, `b13368`) and injected at runtime through `GGML_BACKEND_PATH`, so the stock `llama.cpp` binaries — `llama-bench`, `llama-completion`, `llama-perplexity`, `llama-server` and `test-backend-ops` — need no patches. You can load a GGUF model, generate text locally with `llama-completion`, or serve requests through `llama-server`; hardware developers can add and optimize kernels independently of upstream `llama.cpp`. See [Requirements](../getting_started/requirements.md) and [Installation](../getting_started/install.md) for the build flow, and [Features](features.md) for what the backend provides.
 
-ggml-fl v0.1.0 acceptance covered cloud SpacemiT K3; the Iluvatar CoreX provider for BI-V150 is a work in progress (WIP); this round used a mock CoreX driver on the host, and the BI-V150 measurements come from earlier hardware tests. [Supported hardware](supported-hardware.md) lists the providers, operator coverage and load-time weight conversion.
+ggml-fl v0.1.0 acceptance covered cloud SpacemiT K3; the Iluvatar CoreX provider for BI-V150 is a work in progress (WIP); this round used a mock CoreX driver on the host, and the BI-V150 measurements come from earlier hardware tests. [Supported hardware, models and operators](supported-hardware.md) lists the providers, operator coverage and load-time weight conversion.
 
 ## How a graph runs
 

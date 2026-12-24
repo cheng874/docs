@@ -1,4 +1,4 @@
-# Supported hardware and operators
+# Supported hardware, models and operators
 
 ## Hardware providers
 
@@ -10,6 +10,21 @@
 :::{note}
 **ggml-fl v0.1.0 hardware testing covered cloud SpacemiT K3 only.** The release includes the Iluvatar CoreX provider for BI-V150 as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside this round. All BI-V150 measurements come from earlier hardware tests.
 :::
+
+## Supported models
+
+ggml-fl loads standard GGUF files through `llama.cpp`; which architectures run on a provider follows from its operator coverage — anything the provider does not implement falls back to `ggml-cpu`. The table lists the model families exercised in hardware testing.
+
+| Model | Architecture | Quantization | Providers covered | Status |
+| --- | --- | --- | --- | --- |
+| Qwen3-0.6B / 4B | Dense (Llama / Qwen3) | `Q4_0`, `Q4_K_M`, `Q8_0`, `F16` | SpacemiT K3, Iluvatar BI-V150 | Measured on both providers |
+| Qwen3.5 | Hybrid GDN | `Q4_0`, `Q4_K_M` | SpacemiT K3 | Measured |
+| Qwen3.5-0.8B | Hybrid GDN | `Q8_0` | Iluvatar BI-V150 | Measured |
+| Qwen3.6-35B-A3B | MoE | `Q4_0`, `UD-Q4_K_M` | SpacemiT K3 | Measured with 2 short requests per quant (`d0`) |
+| Qwen4-35B-A3B | QSA + hybrid GDN + MoE | `Q4_0`, `Q4_K_M` | SpacemiT K3 | Measured; MTP replay functional at `splits = 1` |
+| OLMoE-1B-7B | MoE | `Q4_0` | Iluvatar BI-V150 | Measured |
+
+Dense, hybrid GDN and MoE graphs are all covered; models outside this list run wherever the operators they need are implemented, with the remaining operators executing on `ggml-cpu`.
 
 ## Operator coverage
 
