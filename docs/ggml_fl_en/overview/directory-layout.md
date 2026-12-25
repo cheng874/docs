@@ -1,5 +1,7 @@
 # Repository layout
 
+ggml-fl is laid out as an out-of-tree superbuild: the top-level build file integrates the unmodified `llama.cpp` submodule, the shared FlagOS core, one directory per hardware provider, and the provider-neutral tests — everything lives outside the upstream `llama.cpp` tree.
+
 | Directory | Contents |
 | --- | --- |
 | [`CMakeLists.txt`](https://github.com/flagos-ai/ggml-fl/blob/main/CMakeLists.txt) | Out-of-tree superbuild integrating the `llama.cpp/` submodule and `ggml-fl/` |

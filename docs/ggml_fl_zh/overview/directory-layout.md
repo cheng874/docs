@@ -1,5 +1,7 @@
 # 仓库结构
 
+ggml-fl 以树外总控构建（superbuild）组织：顶层构建文件集成未修改的 `llama.cpp` 子模块、共享的 FlagOS 核心、每个硬件厂商一个目录，以及与厂商无关的测试——全部位于上游 `llama.cpp` 源码树之外。
+
 | 目录 | 说明 |
 | --- | --- |
 | [`CMakeLists.txt`](https://github.com/flagos-ai/ggml-fl/blob/main/CMakeLists.txt) | 树外总控构建文件，集成 `llama.cpp/` 子模块与 `ggml-fl/` |
