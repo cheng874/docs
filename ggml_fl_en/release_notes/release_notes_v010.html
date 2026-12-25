@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release_notes_v010.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="Part of FlagOS 2.3., Added- ggml-fl as an out-of-tree ggml backend for unmodified llama.cpp, pinned to release tag v1.2.0( b13368) and loaded at runtime through GGML_BACKEND_PATH., Plugin boundary: libggml-fl.so links no vendor SDK; each vendor runtime, driver and AOT kernel bundle ships as a lib..." />
+<meta property="og:description" content="Added- ggml-fl as an out-of-tree ggml backend for unmodified llama.cpp, pinned to release tag v1.2.0( b13368) and loaded at runtime through GGML_BACKEND_PATH., Plugin boundary: libggml-fl.so links no vendor SDK; each vendor runtime, driver and AOT kernel bundle ships as a libflagos-provider-&lt;v..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="Part of FlagOS 2.3., Added- ggml-fl as an out-of-tree ggml backend for unmodified llama.cpp, pinned to release tag v1.2.0( b13368) and loaded at runtime through GGML_BACKEND_PATH., Plugin boundary: libggml-fl.so links no vendor SDK; each vendor runtime, driver and AOT kernel bundle ships as a lib..." />
+<meta name="description" content="Added- ggml-fl as an out-of-tree ggml backend for unmodified llama.cpp, pinned to release tag v1.2.0( b13368) and loaded at runtime through GGML_BACKEND_PATH., Plugin boundary: libggml-fl.so links no vendor SDK; each vendor runtime, driver and AOT kernel bundle ships as a libflagos-provider-&lt;v..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>ggml-fl v0.1.0 Release &#8212; ggml-fl Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v010.ebc72845-943c-4d89-afc6-4c3ae0b7b3ec.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v010.29cd1b9f-0a6d-4572-ac1f-935925a2612e.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v010';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 24, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -396,7 +396,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/performance.html">Performance</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../references/reference.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/directory-layout.html">Repository layout</a></li>
 </ul>
 
     </div>
@@ -553,7 +553,6 @@
   <section class="tex2jax_ignore mathjax_ignore" id="ggml-fl-v0-1-0-release">
 <h1>ggml-fl v0.1.0 Release<a class="headerlink" href="#ggml-fl-v0-1-0-release" title="Link to this heading">#</a></h1>
 <ul class="simple">
-<li><p>Part of FlagOS 2.3.</p></li>
 <li><p><strong>Added</strong></p>
 <ul>
 <li><p>ggml-fl as an out-of-tree ggml backend for unmodified <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>, pinned to release tag <code class="docutils literal notranslate"><span class="pre">v1.2.0</span></code> (<code class="docutils literal notranslate"><span class="pre">b13368</span></code>) and loaded at runtime through <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code>.</p></li>
@@ -562,12 +561,6 @@
 <li><p><a class="reference internal" href="../overview/supported-hardware.html"><span class="std std-doc">Iluvatar BI-V150</span></a> provider (<code class="docutils literal notranslate"><span class="pre">FlagOS:Iluvatar:0</span></code>): 31 operators through the CoreX Driver API (<code class="docutils literal notranslate"><span class="pre">libcuda.so</span></code> only), with FlagGems (<code class="docutils literal notranslate"><span class="pre">_iluvatar</span></code>) kernels compiled offline by FlagTree (<code class="docutils literal notranslate"><span class="pre">triton.compile</span></code> + autotune; 2,812 kernels in the multi-config top-3 bundle) and CoreX graph capture.</p></li>
 <li><p>Host test devices for both providers — a multi-tile K3 simulator and a below-plugin <code class="docutils literal notranslate"><span class="pre">PROT_NONE</span></code> mock CoreX driver — so core, loader and op-dispatch tests run without accelerator hardware.</p></li>
 <li><p>Acceptance harnesses: <code class="docutils literal notranslate"><span class="pre">spacemit_check.py</span></code>, <code class="docutils literal notranslate"><span class="pre">spacemit_ttft.py</span></code> and <code class="docutils literal notranslate"><span class="pre">iluvatar_check.py</span></code>.</p></li>
-</ul>
-</li>
-<li><p><strong>Verified</strong></p>
-<ul>
-<li><p>Cloud SpacemiT K3 passed hardware acceptance in the FlagOS 2.3 round (<code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> <code class="docutils literal notranslate"><span class="pre">b13186</span></code>): CTest 8/8, <code class="docutils literal notranslate"><span class="pre">--quick</span></code> 59/59, model checks 60/60.</p></li>
-<li><p>Both providers build and run in host test mode on Linux and macOS.</p></li>
 </ul>
 </li>
 <li><p><strong>Known limitations</strong></p>
@@ -643,7 +636,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 24, 2026.
+  Last updated on Dec 25, 2026.
   <br/>
 </p>
   </div>

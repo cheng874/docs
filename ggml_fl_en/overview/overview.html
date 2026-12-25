@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.6f26f9c5-d69e-41cc-9288-e0fc67157481.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.87149159-2e2a-4716-878e-61cfe1df2812.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 24, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -400,7 +400,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/performance.html">Performance</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../references/reference.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="directory-layout.html">Repository layout</a></li>
 </ul>
 
     </div>
@@ -553,6 +553,7 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-a-graph-runs">How a graph runs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-spacemit-k3-runs-a-graph">How SpacemiT K3 runs a graph</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture</a></li>
 </ul>
             </nav>
@@ -579,6 +580,15 @@
 <li><p><strong>ggml schedules the work.</strong> The scheduler assigns parts of the graph to available backends, including ggml-fl and the CPU, based on device configuration, tensor placement and operator support.</p></li>
 <li><p><strong>ggml-fl executes its part of the graph.</strong> A hardware adapter selects kernels and prepares an execution plan. Its provider plugin submits the work to the device. llama.cpp uses the results to generate the next token.</p></li>
 </ol>
+</section>
+<section id="how-spacemit-k3-runs-a-graph">
+<h2>How SpacemiT K3 runs a graph<a class="headerlink" href="#how-spacemit-k3-runs-a-graph" title="Link to this heading">#</a></h2>
+<p>The SpacemiT adapter checks each operation and builds a tensor reference index when planning fusions. The ABI v4 plugin normally runs each graph split in one launch: it validates tile counts, refreshes each worker’s scratch memory (TCM) after synchronization and stops tiles together on a kernel failure.</p>
+<ul class="simple">
+<li><p><strong>Dense prefill.</strong> For eligible <code class="docutils literal notranslate"><span class="pre">Q8_0</span></code> layouts, the plugin selects tile and panel sizes to fit TCM. One step packs activations and runs the eight-row IME2 kernel; other shapes keep the standard paths.</p></li>
+<li><p><strong>Mixture of experts.</strong> Compatible consecutive gate and up projections share packed activations. By default, K3 losslessly repacks 3-D <code class="docutils literal notranslate"><span class="pre">Q4_K</span></code> expert weights into <code class="docutils literal notranslate"><span class="pre">q4_k_native_32x256</span></code> at load time without requantization; the native kernel processes eight activation rows at once and pairs rows in the tail.</p></li>
+<li><p><strong>Routing and attention.</strong> A single descending <code class="docutils literal notranslate"><span class="pre">ARGSORT</span></code> row of 256 scores can use all eight tiles, with ties and NaNs falling back to the scalar sort. Flash Attention shares prepacked K/V for single-stream <code class="docutils literal notranslate"><span class="pre">D=128</span></code> prefill with 32 query heads, 8 KV heads and at least 64 query rows; single-token decode and <code class="docutils literal notranslate"><span class="pre">D=256</span></code> keep their existing paths.</p></li>
+</ul>
 </section>
 <section id="architecture">
 <h2>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h2>
@@ -669,6 +679,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-a-graph-runs">How a graph runs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-spacemit-k3-runs-a-graph">How SpacemiT K3 runs a graph</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture</a></li>
 </ul>
   </nav></div>
@@ -703,7 +714,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 24, 2026.
+  Last updated on Dec 25, 2026.
   <br/>
 </p>
   </div>

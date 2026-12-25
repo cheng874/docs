@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release_notes_v010.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="属于 FlagOS 2.3。, 新增- ggml-fl 作为面向未修改 llama.cpp 的树外 ggml 后端：固定发布标签 v1.2.0 （ b13368 ），通过 GGML_BACKEND_PATH 在运行时加载。, 插件边界： libggml-fl.so 不链接任何厂商 SDK；各厂商运行时、驱动与 AOT 算子包以 libflagos-provider-&lt;vendor&gt;.{so,dylib} 插件形式发布，位于带版本号的 C11 dlopen ABI 之后。, SpacemiT K3 provider（ FlagOS:SpacemiT:0 ）：通过 spine-r..." />
+<meta property="og:description" content="新增- ggml-fl 作为面向未修改 llama.cpp 的树外 ggml 后端：固定发布标签 v1.2.0 （ b13368 ），通过 GGML_BACKEND_PATH 在运行时加载。, 插件边界： libggml-fl.so 不链接任何厂商 SDK；各厂商运行时、驱动与 AOT 算子包以 libflagos-provider-&lt;vendor&gt;.{so,dylib} 插件形式发布，位于带版本号的 C11 dlopen ABI 之后。, SpacemiT K3 provider（ FlagOS:SpacemiT:0 ）：通过 spine-runtime 0.7.2（ li..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="属于 FlagOS 2.3。, 新增- ggml-fl 作为面向未修改 llama.cpp 的树外 ggml 后端：固定发布标签 v1.2.0 （ b13368 ），通过 GGML_BACKEND_PATH 在运行时加载。, 插件边界： libggml-fl.so 不链接任何厂商 SDK；各厂商运行时、驱动与 AOT 算子包以 libflagos-provider-&lt;vendor&gt;.{so,dylib} 插件形式发布，位于带版本号的 C11 dlopen ABI 之后。, SpacemiT K3 provider（ FlagOS:SpacemiT:0 ）：通过 spine-r..." />
+<meta name="description" content="新增- ggml-fl 作为面向未修改 llama.cpp 的树外 ggml 后端：固定发布标签 v1.2.0 （ b13368 ），通过 GGML_BACKEND_PATH 在运行时加载。, 插件边界： libggml-fl.so 不链接任何厂商 SDK；各厂商运行时、驱动与 AOT 算子包以 libflagos-provider-&lt;vendor&gt;.{so,dylib} 插件形式发布，位于带版本号的 C11 dlopen ABI 之后。, SpacemiT K3 provider（ FlagOS:SpacemiT:0 ）：通过 spine-runtime 0.7.2（ li..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>ggml-fl v0.1.0 发布说明 &#8212; ggml-fl 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v010.b3fc50f4-6ee1-488a-82a9-680ed200edff.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v010.aafd52ec-ce15-43bc-8a5e-c35e49ab95d4.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v010';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 24, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -553,7 +553,6 @@
   <section class="tex2jax_ignore mathjax_ignore" id="ggml-fl-v0-1-0">
 <h1>ggml-fl v0.1.0 发布说明<a class="headerlink" href="#ggml-fl-v0-1-0" title="Link to this heading">#</a></h1>
 <ul class="simple">
-<li><p>属于 FlagOS 2.3。</p></li>
 <li><p><strong>新增</strong></p>
 <ul>
 <li><p>ggml-fl 作为面向未修改 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 的树外 ggml 后端：固定发布标签 <code class="docutils literal notranslate"><span class="pre">v1.2.0</span></code>（<code class="docutils literal notranslate"><span class="pre">b13368</span></code>），通过 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 在运行时加载。</p></li>
@@ -562,12 +561,6 @@
 <li><p><a class="reference internal" href="../overview/supported-hardware.html"><span class="std std-doc">Iluvatar BI-V150</span></a> provider（<code class="docutils literal notranslate"><span class="pre">FlagOS:Iluvatar:0</span></code>）：经 CoreX Driver API（仅 <code class="docutils literal notranslate"><span class="pre">libcuda.so</span></code>）覆盖 31 个算子，算子来自 FlagGems（<code class="docutils literal notranslate"><span class="pre">_iluvatar</span></code>）并由 FlagTree 离线编译（<code class="docutils literal notranslate"><span class="pre">triton.compile</span></code> + 自动调优；多配置 top-3 算子包共 2,812 个内核），结合 CoreX Graph 捕获执行。</p></li>
 <li><p>两个 provider 均内置主机测试设备 —— 多 tile K3 模拟器与插件下层 <code class="docutils literal notranslate"><span class="pre">PROT_NONE</span></code> mock CoreX 驱动 —— 无需加速卡即可运行核心、加载器与算子调度测试。</p></li>
 <li><p>验收脚本：<code class="docutils literal notranslate"><span class="pre">spacemit_check.py</span></code>、<code class="docutils literal notranslate"><span class="pre">spacemit_ttft.py</span></code>、<code class="docutils literal notranslate"><span class="pre">iluvatar_check.py</span></code>。</p></li>
-</ul>
-</li>
-<li><p><strong>已验证</strong></p>
-<ul>
-<li><p>云端 SpacemiT K3 在 FlagOS 2.3 轮次（<code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> <code class="docutils literal notranslate"><span class="pre">b13186</span></code>）通过真机验收：CTest 8/8、<code class="docutils literal notranslate"><span class="pre">--quick</span></code> 59/59、模型检查 60/60。</p></li>
-<li><p>两个 provider 均可在 Linux 与 macOS 的主机测试模式下构建并运行。</p></li>
 </ul>
 </li>
 <li><p><strong>已知限制</strong></p>
@@ -643,7 +636,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 24, 2026.
+  Last updated on Dec 25, 2026.
   <br/>
 </p>
   </div>

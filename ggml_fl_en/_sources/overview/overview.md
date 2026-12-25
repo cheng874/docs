@@ -16,6 +16,14 @@ When you send a chat message, the model processes the prompt (prefill) and then 
 2. **ggml schedules the work.** The scheduler assigns parts of the graph to available backends, including ggml-fl and the CPU, based on device configuration, tensor placement and operator support.
 3. **ggml-fl executes its part of the graph.** A hardware adapter selects kernels and prepares an execution plan. Its provider plugin submits the work to the device. llama.cpp uses the results to generate the next token.
 
+## How SpacemiT K3 runs a graph
+
+The SpacemiT adapter checks each operation and builds a tensor reference index when planning fusions. The ABI v4 plugin normally runs each graph split in one launch: it validates tile counts, refreshes each worker's scratch memory (TCM) after synchronization and stops tiles together on a kernel failure.
+
+- **Dense prefill.** For eligible `Q8_0` layouts, the plugin selects tile and panel sizes to fit TCM. One step packs activations and runs the eight-row IME2 kernel; other shapes keep the standard paths.
+- **Mixture of experts.** Compatible consecutive gate and up projections share packed activations. By default, K3 losslessly repacks 3-D `Q4_K` expert weights into `q4_k_native_32x256` at load time without requantization; the native kernel processes eight activation rows at once and pairs rows in the tail.
+- **Routing and attention.** A single descending `ARGSORT` row of 256 scores can use all eight tiles, with ties and NaNs falling back to the scalar sort. Flash Attention shares prepacked K/V for single-stream `D=128` prefill with 32 query heads, 8 KV heads and at least 64 query rows; single-token decode and `D=256` keep their existing paths.
+
 ## Architecture
 
 The architectural contract is the **plugin boundary**: `libggml-fl.so` links zero vendor SDKs. Hardware runtimes, drivers and AOT kernel bundles live strictly behind C11 `dlopen` plugin ABIs, so new FlagOS hardware targets can be added without modifying `llama.cpp` or coupling the shared core to vendor toolchains.

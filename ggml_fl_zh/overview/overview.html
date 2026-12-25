@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.77ec14a2-4e8f-48ea-a15a-18b405e083c9.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.a0ec6379-f823-4394-a728-d1ecb031d957.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 24, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -553,6 +553,7 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">计算图如何执行</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spacemit-k3">SpacemiT K3 上计算图如何执行</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">架构</a></li>
 </ul>
             </nav>
@@ -579,6 +580,15 @@
 <li><p><strong>ggml 分配计算任务。</strong> 调度器根据设备配置、张量所在位置和算子支持情况，将计算图划分为若干子图，交给 ggml-fl、CPU 等可用后端执行。</p></li>
 <li><p><strong>ggml-fl 执行分配到的子图。</strong> 硬件适配层选择算子内核并生成执行计划，由对应的插件向设备提交任务。llama.cpp 利用计算结果生成下一个词元。</p></li>
 </ol>
+</section>
+<section id="spacemit-k3">
+<h2>SpacemiT K3 上计算图如何执行<a class="headerlink" href="#spacemit-k3" title="Link to this heading">#</a></h2>
+<p>SpacemiT 适配层逐个检查算子，并在规划融合时建立张量引用索引。ABI v4 插件默认每个图分片调度一次：执行器校验 tile 数量，同步后重新获取各工作线程的片上暂存区（TCM），内核失败时所有 tile 协同退出。</p>
+<ul class="simple">
+<li><p><strong>稠密预填充。</strong> 对符合条件的 <code class="docutils literal notranslate"><span class="pre">Q8_0</span></code> 布局，插件按 TCM 容量选择计算分块与权重面板大小，在同一步内完成激活打包与八行 IME2 计算；其他形状沿用原有路径。</p></li>
+<li><p><strong>混合专家。</strong> 相邻且兼容的门控与上投影复用打包后的激活。K3 默认在加载时将三维 <code class="docutils literal notranslate"><span class="pre">Q4_K</span></code> 专家权重无损重排为 <code class="docutils literal notranslate"><span class="pre">q4_k_native_32x256</span></code>，原生内核可一次处理八行激活，剩余行两两合算，无需重新量化权重。</p></li>
+<li><p><strong>路由与注意力。</strong> 单行 256 个分数的降序 <code class="docutils literal notranslate"><span class="pre">ARGSORT</span></code> 可由八个 tile 并行执行，出现相等值或 NaN 时回退到标量排序。单流 <code class="docutils literal notranslate"><span class="pre">D=128</span></code> Flash Attention 预填充在查询头 32、KV 头 8、查询行数至少 64 时可共享预打包的 K/V；单 token 解码与 <code class="docutils literal notranslate"><span class="pre">D=256</span></code> 沿用原有路径。</p></li>
+</ul>
 </section>
 <section id="id2">
 <h2>架构<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
@@ -669,6 +679,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">计算图如何执行</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spacemit-k3">SpacemiT K3 上计算图如何执行</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">架构</a></li>
 </ul>
   </nav></div>
@@ -703,7 +714,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 24, 2026.
+  Last updated on Dec 25, 2026.
   <br/>
 </p>
   </div>
