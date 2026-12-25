@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.c4406312-24ae-427f-bca4-2d3f6645037d.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.56dc7cac-04ec-4f77-90b3-bfcb3c3cf0c1.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -576,7 +576,8 @@
 <p>llama.cpp 的底层张量计算库 ggml 提供了统一的后端接口，让同一个应用能够利用不同硬件的计算能力。ggml-fl 实现这一接口，在运行时动态加载。硬件开发者可以独立适配和优化算子内核，无需修改 llama.cpp 上游源码。</p>
 <section id="id1">
 <h2>工作原理<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>ggml-fl 如何实现 ggml 的后端接口、如何注册设备与分派计算图，详见<a class="reference internal" href="architecture.html"><span class="std std-doc">架构</span></a>页。</p>
+<p>ggml 即 <a class="reference external" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> 底层的张量计算库。ggml-fl 实现 ggml 的后端接口（设备注册、缓冲类型、计算图规划与逐子图执行），并把 FlagOS 设备注册为 <code class="docutils literal notranslate"><span class="pre">FlagOS:&lt;Vendor&gt;:&lt;Index&gt;</span></code>（例如 <code class="docutils literal notranslate"><span class="pre">FlagOS:SpacemiT:0</span></code>），因此未修改的 llama.cpp 调度器可以把张量放到这些设备上，并把每个子图分发给支持该子图的设备；厂商未实现的算子经 <code class="docutils literal notranslate"><span class="pre">ggml_backend_sched</span></code> 自动回退到 <code class="docutils literal notranslate"><span class="pre">ggml-cpu</span></code>。算子内核来自各目标自身的软件栈：SpacemiT K3 通过 <code class="docutils literal notranslate"><span class="pre">spine-runtime</span></code> 执行 RVV 1.0 + IME2 内核，Iluvatar BI-V150 使用 FlagTree 离线编译的 FlagGems 算子。厂商运行时只通过 <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> 加载的厂商插件访问，共享核心不链接任何厂商 SDK。在 SpacemiT K3 上，ggml-fl 可与 <a class="reference external" href="https://github.com/flagos-ai/FlagMega">FlagMega</a>——面向 FlagTree 的分阶段（staged）模型编译器与运行时——一起使用。</p>
+<p>计算图的逐子图执行路径与各厂商适配细节，见<a class="reference internal" href="architecture.html"><span class="std std-doc">架构</span></a>与<a class="reference internal" href="supported-hardware.html"><span class="std std-doc">支持的硬件、模型与算子</span></a>。</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="architecture.html">架构</a><ul>

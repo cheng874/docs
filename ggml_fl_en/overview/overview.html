@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.293d4f1d-71ff-4718-bedb-17210e988f16.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.88063d2d-ee80-46ee-a167-7752d1b53ee8.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -576,7 +576,8 @@
 <p>ggml, the tensor library underneath <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>, defines a unified backend interface so one application can use the compute of different hardware. ggml-fl implements that interface and is loaded at runtime. Hardware developers can adapt and optimize kernels independently, without modifying upstream <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> source.</p>
 <section id="how-it-works">
 <h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h2>
-<p>How ggml-fl implements ggml’s backend interface, registers devices and dispatches graphs is described on the <a class="reference internal" href="architecture.html"><span class="std std-doc">Architecture</span></a> page.</p>
+<p>ggml is the tensor library behind <a class="reference external" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>. ggml-fl implements ggml’s backend interface — device registration, buffer types, graph planning and per-split execution — and registers FlagOS devices as <code class="docutils literal notranslate"><span class="pre">FlagOS:&lt;Vendor&gt;:&lt;Index&gt;</span></code> (for example <code class="docutils literal notranslate"><span class="pre">FlagOS:SpacemiT:0</span></code>), so the unmodified llama.cpp scheduler can place tensors on them and dispatch each graph split to the device that supports it; operators a provider does not implement fall back to <code class="docutils literal notranslate"><span class="pre">ggml-cpu</span></code> through <code class="docutils literal notranslate"><span class="pre">ggml_backend_sched</span></code>. Kernels come from each target’s own stack: RVV 1.0 + IME2 on SpacemiT K3 through <code class="docutils literal notranslate"><span class="pre">spine-runtime</span></code>, FlagGems kernels compiled offline by FlagTree on Iluvatar BI-V150. Vendor runtimes are reached only through <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> provider plugins, so the shared core links no vendor SDK. On SpacemiT K3, ggml-fl can be used together with <a class="reference external" href="https://github.com/flagos-ai/FlagMega">FlagMega</a>, the staged model compiler and runtime for FlagTree.</p>
+<p>See <a class="reference internal" href="architecture.html"><span class="std std-doc">Architecture</span></a> and <a class="reference internal" href="supported-hardware.html"><span class="std std-doc">Supported hardware, models and operators</span></a> for the per-split execution path and per-provider details.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a><ul>
