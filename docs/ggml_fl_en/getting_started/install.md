@@ -77,6 +77,12 @@ export GGML_FLAGOS_KERNEL_DIR="$HOME/flagos-iluvatar-kernels"
 
 ## Install to a prefix
 
+To install only the backend and its plugins — `libggml-fl.so`, the enabled `libflagos-provider-*.{so,dylib}` plugins (placed side by side) and the FlagOS public headers, without the `llama.cpp` tools — pass the `ggml-fl` subdirectory as the install component:
+
+```bash
+cmake --install build-spacemit/ggml-fl --prefix /path/to/prefix
+```
+
 To install `llama.cpp` and `ggml-fl` together, build all targets first (or configure with `-DLLAMA_TESTS_INSTALL=OFF`) and run:
 
 ```bash

@@ -79,6 +79,12 @@ export GGML_FLAGOS_KERNEL_DIR="$HOME/flagos-iluvatar-kernels"
 
 对于 Iluvatar，将编译好的 AOT 算子包放入 `/path/to/prefix/share/ggml/flagos/iluvatar/<arch>/` 后，已安装的插件无需设置 `GGML_FLAGOS_KERNEL_DIR` 即可自动定位 `manifest.json`。
 
+若只安装后端及其插件——`libggml-fl.so`、已启用的 `libflagos-provider-*.{so,dylib}` 插件（并列安装于同目录）及 FlagOS 公开头文件，不含 `llama.cpp` 工具——可把 `ggml-fl` 子目录作为安装组件传入：
+
+```bash
+cmake --install build-spacemit/ggml-fl --prefix /path/to/prefix
+```
+
 如需将 `llama.cpp` 与 `ggml-fl` 一同安装，请先编译全部目标（或配置 `-DLLAMA_TESTS_INSTALL=OFF`），再执行：
 
 ```bash
