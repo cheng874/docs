@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="index.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="快速开始 概览 ggml-fl 是什么、插件边界如何划分，以及支持哪些硬件、模型与算子。 了解更多 » ggml-fl 概览 快速开始 后端与 provider 插件的环境要求、构建与安装步骤。 了解更多 » 快速开始 用户指南 把后端加载进原版 llama.cpp，配置运行参数、执行测试并测量性能。 了解更多 » 用户指南 发布说明 后端、各 provider 及其验收结果的版本记录。 了解更多 » 发布说明 参考 仓库结构、社区与许可证。 了解更多 » 参考" />
+<meta property="og:description" content="快速开始 概览 ggml-fl 是什么、插件边界如何划分，以及支持哪些硬件、模型与算子。 了解更多 » ggml-fl 概览 快速开始 后端与 provider 插件的环境要求、构建与安装步骤。 了解更多 » 快速开始 用户指南 把后端加载进原版 llama.cpp，配置运行参数、执行测试并测量性能。 了解更多 » 用户指南 发布说明 后端、各 provider 及其验收结果的版本记录。 了解更多 » 发布说明 仓库结构 后端、共享核心、provider 插件与测试工具各自的位置。 了解更多 » 仓库结构" />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="快速开始 概览 ggml-fl 是什么、插件边界如何划分，以及支持哪些硬件、模型与算子。 了解更多 » ggml-fl 概览 快速开始 后端与 provider 插件的环境要求、构建与安装步骤。 了解更多 » 快速开始 用户指南 把后端加载进原版 llama.cpp，配置运行参数、执行测试并测量性能。 了解更多 » 用户指南 发布说明 后端、各 provider 及其验收结果的版本记录。 了解更多 » 发布说明 参考 仓库结构、社区与许可证。 了解更多 » 参考" />
+<meta name="description" content="快速开始 概览 ggml-fl 是什么、插件边界如何划分，以及支持哪些硬件、模型与算子。 了解更多 » ggml-fl 概览 快速开始 后端与 provider 插件的环境要求、构建与安装步骤。 了解更多 » 快速开始 用户指南 把后端加载进原版 llama.cpp，配置运行参数、执行测试并测量性能。 了解更多 » 用户指南 发布说明 后端、各 provider 及其验收结果的版本记录。 了解更多 » 发布说明 仓库结构 后端、共享核心、provider 插件与测试工具各自的位置。 了解更多 » 仓库结构" />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>ggml-fl 文档中心 &#8212; ggml-fl 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="_static/tippy/index.7b9b2090-3548-496f-951d-621750e88085.js"></script>
+    <script defer="defer" src="_static/tippy/index.2eaeab91-0667-4eff-af13-9c43681f6783.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
@@ -381,6 +381,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="overview/overview.html">ggml-fl 概览</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview/architecture.html">架构</a></li>
 <li class="toctree-l2"><a class="reference internal" href="overview/features.html">功能特性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="overview/supported-hardware.html">支持的硬件、模型与算子</a></li>
 </ul>
@@ -397,7 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="user_guide/performance.html">性能</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="references/reference.html">参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview/directory-layout.html">仓库结构</a></li>
 </ul>
 
     </div>
@@ -608,13 +609,13 @@
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-list-unordered sd-mr-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.75 5.5h11.5a.75.75 0 0 1 0 1.5H8.75a.75.75 0 0 1 0-1.5Zm0 6h11.5a.75.75 0 0 1 0 1.5H8.75a.75.75 0 0 1 0-1.5Zm0 6h11.5a.75.75 0 0 1 0 1.5H8.75a.75.75 0 0 1 0-1.5ZM5 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM4 7a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm0 12a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> 参考</div>
-<p class="sd-card-text">仓库结构、社区与许可证。</p>
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-list-unordered sd-mr-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.75 5.5h11.5a.75.75 0 0 1 0 1.5H8.75a.75.75 0 0 1 0-1.5Zm0 6h11.5a.75.75 0 0 1 0 1.5H8.75a.75.75 0 0 1 0-1.5Zm0 6h11.5a.75.75 0 0 1 0 1.5H8.75a.75.75 0 0 1 0-1.5ZM5 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM4 7a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm0 12a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> 仓库结构</div>
+<p class="sd-card-text">后端、共享核心、provider 插件与测试工具各自的位置。</p>
 </div>
 <div class="sd-card-footer docutils">
-<p class="sd-card-text"><a class="reference internal" href="references/reference.html"><span class="std std-doc">了解更多 »</span></a></p>
+<p class="sd-card-text"><a class="reference internal" href="overview/directory-layout.html"><span class="std std-doc">了解更多 »</span></a></p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="references/reference.html"><span class="doc">参考</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="overview/directory-layout.html"><span class="doc">仓库结构</span></a></div>
 </div>
 </div>
 </div>

@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/features.79e528db-4155-43b7-be5f-5844a727c939.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/features.30f044d4-f575-49c0-b106-2b3215d237c6.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/features';</script>
@@ -80,7 +80,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="支持的硬件、模型与算子" href="supported-hardware.html" />
-    <link rel="prev" title="ggml-fl 概览" href="overview.html" />
+    <link rel="prev" title="架构" href="architecture.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -380,6 +380,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="overview.html">ggml-fl 概览</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">架构</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">功能特性</a></li>
 <li class="toctree-l2"><a class="reference internal" href="supported-hardware.html">支持的硬件、模型与算子</a></li>
 </ul>
@@ -396,7 +397,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/performance.html">性能</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../references/reference.html">参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="directory-layout.html">仓库结构</a></li>
 </ul>
 
     </div>
@@ -567,7 +568,7 @@
 <ul class="simple">
 <li><p><strong>可扩展的 provider 模型</strong></p></li>
 </ul>
-<p>新增一个 FlagOS 硬件目标只需一个轻量适配层加一个 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-&lt;vendor&gt;.{so,dylib}</span></code> 插件，位于 C11 <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> ABI 之后：无需改动 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>，也不会把共享核心耦合到厂商工具链。仓库结构见<a class="reference internal" href="../references/reference.html"><span class="std std-doc">参考</span></a>。</p>
+<p>新增一个 FlagOS 硬件目标只需一个轻量适配层加一个 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-&lt;vendor&gt;.{so,dylib}</span></code> 插件，位于 C11 <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> ABI 之后：无需改动 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>，也不会把共享核心耦合到厂商工具链。仓库结构见<a class="reference internal" href="directory-layout.html"><span class="std std-doc">仓库结构</span></a>。</p>
 <ul class="simple">
 <li><p><strong>无硬件即可在主机侧完整测试</strong></p></li>
 </ul>
@@ -599,12 +600,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="overview.html"
+       href="architecture.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">ggml-fl 概览</p>
+        <p class="prev-next-title">架构</p>
       </div>
     </a>
     <a class="right-next"

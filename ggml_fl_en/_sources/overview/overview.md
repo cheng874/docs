@@ -24,23 +24,10 @@ The SpacemiT adapter checks each operation and builds a tensor reference index w
 - **Mixture of experts.** Compatible consecutive gate and up projections share packed activations. By default, K3 losslessly repacks 3-D `Q4_K` expert weights into `q4_k_native_32x256` at load time without requantization; the native kernel processes eight activation rows at once and pairs rows in the tail.
 - **Routing and attention.** A single descending `ARGSORT` row of 256 scores can use all eight tiles, with ties and NaNs falling back to the scalar sort. Flash Attention shares prepacked K/V for single-stream `D=128` prefill with 32 query heads, 8 KV heads and at least 64 query rows; single-token decode and `D=256` keep their existing paths.
 
-## Architecture
-
-The architectural contract is the **plugin boundary**: `libggml-fl.so` links zero vendor SDKs. Hardware runtimes, drivers and AOT kernel bundles live strictly behind C11 `dlopen` plugin ABIs, so new FlagOS hardware targets can be added without modifying `llama.cpp` or coupling the shared core to vendor toolchains.
-
-![ggml-fl architecture](../assets/architecture-light.svg)
-
-| Layer | Contents |
-| --- | --- |
-| Stock `llama.cpp` binaries | `llama-bench`, `llama-completion`, `llama-perplexity`, `llama-server` and `test-backend-ops` — zero patches, loading the backend at runtime through `GGML_BACKEND_PATH`. |
-| `libggml-fl.so` | The FlagOS registry, the shared L0 backend/plan cache/diagnostics/loader layer and thin vendor adapters. |
-| `libflagos-provider-<vendor>.{so,dylib}` | Vendor runtimes, drivers and AOT kernel bundles behind the pure-C11 `dlopen` plugin ABI (`libspert`, CoreX `libcuda`, FlagGems `.cubin` bundles). |
-
-For L0 core invariants — zero host dereferences on device memory, memory capability flags, tensor-view addressing, synchronization and teardown ordering — see the upstream [core README](https://github.com/flagos-ai/ggml-fl/blob/main/ggml-fl/core/README.md).
-
 ```{toctree}
 :maxdepth: 2
 
+architecture.md
 features.md
 supported-hardware.md
 
