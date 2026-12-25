@@ -39,7 +39,7 @@ cmake --build build-spacemit --target \
   test-backend-ops llama-bench llama-completion llama-perplexity llama-server
 ```
 
-请勿在同一次构建中同时开启 `GGML_FLAGOS_SPACEMIT=ON` 与 `GGML_CPU_RISCV64_SPACEMIT=ON`（两者均会占用 K3 的 TCM 资源）。构建完成后即可按[快速开始](../user_guide/quick-start.md)加载后端并运行模型。
+请勿在同一次构建中同时开启 `GGML_FLAGOS_SPACEMIT=ON` 与 `GGML_CPU_RISCV64_SPACEMIT=ON`（两者均会占用 K3 的 TCM 资源）。构建完成后即可按[快速开始](quick-start.md)加载后端并运行模型。
 
 ## Iluvatar BI-V150
 

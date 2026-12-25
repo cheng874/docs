@@ -39,7 +39,7 @@ cmake --build build-spacemit --target \
   test-backend-ops llama-bench llama-completion llama-perplexity llama-server
 ```
 
-Do not combine `GGML_FLAGOS_SPACEMIT=ON` with `GGML_CPU_RISCV64_SPACEMIT=ON` in the same build: both claim K3 TCM resources. Once built, load the backend and run a model as described in [Quick start](../user_guide/quick-start.md).
+Do not combine `GGML_FLAGOS_SPACEMIT=ON` with `GGML_CPU_RISCV64_SPACEMIT=ON` in the same build: both claim K3 TCM resources. Once built, load the backend and run a model as described in [Quick start](quick-start.md).
 
 ## Iluvatar BI-V150
 
