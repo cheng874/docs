@@ -4,7 +4,7 @@
 
 ## 验收脚本
 
-两个 provider 的真机验收脚本使用 Python 标准库，覆盖单元测试、`test-backend-ops`、相对 CPU 的困惑度与 KLD 对比、多槽位 `llama-server` 响应检查及 `llama-bench` 吞吐。K3 脚本检查所加载插件的路径，Iluvatar 脚本另检查动态库依赖。导出符号需单独检查。
+两个厂商的真机验收脚本使用 Python 标准库，覆盖单元测试、`test-backend-ops`、相对 CPU 的困惑度与 KLD 对比、多槽位 `llama-server` 响应检查及 `llama-bench` 吞吐。K3 脚本检查所加载插件的路径，Iluvatar 脚本另检查动态库依赖。导出符号需单独检查。
 
 ```bash
 # K3 通用示例。脚本默认测 TG128，测试指南用 --bench-gen 32 测 TG32。

@@ -25,7 +25,7 @@ ggml-fl 是针对未修改的 `llama.cpp` 构建的树外后端，构建在 Flag
 :link: getting_started/getting-started
 :link-type: doc
 
-后端与 provider 插件的环境要求、构建与安装步骤，以及首次推理。
+后端与厂商插件的环境要求、构建与安装步骤，以及首次推理。
 
 +++
 [了解更多 »](getting_started/getting-started.md)
@@ -45,7 +45,7 @@ ggml-fl 是针对未修改的 `llama.cpp` 构建的树外后端，构建在 Flag
 :link: release_notes/release-notes
 :link-type: doc
 
-后端、各 provider 及其验收结果的版本记录。
+后端、各厂商及其验收结果的版本记录。
 
 +++
 [了解更多 »](release_notes/release-notes.md)
@@ -55,7 +55,7 @@ ggml-fl 是针对未修改的 `llama.cpp` 构建的树外后端，构建在 Flag
 :link: overview/directory-layout
 :link-type: doc
 
-后端、共享核心、provider 插件与测试工具各自的位置。
+后端、共享核心、厂商插件与测试工具各自的位置。
 
 +++
 [了解更多 »](overview/directory-layout.md)

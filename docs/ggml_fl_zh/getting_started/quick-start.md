@@ -19,7 +19,7 @@ cmake --build build-host -j --target \
 
 > 在 macOS 上，可追加 `-DGGML_METAL=OFF -DGGML_BLAS=OFF` 以单独隔离测试模拟的 FlagOS 设备。如需复用本地已有的 `v1.2.0` 版本 `llama.cpp` 目录而非子模块，请传入 `-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp`。
 
-通过 CTest 运行核心、provider 及 SpacemiT 执行器测试（主机与模拟 SPERT）：
+通过 CTest 运行核心、厂商插件及 SpacemiT 执行器测试（主机与模拟 SPERT）：
 
 ```bash
 (cd build-host && ctest -L flagos --no-tests=error --output-on-failure)

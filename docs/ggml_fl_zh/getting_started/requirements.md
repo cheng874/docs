@@ -1,6 +1,6 @@
 # 环境要求
 
-`ggml-fl` 基于未修改的上游 `llama.cpp`（固定在发布标签 `v1.2.0`，即 `b13368`）树外构建：核心 `libggml-fl.so` 不链接任何厂商 SDK，各硬件运行时、驱动与 AOT 算子包都隔离在纯 C11 `dlopen` 插件之后。因此通用工具链要求很低，厂商相关的部分只在对应 provider 上生效。
+`ggml-fl` 基于未修改的上游 `llama.cpp`（固定在发布标签 `v1.2.0`，即 `b13368`）树外构建：核心 `libggml-fl.so` 不链接任何厂商 SDK，各硬件运行时、驱动与 AOT 算子包都隔离在纯 C11 `dlopen` 插件之后。因此通用工具链要求很低，厂商相关的部分只在对应厂商插件上生效。
 
 > **FlagOS 2.3 真机验收仅覆盖云端 SpacemiT K3。** 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。
 
@@ -13,7 +13,7 @@
 | Ninja | SpacemiT K3 与 Iluvatar BI-V150 的真机构建使用 `-G Ninja`。 |
 | Python | 3.8 及以上。验收脚本（`spacemit_check.py`、`spacemit_ttft.py`、`iluvatar_check.py`）仅依赖 Python 标准库。 |
 | 主机操作系统 | 任意 Linux 或 macOS 主机。 |
-| 主机测试设备 | 两个 provider 均内置主机测试设备 —— 多 tile K3 模拟器与插件下层 `PROT_NONE` mock CoreX 驱动（可即时捕获对设备内存的非法主机解引用）。无硬件时即可构建并运行核心、加载器与算子调度测试。 |
+| 主机测试设备 | 两个厂商插件均内置主机测试设备 —— 多 tile K3 模拟器与插件下层 `PROT_NONE` mock CoreX 驱动（可即时捕获对设备内存的非法主机解引用）。无硬件时即可构建并运行核心、加载器与算子调度测试。 |
 
 ## SpacemiT K3
 
@@ -28,7 +28,7 @@ SpacemiT K3（`riscv64`）通过 `spine-runtime` 在 A100 AI 核上执行 RVV 1.
 
 ## Iluvatar BI-V150
 
-Iluvatar BI-V150（`ivcore11`）的 CoreX provider 仍在开发中（WIP）：本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。
+Iluvatar BI-V150（`ivcore11`）的 CoreX 厂商插件仍在开发中（WIP）：本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。
 
 | 要求 | 说明 |
 | --- | --- |
