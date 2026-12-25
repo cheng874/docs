@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="getting_started/quick-start.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="This walkthrough uses the simulated host test build, so no accelerator hardware is needed. The K3 simulator and mock CoreX driver let you check device discovery and operator dispatch on Linux or macOS; use real hardware for performance measurements. On macOS, add-DGGML_METAL=OFF -DGGML_BLAS=OFF t..." />
+<meta property="og:description" content="This page has two parts: validate device discovery and operator dispatch on the simulator, then build for real hardware and install the backend. Validate device discovery and operator dispatch on the simulator: This walkthrough uses the simulated host test build, so no accelerator hardware is nee..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="This walkthrough uses the simulated host test build, so no accelerator hardware is needed. The K3 simulator and mock CoreX driver let you check device discovery and operator dispatch on Linux or macOS; use real hardware for performance measurements. On macOS, add-DGGML_METAL=OFF -DGGML_BLAS=OFF t..." />
+<meta name="description" content="This page has two parts: validate device discovery and operator dispatch on the simulator, then build for real hardware and install the backend. Validate device discovery and operator dispatch on the simulator: This walkthrough uses the simulated host test build, so no accelerator hardware is nee..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Quick start &#8212; ggml-fl Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/quick-start.08be389a-72bf-4f15-85b2-efe19c9fcd88.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/quick-start.186b4e78-de3f-485b-949c-76c21af158e6.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/quick-start';</script>
@@ -237,6 +237,10 @@
     </div>
   
 
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -526,7 +530,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -542,6 +548,15 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validate-device-discovery-and-operator-dispatch-on-the-simulator">Validate device discovery and operator dispatch on the simulator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-run-on-real-hardware">Build and run on real hardware</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -553,6 +568,9 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="quick-start">
 <h1>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h1>
+<p>This page has two parts: validate device discovery and operator dispatch on the simulator, then build for real hardware and install the backend.</p>
+<section id="validate-device-discovery-and-operator-dispatch-on-the-simulator">
+<h2>Validate device discovery and operator dispatch on the simulator<a class="headerlink" href="#validate-device-discovery-and-operator-dispatch-on-the-simulator" title="Link to this heading">#</a></h2>
 <p>This walkthrough uses the simulated host test build, so no accelerator hardware is needed. The K3 simulator and mock CoreX driver let you check device discovery and operator dispatch on Linux or macOS; use real hardware for performance measurements.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/flagos-ai/ggml-fl.git
 <span class="nb">cd</span><span class="w"> </span>ggml-fl
@@ -580,7 +598,22 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-host<span clas
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">llama-bench</span> <span class="pre">--list-devices</span></code> must show the FlagOS device, and <code class="docutils literal notranslate"><span class="pre">test-backend-ops</span></code> must report the selected backend, exit code 0 and a positive case count with every case passing. A support listing or zero executed cases cannot count as a pass.</p>
-<p>For a real board, build for the target as described in <a class="reference internal" href="install.html"><span class="std std-doc">Installation</span></a>, then repeat the same <code class="docutils literal notranslate"><span class="pre">--list-devices</span></code>, <code class="docutils literal notranslate"><span class="pre">test-backend-ops</span></code> and <code class="docutils literal notranslate"><span class="pre">llama-completion</span></code> commands against the target build.</p>
+</section>
+<section id="build-and-run-on-real-hardware">
+<h2>Build and run on real hardware<a class="headerlink" href="#build-and-run-on-real-hardware" title="Link to this heading">#</a></h2>
+<p>Once device discovery and operator dispatch are verified on the simulator, build for your target as described in <a class="reference internal" href="install.html"><span class="std std-doc">Installation</span></a> — SpacemiT K3 or Iluvatar BI-V150.</p>
+<p><strong>Prerequisite — install <code class="docutils literal notranslate"><span class="pre">libggml-flagos.so</span></code>.</strong> Install only the backend and its plugins to a prefix:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--install<span class="w"> </span>build-spacemit/ggml-fl<span class="w"> </span>--prefix<span class="w"> </span>/path/to/prefix
+</pre></div>
+</div>
+<p>This installs <code class="docutils literal notranslate"><span class="pre">libggml-flagos.so</span></code>, the enabled <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> plugins (placed side by side), and the FlagOS public headers. Point <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> at the installed library and repeat the simulator checks with the target build’s tools:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"/path/to/prefix/lib/libggml-flagos.so"</span>
+./build-spacemit/bin/llama-bench<span class="w"> </span>--list-devices
+./build-spacemit/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:SpacemiT:0
+</pre></div>
+</div>
+<p>Model runs and serving commands are in <a class="reference internal" href="install.html"><span class="std std-doc">Installation</span></a>; measured results on real hardware are on <a class="reference internal" href="../user_guide/performance.html"><span class="std std-doc">Performance</span></a>.</p>
+</section>
 </section>
 
 
@@ -618,6 +651,24 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-host<span clas
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validate-device-discovery-and-operator-dispatch-on-the-simulator">Validate device discovery and operator dispatch on the simulator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-run-on-real-hardware">Build and run on real hardware</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

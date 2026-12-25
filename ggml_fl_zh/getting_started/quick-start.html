@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="getting_started/quick-start.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="本节用主机测试构建模拟运行，无需加速卡。K3 模拟器和 CoreX 模拟驱动可在 Linux 或 macOS 上验证设备发现与算子调度；性能测试请在真机上进行。 在 macOS 上，可追加-DGGML_METAL=OFF -DGGML_BLAS=OFF 以单独隔离测试模拟的 FlagOS 设备。如需复用本地已有的 v1.2.0 版本 llama.cpp 目录而非子模块，请传入-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp 。 通过 CTest 运行核心、provider 及 SpacemiT 执行器测试（主机与模拟 SPERT）： 通过 GGML_BA..." />
+<meta property="og:description" content="本节分两部分：先在模拟器上验证设备发现与算子调度，再针对真机构建并安装后端。 在模拟器上验证设备发现和算子调度: 本节用主机测试构建模拟运行，无需加速卡。K3 模拟器和 CoreX 模拟驱动可在 Linux 或 macOS 上验证设备发现与算子调度；性能测试请在真机上进行。 在 macOS 上，可追加-DGGML_METAL=OFF -DGGML_BLAS=OFF 以单独隔离测试模拟的 FlagOS 设备。如需复用本地已有的 v1.2.0 版本 llama.cpp 目录而非子模块，请传入-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp 。 通过 CTes..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="本节用主机测试构建模拟运行，无需加速卡。K3 模拟器和 CoreX 模拟驱动可在 Linux 或 macOS 上验证设备发现与算子调度；性能测试请在真机上进行。 在 macOS 上，可追加-DGGML_METAL=OFF -DGGML_BLAS=OFF 以单独隔离测试模拟的 FlagOS 设备。如需复用本地已有的 v1.2.0 版本 llama.cpp 目录而非子模块，请传入-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp 。 通过 CTest 运行核心、provider 及 SpacemiT 执行器测试（主机与模拟 SPERT）： 通过 GGML_BA..." />
+<meta name="description" content="本节分两部分：先在模拟器上验证设备发现与算子调度，再针对真机构建并安装后端。 在模拟器上验证设备发现和算子调度: 本节用主机测试构建模拟运行，无需加速卡。K3 模拟器和 CoreX 模拟驱动可在 Linux 或 macOS 上验证设备发现与算子调度；性能测试请在真机上进行。 在 macOS 上，可追加-DGGML_METAL=OFF -DGGML_BLAS=OFF 以单独隔离测试模拟的 FlagOS 设备。如需复用本地已有的 v1.2.0 版本 llama.cpp 目录而非子模块，请传入-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp 。 通过 CTes..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>快速开始 &#8212; ggml-fl 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/quick-start.f9398bca-744d-4e7f-aa41-8d6b521e69ff.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/quick-start.bbb8c059-4a3b-4b12-850a-3315d4f3557f.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/quick-start';</script>
@@ -237,6 +237,10 @@
     </div>
   
 
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -526,7 +530,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -542,6 +548,15 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">在模拟器上验证设备发现和算子调度</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">真机构建运行</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -553,6 +568,9 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>快速开始<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>本节分两部分：先在模拟器上验证设备发现与算子调度，再针对真机构建并安装后端。</p>
+<section id="id2">
+<h2>在模拟器上验证设备发现和算子调度<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>本节用主机测试构建模拟运行，无需加速卡。K3 模拟器和 CoreX 模拟驱动可在 Linux 或 macOS 上验证设备发现与算子调度；性能测试请在真机上进行。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/flagos-ai/ggml-fl.git
 <span class="nb">cd</span><span class="w"> </span>ggml-fl
@@ -580,7 +598,22 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-host<span clas
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">llama-bench</span> <span class="pre">--list-devices</span></code> 必须列出 FlagOS 设备；<code class="docutils literal notranslate"><span class="pre">test-backend-ops</span></code> 必须报告所选后端、退出码为 0 且用例数为正并全部通过。仅列出支持能力或执行用例数为零均不算通过。</p>
-<p>真机请按<a class="reference internal" href="install.html"><span class="std std-doc">安装</span></a>完成目标平台构建，再针对该构建重复相同的 <code class="docutils literal notranslate"><span class="pre">--list-devices</span></code>、<code class="docutils literal notranslate"><span class="pre">test-backend-ops</span></code> 与 <code class="docutils literal notranslate"><span class="pre">llama-completion</span></code> 命令。</p>
+</section>
+<section id="id3">
+<h2>真机构建运行<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>在模拟器上完成设备发现与算子调度验证后，再按<a class="reference internal" href="install.html"><span class="std std-doc">安装</span></a>构建目标平台（SpacemiT K3 或 Iluvatar BI-V150）。</p>
+<p><strong>前提条件——安装 <code class="docutils literal notranslate"><span class="pre">libggml-flagos.so</span></code>。</strong> 只安装后端及其插件到指定前缀：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--install<span class="w"> </span>build-spacemit/ggml-fl<span class="w"> </span>--prefix<span class="w"> </span>/path/to/prefix
+</pre></div>
+</div>
+<p>该命令安装 <code class="docutils literal notranslate"><span class="pre">libggml-flagos.so</span></code>、已启用的 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> 插件（并列安装于同目录）及 FlagOS 公开头文件。将 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 指向已安装的库，用目标构建的工具重复模拟器部分的检查：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"/path/to/prefix/lib/libggml-flagos.so"</span>
+./build-spacemit/bin/llama-bench<span class="w"> </span>--list-devices
+./build-spacemit/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:SpacemiT:0
+</pre></div>
+</div>
+<p>模型推理与服务的命令见<a class="reference internal" href="install.html"><span class="std std-doc">安装</span></a>，真机性能数据见<a class="reference internal" href="../user_guide/performance.html"><span class="std std-doc">性能</span></a>。</p>
+</section>
 </section>
 
 
@@ -618,6 +651,24 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-host<span clas
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">在模拟器上验证设备发现和算子调度</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">真机构建运行</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

@@ -15,7 +15,7 @@
 :link: overview/overview
 :link-type: doc
 
-ggml-fl 是什么、插件边界如何划分，以及支持哪些硬件、模型与算子。
+ggml-fl 是针对未修改的 `llama.cpp` 构建的树外后端，构建在 FlagOS 统一的多芯片后端之上。
 
 +++
 [了解更多 »](overview/overview.md)
