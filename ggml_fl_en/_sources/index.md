@@ -51,6 +51,16 @@ Version history of the backend, its providers and their acceptance results.
 [Learn more »](release_notes/release-notes.md)
 :::
 
+:::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` Reference
+:link: reference/reference
+:link-type: doc
+
+Measurement reports and investigation notes, with links to their upstream sources.
+
++++
+[Learn more »](reference/reference.md)
+:::
+
 ::::
 
 ---
@@ -71,4 +81,12 @@ release_notes/release-notes.md
 overview/overview.md
 getting_started/getting-started.md
 user_guide/user-guide.md
+```
+
+```{toctree}
+:caption: 📖 References
+:maxdepth: 5
+:hidden:
+
+reference/reference.md
 ```

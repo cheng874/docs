@@ -51,6 +51,16 @@ ggml-fl 是针对未修改的 `llama.cpp` 构建的树外后端，构建在 Flag
 [了解更多 »](release_notes/release-notes.md)
 :::
 
+:::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` 参考资料
+:link: reference/reference
+:link-type: doc
+
+实测报告与调研记录，附上游源文件链接。
+
++++
+[了解更多 »](reference/reference.md)
+:::
+
 :::{grid-item-card} {octicon}`list-unordered;1.5em;sd-mr-1` 仓库结构
 :link: overview/directory-layout
 :link-type: doc
@@ -80,4 +90,12 @@ release_notes/release-notes.md
 overview/overview.md
 getting_started/getting-started.md
 user_guide/user-guide.md
+```
+
+```{toctree}
+:caption: 📖 References
+:maxdepth: 5
+:hidden:
+
+reference/reference.md
 ```
