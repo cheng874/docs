@@ -83,8 +83,6 @@
 
 ![Iluvatar BI-V150 端到端 llama-server Prefill 与 Decode 吞吐](../assets/iluvatar-biv150-perf-cn-light.svg)
 
-## 上游报告
+## 参考资料
 
-- [云端 K3 实测、历史对比及复现命令](https://github.com/flagos-ai/ggml-fl/blob/main/docs/spacemit-k3-benchmarks.md)
-- [实体 K3 的 Qwen4 研究](https://github.com/flagos-ai/ggml-fl/blob/main/docs/spacemit-qwen4-results.md)
-- [BI-V150 历史服务及模型验收结果](https://github.com/flagos-ai/ggml-fl/blob/main/docs/iluvatar-biv150-benchmarks.md)
+完整结果、复现命令与调研记录见[参考资料](../reference/reference.md)。

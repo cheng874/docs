@@ -14,7 +14,7 @@ ggml-fl is an out-of-tree backend that builds against unmodified `llama.cpp`. Se
 
 **Iluvatar BI-V150** uses CoreX to run kernels compiled ahead of time with [FlagTree](https://github.com/flagos-ai/FlagTree), with support for autotuning and CoreX graph capture. Kernel sources include [FlagGems](https://github.com/flagos-ai/FlagGems), optional FlagGems-vllm kernels and local Triton implementations.
 
-### Deployment layout
+## Deployment layout
 
 The architectural contract is the **plugin boundary**: `libggml-fl.so` links zero vendor SDKs. Hardware runtimes, drivers and AOT kernel bundles live strictly behind C11 `dlopen` plugin ABIs, so new FlagOS hardware targets can be added without modifying `llama.cpp` or coupling the shared core to vendor toolchains.
 

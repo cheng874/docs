@@ -85,10 +85,6 @@ Three earlier model acceptance runs on BI-V150 hardware passed 96/96 checks acro
 
 The Iluvatar CoreX provider for BI-V150 remains a work in progress (WIP) in FlagOS 2.3, and these BI-V150 numbers come from earlier hardware tests.
 
-## Upstream reports
+## Reference
 
-Full results, reproduction commands and historical comparisons are in the upstream reports:
-
-- [Cloud K3 benchmarks](https://github.com/flagos-ai/ggml-fl/blob/main/docs/spacemit-k3-benchmarks.md)
-- [Qwen4 on physical K3](https://github.com/flagos-ai/ggml-fl/blob/main/docs/spacemit-qwen4-results.md)
-- [Historical BI-V150 serving and model acceptance results](https://github.com/flagos-ai/ggml-fl/blob/main/docs/iluvatar-biv150-benchmarks.md)
+Full results, reproduction commands and the investigation notes are listed in [Reference](../reference/reference.md).
