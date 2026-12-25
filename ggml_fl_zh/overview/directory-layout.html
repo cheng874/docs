@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="overview/directory-layout.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content=",, 目录, 说明,,, CMakeLists.txt, 树外总控构建文件，集成 llama.cpp/ 子模块与 ggml-fl/,, ggml-fl/, FlagOS 公开注册表、厂商/target 描述符及共享单元测试,, ggml-fl/core/, 硬件无关 L0 运行时核心（后端虚表、计划缓存、诊断、 dlopen 加载器）—— 详见 core/README.md,, ggml-fl/providers/spacemit/, SpacemiT K3 轻量适配层、 spine-runtime+ RVV/IME2 插件（ABI v4）、单元测试及 K3 验收/TTFT/算子评测工具..." />
+<meta property="og:description" content="ggml-fl 以树外总控构建（superbuild）组织：顶层构建文件集成未修改的 llama.cpp 子模块、共享的 FlagOS 核心、每个硬件厂商一个目录，以及与厂商无关的测试——全部位于上游 llama.cpp 源码树之外。,, 目录, 说明,,, CMakeLists.txt, 树外总控构建文件，集成 llama.cpp/ 子模块与 ggml-fl/,, ggml-fl/, FlagOS 公开注册表、厂商/target 描述符及共享单元测试,, ggml-fl/core/, 硬件无关 L0 运行时核心（后端虚表、计划缓存、诊断、 dlopen 加载器）—— 详见 core/R..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content=",, 目录, 说明,,, CMakeLists.txt, 树外总控构建文件，集成 llama.cpp/ 子模块与 ggml-fl/,, ggml-fl/, FlagOS 公开注册表、厂商/target 描述符及共享单元测试,, ggml-fl/core/, 硬件无关 L0 运行时核心（后端虚表、计划缓存、诊断、 dlopen 加载器）—— 详见 core/README.md,, ggml-fl/providers/spacemit/, SpacemiT K3 轻量适配层、 spine-runtime+ RVV/IME2 插件（ABI v4）、单元测试及 K3 验收/TTFT/算子评测工具..." />
+<meta name="description" content="ggml-fl 以树外总控构建（superbuild）组织：顶层构建文件集成未修改的 llama.cpp 子模块、共享的 FlagOS 核心、每个硬件厂商一个目录，以及与厂商无关的测试——全部位于上游 llama.cpp 源码树之外。,, 目录, 说明,,, CMakeLists.txt, 树外总控构建文件，集成 llama.cpp/ 子模块与 ggml-fl/,, ggml-fl/, FlagOS 公开注册表、厂商/target 描述符及共享单元测试,, ggml-fl/core/, 硬件无关 L0 运行时核心（后端虚表、计划缓存、诊断、 dlopen 加载器）—— 详见 core/R..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>仓库结构 &#8212; ggml-fl 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/directory-layout.aa2f04d0-c35f-42ec-8afa-4544ca4f9760.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/directory-layout.52fcf482-dce7-47c2-a2ab-e0dae313b4ea.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/directory-layout';</script>
@@ -553,6 +553,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>仓库结构<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>ggml-fl 以树外总控构建（superbuild）组织：顶层构建文件集成未修改的 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 子模块、共享的 FlagOS 核心、每个硬件厂商一个目录，以及与厂商无关的测试——全部位于上游 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 源码树之外。</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>目录</p></th>
