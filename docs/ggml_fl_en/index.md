@@ -61,6 +61,16 @@ Measurement reports and investigation notes, with links to their upstream source
 [Learn more »](reference/reference.md)
 :::
 
+:::{grid-item-card} {octicon}`list-unordered;1.5em;sd-mr-1` Repository layout
+:link: overview/directory-layout
+:link-type: doc
+
+Where the backend, the shared core, the provider plugins and the test tools live.
+
++++
+[Learn more »](overview/directory-layout.md)
+:::
+
 ::::
 
 ---
