@@ -1,10 +1,27 @@
 # Quick start
 
-This walkthrough uses the simulated host test build, so no accelerator hardware is needed. Stock `llama.cpp` binaries load the FlagOS backend at runtime through `GGML_BACKEND_PATH`. The backend locates sibling `libflagos-provider-*.{so,dylib}` plugins automatically beside itself, so no provider path needs to be set for a normal in-tree build.
+This walkthrough uses the simulated host test build, so no accelerator hardware is needed. The K3 simulator and mock CoreX driver let you check device discovery and operator dispatch on Linux or macOS; use real hardware for performance measurements.
 
-## List devices and run operators
+```bash
+git clone --recurse-submodules https://github.com/flagos-ai/ggml-fl.git
+cd ggml-fl
 
-With the host test build in place, point `GGML_BACKEND_PATH` at `libggml-fl.so` and inspect the devices through the stock tools:
+cmake -S . -B build-host -DCMAKE_BUILD_TYPE=Release \
+  -DGGML_FLAGOS_SPACEMIT=ON  -DFLAGOS_SPACEMIT_HOST_TEST_DEVICE=ON \
+  -DGGML_FLAGOS_ILUVATAR=ON  -DFLAGOS_ILUVATAR_HOST_TEST_DEVICE=ON
+cmake --build build-host -j --target \
+  ggml-fl flagos-checks test-backend-ops llama-bench
+```
+
+> On macOS, add `-DGGML_METAL=OFF -DGGML_BLAS=OFF` to test the simulated FlagOS devices in isolation. To reuse an existing local `llama.cpp` checkout at `v1.2.0` instead of the submodule, pass `-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp`.
+
+Run the core, provider and SpacemiT executor checks (host and mock SPERT) via CTest:
+
+```bash
+(cd build-host && ctest -L flagos --no-tests=error --output-on-failure)
+```
+
+Load `libggml-fl.so` into stock `llama.cpp` via `GGML_BACKEND_PATH` (the backend locates sibling `libflagos-provider-*.{so,dylib}` plugins automatically beside itself):
 
 ```bash
 GGML_BACKEND_PATH="$PWD/build-host/bin/libggml-fl.so" \
@@ -16,32 +33,4 @@ GGML_BACKEND_PATH="$PWD/build-host/bin/libggml-fl.so" \
 
 `llama-bench --list-devices` must show the FlagOS device, and `test-backend-ops` must report the selected backend, exit code 0 and a positive case count with every case passing. A support listing or zero executed cases cannot count as a pass.
 
-## Run on SpacemiT K3
-
-After the SpacemiT build, list the devices, run the operator test against `FlagOS:SpacemiT:0`, then generate text with `llama-completion`:
-
-```bash
-GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
-  ./build-spacemit/bin/llama-bench --list-devices
-
-GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
-  ./build-spacemit/bin/test-backend-ops test -b FlagOS:SpacemiT:0
-
-GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
-  ./build-spacemit/bin/llama-completion -m /path/to/model.gguf -ngl 999 -p "Hello" -n 64
-```
-
-## Run on Iluvatar BI-V150
-
-Point `GGML_FLAGOS_KERNEL_DIR` to the compiled bundle root (or place the bundle at `<prefix>/share/ggml/flagos/iluvatar/ivcore11/` for automatic discovery relative to the installed plugin), then export both variables and run the same three commands against the Iluvatar build:
-
-```bash
-export GGML_BACKEND_PATH="$PWD/build-iluvatar/bin/libggml-fl.so"
-export GGML_FLAGOS_KERNEL_DIR="$HOME/flagos-iluvatar-kernels"
-
-./build-iluvatar/bin/llama-bench --list-devices
-./build-iluvatar/bin/test-backend-ops test -b FlagOS:Iluvatar:0
-./build-iluvatar/bin/llama-completion -m /path/to/model.gguf -ngl 999 -p "Hello" -n 64
-```
-
-The Iluvatar CoreX provider for BI-V150 is a work in progress (WIP) in this release; it was checked with a mock driver on the host.
+For a real board, build for the target as described in [Installation](install.md), then repeat the same `--list-devices`, `test-backend-ops` and `llama-completion` commands against the target build.

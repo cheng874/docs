@@ -39,7 +39,20 @@ cmake --build build-spacemit --target \
   test-backend-ops llama-bench llama-completion llama-perplexity llama-server
 ```
 
-请勿在同一次构建中同时开启 `GGML_FLAGOS_SPACEMIT=ON` 与 `GGML_CPU_RISCV64_SPACEMIT=ON`（两者均会占用 K3 的 TCM 资源）。构建完成后即可按[快速开始](quick-start.md)加载后端并运行模型。
+请勿在同一次构建中同时开启 `GGML_FLAGOS_SPACEMIT=ON` 与 `GGML_CPU_RISCV64_SPACEMIT=ON`（两者均会占用 K3 的 TCM 资源）。
+
+**运行：**
+
+```bash
+GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
+  ./build-spacemit/bin/llama-bench --list-devices
+
+GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
+  ./build-spacemit/bin/test-backend-ops test -b FlagOS:SpacemiT:0
+
+GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
+  ./build-spacemit/bin/llama-completion -m /path/to/model.gguf -ngl 999 -p "Hello" -n 64
+```
 
 ## Iluvatar BI-V150
 
@@ -70,6 +83,19 @@ cmake --build build-iluvatar --target \
   flagos-check-provider flagos-check-target \
   flagos-check-registry flagos-check-core flagos-check-iluvatar \
   test-backend-ops llama-bench llama-completion llama-perplexity llama-server
+```
+
+**3. 运行：**
+
+通过 `GGML_FLAGOS_KERNEL_DIR` 指定编译好的算子包根目录（或将算子包放置在 `<prefix>/share/ggml/flagos/iluvatar/ivcore11/` 下，安装后的插件会自动相对路径发现 `manifest.json`）：
+
+```bash
+export GGML_BACKEND_PATH="$PWD/build-iluvatar/bin/libggml-fl.so"
+export GGML_FLAGOS_KERNEL_DIR="$HOME/flagos-iluvatar-kernels"
+
+./build-iluvatar/bin/llama-bench --list-devices
+./build-iluvatar/bin/test-backend-ops test -b FlagOS:Iluvatar:0
+./build-iluvatar/bin/llama-completion -m /path/to/model.gguf -ngl 999 -p "Hello" -n 64
 ```
 
 ## 安装到指定前缀
