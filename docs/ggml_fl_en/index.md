@@ -51,7 +51,7 @@ Version history of the backend, its providers and their acceptance results.
 [Learn more »](release_notes/release-notes.md)
 :::
 
-:::{grid-item-card} {octicon}`list-unordered;1.5em;sd-mr-1` Reference
+:::{grid-item-card} {octicon}`list-unordered;1.5em;sd-mr-1` Repository layout
 :link: overview/directory-layout
 :link-type: doc
 

@@ -14,7 +14,7 @@
 
 - **可扩展的 provider 模型**
 
-新增一个 FlagOS 硬件目标只需一个轻量适配层加一个 `libflagos-provider-<vendor>.{so,dylib}` 插件，位于 C11 `dlopen` ABI 之后：无需改动 `llama.cpp`，也不会把共享核心耦合到厂商工具链。仓库结构见[参考](../references/reference.md)。
+新增一个 FlagOS 硬件目标只需一个轻量适配层加一个 `libflagos-provider-<vendor>.{so,dylib}` 插件，位于 C11 `dlopen` ABI 之后：无需改动 `llama.cpp`，也不会把共享核心耦合到厂商工具链。仓库结构见[仓库结构](directory-layout.md)。
 
 - **无硬件即可在主机侧完整测试**
 

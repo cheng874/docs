@@ -24,23 +24,10 @@ SpacemiT 适配层逐个检查算子，并在规划融合时建立张量引用�
 - **混合专家。** 相邻且兼容的门控与上投影复用打包后的激活。K3 默认在加载时将三维 `Q4_K` 专家权重无损重排为 `q4_k_native_32x256`，原生内核可一次处理八行激活，剩余行两两合算，无需重新量化权重。
 - **路由与注意力。** 单行 256 个分数的降序 `ARGSORT` 可由八个 tile 并行执行，出现相等值或 NaN 时回退到标量排序。单流 `D=128` Flash Attention 预填充在查询头 32、KV 头 8、查询行数至少 64 时可共享预打包的 K/V；单 token 解码与 `D=256` 沿用原有路径。
 
-## 架构
-
-核心架构契约是**插件边界**：`libggml-fl.so` 不链接任何厂商 SDK。所有硬件运行时、驱动与 AOT 算子包均严格隔离在纯 C11 `dlopen` 插件 ABI 之后，新增 FlagOS 硬件支持时无需改动 `llama.cpp`，也不会将共享核心耦合到厂商工具链。
-
-![ggml-fl 架构](../assets/architecture-cn-light.svg)
-
-| 层次 | 内容 |
-| --- | --- |
-| 原版 `llama.cpp` 二进制 | `llama-bench`、`llama-completion`、`llama-perplexity`、`llama-server`、`test-backend-ops` —— 零补丁，通过 `GGML_BACKEND_PATH` 在运行时加载后端。 |
-| `libggml-fl.so` | FlagOS 注册表、共享 L0 后端/计划缓存/诊断/加载层及轻量级厂商适配层。 |
-| `libflagos-provider-<vendor>.{so,dylib}` | 纯 C11 `dlopen` 插件 ABI 之后的厂商运行时、驱动与 AOT 算子包（`libspert`、CoreX `libcuda`、FlagGems `.cubin` 算子包）。 |
-
-关于 L0 核心的工程不变量（设备内存零主机解引用、内存能力标志、张量视图寻址、同步语义与析构顺序），请参阅上游 [`ggml-fl/core/README.md`](https://github.com/flagos-ai/ggml-fl/blob/main/ggml-fl/core/README.md)。
-
 ```{toctree}
 :maxdepth: 2
 
+architecture.md
 features.md
 supported-hardware.md
 

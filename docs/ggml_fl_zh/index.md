@@ -51,14 +51,14 @@ ggml-fl 是什么、插件边界如何划分，以及支持哪些硬件、模型
 [了解更多 »](release_notes/release-notes.md)
 :::
 
-:::{grid-item-card} {octicon}`list-unordered;1.5em;sd-mr-1` 参考
-:link: references/reference
+:::{grid-item-card} {octicon}`list-unordered;1.5em;sd-mr-1` 仓库结构
+:link: overview/directory-layout
 :link-type: doc
 
-仓库结构、社区与许可证。
+后端、共享核心、provider 插件与测试工具各自的位置。
 
 +++
-[了解更多 »](references/reference.md)
+[了解更多 »](overview/directory-layout.md)
 :::
 ::::
 
@@ -80,5 +80,5 @@ release_notes/release-notes.md
 overview/overview.md
 getting_started/getting-started.md
 user_guide/user-guide.md
-references/reference.md
+overview/directory-layout.md
 ```
