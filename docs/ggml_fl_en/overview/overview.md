@@ -1,14 +1,18 @@
 # ggml-fl Overview
 
-*Hardware acceleration for llama.cpp in the FlagOS ecosystem*
+With ggml-fl, you keep `llama.cpp`'s own inference tools on hardware the FlagOS ecosystem supports: load a GGUF model, generate text locally with `llama-completion`, or serve requests through `llama-server`.
 
-ggml-fl is an out-of-tree backend for ggml, the tensor library behind [llama.cpp](https://github.com/ggml-org/llama.cpp). It implements ggml's backend interface — device registration, buffer types, graph planning and per-split execution — and registers FlagOS devices as `FlagOS:<Vendor>:<Index>` (for example `FlagOS:SpacemiT:0`), so the unmodified llama.cpp scheduler can place tensors on them and dispatch each graph split to the device that supports it; operators a provider does not implement fall back to `ggml-cpu` through `ggml_backend_sched`. Kernels come from each target's own stack: RVV 1.0 + IME2 on SpacemiT K3 through `spine-runtime`, FlagGems kernels compiled offline by FlagTree on Iluvatar BI-V150. Vendor runtimes are reached only through `dlopen` provider plugins, so the shared core links no vendor SDK. ggml-fl also works with other FlagOS components, including [FlagMega](https://github.com/flagos-ai/FlagMega), the staged model compiler and runtime for FlagTree; on SpacemiT K3, ggml-fl can be used together with FlagMega.
+ggml, the tensor library underneath `llama.cpp`, defines a unified backend interface so one application can use the compute of different hardware. ggml-fl implements that interface and is loaded at runtime. Hardware developers can adapt and optimize kernels independently, without modifying upstream `llama.cpp` source.
 
-ggml-fl is built out-of-tree against unmodified `llama.cpp` (pinned to release tag `v1.2.0`, `b13368`) and injected at runtime through `GGML_BACKEND_PATH`, so the stock `llama.cpp` binaries — `llama-bench`, `llama-completion`, `llama-perplexity`, `llama-server` and `test-backend-ops` — need no patches. You can load a GGUF model, generate text locally with `llama-completion`, or serve requests through `llama-server`; hardware developers can add and optimize kernels independently of upstream `llama.cpp`. See [Requirements](../getting_started/requirements.md) and [Installation](../getting_started/install.md) for the build flow, and [Features](features.md) for what the backend provides.
+## How it works
 
-FlagOS 2.3 acceptance covered cloud SpacemiT K3 with `llama.cpp` `b13186`; the Iluvatar CoreX provider for BI-V150 is a work in progress (WIP); this round used a mock CoreX driver on the host, and the BI-V150 measurements come from earlier hardware tests. [Supported hardware, models and operators](supported-hardware.md) lists the providers, operator coverage and load-time weight conversion.
+ggml-fl is an out-of-tree backend for ggml, the tensor library behind [llama.cpp](https://github.com/ggml-org/llama.cpp), built on top of [FlagOS](https://flagos.io), a unified open-source AI system software stack. It implements ggml's backend interface — device registration, buffer types, graph planning and per-split execution — and registers FlagOS devices as `FlagOS:<Vendor>:<Index>` (for example `FlagOS:SpacemiT:0`), so the unmodified llama.cpp scheduler can place tensors on them and dispatch each graph split to the device that supports it; operators a provider does not implement fall back to `ggml-cpu` through `ggml_backend_sched`. Kernels come from each target's own stack: RVV 1.0 + IME2 on SpacemiT K3 through `spine-runtime`, FlagGems kernels compiled offline by FlagTree on Iluvatar BI-V150. Vendor runtimes are reached only through `dlopen` provider plugins, so the shared core links no vendor SDK. On SpacemiT K3, ggml-fl can be used together with FlagMega, [FlagMega](https://github.com/flagos-ai/FlagMega), the staged model compiler and runtime for FlagTree.
 
-## How a graph runs
+ggml-fl is built out-of-tree against unmodified `llama.cpp` (pinned to release tag `v1.2.0`, `b13368`) and injected at runtime through `GGML_BACKEND_PATH`, so the stock `llama.cpp` binaries — `llama-bench`, `llama-completion`, `llama-perplexity`, `llama-server` and `test-backend-ops` — need no patches. See [Requirements](../getting_started/requirements.md) and [Installation](../getting_started/install.md) for the build flow, and [Features](features.md) for what the backend provides.
+
+ggml-fl v0.1.0 acceptance covered cloud SpacemiT K3 with `llama.cpp` `b13186`; the Iluvatar CoreX provider for BI-V150 is a work in progress (WIP); this round used a mock CoreX driver on the host, and the BI-V150 measurements come from earlier hardware tests. [Supported hardware, models and operators](supported-hardware.md) lists the providers, operator coverage and load-time weight conversion.
+
+### How a graph runs
 
 When you send a chat message, the model processes the prompt (prefill) and then generates one token at a time (decode). Both stages follow the same path.
 
@@ -16,7 +20,7 @@ When you send a chat message, the model processes the prompt (prefill) and then 
 2. **ggml schedules the work.** The scheduler assigns parts of the graph to available backends, including ggml-fl and the CPU, based on device configuration, tensor placement and operator support.
 3. **ggml-fl executes its part of the graph.** A hardware adapter selects kernels and prepares an execution plan. Its provider plugin submits the work to the device. llama.cpp uses the results to generate the next token.
 
-## How SpacemiT K3 runs a graph
+### How SpacemiT K3 runs a graph
 
 The SpacemiT adapter checks each operation and builds a tensor reference index when planning fusions. The ABI v4 plugin normally runs each graph split in one launch: it validates tile counts, refreshes each worker's scratch memory (TCM) after synchronization and stops tiles together on a kernel failure.
 

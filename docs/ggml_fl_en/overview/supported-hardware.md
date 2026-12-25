@@ -26,6 +26,10 @@ ggml-fl loads standard GGUF files through `llama.cpp`; which architectures run o
 
 Dense, hybrid GDN and MoE graphs are all covered; models outside this list run wherever the operators they need are implemented, with the remaining operators executing on `ggml-cpu`.
 
+## Weight conversion on SpacemiT K3
+
+**SpacemiT K3 load-time weight conversion behavior:** `Q4_0`, `Q5_0`, `Q8_0` and `BF16` (`bf16_32x8` with static-scale panel trailer) repack losslessly. `Q4_1` is lossless in `q4_1_min_32x256` for 3-D experts with `K % 256 == 0` (falling back to `plain` otherwise) and for 2-D weights with `K % 256 == 0` (unless `FLAGOS_SPACEMIT_DENSE_Q4_1=q8`); 2-D `Q4_1` weights with `N % 32 == 0, K % 32 == 0` otherwise use lossy `Q8_0` requantization (`q4_1_q8_0_32x32`). `Q4_K` defaults to lossless `q4_k_native_32x256` (`4736 B` per `32x256` tile) for 3-D `MUL_MAT_ID` experts (`FLAGOS_SPACEMIT_Q4_K_LAYOUT=native`, opt-out `=q41`), and uses lossy `Q41Block<32, 32, 2>` for 2-D dense `Q4_K`; `Q5_K` uses lossy integer zero-point conversion (`nrow_block_q5_1<32>`). `Q6_K` uses lossless `q6_k_compact_32x256` for `output.weight` / `token_embd.weight` or `N >= 32768` weights under default `FLAGOS_SPACEMIT_Q6_COMPACT=auto` (or all 2-D `Q6_K` under `=all`), and lossy `Q8_0` requantization otherwise. 2-D `F32` MoE router weights (`*ffn_gate_inp*.weight`, excluding `shexp`, with `N % 32 == 0, K % 32 == 0`) are quantized to `Q8_0` by default (lossy; set `FLAGOS_SPACEMIT_ROUTER=f32` to keep plain `F32`).
+
 ## Operator coverage
 
 | Category | SpacemiT K3 (`FlagOS:SpacemiT:0`, 40 ops) | Iluvatar BI-V150 (`FlagOS:Iluvatar:0`, 31 ops, FlagGems `_iluvatar`) |
@@ -38,7 +42,3 @@ Dense, hybrid GDN and MoE graphs are all covered; models outside this list run w
 | **Tensor and indexing** | `GET_ROWS` (`F32`/`F16`/`BF16`/quantized incl. `IQ4_NL`), `SET_ROWS`, `CPY`, `CONT` (`F32`/`F16`/`BF16`/`I32`/`I16`), `DUP`, `CONCAT` (dim `0`/`1`), `REPEAT`, `PAD` | `GET_ROWS`, `SET_ROWS`, `CPY`, `CONT`, `DUP`, `CONCAT` (native or `_copy_kernel` fallback) |
 
 Operator names above follow `test-backend-ops` case naming. Unsupported ops automatically fall back to `ggml-cpu` via `ggml_backend_sched`.
-
-## Weight conversion on SpacemiT K3
-
-**SpacemiT K3 load-time weight conversion behavior:** `Q4_0`, `Q5_0`, `Q8_0` and `BF16` (`bf16_32x8` with static-scale panel trailer) repack losslessly. `Q4_1` is lossless in `q4_1_min_32x256` for 3-D experts with `K % 256 == 0` (falling back to `plain` otherwise) and for 2-D weights with `K % 256 == 0` (unless `FLAGOS_SPACEMIT_DENSE_Q4_1=q8`); 2-D `Q4_1` weights with `N % 32 == 0, K % 32 == 0` otherwise use lossy `Q8_0` requantization (`q4_1_q8_0_32x32`). `Q4_K` defaults to lossless `q4_k_native_32x256` (`4736 B` per `32x256` tile) for 3-D `MUL_MAT_ID` experts (`FLAGOS_SPACEMIT_Q4_K_LAYOUT=native`, opt-out `=q41`), and uses lossy `Q41Block<32, 32, 2>` for 2-D dense `Q4_K`; `Q5_K` uses lossy integer zero-point conversion (`nrow_block_q5_1<32>`). `Q6_K` uses lossless `q6_k_compact_32x256` for `output.weight` / `token_embd.weight` or `N >= 32768` weights under default `FLAGOS_SPACEMIT_Q6_COMPACT=auto` (or all 2-D `Q6_K` under `=all`), and lossy `Q8_0` requantization otherwise. 2-D `F32` MoE router weights (`*ffn_gate_inp*.weight`, excluding `shexp`, with `N % 32 == 0, K % 32 == 0`) are quantized to `Q8_0` by default (lossy; set `FLAGOS_SPACEMIT_ROUTER=f32` to keep plain `F32`).

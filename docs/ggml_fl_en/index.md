@@ -15,7 +15,7 @@ Getting Started
 :link: overview/overview
 :link-type: doc
 
-What ggml-fl is, how the plugin boundary is drawn, and which hardware, models and operators it covers.
+ggml-fl is an out-of-tree backend that builds against unmodified `llama.cpp`, built on FlagOS's unified multi-chip backend.
 
 +++
 [Learn more »](overview/overview.md)
@@ -51,15 +51,6 @@ Version history of the backend, its providers and their acceptance results.
 [Learn more »](release_notes/release-notes.md)
 :::
 
-:::{grid-item-card} {octicon}`list-unordered;1.5em;sd-mr-1` Repository layout
-:link: overview/directory-layout
-:link-type: doc
-
-Where the backend, its shared core, the provider plugins and the test tools live.
-
-+++
-[Learn more »](overview/directory-layout.md)
-:::
 ::::
 
 ---
