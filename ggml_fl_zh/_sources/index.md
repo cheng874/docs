@@ -78,10 +78,6 @@ release_notes/release-notes.md
 :hidden:
 
 overview/overview.md
-overview/architecture.md
-overview/supported-hardware.md
-overview/features.md
 getting_started/getting-started.md
 user_guide/user-guide.md
-overview/directory-layout.md
 ```

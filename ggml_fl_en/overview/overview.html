@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.0a660a45-bf03-4b43-b22d-b502bbe00d47.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.65e73041-36c2-44e7-a8cb-d2d1a24786b9.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -383,10 +383,13 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">ggml-fl Overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
-<li class="toctree-l1"><a class="reference internal" href="supported-hardware.html">Supported hardware, models and operators</a></li>
-<li class="toctree-l1"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">ggml-fl Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supported-hardware.html">Supported hardware, models and operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="directory-layout.html">Repository layout</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting-started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/requirements.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/quick-start.html">Quick start</a></li>
@@ -399,7 +402,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/performance.html">Performance</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="directory-layout.html">Repository layout</a></li>
 </ul>
 
     </div>
@@ -587,6 +589,20 @@
 <li><p><strong>Mixture of experts.</strong> Compatible consecutive gate and up projections share packed activations. By default, K3 losslessly repacks 3-D <code class="docutils literal notranslate"><span class="pre">Q4_K</span></code> expert weights into <code class="docutils literal notranslate"><span class="pre">q4_k_native_32x256</span></code> at load time without requantization; the native kernel processes eight activation rows at once and pairs rows in the tail.</p></li>
 <li><p><strong>Routing and attention.</strong> A single descending <code class="docutils literal notranslate"><span class="pre">ARGSORT</span></code> row of 256 scores can use all eight tiles, with ties and NaNs falling back to the scalar sort. Flash Attention shares prepacked K/V for single-stream <code class="docutils literal notranslate"><span class="pre">D=128</span></code> prefill with 32 query heads, 8 KV heads and at least 64 query rows; single-token decode and <code class="docutils literal notranslate"><span class="pre">D=256</span></code> keep their existing paths.</p></li>
 </ul>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported-hardware.html">Supported hardware, models and operators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#hardware-providers">Hardware providers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#supported-models">Supported models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#operator-coverage">Operator coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#weight-conversion-on-spacemit-k3">Weight conversion on SpacemiT K3</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="directory-layout.html">Repository layout</a></li>
+</ul>
+</div>
 </section>
 </section>
 
