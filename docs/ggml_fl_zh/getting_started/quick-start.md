@@ -41,16 +41,16 @@ GGML_BACKEND_PATH="$PWD/build-host/bin/libggml-fl.so" \
 
 在模拟器上完成设备发现与算子调度验证后，再按[安装](install.md)构建目标平台（SpacemiT K3 或 Iluvatar BI-V150）。
 
-**前提条件——安装 `libggml-flagos.so`。** 只安装后端及其插件到指定前缀：
+**前提条件——安装 `libggml-fl.so`。** 只安装后端及其插件到指定前缀：
 
 ```bash
 cmake --install build-spacemit/ggml-fl --prefix /path/to/prefix
 ```
 
-该命令安装 `libggml-flagos.so`、已启用的 `libflagos-provider-*.{so,dylib}` 插件（并列安装于同目录）及 FlagOS 公开头文件。将 `GGML_BACKEND_PATH` 指向已安装的库，用目标构建的工具重复模拟器部分的检查：
+该命令安装 `libggml-fl.so`、已启用的 `libflagos-provider-*.{so,dylib}` 插件（并列安装于同目录）及 FlagOS 公开头文件。将 `GGML_BACKEND_PATH` 指向已安装的库，用目标构建的工具重复模拟器部分的检查：
 
 ```bash
-export GGML_BACKEND_PATH="/path/to/prefix/lib/libggml-flagos.so"
+export GGML_BACKEND_PATH="/path/to/prefix/lib/libggml-fl.so"
 ./build-spacemit/bin/llama-bench --list-devices
 ./build-spacemit/bin/test-backend-ops test -b FlagOS:SpacemiT:0
 ```
