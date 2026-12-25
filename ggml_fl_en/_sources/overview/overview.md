@@ -24,11 +24,3 @@ The SpacemiT adapter checks each operation and builds a tensor reference index w
 - **Mixture of experts.** Compatible consecutive gate and up projections share packed activations. By default, K3 losslessly repacks 3-D `Q4_K` expert weights into `q4_k_native_32x256` at load time without requantization; the native kernel processes eight activation rows at once and pairs rows in the tail.
 - **Routing and attention.** A single descending `ARGSORT` row of 256 scores can use all eight tiles, with ties and NaNs falling back to the scalar sort. Flash Attention shares prepacked K/V for single-stream `D=128` prefill with 32 query heads, 8 KV heads and at least 64 query rows; single-token decode and `D=256` keep their existing paths.
 
-```{toctree}
-:maxdepth: 2
-
-architecture.md
-features.md
-supported-hardware.md
-
-```

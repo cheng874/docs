@@ -25,7 +25,7 @@ What ggml-fl is, how the plugin boundary is drawn, and which hardware, models an
 :link: getting_started/getting-started
 :link-type: doc
 
-Requirements, build and install steps for the backend and its provider plugins.
+Requirements, build and install steps for the backend and its provider plugins, and a first run.
 
 +++
 [Learn more »](getting_started/getting-started.md)
@@ -78,6 +78,9 @@ release_notes/release-notes.md
 :hidden:
 
 overview/overview.md
+overview/architecture.md
+overview/supported-hardware.md
+overview/features.md
 getting_started/getting-started.md
 user_guide/user-guide.md
 overview/directory-layout.md

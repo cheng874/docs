@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/user-guide.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="Once the backend and its plugins are installed, llama.cpp picks them up at runtime through GGML_BACKEND_PATH. These pages cover the first run, the switches that control loading and scheduling, the acceptance harnesses, and the measured performance. Quick start, Runtime configuration, Testing, Per..." />
+<meta property="og:description" content="Once the backend and its plugins are installed, llama.cpp picks them up at runtime through GGML_BACKEND_PATH. These pages cover the switches that control loading and scheduling, the acceptance harnesses, and the measured performance. For the first inference, see Quick start. Runtime configuration..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="Once the backend and its plugins are installed, llama.cpp picks them up at runtime through GGML_BACKEND_PATH. These pages cover the first run, the switches that control loading and scheduling, the acceptance harnesses, and the measured performance. Quick start, Runtime configuration, Testing, Per..." />
+<meta name="description" content="Once the backend and its plugins are installed, llama.cpp picks them up at runtime through GGML_BACKEND_PATH. These pages cover the switches that control loading and scheduling, the acceptance harnesses, and the measured performance. For the first inference, see Quick start. Runtime configuration..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>User Guide &#8212; ggml-fl Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/user-guide.74612161-163d-44c5-ae60-18ce2ce83e2d.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/user-guide.fca4f5e7-2992-49db-b8e1-d4459f8a7397.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/user-guide';</script>
@@ -79,8 +79,8 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Quick start" href="quick-start.html" />
-    <link rel="prev" title="Installation" href="../getting_started/install.html" />
+    <link rel="next" title="Runtime configuration" href="runtime-configuration.html" />
+    <link rel="prev" title="Quick start" href="../getting_started/quick-start.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -379,19 +379,17 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../overview/overview.html">ggml-fl Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../overview/architecture.html">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../overview/features.html">Features</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../overview/supported-hardware.html">Supported hardware, models and operators</a></li>
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/overview.html">ggml-fl Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/supported-hardware.html">Supported hardware, models and operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/features.html">Features</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting-started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/requirements.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quick-start.html">Quick start</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">User Guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="quick-start.html">Quick start</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtime-configuration.html">Runtime configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="testing.html">Testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="performance.html">Performance</a></li>
@@ -553,10 +551,9 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="user-guide">
 <h1>User Guide<a class="headerlink" href="#user-guide" title="Link to this heading">#</a></h1>
-<p>Once the backend and its plugins are installed, llama.cpp picks them up at runtime through <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code>. These pages cover the first run, the switches that control loading and scheduling, the acceptance harnesses, and the measured performance.</p>
+<p>Once the backend and its plugins are installed, llama.cpp picks them up at runtime through <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code>. These pages cover the switches that control loading and scheduling, the acceptance harnesses, and the measured performance. For the first inference, see <a class="reference internal" href="../getting_started/quick-start.html"><span class="std std-doc">Quick start</span></a>.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="quick-start.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="runtime-configuration.html">Runtime configuration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
@@ -576,20 +573,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../getting_started/install.html"
+       href="../getting_started/quick-start.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Installation</p>
+        <p class="prev-next-title">Quick start</p>
       </div>
     </a>
     <a class="right-next"
-       href="quick-start.html"
+       href="runtime-configuration.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Quick start</p>
+        <p class="prev-next-title">Runtime configuration</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

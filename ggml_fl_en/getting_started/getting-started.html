@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="getting_started/getting-started.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="ggml-fl builds out of tree against an unmodified llama.cpp checkout and installs as a ggml backend plus one plugin per hardware provider. Start with the requirements for your target, then build and install. Requirements, Installation." />
+<meta property="og:description" content="ggml-fl builds out of tree against an unmodified llama.cpp checkout and installs as a ggml backend plus one plugin per hardware provider. Start with the requirements for your target, then build and install, then run the first inference. Requirements, Installation, Quick start." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="ggml-fl builds out of tree against an unmodified llama.cpp checkout and installs as a ggml backend plus one plugin per hardware provider. Start with the requirements for your target, then build and install. Requirements, Installation." />
+<meta name="description" content="ggml-fl builds out of tree against an unmodified llama.cpp checkout and installs as a ggml backend plus one plugin per hardware provider. Start with the requirements for your target, then build and install, then run the first inference. Requirements, Installation, Quick start." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Getting Started &#8212; ggml-fl Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/getting-started.f7c7c6d6-d6ca-465b-b4a5-98b6a35ce8af.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/getting-started.b5c79b16-1454-48a6-8d73-7eb0ab5483fc.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/getting-started';</script>
@@ -80,7 +80,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Requirements" href="requirements.html" />
-    <link rel="prev" title="Supported hardware, models and operators" href="../overview/supported-hardware.html" />
+    <link rel="prev" title="Features" href="../overview/features.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -379,19 +379,17 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../overview/overview.html">ggml-fl Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../overview/architecture.html">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../overview/features.html">Features</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../overview/supported-hardware.html">Supported hardware, models and operators</a></li>
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/overview.html">ggml-fl Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/supported-hardware.html">Supported hardware, models and operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/features.html">Features</a></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Getting Started</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="requirements.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html">Quick start</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/user-guide.html">User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/quick-start.html">Quick start</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/runtime-configuration.html">Runtime configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/testing.html">Testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/performance.html">Performance</a></li>
@@ -553,11 +551,12 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="getting-started">
 <h1>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h1>
-<p>ggml-fl builds out of tree against an unmodified <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> checkout and installs as a ggml backend plus one plugin per hardware provider. Start with the requirements for your target, then build and install.</p>
+<p>ggml-fl builds out of tree against an unmodified <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> checkout and installs as a ggml backend plus one plugin per hardware provider. Start with the requirements for your target, then build and install, then run the first inference.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick-start.html">Quick start</a></li>
 </ul>
 </div>
 </section>
@@ -574,12 +573,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../overview/supported-hardware.html"
+       href="../overview/features.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Supported hardware, models and operators</p>
+        <p class="prev-next-title">Features</p>
       </div>
     </a>
     <a class="right-next"

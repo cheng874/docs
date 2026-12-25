@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.c521a73a-7034-4e19-9b25-15a95704b46f.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.f8e0c80e-49c0-4ca7-8c70-6c4018998cb9.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -383,19 +383,17 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">ggml-fl 概览</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="architecture.html">架构</a></li>
-<li class="toctree-l2"><a class="reference internal" href="features.html">功能特性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="supported-hardware.html">支持的硬件、模型与算子</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting-started.html">快速开始</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">ggml-fl 概览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported-hardware.html">支持的硬件、模型与算子</a></li>
+<li class="toctree-l1"><a class="reference internal" href="features.html">功能特性</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting-started.html">入门指南</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/requirements.html">环境要求</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/install.html">安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quick-start.html">快速开始</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/user-guide.html">用户指南</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/quick-start.html">快速开始</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/runtime-configuration.html">运行时配置</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/testing.html">测试</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/performance.html">性能</a></li>
@@ -589,19 +587,6 @@
 <li><p><strong>混合专家。</strong> 相邻且兼容的门控与上投影复用打包后的激活。K3 默认在加载时将三维 <code class="docutils literal notranslate"><span class="pre">Q4_K</span></code> 专家权重无损重排为 <code class="docutils literal notranslate"><span class="pre">q4_k_native_32x256</span></code>，原生内核可一次处理八行激活，剩余行两两合算，无需重新量化权重。</p></li>
 <li><p><strong>路由与注意力。</strong> 单行 256 个分数的降序 <code class="docutils literal notranslate"><span class="pre">ARGSORT</span></code> 可由八个 tile 并行执行，出现相等值或 NaN 时回退到标量排序。单流 <code class="docutils literal notranslate"><span class="pre">D=128</span></code> Flash Attention 预填充在查询头 32、KV 头 8、查询行数至少 64 时可共享预打包的 K/V；单 token 解码与 <code class="docutils literal notranslate"><span class="pre">D=256</span></code> 沿用原有路径。</p></li>
 </ul>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="architecture.html">架构</a></li>
-<li class="toctree-l1"><a class="reference internal" href="features.html">功能特性</a></li>
-<li class="toctree-l1"><a class="reference internal" href="supported-hardware.html">支持的硬件、模型与算子</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#provider">硬件 Provider</a></li>
-<li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#id2">支持的模型</a></li>
-<li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#id3">算子覆盖</a></li>
-<li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#spacemit-k3">SpacemiT K3 加载期权重转换</a></li>
-</ul>
-</li>
-</ul>
-</div>
 </section>
 </section>
 

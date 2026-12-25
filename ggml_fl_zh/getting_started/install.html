@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/install.3aa85ce8-ad4c-49ba-b128-3f1ac12e5ee9.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/install.593db935-e1dd-42fa-b3bf-2f54fdf11220.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/install';</script>
@@ -79,7 +79,7 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="用户指南" href="../user_guide/user-guide.html" />
+    <link rel="next" title="快速开始" href="quick-start.html" />
     <link rel="prev" title="环境要求" href="requirements.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -383,19 +383,17 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../overview/overview.html">ggml-fl 概览</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../overview/architecture.html">架构</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../overview/features.html">功能特性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../overview/supported-hardware.html">支持的硬件、模型与算子</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="getting-started.html">快速开始</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview/overview.html">ggml-fl 概览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/architecture.html">架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/supported-hardware.html">支持的硬件、模型与算子</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/features.html">功能特性</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="getting-started.html">入门指南</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="requirements.html">环境要求</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html">快速开始</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/user-guide.html">用户指南</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/quick-start.html">快速开始</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/runtime-configuration.html">运行时配置</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/testing.html">测试</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/performance.html">性能</a></li>
@@ -604,7 +602,7 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-spacemit<span 
 <span class="w">  </span>test-backend-ops<span class="w"> </span>llama-bench<span class="w"> </span>llama-completion<span class="w"> </span>llama-perplexity<span class="w"> </span>llama-server
 </pre></div>
 </div>
-<p>请勿在同一次构建中同时开启 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_SPACEMIT=ON</span></code> 与 <code class="docutils literal notranslate"><span class="pre">GGML_CPU_RISCV64_SPACEMIT=ON</span></code>（两者均会占用 K3 的 TCM 资源）。构建完成后即可按<a class="reference internal" href="../user_guide/quick-start.html"><span class="std std-doc">快速开始</span></a>加载后端并运行模型。</p>
+<p>请勿在同一次构建中同时开启 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_SPACEMIT=ON</span></code> 与 <code class="docutils literal notranslate"><span class="pre">GGML_CPU_RISCV64_SPACEMIT=ON</span></code>（两者均会占用 K3 的 TCM 资源）。构建完成后即可按<a class="reference internal" href="quick-start.html"><span class="std std-doc">快速开始</span></a>加载后端并运行模型。</p>
 </section>
 <section id="iluvatar-bi-v150">
 <h2>Iluvatar BI-V150<a class="headerlink" href="#iluvatar-bi-v150" title="Link to this heading">#</a></h2>
@@ -667,11 +665,11 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-iluvatar<span 
       </div>
     </a>
     <a class="right-next"
-       href="../user_guide/user-guide.html"
+       href="quick-start.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">用户指南</p>
+        <p class="prev-next-title">快速开始</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

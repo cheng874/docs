@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/user-guide.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="后端与插件安装完成后，llama.cpp 通过 GGML_BACKEND_PATH 在运行时加载它们。以下几页覆盖首次运行、控制加载与调度的开关、验收脚本以及实测性能。 快速开始, 运行时配置, 测试, 性能." />
+<meta property="og:description" content="后端与插件安装完成后，llama.cpp 通过 GGML_BACKEND_PATH 在运行时加载它们。以下几页覆盖控制加载与调度的开关、验收脚本以及实测性能；首次推理见 快速开始 。 运行时配置, 测试, 性能." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="后端与插件安装完成后，llama.cpp 通过 GGML_BACKEND_PATH 在运行时加载它们。以下几页覆盖首次运行、控制加载与调度的开关、验收脚本以及实测性能。 快速开始, 运行时配置, 测试, 性能." />
+<meta name="description" content="后端与插件安装完成后，llama.cpp 通过 GGML_BACKEND_PATH 在运行时加载它们。以下几页覆盖控制加载与调度的开关、验收脚本以及实测性能；首次推理见 快速开始 。 运行时配置, 测试, 性能." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>用户指南 &#8212; ggml-fl 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/user-guide.3da0e743-f683-4559-bc72-c6bfea0491c0.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/user-guide.c62254e6-b31e-461e-a69d-38ede0d5131d.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/user-guide';</script>
@@ -79,8 +79,8 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="快速开始" href="quick-start.html" />
-    <link rel="prev" title="安装" href="../getting_started/install.html" />
+    <link rel="next" title="运行时配置" href="runtime-configuration.html" />
+    <link rel="prev" title="快速开始" href="../getting_started/quick-start.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -379,19 +379,17 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../overview/overview.html">ggml-fl 概览</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../overview/architecture.html">架构</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../overview/features.html">功能特性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../overview/supported-hardware.html">支持的硬件、模型与算子</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting-started.html">快速开始</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview/overview.html">ggml-fl 概览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/architecture.html">架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/supported-hardware.html">支持的硬件、模型与算子</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/features.html">功能特性</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting-started.html">入门指南</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/requirements.html">环境要求</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/install.html">安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quick-start.html">快速开始</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">用户指南</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="quick-start.html">快速开始</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtime-configuration.html">运行时配置</a></li>
 <li class="toctree-l2"><a class="reference internal" href="testing.html">测试</a></li>
 <li class="toctree-l2"><a class="reference internal" href="performance.html">性能</a></li>
@@ -553,10 +551,9 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>用户指南<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>后端与插件安装完成后，llama.cpp 通过 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 在运行时加载它们。以下几页覆盖首次运行、控制加载与调度的开关、验收脚本以及实测性能。</p>
+<p>后端与插件安装完成后，llama.cpp 通过 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 在运行时加载它们。以下几页覆盖控制加载与调度的开关、验收脚本以及实测性能；首次推理见<a class="reference internal" href="../getting_started/quick-start.html"><span class="std std-doc">快速开始</span></a>。</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="quick-start.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="runtime-configuration.html">运行时配置</a></li>
 <li class="toctree-l1"><a class="reference internal" href="testing.html">测试</a></li>
 <li class="toctree-l1"><a class="reference internal" href="performance.html">性能</a></li>
@@ -576,20 +573,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../getting_started/install.html"
+       href="../getting_started/quick-start.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">安装</p>
+        <p class="prev-next-title">快速开始</p>
       </div>
     </a>
     <a class="right-next"
-       href="quick-start.html"
+       href="runtime-configuration.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">快速开始</p>
+        <p class="prev-next-title">运行时配置</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

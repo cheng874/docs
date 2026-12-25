@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="index.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="Getting Started Overview What ggml-fl is, how the plugin boundary is drawn, and which hardware, models and operators it covers. Learn more » ggml-fl Overview Getting Started Requirements, build and install steps for the backend and its provider plugins. Learn more » Getting Started User Guide Loa..." />
+<meta property="og:description" content="Getting Started Overview What ggml-fl is, how the plugin boundary is drawn, and which hardware, models and operators it covers. Learn more » ggml-fl Overview Getting Started Requirements, build and install steps for the backend and its provider plugins, and a first run. Learn more » Getting Start..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="Getting Started Overview What ggml-fl is, how the plugin boundary is drawn, and which hardware, models and operators it covers. Learn more » ggml-fl Overview Getting Started Requirements, build and install steps for the backend and its provider plugins. Learn more » Getting Started User Guide Loa..." />
+<meta name="description" content="Getting Started Overview What ggml-fl is, how the plugin boundary is drawn, and which hardware, models and operators it covers. Learn more » ggml-fl Overview Getting Started Requirements, build and install steps for the backend and its provider plugins, and a first run. Learn more » Getting Start..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>ggml-fl Documentation &#8212; ggml-fl Documentation</title>
@@ -70,7 +70,7 @@
     <script src="_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="_static/tippy/index.ebc64c6e-70c9-4cd5-afa2-4c7ea5d30aed.js"></script>
+    <script defer="defer" src="_static/tippy/index.b60afb8b-727b-4387-bc73-8ee94084f7b4.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
@@ -380,19 +380,17 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="overview/overview.html">ggml-fl Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="overview/architecture.html">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="overview/features.html">Features</a></li>
-<li class="toctree-l2"><a class="reference internal" href="overview/supported-hardware.html">Supported hardware, models and operators</a></li>
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="overview/overview.html">ggml-fl Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview/supported-hardware.html">Supported hardware, models and operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview/features.html">Features</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="getting_started/getting-started.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="getting_started/requirements.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting_started/install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/quick-start.html">Quick start</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="user_guide/user-guide.html">User Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="user_guide/quick-start.html">Quick start</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user_guide/runtime-configuration.html">Runtime configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user_guide/testing.html">Testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="user_guide/performance.html">Performance</a></li>
@@ -574,7 +572,7 @@
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 <svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-book sd-mr-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 3.75A.75.75 0 0 1 .75 3h7.497c1.566 0 2.945.8 3.751 2.014A4.495 4.495 0 0 1 15.75 3h7.5a.75.75 0 0 1 .75.75v15.063a.752.752 0 0 1-.755.75l-7.682-.052a3 3 0 0 0-2.142.878l-.89.891a.75.75 0 0 1-1.061 0l-.902-.901a2.996 2.996 0 0 0-2.121-.879H.75a.75.75 0 0 1-.75-.75Zm12.75 15.232a4.503 4.503 0 0 1 2.823-.971l6.927.047V4.5h-6.75a3 3 0 0 0-3 3ZM11.247 7.497a3 3 0 0 0-3-2.997H1.5V18h6.947c1.018 0 2.006.346 2.803.98Z"></path></svg> Getting Started</div>
-<p class="sd-card-text">Requirements, build and install steps for the backend and its provider plugins.</p>
+<p class="sd-card-text">Requirements, build and install steps for the backend and its provider plugins, and a first run.</p>
 </div>
 <div class="sd-card-footer docutils">
 <p class="sd-card-text"><a class="reference internal" href="getting_started/getting-started.html"><span class="std std-doc">Learn more »</span></a></p>

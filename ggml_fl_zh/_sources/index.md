@@ -21,11 +21,11 @@ ggml-fl 是什么、插件边界如何划分，以及支持哪些硬件、模型
 [了解更多 »](overview/overview.md)
 :::
 
-:::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` 快速开始
+:::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` 入门指南
 :link: getting_started/getting-started
 :link-type: doc
 
-后端与 provider 插件的环境要求、构建与安装步骤。
+后端与 provider 插件的环境要求、构建与安装步骤，以及首次推理。
 
 +++
 [了解更多 »](getting_started/getting-started.md)
@@ -78,6 +78,9 @@ release_notes/release-notes.md
 :hidden:
 
 overview/overview.md
+overview/architecture.md
+overview/supported-hardware.md
+overview/features.md
 getting_started/getting-started.md
 user_guide/user-guide.md
 overview/directory-layout.md
