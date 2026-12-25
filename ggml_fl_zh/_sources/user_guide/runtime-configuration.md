@@ -1,13 +1,13 @@
 # 运行时配置
 
-`ggml-fl` 的行为全部由环境变量控制，不需要重新编译。核心开关作用于共享的 `libggml-fl.so`（加载、调度、诊断），provider 专属开关作用于具体厂商插件，后者中的路径覆盖变量优先级高于全局的 `GGML_FLAGOS_PROVIDER_PATH`。
+`ggml-fl` 的行为全部由环境变量控制，不需要重新编译。核心开关作用于共享的 `libggml-fl.so`（加载、调度、诊断），厂商专属开关作用于具体厂商插件，后者中的路径覆盖变量优先级高于全局的 `GGML_FLAGOS_PROVIDER_PATH`。
 
 ## 核心开关
 
 | 环境变量 | 取值 | 作用 |
 | --- | --- | --- |
 | `GGML_BACKEND_PATH` | `/path/to/libggml-fl.so` | 指示原版 `llama.cpp` 动态加载 FlagOS 后端。 |
-| `GGML_FLAGOS_PROVIDER_PATH` | `/path/to/libflagos-provider-*.{so,dylib}` | 全局插件路径覆盖（不做回退；下方按 provider 的覆盖变量优先级更高）。 |
+| `GGML_FLAGOS_PROVIDER_PATH` | `/path/to/libflagos-provider-*.{so,dylib}` | 全局插件路径覆盖（不做回退；下方按厂商的覆盖变量优先级更高）。 |
 | `GGML_FLAGOS_DISABLE_OPS` | `OP1[,OP2,...]` | 按名称拒绝指定 ggml 算子（例如 `FLASH_ATTN_EXT`），由调度器回退至 CPU 执行。 |
 | `GGML_FLAGOS_PLAN` | `uid-trust`（默认）\| `none` | 控制单槽编译图计划缓存（兼容已弃用的 `FLAGOS_SPACEMIT_PLAN`，使用时会输出一次告警）。 |
 | `GGML_FLAGOS_STATS` | `<path>` \| `-` \| `1` | 进程退出时输出轻量级按图粒度 JSON 执行计数器（含 `graph_captures` 与 `graph_replays`；不会禁用 CoreX Graph 捕获）。 |
@@ -15,15 +15,15 @@
 | `GGML_FLAGOS_TRACE_LAUNCH` | `1` | 打印每一步的调度与下发状态日志。 |
 | `GGML_FLAGOS_SYNC_LAUNCH` | `1` | 每步单独提交并同步等待（用于问题隔离与调试）。 |
 
-## Provider 专属开关
+## 厂商专属开关
 
-两个 provider 插件各自读取自己的环境变量；按 provider 的插件路径覆盖变量优先级高于 `GGML_FLAGOS_PROVIDER_PATH`。
+两个厂商插件各自读取自己的环境变量；按厂商的插件路径覆盖变量优先级高于 `GGML_FLAGOS_PROVIDER_PATH`。
 
 ### SpacemiT 开关
 
 | 环境变量 | 作用 |
 | --- | --- |
-| `FLAGOS_SPACEMIT_DISABLE` | 设为 `1` 可在探测阶段禁用 SpacemiT provider。 |
+| `FLAGOS_SPACEMIT_DISABLE` | 设为 `1` 可在探测阶段禁用 SpacemiT 厂商插件。 |
 | `GGML_FLAGOS_SPACEMIT_PROVIDER_PATH` | 直接覆盖 SpacemiT 插件 `.so`/`.dylib` 路径（优先级高于 `GGML_FLAGOS_PROVIDER_PATH`）。 |
 | `GGML_FLAGOS_KERNEL_VARIANTS` | 设为 `0` 可在 SpacemiT K3 上强制使用可移植标量参考内核（用于区分内核与分块问题）。 |
 | `FLAGOS_SPACEMIT_MM` | 稠密矩阵乘调度。默认 `fit,staged` 为符合条件的 `Q8_0` 预填充启用 TCM 规划。正常使用时无需设置此变量。用于对比调度策略的 `split` **仅限测试使用**。 |
@@ -48,7 +48,7 @@
 
 | 环境变量 | 作用 |
 | --- | --- |
-| `FLAGOS_ILUVATAR_DISABLE` | 设为 `1` 可在探测阶段禁用 Iluvatar provider。 |
+| `FLAGOS_ILUVATAR_DISABLE` | 设为 `1` 可在探测阶段禁用 Iluvatar 厂商插件。 |
 | `GGML_FLAGOS_ILUVATAR_PROVIDER_PATH` | 直接覆盖 Iluvatar 插件 `.so`/`.dylib` 路径（优先级高于 `GGML_FLAGOS_PROVIDER_PATH`）。 |
 | `GGML_FLAGOS_KERNEL_DIR` | 包含 `manifest.json`（`schema_version: 2`）的目录（可直接指向或位于 `iluvatar/<arch>/` 下）。 |
 | `GGML_FLAGOS_AUTOTUNE` | 运行时 `cuEvent` 多配置自动调优开关：`auto`（默认）、`on` 或 `off`。 |

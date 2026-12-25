@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/quick-start.6bc0f1f3-34bf-4229-b08a-2541bc10fe99.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/quick-start.a234499a-7d34-4b67-a13e-c2cec77d0531.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/quick-start';</script>
@@ -585,7 +585,7 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-host<span clas
 <blockquote>
 <div><p>在 macOS 上，可追加 <code class="docutils literal notranslate"><span class="pre">-DGGML_METAL=OFF</span> <span class="pre">-DGGML_BLAS=OFF</span></code> 以单独隔离测试模拟的 FlagOS 设备。如需复用本地已有的 <code class="docutils literal notranslate"><span class="pre">v1.2.0</span></code> 版本 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 目录而非子模块，请传入 <code class="docutils literal notranslate"><span class="pre">-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp</span></code>。</p>
 </div></blockquote>
-<p>通过 CTest 运行核心、provider 及 SpacemiT 执行器测试（主机与模拟 SPERT）：</p>
+<p>通过 CTest 运行核心、厂商插件及 SpacemiT 执行器测试（主机与模拟 SPERT）：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>build-host<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ctest<span class="w"> </span>-L<span class="w"> </span>flagos<span class="w"> </span>--no-tests<span class="o">=</span>error<span class="w"> </span>--output-on-failure<span class="o">)</span>
 </pre></div>
 </div>

@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="getting_started/requirements.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="ggml-fl 基于未修改的上游 llama.cpp （固定在发布标签 v1.2.0 ，即 b13368 ）树外构建：核心 libggml-fl.so 不链接任何厂商 SDK，各硬件运行时、驱动与 AOT 算子包都隔离在纯 C11 dlopen 插件之后。因此通用工具链要求很低，厂商相关的部分只在对应 provider 上生效。 FlagOS 2.3 真机验收仅覆盖云端 SpacemiT K3。 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。 通用要求:,, 要求,..." />
+<meta property="og:description" content="ggml-fl 基于未修改的上游 llama.cpp （固定在发布标签 v1.2.0 ，即 b13368 ）树外构建：核心 libggml-fl.so 不链接任何厂商 SDK，各硬件运行时、驱动与 AOT 算子包都隔离在纯 C11 dlopen 插件之后。因此通用工具链要求很低，厂商相关的部分只在对应厂商插件上生效。 FlagOS 2.3 真机验收仅覆盖云端 SpacemiT K3。 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。 通用要求:,, 要求, 说明,,,..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="ggml-fl 基于未修改的上游 llama.cpp （固定在发布标签 v1.2.0 ，即 b13368 ）树外构建：核心 libggml-fl.so 不链接任何厂商 SDK，各硬件运行时、驱动与 AOT 算子包都隔离在纯 C11 dlopen 插件之后。因此通用工具链要求很低，厂商相关的部分只在对应 provider 上生效。 FlagOS 2.3 真机验收仅覆盖云端 SpacemiT K3。 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。 通用要求:,, 要求,..." />
+<meta name="description" content="ggml-fl 基于未修改的上游 llama.cpp （固定在发布标签 v1.2.0 ，即 b13368 ）树外构建：核心 libggml-fl.so 不链接任何厂商 SDK，各硬件运行时、驱动与 AOT 算子包都隔离在纯 C11 dlopen 插件之后。因此通用工具链要求很低，厂商相关的部分只在对应厂商插件上生效。 FlagOS 2.3 真机验收仅覆盖云端 SpacemiT K3。 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。 通用要求:,, 要求, 说明,,,..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>环境要求 &#8212; ggml-fl 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/requirements.ce690821-9e27-48bf-a701-1ed6fd7c0082.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/requirements.6d7c661a-e090-4312-8e33-d1d2fa920583.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/requirements';</script>
@@ -569,7 +569,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>环境要求<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> 基于未修改的上游 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>（固定在发布标签 <code class="docutils literal notranslate"><span class="pre">v1.2.0</span></code>，即 <code class="docutils literal notranslate"><span class="pre">b13368</span></code>）树外构建：核心 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code> 不链接任何厂商 SDK，各硬件运行时、驱动与 AOT 算子包都隔离在纯 C11 <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> 插件之后。因此通用工具链要求很低，厂商相关的部分只在对应 provider 上生效。</p>
+<p><code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> 基于未修改的上游 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>（固定在发布标签 <code class="docutils literal notranslate"><span class="pre">v1.2.0</span></code>，即 <code class="docutils literal notranslate"><span class="pre">b13368</span></code>）树外构建：核心 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code> 不链接任何厂商 SDK，各硬件运行时、驱动与 AOT 算子包都隔离在纯 C11 <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> 插件之后。因此通用工具链要求很低，厂商相关的部分只在对应厂商插件上生效。</p>
 <blockquote>
 <div><p><strong>FlagOS 2.3 真机验收仅覆盖云端 SpacemiT K3。</strong> 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。</p>
 </div></blockquote>
@@ -598,7 +598,7 @@
 <td><p>任意 Linux 或 macOS 主机。</p></td>
 </tr>
 <tr class="row-odd"><td><p>主机测试设备</p></td>
-<td><p>两个 provider 均内置主机测试设备 —— 多 tile K3 模拟器与插件下层 <code class="docutils literal notranslate"><span class="pre">PROT_NONE</span></code> mock CoreX 驱动（可即时捕获对设备内存的非法主机解引用）。无硬件时即可构建并运行核心、加载器与算子调度测试。</p></td>
+<td><p>两个厂商插件均内置主机测试设备 —— 多 tile K3 模拟器与插件下层 <code class="docutils literal notranslate"><span class="pre">PROT_NONE</span></code> mock CoreX 驱动（可即时捕获对设备内存的非法主机解引用）。无硬件时即可构建并运行核心、加载器与算子调度测试。</p></td>
 </tr>
 </tbody>
 </table>
@@ -632,7 +632,7 @@
 </section>
 <section id="iluvatar-bi-v150">
 <h2>Iluvatar BI-V150<a class="headerlink" href="#iluvatar-bi-v150" title="Link to this heading">#</a></h2>
-<p>Iluvatar BI-V150（<code class="docutils literal notranslate"><span class="pre">ivcore11</span></code>）的 CoreX provider 仍在开发中（WIP）：本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。</p>
+<p>Iluvatar BI-V150（<code class="docutils literal notranslate"><span class="pre">ivcore11</span></code>）的 CoreX 厂商插件仍在开发中（WIP）：本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>要求</p></th>

@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/runtime-configuration.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="ggml-fl 的行为全部由环境变量控制，不需要重新编译。核心开关作用于共享的 libggml-fl.so （加载、调度、诊断），provider 专属开关作用于具体厂商插件，后者中的路径覆盖变量优先级高于全局的 GGML_FLAGOS_PROVIDER_PATH 。 核心开关:,,, 环境变量, 取值, 作用,,, GGML_BACKEND_PATH,/path/to/libggml-fl.so, 指示原版 llama.cpp 动态加载 FlagOS 后端。,, GGML_FLAGOS_PROVIDER_PATH,/path/to/libflagos-provider-*.{so,dy..." />
+<meta property="og:description" content="ggml-fl 的行为全部由环境变量控制，不需要重新编译。核心开关作用于共享的 libggml-fl.so （加载、调度、诊断），厂商专属开关作用于具体厂商插件，后者中的路径覆盖变量优先级高于全局的 GGML_FLAGOS_PROVIDER_PATH 。 核心开关:,,, 环境变量, 取值, 作用,,, GGML_BACKEND_PATH,/path/to/libggml-fl.so, 指示原版 llama.cpp 动态加载 FlagOS 后端。,, GGML_FLAGOS_PROVIDER_PATH,/path/to/libflagos-provider-*.{so,dylib}, 全..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="ggml-fl 的行为全部由环境变量控制，不需要重新编译。核心开关作用于共享的 libggml-fl.so （加载、调度、诊断），provider 专属开关作用于具体厂商插件，后者中的路径覆盖变量优先级高于全局的 GGML_FLAGOS_PROVIDER_PATH 。 核心开关:,,, 环境变量, 取值, 作用,,, GGML_BACKEND_PATH,/path/to/libggml-fl.so, 指示原版 llama.cpp 动态加载 FlagOS 后端。,, GGML_FLAGOS_PROVIDER_PATH,/path/to/libflagos-provider-*.{so,dy..." />
+<meta name="description" content="ggml-fl 的行为全部由环境变量控制，不需要重新编译。核心开关作用于共享的 libggml-fl.so （加载、调度、诊断），厂商专属开关作用于具体厂商插件，后者中的路径覆盖变量优先级高于全局的 GGML_FLAGOS_PROVIDER_PATH 。 核心开关:,,, 环境变量, 取值, 作用,,, GGML_BACKEND_PATH,/path/to/libggml-fl.so, 指示原版 llama.cpp 动态加载 FlagOS 后端。,, GGML_FLAGOS_PROVIDER_PATH,/path/to/libflagos-provider-*.{so,dylib}, 全..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>运行时配置 &#8212; ggml-fl 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/runtime-configuration.48916f30-dd1f-46cb-9bab-73d94800ba50.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/runtime-configuration.690eb070-bd44-4b23-96f3-e1e40a814c8d.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/runtime-configuration';</script>
@@ -554,7 +554,7 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">核心开关</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#provider">Provider 专属开关</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">厂商专属开关</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spacemit">SpacemiT 开关</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iluvatar">Iluvatar 开关</a></li>
 </ul>
@@ -572,7 +572,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>运行时配置<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> 的行为全部由环境变量控制，不需要重新编译。核心开关作用于共享的 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>（加载、调度、诊断），provider 专属开关作用于具体厂商插件，后者中的路径覆盖变量优先级高于全局的 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_PROVIDER_PATH</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> 的行为全部由环境变量控制，不需要重新编译。核心开关作用于共享的 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>（加载、调度、诊断），厂商专属开关作用于具体厂商插件，后者中的路径覆盖变量优先级高于全局的 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_PROVIDER_PATH</span></code>。</p>
 <section id="id2">
 <h2>核心开关<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -589,7 +589,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_PROVIDER_PATH</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/path/to/libflagos-provider-*.{so,dylib}</span></code></p></td>
-<td><p>全局插件路径覆盖（不做回退；下方按 provider 的覆盖变量优先级更高）。</p></td>
+<td><p>全局插件路径覆盖（不做回退；下方按厂商的覆盖变量优先级更高）。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_DISABLE_OPS</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">OP1[,OP2,...]</span></code></p></td>
@@ -619,9 +619,9 @@
 </table>
 </div>
 </section>
-<section id="provider">
-<h2>Provider 专属开关<a class="headerlink" href="#provider" title="Link to this heading">#</a></h2>
-<p>两个 provider 插件各自读取自己的环境变量；按 provider 的插件路径覆盖变量优先级高于 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_PROVIDER_PATH</span></code>。</p>
+<section id="id3">
+<h2>厂商专属开关<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>两个厂商插件各自读取自己的环境变量；按厂商的插件路径覆盖变量优先级高于 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_PROVIDER_PATH</span></code>。</p>
 <section id="spacemit">
 <h3>SpacemiT 开关<a class="headerlink" href="#spacemit" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -632,7 +632,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_SPACEMIT_DISABLE</span></code></p></td>
-<td><p>设为 <code class="docutils literal notranslate"><span class="pre">1</span></code> 可在探测阶段禁用 SpacemiT provider。</p></td>
+<td><p>设为 <code class="docutils literal notranslate"><span class="pre">1</span></code> 可在探测阶段禁用 SpacemiT 厂商插件。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_SPACEMIT_PROVIDER_PATH</span></code></p></td>
 <td><p>直接覆盖 SpacemiT 插件 <code class="docutils literal notranslate"><span class="pre">.so</span></code>/<code class="docutils literal notranslate"><span class="pre">.dylib</span></code> 路径（优先级高于 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_PROVIDER_PATH</span></code>）。</p></td>
@@ -705,7 +705,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAGOS_ILUVATAR_DISABLE</span></code></p></td>
-<td><p>设为 <code class="docutils literal notranslate"><span class="pre">1</span></code> 可在探测阶段禁用 Iluvatar provider。</p></td>
+<td><p>设为 <code class="docutils literal notranslate"><span class="pre">1</span></code> 可在探测阶段禁用 Iluvatar 厂商插件。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_ILUVATAR_PROVIDER_PATH</span></code></p></td>
 <td><p>直接覆盖 Iluvatar 插件 <code class="docutils literal notranslate"><span class="pre">.so</span></code>/<code class="docutils literal notranslate"><span class="pre">.dylib</span></code> 路径（优先级高于 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_PROVIDER_PATH</span></code>）。</p></td>
@@ -783,7 +783,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">核心开关</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#provider">Provider 专属开关</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">厂商专属开关</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spacemit">SpacemiT 开关</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iluvatar">Iluvatar 开关</a></li>
 </ul>
