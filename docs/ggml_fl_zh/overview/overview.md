@@ -24,3 +24,11 @@ SpacemiT 适配层逐个检查算子，并在规划融合时建立张量引用�
 - **混合专家。** 相邻且兼容的门控与上投影复用打包后的激活。K3 默认在加载时将三维 `Q4_K` 专家权重无损重排为 `q4_k_native_32x256`，原生内核可一次处理八行激活，剩余行两两合算，无需重新量化权重。
 - **路由与注意力。** 单行 256 个分数的降序 `ARGSORT` 可由八个 tile 并行执行，出现相等值或 NaN 时回退到标量排序。单流 `D=128` Flash Attention 预填充在查询头 32、KV 头 8、查询行数至少 64 时可共享预打包的 K/V；单 token 解码与 `D=256` 沿用原有路径。
 
+```{toctree}
+:maxdepth: 2
+
+architecture.md
+features.md
+supported-hardware.md
+directory-layout.md
+```
