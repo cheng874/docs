@@ -2,7 +2,7 @@
 
 `ggml-fl` 基于未修改的上游 `llama.cpp`（固定在发布标签 `v1.2.0`，即 `b13368`）树外构建：核心 `libggml-fl.so` 不链接任何厂商 SDK，各硬件运行时、驱动与 AOT 算子包都隔离在纯 C11 `dlopen` 插件之后。因此通用工具链要求很低，厂商相关的部分只在对应 provider 上生效。
 
-> **ggml-fl v0.1.0 的真机测试仅覆盖云端 SpacemiT K3。** 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。
+> **FlagOS 2.3 真机验收仅覆盖云端 SpacemiT K3。** 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。
 
 ## 通用要求
 

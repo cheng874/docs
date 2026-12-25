@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="overview/architecture.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="The architectural contract is the plugin boundary: libggml-fl.so links zero vendor SDKs. Hardware runtimes, drivers and AOT kernel bundles live strictly behind C11 dlopen plugin ABIs, so new FlagOS hardware targets can be added without modifying llama.cpp or coupling the shared core to vendor too..." />
+<meta property="og:description" content="ggml-fl is an out-of-tree backend that builds against unmodified llama.cpp. Set GGML_BACKEND_PATH to libggml-fl.so to load the backend from a stock llama.cpp executable. By default, the backend looks for provider plugins in the same directory.,, Component, Responsibility,,, Shared runtime core (L..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="The architectural contract is the plugin boundary: libggml-fl.so links zero vendor SDKs. Hardware runtimes, drivers and AOT kernel bundles live strictly behind C11 dlopen plugin ABIs, so new FlagOS hardware targets can be added without modifying llama.cpp or coupling the shared core to vendor too..." />
+<meta name="description" content="ggml-fl is an out-of-tree backend that builds against unmodified llama.cpp. Set GGML_BACKEND_PATH to libggml-fl.so to load the backend from a stock llama.cpp executable. By default, the backend looks for provider plugins in the same directory.,, Component, Responsibility,,, Shared runtime core (L..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Architecture &#8212; ggml-fl Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/architecture.ad40ed02-a6c0-4cc2-af18-6c4c5b1aaf65.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/architecture.37ec0cd0-3629-405f-bcdd-f6f77755de32.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/architecture';</script>
@@ -237,6 +237,10 @@
     </div>
   
 
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -526,7 +530,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -542,6 +548,14 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment-layout">Deployment layout</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -553,10 +567,34 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="architecture">
 <h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h1>
-<p>The architectural contract is the <strong>plugin boundary</strong>: <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code> links zero vendor SDKs. Hardware runtimes, drivers and AOT kernel bundles live strictly behind C11 <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> plugin ABIs, so new FlagOS hardware targets can be added without modifying <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> or coupling the shared core to vendor toolchains.</p>
+<p>ggml-fl is an out-of-tree backend that builds against unmodified <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>. Set <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> to <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code> to load the backend from a stock <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> executable. By default, the backend looks for provider plugins in the same directory.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Responsibility</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Shared runtime core (L0)</p></td>
+<td><p>Registers devices, manages buffers, caches execution plans and collects diagnostics.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hardware adapter</p></td>
+<td><p>Reports operator support to ggml and translates each graph split into execution steps for the device.</p></td>
+</tr>
+<tr class="row-even"><td><p>Provider plugin</p></td>
+<td><p>The backend loads each plugin with <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> and calls it through a versioned C11 interface. Only the corresponding <code class="docutils literal notranslate"><span class="pre">libflagos-provider-&lt;vendor&gt;.so</span></code> links the vendor SDK, keeping the shared backend independent of vendor libraries.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>SpacemiT K3</strong> runs RVV 1.0 and IME2 kernels on A100 AI cores through SPERT. By default, the plugin (ABI v4) submits each graph split in one launch.</p>
+<p><strong>Iluvatar BI-V150</strong> uses CoreX to run kernels compiled ahead of time with <a class="reference external" href="https://github.com/flagos-ai/FlagTree">FlagTree</a>, with support for autotuning and CoreX graph capture. Kernel sources include <a class="reference external" href="https://github.com/flagos-ai/FlagGems">FlagGems</a>, optional FlagGems-vllm kernels and local Triton implementations.</p>
 <p><a href="../_images/architecture-light.svg" data-lightbox="image-set">
-<img alt="ggml-fl architecture" src="../_images/architecture-light.svg" /></a>
+<img alt="ggml-fl architecture: stock llama.cpp, shared L0 core, C11 dlopen ABI boundary and isolated vendor plugins" src="../_images/architecture-light.svg" /></a>
 </p>
+<section id="deployment-layout">
+<h2>Deployment layout<a class="headerlink" href="#deployment-layout" title="Link to this heading">#</a></h2>
+<p>The architectural contract is the <strong>plugin boundary</strong>: <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code> links zero vendor SDKs. Hardware runtimes, drivers and AOT kernel bundles live strictly behind C11 <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> plugin ABIs, so new FlagOS hardware targets can be added without modifying <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> or coupling the shared core to vendor toolchains.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Layer</p></th>
@@ -576,7 +614,8 @@
 </tbody>
 </table>
 </div>
-<p>For L0 core invariants — zero host dereferences on device memory, memory capability flags, tensor-view addressing, synchronization and teardown ordering — see the upstream <a class="reference external" href="https://github.com/flagos-ai/ggml-fl/blob/main/ggml-fl/core/README.md">core README</a>.</p>
+<p>The <a class="reference external" href="https://github.com/flagos-ai/ggml-fl/blob/main/ggml-fl/core/README.md">core architecture guide</a> explains how the runtime handles device memory, tensor views, synchronization and resource cleanup.</p>
+</section>
 </section>
 
 
@@ -614,6 +653,23 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment-layout">Deployment layout</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/install.1ff045cd-d5fe-46c2-9a3c-3d7bc2c25851.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/install.d2b8db29-d469-4746-b0ba-8a398cab1619.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/install';</script>
@@ -602,7 +602,18 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-spacemit<span 
 <span class="w">  </span>test-backend-ops<span class="w"> </span>llama-bench<span class="w"> </span>llama-completion<span class="w"> </span>llama-perplexity<span class="w"> </span>llama-server
 </pre></div>
 </div>
-<p>Do not combine <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_SPACEMIT=ON</span></code> with <code class="docutils literal notranslate"><span class="pre">GGML_CPU_RISCV64_SPACEMIT=ON</span></code> in the same build: both claim K3 TCM resources. Once built, load the backend and run a model as described in <a class="reference internal" href="quick-start.html"><span class="std std-doc">Quick start</span></a>.</p>
+<p>Do not combine <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_SPACEMIT=ON</span></code> with <code class="docutils literal notranslate"><span class="pre">GGML_CPU_RISCV64_SPACEMIT=ON</span></code> in the same build: both claim K3 TCM resources.</p>
+<p><strong>Run:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-spacemit/bin/libggml-fl.so"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./build-spacemit/bin/llama-bench<span class="w"> </span>--list-devices
+
+<span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-spacemit/bin/libggml-fl.so"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./build-spacemit/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:SpacemiT:0
+
+<span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-spacemit/bin/libggml-fl.so"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./build-spacemit/bin/llama-completion<span class="w"> </span>-m<span class="w"> </span>/path/to/model.gguf<span class="w"> </span>-ngl<span class="w"> </span><span class="m">999</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Hello"</span><span class="w"> </span>-n<span class="w"> </span><span class="m">64</span>
+</pre></div>
+</div>
 </section>
 <section id="iluvatar-bi-v150">
 <h2>Iluvatar BI-V150<a class="headerlink" href="#iluvatar-bi-v150" title="Link to this heading">#</a></h2>
@@ -627,6 +638,16 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-iluvatar<span 
 <span class="w">  </span>flagos-check-provider<span class="w"> </span>flagos-check-target<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>flagos-check-registry<span class="w"> </span>flagos-check-core<span class="w"> </span>flagos-check-iluvatar<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>test-backend-ops<span class="w"> </span>llama-bench<span class="w"> </span>llama-completion<span class="w"> </span>llama-perplexity<span class="w"> </span>llama-server
+</pre></div>
+</div>
+<p><strong>Step 3 — run:</strong></p>
+<p>Point <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_KERNEL_DIR</span></code> to the compiled bundle root (or place the bundle at <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;/share/ggml/flagos/iluvatar/ivcore11/</span></code> for automatic discovery relative to the installed plugin):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-iluvatar/bin/libggml-fl.so"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GGML_FLAGOS_KERNEL_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/flagos-iluvatar-kernels"</span>
+
+./build-iluvatar/bin/llama-bench<span class="w"> </span>--list-devices
+./build-iluvatar/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:Iluvatar:0
+./build-iluvatar/bin/llama-completion<span class="w"> </span>-m<span class="w"> </span>/path/to/model.gguf<span class="w"> </span>-ngl<span class="w"> </span><span class="m">999</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Hello"</span><span class="w"> </span>-n<span class="w"> </span><span class="m">64</span>
 </pre></div>
 </div>
 </section>

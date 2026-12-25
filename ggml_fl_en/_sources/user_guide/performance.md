@@ -1,10 +1,10 @@
 # Performance
 
-ggml-fl v0.1.0 hardware testing covered cloud SpacemiT K3 only. The Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP): CoreX integration was checked with a mock driver on the host, BI-V150 hardware was outside this round, and all BI-V150 measurements come from earlier hardware tests.
+FlagOS 2.3 hardware acceptance covered cloud SpacemiT K3 only. The Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP): CoreX integration was checked with a mock driver on the host, BI-V150 hardware was outside this round, and all BI-V150 measurements come from earlier hardware tests.
 
-## ggml-fl v0.1.0 on cloud SpacemiT K3
+## FlagOS 2.3 on cloud SpacemiT K3
 
-Measured at ggml-fl v0.1.0 (2026-12-22) with SPERT 0.7.2 and `llama.cpp b13186`. The quick suite passed 59/59 checks and the separate model checks passed 60/60 across four models. Both 4B runs checked cache behavior and four-slot functionality, leaving concurrent performance unmeasured; the original model acceptance runs skipped cache and server checks for both 35B variants. The single-slot measurements below were separate.
+Measured for FlagOS 2.3 (2026-12-22) with SPERT 0.7.2 and `llama.cpp b13186`. The quick suite passed 59/59 checks and the separate model checks passed 60/60 across four models. Both 4B runs checked cache behavior and four-slot functionality, leaving concurrent performance unmeasured; the original model acceptance runs skipped cache and server checks for both 35B variants. The single-slot measurements below were separate.
 
 **Throughput gain over stock `llama.cpp` on the same board's CPU.** `llama-bench` used eight threads, Flash Attention and an empty context with three repetitions and microbatch 128. PP128 processes 128 prompt tokens. TG32 generates 32 tokens in a separate test. Both sides used `-lm none` for 4B and lazy mmap for 35B.
 
@@ -83,7 +83,7 @@ Three earlier model acceptance runs on BI-V150 hardware passed 96/96 checks acro
 | `Qwen3-4B-f16` | `1` | `180.8 / 885.1 / 12,176.2 ms` | `20.77 / 22.48 / 39.63 ms` | **48.14 / 25.24 t/s** | **47.77 / 19.42 t/s** | `12,972 MiB` |
 | `Qwen3-4B-f16` | `2` | `701.3 / 1,046.5 / 12,479.5 ms` | `24.87 / 28.39 / 60.78 ms` | **40.20 / 13.77 t/s** | **78.30 / 23.41 t/s** | `17,760 MiB` |
 
-The Iluvatar CoreX provider for BI-V150 remains a work in progress (WIP) in ggml-fl v0.1.0, and these BI-V150 numbers come from earlier hardware tests.
+The Iluvatar CoreX provider for BI-V150 remains a work in progress (WIP) in FlagOS 2.3, and these BI-V150 numbers come from earlier hardware tests.
 
 ## Upstream reports
 

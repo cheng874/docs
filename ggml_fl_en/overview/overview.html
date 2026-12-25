@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.65e73041-36c2-44e7-a8cb-d2d1a24786b9.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.af995694-5cd6-42cd-b87b-da35ebb3b81e.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -571,7 +571,7 @@
 <p><em>Hardware acceleration for llama.cpp in the FlagOS ecosystem</em></p>
 <p>ggml-fl is an out-of-tree backend for ggml, the tensor library behind <a class="reference external" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>. It implements ggml’s backend interface — device registration, buffer types, graph planning and per-split execution — and registers FlagOS devices as <code class="docutils literal notranslate"><span class="pre">FlagOS:&lt;Vendor&gt;:&lt;Index&gt;</span></code> (for example <code class="docutils literal notranslate"><span class="pre">FlagOS:SpacemiT:0</span></code>), so the unmodified llama.cpp scheduler can place tensors on them and dispatch each graph split to the device that supports it; operators a provider does not implement fall back to <code class="docutils literal notranslate"><span class="pre">ggml-cpu</span></code> through <code class="docutils literal notranslate"><span class="pre">ggml_backend_sched</span></code>. Kernels come from each target’s own stack: RVV 1.0 + IME2 on SpacemiT K3 through <code class="docutils literal notranslate"><span class="pre">spine-runtime</span></code>, FlagGems kernels compiled offline by FlagTree on Iluvatar BI-V150. Vendor runtimes are reached only through <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> provider plugins, so the shared core links no vendor SDK. ggml-fl also works with other FlagOS components, including <a class="reference external" href="https://github.com/flagos-ai/FlagMega">FlagMega</a>, the staged model compiler and runtime for FlagTree; on SpacemiT K3, ggml-fl can be used together with FlagMega.</p>
 <p>ggml-fl is built out-of-tree against unmodified <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> (pinned to release tag <code class="docutils literal notranslate"><span class="pre">v1.2.0</span></code>, <code class="docutils literal notranslate"><span class="pre">b13368</span></code>) and injected at runtime through <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code>, so the stock <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> binaries — <code class="docutils literal notranslate"><span class="pre">llama-bench</span></code>, <code class="docutils literal notranslate"><span class="pre">llama-completion</span></code>, <code class="docutils literal notranslate"><span class="pre">llama-perplexity</span></code>, <code class="docutils literal notranslate"><span class="pre">llama-server</span></code> and <code class="docutils literal notranslate"><span class="pre">test-backend-ops</span></code> — need no patches. You can load a GGUF model, generate text locally with <code class="docutils literal notranslate"><span class="pre">llama-completion</span></code>, or serve requests through <code class="docutils literal notranslate"><span class="pre">llama-server</span></code>; hardware developers can add and optimize kernels independently of upstream <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>. See <a class="reference internal" href="../getting_started/requirements.html"><span class="std std-doc">Requirements</span></a> and <a class="reference internal" href="../getting_started/install.html"><span class="std std-doc">Installation</span></a> for the build flow, and <a class="reference internal" href="features.html"><span class="std std-doc">Features</span></a> for what the backend provides.</p>
-<p>ggml-fl v0.1.0 acceptance covered cloud SpacemiT K3; the Iluvatar CoreX provider for BI-V150 is a work in progress (WIP); this round used a mock CoreX driver on the host, and the BI-V150 measurements come from earlier hardware tests. <a class="reference internal" href="supported-hardware.html"><span class="std std-doc">Supported hardware, models and operators</span></a> lists the providers, operator coverage and load-time weight conversion.</p>
+<p>FlagOS 2.3 acceptance covered cloud SpacemiT K3 with <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> <code class="docutils literal notranslate"><span class="pre">b13186</span></code>; the Iluvatar CoreX provider for BI-V150 is a work in progress (WIP); this round used a mock CoreX driver on the host, and the BI-V150 measurements come from earlier hardware tests. <a class="reference internal" href="supported-hardware.html"><span class="std std-doc">Supported hardware, models and operators</span></a> lists the providers, operator coverage and load-time weight conversion.</p>
 <section id="how-a-graph-runs">
 <h2>How a graph runs<a class="headerlink" href="#how-a-graph-runs" title="Link to this heading">#</a></h2>
 <p>When you send a chat message, the model processes the prompt (prefill) and then generates one token at a time (decode). Both stages follow the same path.</p>
@@ -591,7 +591,10 @@
 </ul>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#deployment-layout">Deployment layout</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="features.html">Features</a></li>
 <li class="toctree-l1"><a class="reference internal" href="supported-hardware.html">Supported hardware, models and operators</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#hardware-providers">Hardware providers</a></li>
@@ -600,7 +603,11 @@
 <li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#weight-conversion-on-spacemit-k3">Weight conversion on SpacemiT K3</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="directory-layout.html">Repository layout</a></li>
+<li class="toctree-l1"><a class="reference internal" href="directory-layout.html">Repository layout</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="directory-layout.html#community">Community</a></li>
+<li class="toctree-l2"><a class="reference internal" href="directory-layout.html#license">License</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>

@@ -1,8 +1,25 @@
 # 快速开始
 
-`ggml-fl` 的加载方式是运行时注入：原版 `llama.cpp` 可执行程序无需任何补丁，只要通过 `GGML_BACKEND_PATH` 指向 `libggml-fl.so`，后端就会在同目录下自动查找 `libflagos-provider-*.{so,dylib}` 插件并注册对应设备。本节用主机测试构建模拟运行，无需加速卡；先按[安装](install.md)的主机测试构建准备好产物，再执行下面的命令。
+本节用主机测试构建模拟运行，无需加速卡。K3 模拟器和 CoreX 模拟驱动可在 Linux 或 macOS 上验证设备发现与算子调度；性能测试请在真机上进行。
 
-## 列出设备并运行算子
+```bash
+git clone --recurse-submodules https://github.com/flagos-ai/ggml-fl.git
+cd ggml-fl
+
+cmake -S . -B build-host -DCMAKE_BUILD_TYPE=Release \
+  -DGGML_FLAGOS_SPACEMIT=ON  -DFLAGOS_SPACEMIT_HOST_TEST_DEVICE=ON \
+  -DGGML_FLAGOS_ILUVATAR=ON  -DFLAGOS_ILUVATAR_HOST_TEST_DEVICE=ON
+cmake --build build-host -j --target \
+  ggml-fl flagos-checks test-backend-ops llama-bench
+```
+
+> 在 macOS 上，可追加 `-DGGML_METAL=OFF -DGGML_BLAS=OFF` 以单独隔离测试模拟的 FlagOS 设备。如需复用本地已有的 `v1.2.0` 版本 `llama.cpp` 目录而非子模块，请传入 `-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp`。
+
+通过 CTest 运行核心、provider 及 SpacemiT 执行器测试（主机与模拟 SPERT）：
+
+```bash
+(cd build-host && ctest -L flagos --no-tests=error --output-on-failure)
+```
 
 通过 `GGML_BACKEND_PATH` 将 `libggml-fl.so` 加载进原版 `llama.cpp`（后端会自动在同目录下查找 `libflagos-provider-*.{so,dylib}` 插件）：
 
@@ -14,34 +31,6 @@ GGML_BACKEND_PATH="$PWD/build-host/bin/libggml-fl.so" \
   ./build-host/bin/test-backend-ops test -b FlagOS:SpacemiT:0 -o ADD
 ```
 
-第一条命令应列出 FlagOS 设备；第二条在指定后端上跑单个算子用例，核对后端名、退出码 0 和通过数等于总数且大于 0。若只想单独看模拟的 FlagOS 设备，macOS 上可在构建时追加 `-DGGML_METAL=OFF -DGGML_BLAS=OFF`。
+`llama-bench --list-devices` 必须列出 FlagOS 设备；`test-backend-ops` 必须报告所选后端、退出码为 0 且用例数为正并全部通过。仅列出支持能力或执行用例数为零均不算通过。
 
-## 在 SpacemiT K3 上运行
-
-在 K3 真机上使用 `build-spacemit` 构建产物。先枚举设备，再跑算子测试，最后用原版 `llama-completion` 生成一段文本：
-
-```bash
-GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
-  ./build-spacemit/bin/llama-bench --list-devices
-
-GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
-  ./build-spacemit/bin/test-backend-ops test -b FlagOS:SpacemiT:0
-
-GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
-  ./build-spacemit/bin/llama-completion -m /path/to/model.gguf -ngl 999 -p "Hello" -n 64
-```
-
-## 在 Iluvatar BI-V150 上运行
-
-通过 `GGML_FLAGOS_KERNEL_DIR` 指定编译好的算子包根目录（或将算子包放置在 `<prefix>/share/ggml/flagos/iluvatar/ivcore11/` 下，安装后的插件会自动相对路径发现 `manifest.json`）：
-
-```bash
-export GGML_BACKEND_PATH="$PWD/build-iluvatar/bin/libggml-fl.so"
-export GGML_FLAGOS_KERNEL_DIR="$HOME/flagos-iluvatar-kernels"
-
-./build-iluvatar/bin/llama-bench --list-devices
-./build-iluvatar/bin/test-backend-ops test -b FlagOS:Iluvatar:0
-./build-iluvatar/bin/llama-completion -m /path/to/model.gguf -ngl 999 -p "Hello" -n 64
-```
-
-Iluvatar 的 CoreX provider 仍在开发中（WIP）：本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。完整的算子与调度开关见[运行时配置](../user_guide/runtime-configuration.md)。
+真机请按[安装](install.md)完成目标平台构建，再针对该构建重复相同的 `--list-devices`、`test-backend-ops` 与 `llama-completion` 命令。

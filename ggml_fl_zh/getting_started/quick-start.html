@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="getting_started/quick-start.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="ggml-fl 的加载方式是运行时注入：原版 llama.cpp 可执行程序无需任何补丁，只要通过 GGML_BACKEND_PATH 指向 libggml-fl.so ，后端就会在同目录下自动查找 libflagos-provider-*.{so,dylib} 插件并注册对应设备。本节用主机测试构建模拟运行，无需加速卡；先按 安装 的主机测试构建准备好产物，再执行下面的命令。 列出设备并运行算子: 通过 GGML_BACKEND_PATH 将 libggml-fl.so 加载进原版 llama.cpp （后端会自动在同目录下查找 libflagos-provider-*.{so,dyl..." />
+<meta property="og:description" content="本节用主机测试构建模拟运行，无需加速卡。K3 模拟器和 CoreX 模拟驱动可在 Linux 或 macOS 上验证设备发现与算子调度；性能测试请在真机上进行。 在 macOS 上，可追加-DGGML_METAL=OFF -DGGML_BLAS=OFF 以单独隔离测试模拟的 FlagOS 设备。如需复用本地已有的 v1.2.0 版本 llama.cpp 目录而非子模块，请传入-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp 。 通过 CTest 运行核心、provider 及 SpacemiT 执行器测试（主机与模拟 SPERT）： 通过 GGML_BA..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="ggml-fl 的加载方式是运行时注入：原版 llama.cpp 可执行程序无需任何补丁，只要通过 GGML_BACKEND_PATH 指向 libggml-fl.so ，后端就会在同目录下自动查找 libflagos-provider-*.{so,dylib} 插件并注册对应设备。本节用主机测试构建模拟运行，无需加速卡；先按 安装 的主机测试构建准备好产物，再执行下面的命令。 列出设备并运行算子: 通过 GGML_BACKEND_PATH 将 libggml-fl.so 加载进原版 llama.cpp （后端会自动在同目录下查找 libflagos-provider-*.{so,dyl..." />
+<meta name="description" content="本节用主机测试构建模拟运行，无需加速卡。K3 模拟器和 CoreX 模拟驱动可在 Linux 或 macOS 上验证设备发现与算子调度；性能测试请在真机上进行。 在 macOS 上，可追加-DGGML_METAL=OFF -DGGML_BLAS=OFF 以单独隔离测试模拟的 FlagOS 设备。如需复用本地已有的 v1.2.0 版本 llama.cpp 目录而非子模块，请传入-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp 。 通过 CTest 运行核心、provider 及 SpacemiT 执行器测试（主机与模拟 SPERT）： 通过 GGML_BA..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>快速开始 &#8212; ggml-fl 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/quick-start.3b106b84-b8f1-4588-945a-4fd1d40b728f.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/quick-start.0946934d-68e8-4285-9287-58652c94bc1f.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/quick-start';</script>
@@ -237,10 +237,6 @@
     </div>
   
 
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
   
 </div>
 
@@ -530,9 +526,7 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="fa-solid fa-list"></span>
-</button>
+
 </div></div>
       
     </div>
@@ -548,16 +542,6 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
-            <div>
-                <h2> Contents </h2>
-            </div>
-            <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">列出设备并运行算子</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spacemit-k3">在 SpacemiT K3 上运行</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iluvatar-bi-v150">在 Iluvatar BI-V150 上运行</a></li>
-</ul>
-            </nav>
         </div>
     </div>
 </div>
@@ -569,9 +553,24 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>快速开始<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> 的加载方式是运行时注入：原版 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 可执行程序无需任何补丁，只要通过 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 指向 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>，后端就会在同目录下自动查找 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> 插件并注册对应设备。本节用主机测试构建模拟运行，无需加速卡；先按<a class="reference internal" href="install.html"><span class="std std-doc">安装</span></a>的主机测试构建准备好产物，再执行下面的命令。</p>
-<section id="id2">
-<h2>列出设备并运行算子<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>本节用主机测试构建模拟运行，无需加速卡。K3 模拟器和 CoreX 模拟驱动可在 Linux 或 macOS 上验证设备发现与算子调度；性能测试请在真机上进行。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recurse-submodules<span class="w"> </span>https://github.com/flagos-ai/ggml-fl.git
+<span class="nb">cd</span><span class="w"> </span>ggml-fl
+
+cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-host<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DGGML_FLAGOS_SPACEMIT<span class="o">=</span>ON<span class="w">  </span>-DFLAGOS_SPACEMIT_HOST_TEST_DEVICE<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DGGML_FLAGOS_ILUVATAR<span class="o">=</span>ON<span class="w">  </span>-DFLAGOS_ILUVATAR_HOST_TEST_DEVICE<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build-host<span class="w"> </span>-j<span class="w"> </span>--target<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ggml-fl<span class="w"> </span>flagos-checks<span class="w"> </span>test-backend-ops<span class="w"> </span>llama-bench
+</pre></div>
+</div>
+<blockquote>
+<div><p>在 macOS 上，可追加 <code class="docutils literal notranslate"><span class="pre">-DGGML_METAL=OFF</span> <span class="pre">-DGGML_BLAS=OFF</span></code> 以单独隔离测试模拟的 FlagOS 设备。如需复用本地已有的 <code class="docutils literal notranslate"><span class="pre">v1.2.0</span></code> 版本 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 目录而非子模块，请传入 <code class="docutils literal notranslate"><span class="pre">-DFLAGOS_LLAMA_CPP_DIR=/path/to/llama.cpp</span></code>。</p>
+</div></blockquote>
+<p>通过 CTest 运行核心、provider 及 SpacemiT 执行器测试（主机与模拟 SPERT）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>build-host<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ctest<span class="w"> </span>-L<span class="w"> </span>flagos<span class="w"> </span>--no-tests<span class="o">=</span>error<span class="w"> </span>--output-on-failure<span class="o">)</span>
+</pre></div>
+</div>
 <p>通过 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 将 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code> 加载进原版 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>（后端会自动在同目录下查找 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> 插件）：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-host/bin/libggml-fl.so"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>./build-host/bin/llama-bench<span class="w"> </span>--list-devices
@@ -580,35 +579,8 @@
 <span class="w">  </span>./build-host/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:SpacemiT:0<span class="w"> </span>-o<span class="w"> </span>ADD
 </pre></div>
 </div>
-<p>第一条命令应列出 FlagOS 设备；第二条在指定后端上跑单个算子用例，核对后端名、退出码 0 和通过数等于总数且大于 0。若只想单独看模拟的 FlagOS 设备，macOS 上可在构建时追加 <code class="docutils literal notranslate"><span class="pre">-DGGML_METAL=OFF</span> <span class="pre">-DGGML_BLAS=OFF</span></code>。</p>
-</section>
-<section id="spacemit-k3">
-<h2>在 SpacemiT K3 上运行<a class="headerlink" href="#spacemit-k3" title="Link to this heading">#</a></h2>
-<p>在 K3 真机上使用 <code class="docutils literal notranslate"><span class="pre">build-spacemit</span></code> 构建产物。先枚举设备，再跑算子测试，最后用原版 <code class="docutils literal notranslate"><span class="pre">llama-completion</span></code> 生成一段文本：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-spacemit/bin/libggml-fl.so"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>./build-spacemit/bin/llama-bench<span class="w"> </span>--list-devices
-
-<span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-spacemit/bin/libggml-fl.so"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>./build-spacemit/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:SpacemiT:0
-
-<span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-spacemit/bin/libggml-fl.so"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>./build-spacemit/bin/llama-completion<span class="w"> </span>-m<span class="w"> </span>/path/to/model.gguf<span class="w"> </span>-ngl<span class="w"> </span><span class="m">999</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Hello"</span><span class="w"> </span>-n<span class="w"> </span><span class="m">64</span>
-</pre></div>
-</div>
-</section>
-<section id="iluvatar-bi-v150">
-<h2>在 Iluvatar BI-V150 上运行<a class="headerlink" href="#iluvatar-bi-v150" title="Link to this heading">#</a></h2>
-<p>通过 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_KERNEL_DIR</span></code> 指定编译好的算子包根目录（或将算子包放置在 <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;/share/ggml/flagos/iluvatar/ivcore11/</span></code> 下，安装后的插件会自动相对路径发现 <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>）：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-iluvatar/bin/libggml-fl.so"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">GGML_FLAGOS_KERNEL_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/flagos-iluvatar-kernels"</span>
-
-./build-iluvatar/bin/llama-bench<span class="w"> </span>--list-devices
-./build-iluvatar/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:Iluvatar:0
-./build-iluvatar/bin/llama-completion<span class="w"> </span>-m<span class="w"> </span>/path/to/model.gguf<span class="w"> </span>-ngl<span class="w"> </span><span class="m">999</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Hello"</span><span class="w"> </span>-n<span class="w"> </span><span class="m">64</span>
-</pre></div>
-</div>
-<p>Iluvatar 的 CoreX provider 仍在开发中（WIP）：本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试。完整的算子与调度开关见<a class="reference internal" href="../user_guide/runtime-configuration.html"><span class="std std-doc">运行时配置</span></a>。</p>
-</section>
+<p><code class="docutils literal notranslate"><span class="pre">llama-bench</span> <span class="pre">--list-devices</span></code> 必须列出 FlagOS 设备；<code class="docutils literal notranslate"><span class="pre">test-backend-ops</span></code> 必须报告所选后端、退出码为 0 且用例数为正并全部通过。仅列出支持能力或执行用例数为零均不算通过。</p>
+<p>真机请按<a class="reference internal" href="install.html"><span class="std std-doc">安装</span></a>完成目标平台构建，再针对该构建重复相同的 <code class="docutils literal notranslate"><span class="pre">--list-devices</span></code>、<code class="docutils literal notranslate"><span class="pre">test-backend-ops</span></code> 与 <code class="docutils literal notranslate"><span class="pre">llama-completion</span></code> 命令。</p>
 </section>
 
 
@@ -646,25 +618,6 @@
             </div>
             
             
-              
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> Contents
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">列出设备并运行算子</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spacemit-k3">在 SpacemiT K3 上运行</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iluvatar-bi-v150">在 Iluvatar BI-V150 上运行</a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>

@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/performance.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="ggml-fl v0.1.0 hardware testing covered cloud SpacemiT K3 only. The Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP): CoreX integration was checked with a mock driver on the host, BI-V150 hardware was outside this round, and all BI-V150 measurements come from earlier ha..." />
+<meta property="og:description" content="FlagOS 2.3 hardware acceptance covered cloud SpacemiT K3 only. The Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP): CoreX integration was checked with a mock driver on the host, BI-V150 hardware was outside this round, and all BI-V150 measurements come from earlier har..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="ggml-fl v0.1.0 hardware testing covered cloud SpacemiT K3 only. The Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP): CoreX integration was checked with a mock driver on the host, BI-V150 hardware was outside this round, and all BI-V150 measurements come from earlier ha..." />
+<meta name="description" content="FlagOS 2.3 hardware acceptance covered cloud SpacemiT K3 only. The Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP): CoreX integration was checked with a mock driver on the host, BI-V150 hardware was outside this round, and all BI-V150 measurements come from earlier har..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Performance &#8212; ggml-fl Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/performance.1418ec51-608e-4215-851b-d28dfb3009a8.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/performance.63ae2411-cffa-4ee7-888d-bfb8fac139ba.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/performance';</script>
@@ -552,7 +552,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ggml-fl-v0-1-0-on-cloud-spacemit-k3">ggml-fl v0.1.0 on cloud SpacemiT K3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagos-2-3-on-cloud-spacemit-k3">FlagOS 2.3 on cloud SpacemiT K3</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#historical-spacemit-k3-results">Historical SpacemiT K3 results</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iluvatar-bi-v150-serving">Iluvatar BI-V150 serving</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upstream-reports">Upstream reports</a></li>
@@ -569,10 +569,10 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="performance">
 <h1>Performance<a class="headerlink" href="#performance" title="Link to this heading">#</a></h1>
-<p>ggml-fl v0.1.0 hardware testing covered cloud SpacemiT K3 only. The Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP): CoreX integration was checked with a mock driver on the host, BI-V150 hardware was outside this round, and all BI-V150 measurements come from earlier hardware tests.</p>
-<section id="ggml-fl-v0-1-0-on-cloud-spacemit-k3">
-<h2>ggml-fl v0.1.0 on cloud SpacemiT K3<a class="headerlink" href="#ggml-fl-v0-1-0-on-cloud-spacemit-k3" title="Link to this heading">#</a></h2>
-<p>Measured at ggml-fl v0.1.0 (2026-12-22) with SPERT 0.7.2 and <code class="docutils literal notranslate"><span class="pre">llama.cpp</span> <span class="pre">b13186</span></code>. The quick suite passed 59/59 checks and the separate model checks passed 60/60 across four models. Both 4B runs checked cache behavior and four-slot functionality, leaving concurrent performance unmeasured; the original model acceptance runs skipped cache and server checks for both 35B variants. The single-slot measurements below were separate.</p>
+<p>FlagOS 2.3 hardware acceptance covered cloud SpacemiT K3 only. The Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP): CoreX integration was checked with a mock driver on the host, BI-V150 hardware was outside this round, and all BI-V150 measurements come from earlier hardware tests.</p>
+<section id="flagos-2-3-on-cloud-spacemit-k3">
+<h2>FlagOS 2.3 on cloud SpacemiT K3<a class="headerlink" href="#flagos-2-3-on-cloud-spacemit-k3" title="Link to this heading">#</a></h2>
+<p>Measured for FlagOS 2.3 (2026-12-22) with SPERT 0.7.2 and <code class="docutils literal notranslate"><span class="pre">llama.cpp</span> <span class="pre">b13186</span></code>. The quick suite passed 59/59 checks and the separate model checks passed 60/60 across four models. Both 4B runs checked cache behavior and four-slot functionality, leaving concurrent performance unmeasured; the original model acceptance runs skipped cache and server checks for both 35B variants. The single-slot measurements below were separate.</p>
 <p><strong>Throughput gain over stock <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> on the same board’s CPU.</strong> <code class="docutils literal notranslate"><span class="pre">llama-bench</span></code> used eight threads, Flash Attention and an empty context with three repetitions and microbatch 128. PP128 processes 128 prompt tokens. TG32 generates 32 tokens in a separate test. Both sides used <code class="docutils literal notranslate"><span class="pre">-lm</span> <span class="pre">none</span></code> for 4B and lazy mmap for 35B.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -847,7 +847,7 @@
 </tbody>
 </table>
 </div>
-<p>The Iluvatar CoreX provider for BI-V150 remains a work in progress (WIP) in ggml-fl v0.1.0, and these BI-V150 numbers come from earlier hardware tests.</p>
+<p>The Iluvatar CoreX provider for BI-V150 remains a work in progress (WIP) in FlagOS 2.3, and these BI-V150 numbers come from earlier hardware tests.</p>
 </section>
 <section id="upstream-reports">
 <h2>Upstream reports<a class="headerlink" href="#upstream-reports" title="Link to this heading">#</a></h2>
@@ -898,7 +898,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ggml-fl-v0-1-0-on-cloud-spacemit-k3">ggml-fl v0.1.0 on cloud SpacemiT K3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagos-2-3-on-cloud-spacemit-k3">FlagOS 2.3 on cloud SpacemiT K3</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#historical-spacemit-k3-results">Historical SpacemiT K3 results</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iluvatar-bi-v150-serving">Iluvatar BI-V150 serving</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upstream-reports">Upstream reports</a></li>

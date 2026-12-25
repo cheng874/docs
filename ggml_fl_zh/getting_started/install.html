@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/install.febb4b0a-629d-46f3-b770-7666a48c188c.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/install.aa1c5de1-2b5e-4af4-a41b-be8cbeb65a6d.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/install';</script>
@@ -604,7 +604,18 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-spacemit<span 
 <span class="w">  </span>test-backend-ops<span class="w"> </span>llama-bench<span class="w"> </span>llama-completion<span class="w"> </span>llama-perplexity<span class="w"> </span>llama-server
 </pre></div>
 </div>
-<p>请勿在同一次构建中同时开启 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_SPACEMIT=ON</span></code> 与 <code class="docutils literal notranslate"><span class="pre">GGML_CPU_RISCV64_SPACEMIT=ON</span></code>（两者均会占用 K3 的 TCM 资源）。构建完成后即可按<a class="reference internal" href="quick-start.html"><span class="std std-doc">快速开始</span></a>加载后端并运行模型。</p>
+<p>请勿在同一次构建中同时开启 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_SPACEMIT=ON</span></code> 与 <code class="docutils literal notranslate"><span class="pre">GGML_CPU_RISCV64_SPACEMIT=ON</span></code>（两者均会占用 K3 的 TCM 资源）。</p>
+<p><strong>运行：</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-spacemit/bin/libggml-fl.so"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./build-spacemit/bin/llama-bench<span class="w"> </span>--list-devices
+
+<span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-spacemit/bin/libggml-fl.so"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./build-spacemit/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:SpacemiT:0
+
+<span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-spacemit/bin/libggml-fl.so"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./build-spacemit/bin/llama-completion<span class="w"> </span>-m<span class="w"> </span>/path/to/model.gguf<span class="w"> </span>-ngl<span class="w"> </span><span class="m">999</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Hello"</span><span class="w"> </span>-n<span class="w"> </span><span class="m">64</span>
+</pre></div>
+</div>
 </section>
 <section id="iluvatar-bi-v150">
 <h2>Iluvatar BI-V150<a class="headerlink" href="#iluvatar-bi-v150" title="Link to this heading">#</a></h2>
@@ -629,6 +640,16 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-iluvatar<span 
 <span class="w">  </span>flagos-check-provider<span class="w"> </span>flagos-check-target<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>flagos-check-registry<span class="w"> </span>flagos-check-core<span class="w"> </span>flagos-check-iluvatar<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>test-backend-ops<span class="w"> </span>llama-bench<span class="w"> </span>llama-completion<span class="w"> </span>llama-perplexity<span class="w"> </span>llama-server
+</pre></div>
+</div>
+<p><strong>3. 运行：</strong></p>
+<p>通过 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_KERNEL_DIR</span></code> 指定编译好的算子包根目录（或将算子包放置在 <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;/share/ggml/flagos/iluvatar/ivcore11/</span></code> 下，安装后的插件会自动相对路径发现 <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build-iluvatar/bin/libggml-fl.so"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GGML_FLAGOS_KERNEL_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/flagos-iluvatar-kernels"</span>
+
+./build-iluvatar/bin/llama-bench<span class="w"> </span>--list-devices
+./build-iluvatar/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:Iluvatar:0
+./build-iluvatar/bin/llama-completion<span class="w"> </span>-m<span class="w"> </span>/path/to/model.gguf<span class="w"> </span>-ngl<span class="w"> </span><span class="m">999</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Hello"</span><span class="w"> </span>-n<span class="w"> </span><span class="m">64</span>
 </pre></div>
 </div>
 </section>

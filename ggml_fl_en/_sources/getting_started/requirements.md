@@ -2,7 +2,7 @@
 
 `ggml-fl` builds a single dynamically loaded ggml backend (`libggml-fl.so`) plus per-vendor hardware provider plugins against unmodified upstream `llama.cpp`. Stock `llama.cpp` binaries load it at runtime through `GGML_BACKEND_PATH`, so no fork of the runtime or the model loader is needed.
 
-> **ggml-fl v0.1.0 hardware testing covered cloud SpacemiT K3 only.** The release includes the Iluvatar CoreX provider for BI-V150 as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside this round.
+> **FlagOS 2.3 hardware acceptance covered cloud SpacemiT K3 only.** The release includes the Iluvatar CoreX provider for BI-V150 as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside this round.
 
 ## Common requirements
 
@@ -28,7 +28,7 @@ Every build of `ggml-fl` needs the following, regardless of which provider you e
 
 ## Iluvatar BI-V150
 
-**Status:** the Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside the ggml-fl v0.1.0 round.
+**Status:** the Iluvatar CoreX provider for BI-V150 is included as a work in progress (WIP). CoreX integration was checked with a mock driver on the host; BI-V150 hardware was outside the FlagOS 2.3 round.
 
 | Requirement | Notes |
 | --- | --- |

@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.8d1d48a9-c094-47a1-9f1b-6f73a8f37bca.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.af275923-8bbf-4ffc-b65a-44aa5d29668d.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -571,7 +571,7 @@
 <p><em>面向 FlagOS 生态的 llama.cpp 硬件加速后端</em></p>
 <p>ggml-fl 是 ggml 的树外（out-of-tree）后端——ggml 即 <a class="reference external" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> 底层的张量计算库。它实现 ggml 的后端接口（设备注册、缓冲类型、计算图规划与逐子图执行），并把 FlagOS 设备注册为 <code class="docutils literal notranslate"><span class="pre">FlagOS:&lt;Vendor&gt;:&lt;Index&gt;</span></code>（例如 <code class="docutils literal notranslate"><span class="pre">FlagOS:SpacemiT:0</span></code>），因此未修改的 llama.cpp 调度器可以把张量放到这些设备上，并把每个子图分发给支持该子图的设备；provider 未实现的算子经 <code class="docutils literal notranslate"><span class="pre">ggml_backend_sched</span></code> 自动回退到 <code class="docutils literal notranslate"><span class="pre">ggml-cpu</span></code>。算子内核来自各目标自身的软件栈：SpacemiT K3 通过 <code class="docutils literal notranslate"><span class="pre">spine-runtime</span></code> 执行 RVV 1.0 + IME2 内核，Iluvatar BI-V150 使用 FlagTree 离线编译的 FlagGems 算子。厂商运行时只通过 <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> 加载的 provider 插件访问，共享核心不链接任何厂商 SDK。ggml-fl 也与 FlagOS 其他组件配合使用，包括 <a class="reference external" href="https://github.com/flagos-ai/FlagMega">FlagMega</a>——面向 FlagTree 的分阶段（staged）模型编译器与运行时；在 SpacemiT K3 上，ggml-fl 可与 FlagMega 一起使用。</p>
 <p>ggml-fl 以树外方式针对未修改的上游 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>（固定在发布标签 <code class="docutils literal notranslate"><span class="pre">v1.2.0</span></code>，即 <code class="docutils literal notranslate"><span class="pre">b13368</span></code>）构建，通过 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 在运行时注入，因此原版 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 可执行程序（<code class="docutils literal notranslate"><span class="pre">llama-bench</span></code>、<code class="docutils literal notranslate"><span class="pre">llama-completion</span></code>、<code class="docutils literal notranslate"><span class="pre">llama-perplexity</span></code>、<code class="docutils literal notranslate"><span class="pre">llama-server</span></code>、<code class="docutils literal notranslate"><span class="pre">test-backend-ops</span></code>）无需任何补丁。可加载 GGUF 模型，用 <code class="docutils literal notranslate"><span class="pre">llama-completion</span></code> 在本地生成文本，或通过 <code class="docutils literal notranslate"><span class="pre">llama-server</span></code> 提供推理服务；硬件开发者可以独立适配和优化算子内核，无需修改 llama.cpp 上游源码。构建流程见<a class="reference internal" href="../getting_started/requirements.html"><span class="std std-doc">环境要求</span></a>与<a class="reference internal" href="../getting_started/install.html"><span class="std std-doc">安装</span></a>，后端提供的能力见<a class="reference internal" href="features.html"><span class="std std-doc">功能特性</span></a>。</p>
-<p>ggml-fl v0.1.0 的验收覆盖云端 SpacemiT K3；面向 BI-V150 的 Iluvatar CoreX 插件仍在开发中（WIP）；本轮仅用主机模拟驱动验证 CoreX 集成，BI-V150 真机数据来自此前测试。<a class="reference internal" href="supported-hardware.html"><span class="std std-doc">支持的硬件、模型与算子</span></a>列出各 provider、算子覆盖范围与加载期权重转换行为。</p>
+<p>FlagOS 2.3 验收覆盖云端 SpacemiT K3（<code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> <code class="docutils literal notranslate"><span class="pre">b13186</span></code>）；面向 BI-V150 的 Iluvatar CoreX 插件仍在开发中（WIP）；本轮仅用主机模拟驱动验证 CoreX 集成，BI-V150 真机数据来自此前测试。<a class="reference internal" href="supported-hardware.html"><span class="std std-doc">支持的硬件、模型与算子</span></a>列出各 provider、算子覆盖范围与加载期权重转换行为。</p>
 <section id="id1">
 <h2>计算图如何执行<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>发送一条对话消息时，模型先处理输入的提示词（Prefill），再逐个生成词元（Decode），两个阶段走同一条路径。</p>
@@ -591,7 +591,10 @@
 </ul>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="architecture.html">架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">架构</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#id2">部署层次</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="features.html">功能特性</a></li>
 <li class="toctree-l1"><a class="reference internal" href="supported-hardware.html">支持的硬件、模型与算子</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#provider">硬件 Provider</a></li>
@@ -600,7 +603,11 @@
 <li class="toctree-l2"><a class="reference internal" href="supported-hardware.html#spacemit-k3">SpacemiT K3 加载期权重转换</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="directory-layout.html">仓库结构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="directory-layout.html">仓库结构</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="directory-layout.html#id2">社区</a></li>
+<li class="toctree-l2"><a class="reference internal" href="directory-layout.html#id3">许可证</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>

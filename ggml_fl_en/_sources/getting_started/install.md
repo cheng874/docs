@@ -39,7 +39,20 @@ cmake --build build-spacemit --target \
   test-backend-ops llama-bench llama-completion llama-perplexity llama-server
 ```
 
-Do not combine `GGML_FLAGOS_SPACEMIT=ON` with `GGML_CPU_RISCV64_SPACEMIT=ON` in the same build: both claim K3 TCM resources. Once built, load the backend and run a model as described in [Quick start](quick-start.md).
+Do not combine `GGML_FLAGOS_SPACEMIT=ON` with `GGML_CPU_RISCV64_SPACEMIT=ON` in the same build: both claim K3 TCM resources.
+
+**Run:**
+
+```bash
+GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
+  ./build-spacemit/bin/llama-bench --list-devices
+
+GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
+  ./build-spacemit/bin/test-backend-ops test -b FlagOS:SpacemiT:0
+
+GGML_BACKEND_PATH="$PWD/build-spacemit/bin/libggml-fl.so" \
+  ./build-spacemit/bin/llama-completion -m /path/to/model.gguf -ngl 999 -p "Hello" -n 64
+```
 
 ## Iluvatar BI-V150
 
@@ -70,6 +83,19 @@ cmake --build build-iluvatar --target \
   flagos-check-provider flagos-check-target \
   flagos-check-registry flagos-check-core flagos-check-iluvatar \
   test-backend-ops llama-bench llama-completion llama-perplexity llama-server
+```
+
+**Step 3 — run:**
+
+Point `GGML_FLAGOS_KERNEL_DIR` to the compiled bundle root (or place the bundle at `<prefix>/share/ggml/flagos/iluvatar/ivcore11/` for automatic discovery relative to the installed plugin):
+
+```bash
+export GGML_BACKEND_PATH="$PWD/build-iluvatar/bin/libggml-fl.so"
+export GGML_FLAGOS_KERNEL_DIR="$HOME/flagos-iluvatar-kernels"
+
+./build-iluvatar/bin/llama-bench --list-devices
+./build-iluvatar/bin/test-backend-ops test -b FlagOS:Iluvatar:0
+./build-iluvatar/bin/llama-completion -m /path/to/model.gguf -ngl 999 -p "Hello" -n 64
 ```
 
 ## Install to a prefix
