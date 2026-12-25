@@ -1,5 +1,7 @@
 # 架构
 
+![ggml-fl 系统架构：原版 llama.cpp、共享 L0 核心、纯 C11 dlopen 插件边界与隔离厂商插件](../assets/architecture-cn-light.svg)
+
 ggml-fl 是一个树外后端，可在 llama.cpp 源码树之外独立构建。将 `GGML_BACKEND_PATH` 指向 `libggml-fl.so` 后，原版 llama.cpp 工具即可加载后端。后端默认在同一目录查找硬件插件。
 
 | 组件 | 职责 |
@@ -12,9 +14,7 @@ ggml-fl 是一个树外后端，可在 llama.cpp 源码树之外独立构建。�
 
 **天数智芯 Iluvatar BI-V150** 通过 CoreX 执行由 [FlagTree](https://github.com/flagos-ai/FlagTree) 离线编译的内核，支持自动调优和 CoreX 图捕获。内核来自 [FlagGems](https://github.com/flagos-ai/FlagGems)、可选的 FlagGems-vllm 和项目内的 Triton 实现。
 
-![ggml-fl 系统架构：原版 llama.cpp、共享 L0 核心、纯 C11 dlopen 插件边界与隔离厂商插件](../assets/architecture-cn-light.svg)
-
-## 部署层次
+### 部署层次
 
 架构上的关键约定是**插件边界**：`libggml-fl.so` 不链接任何厂商 SDK。硬件运行时、驱动与 AOT 算子包全部位于 C11 `dlopen` 插件 ABI 之后，因此新增 FlagOS 硬件目标无需修改 `llama.cpp`，共享核心也不会与厂商工具链耦合。
 
