@@ -52,13 +52,13 @@ Version history of the backend, its providers and their acceptance results.
 :::
 
 :::{grid-item-card} {octicon}`list-unordered;1.5em;sd-mr-1` Reference
-:link: references/reference
+:link: overview/directory-layout
 :link-type: doc
 
-Repository layout, community channels and license terms.
+Where the backend, its shared core, the provider plugins and the test tools live.
 
 +++
-[Learn more »](references/reference.md)
+[Learn more »](overview/directory-layout.md)
 :::
 ::::
 
@@ -80,5 +80,5 @@ release_notes/release-notes.md
 overview/overview.md
 getting_started/getting-started.md
 user_guide/user-guide.md
-references/reference.md
+overview/directory-layout.md
 ```

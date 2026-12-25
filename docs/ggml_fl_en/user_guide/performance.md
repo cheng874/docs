@@ -35,7 +35,7 @@ Measured at ggml-fl v0.1.0 (2026-12-22) with SPERT 0.7.2 and `llama.cpp b13186`.
 | Q4_0 | 281.64 | 1819.43 | 11.68 / 10.01 / 7.91 |
 | Q4_K_M | 242.78 | 2110.51 | 10.03 / 8.77 / 7.12 |
 
-With 4096 cached tokens and 110 new tokens, both variants exceeded the tool's 1 s target for first data (medians of 1304.34 and 1422.77 ms). Each 35B variant handled just two short requests at d0 with four fresh tokens and 32 generated tokens; 35B prompt lengths were not swept and concurrent throughput was not measured.
+With 4096 cached tokens and 110 new tokens, both variants exceeded the tool's 1 s target for first data (medians of 1304.34 and 1422.77 ms). Each 35B variant handled just two short requests at d0 with four fresh tokens and 32 generated tokens; 35B prompt lengths were not swept and concurrent throughput was not measured. Five supplemental functional checks are separate from model acceptance.
 
 ## Historical SpacemiT K3 results
 

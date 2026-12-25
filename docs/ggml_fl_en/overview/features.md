@@ -14,7 +14,7 @@ Builds out-of-tree against unmodified `llama.cpp` (`v1.2.0`) and loads into stoc
 
 - **Extensible provider model**
 
-Adding a FlagOS target is a thin adapter plus a `libflagos-provider-<vendor>.{so,dylib}` plugin behind the C11 `dlopen` ABI, with no `llama.cpp` changes and no coupling of the shared core to vendor toolchains. See [Reference](../references/reference.md) for the repository layout.
+Adding a FlagOS target is a thin adapter plus a `libflagos-provider-<vendor>.{so,dylib}` plugin behind the C11 `dlopen` ABI, with no `llama.cpp` changes and no coupling of the shared core to vendor toolchains. See [Repository layout](directory-layout.md) for the repository layout.
 
 - **Host-testable without hardware**
 
