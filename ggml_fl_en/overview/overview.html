@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.decf621d-dd0b-40f4-ab6a-e8045a1c7c05.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.90468082-23d5-4936-86df-e7886b506b8c.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -557,11 +557,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works">How it works</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-a-graph-runs">How a graph runs</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-spacemit-k3-runs-a-graph">How SpacemiT K3 runs a graph</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works">How it works</a></li>
 </ul>
             </nav>
         </div>
@@ -580,26 +576,7 @@
 <p>ggml, the tensor library underneath <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>, defines a unified backend interface so one application can use the compute of different hardware. ggml-fl implements that interface and is loaded at runtime. Hardware developers can adapt and optimize kernels independently, without modifying upstream <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> source.</p>
 <section id="how-it-works">
 <h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h2>
-<p>ggml is the tensor library behind <a class="reference external" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>. ggml-fl implements ggml’s backend interface — device registration, buffer types, graph planning and per-split execution — and registers FlagOS devices as <code class="docutils literal notranslate"><span class="pre">FlagOS:&lt;Vendor&gt;:&lt;Index&gt;</span></code> (for example <code class="docutils literal notranslate"><span class="pre">FlagOS:SpacemiT:0</span></code>), so the unmodified llama.cpp scheduler can place tensors on them and dispatch each graph split to the device that supports it; operators a provider does not implement fall back to <code class="docutils literal notranslate"><span class="pre">ggml-cpu</span></code> through <code class="docutils literal notranslate"><span class="pre">ggml_backend_sched</span></code>. Kernels come from each target’s own stack: RVV 1.0 + IME2 on SpacemiT K3 through <code class="docutils literal notranslate"><span class="pre">spine-runtime</span></code>, FlagGems kernels compiled offline by FlagTree on Iluvatar BI-V150. Vendor runtimes are reached only through <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> provider plugins, so the shared core links no vendor SDK. On SpacemiT K3, ggml-fl can be used together with FlagMega, <a class="reference external" href="https://github.com/flagos-ai/FlagMega">FlagMega</a>, the staged model compiler and runtime for FlagTree.</p>
-<p>ggml-fl is built out-of-tree against unmodified <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> (pinned to release tag <code class="docutils literal notranslate"><span class="pre">v1.2.0</span></code>, <code class="docutils literal notranslate"><span class="pre">b13368</span></code>) and injected at runtime through <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code>, so the stock <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> binaries — <code class="docutils literal notranslate"><span class="pre">llama-bench</span></code>, <code class="docutils literal notranslate"><span class="pre">llama-completion</span></code>, <code class="docutils literal notranslate"><span class="pre">llama-perplexity</span></code>, <code class="docutils literal notranslate"><span class="pre">llama-server</span></code> and <code class="docutils literal notranslate"><span class="pre">test-backend-ops</span></code> — need no patches. See <a class="reference internal" href="../getting_started/requirements.html"><span class="std std-doc">Requirements</span></a> and <a class="reference internal" href="../getting_started/install.html"><span class="std std-doc">Installation</span></a> for the build flow, and <a class="reference internal" href="features.html"><span class="std std-doc">Features</span></a> for what the backend provides.</p>
-<p>ggml-fl v0.1.0 acceptance covered cloud SpacemiT K3 with <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> <code class="docutils literal notranslate"><span class="pre">b13186</span></code>; the Iluvatar CoreX provider for BI-V150 is a work in progress (WIP); this round used a mock CoreX driver on the host, and the BI-V150 measurements come from earlier hardware tests. <a class="reference internal" href="supported-hardware.html"><span class="std std-doc">Supported hardware, models and operators</span></a> lists the providers, operator coverage and load-time weight conversion.</p>
-<section id="how-a-graph-runs">
-<h3>How a graph runs<a class="headerlink" href="#how-a-graph-runs" title="Link to this heading">#</a></h3>
-<p>When you send a chat message, the model processes the prompt (prefill) and then generates one token at a time (decode). Both stages follow the same path.</p>
-<ol class="arabic simple">
-<li><p><strong>llama.cpp builds a computation graph.</strong> It uses ggml to describe operations such as matrix multiplication and attention, along with the tensors each operation needs.</p></li>
-<li><p><strong>ggml schedules the work.</strong> The scheduler assigns parts of the graph to available backends, including ggml-fl and the CPU, based on device configuration, tensor placement and operator support.</p></li>
-<li><p><strong>ggml-fl executes its part of the graph.</strong> A hardware adapter selects kernels and prepares an execution plan. Its provider plugin submits the work to the device. llama.cpp uses the results to generate the next token.</p></li>
-</ol>
-</section>
-<section id="how-spacemit-k3-runs-a-graph">
-<h3>How SpacemiT K3 runs a graph<a class="headerlink" href="#how-spacemit-k3-runs-a-graph" title="Link to this heading">#</a></h3>
-<p>The SpacemiT adapter checks each operation and builds a tensor reference index when planning fusions. The ABI v4 plugin normally runs each graph split in one launch: it validates tile counts, refreshes each worker’s scratch memory (TCM) after synchronization and stops tiles together on a kernel failure.</p>
-<ul class="simple">
-<li><p><strong>Dense prefill.</strong> For eligible <code class="docutils literal notranslate"><span class="pre">Q8_0</span></code> layouts, the plugin selects tile and panel sizes to fit TCM. One step packs activations and runs the eight-row IME2 kernel; other shapes keep the standard paths.</p></li>
-<li><p><strong>Mixture of experts.</strong> Compatible consecutive gate and up projections share packed activations. By default, K3 losslessly repacks 3-D <code class="docutils literal notranslate"><span class="pre">Q4_K</span></code> expert weights into <code class="docutils literal notranslate"><span class="pre">q4_k_native_32x256</span></code> at load time without requantization; the native kernel processes eight activation rows at once and pairs rows in the tail.</p></li>
-<li><p><strong>Routing and attention.</strong> A single descending <code class="docutils literal notranslate"><span class="pre">ARGSORT</span></code> row of 256 scores can use all eight tiles, with ties and NaNs falling back to the scalar sort. Flash Attention shares prepacked K/V for single-stream <code class="docutils literal notranslate"><span class="pre">D=128</span></code> prefill with 32 query heads, 8 KV heads and at least 64 query rows; single-token decode and <code class="docutils literal notranslate"><span class="pre">D=256</span></code> keep their existing paths.</p></li>
-</ul>
+<p>How ggml-fl implements ggml’s backend interface, registers devices and dispatches graphs is described on the <a class="reference internal" href="architecture.html"><span class="std std-doc">Architecture</span></a> page.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a><ul>
@@ -617,7 +594,6 @@
 <li class="toctree-l1"><a class="reference internal" href="directory-layout.html">Repository layout</a></li>
 </ul>
 </div>
-</section>
 </section>
 </section>
 
@@ -668,11 +644,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works">How it works</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-a-graph-runs">How a graph runs</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-spacemit-k3-runs-a-graph">How SpacemiT K3 runs a graph</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works">How it works</a></li>
 </ul>
   </nav></div>
 
