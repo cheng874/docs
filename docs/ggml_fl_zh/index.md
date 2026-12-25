@@ -11,6 +11,16 @@
 ::::{grid} 1 2 2 3
 :gutter: 1 1 1 2
 
+:::{grid-item-card} {octicon}`tag;1.5em;sd-mr-1` 发布说明
+:link: release_notes/release-notes
+:link-type: doc
+
+后端、各厂商及其验收结果的版本记录。
+
++++
+[了解更多 »](release_notes/release-notes.md)
+:::
+
 :::{grid-item-card} {octicon}`browser;1.5em;sd-mr-1` 概览
 :link: overview/overview
 :link-type: doc
@@ -41,17 +51,7 @@ ggml-fl 是针对未修改的 `llama.cpp` 构建的树外后端，构建在 Flag
 [了解更多 »](user_guide/user-guide.md)
 :::
 
-:::{grid-item-card} {octicon}`tag;1.5em;sd-mr-1` 发布说明
-:link: release_notes/release-notes
-:link-type: doc
-
-后端、各厂商及其验收结果的版本记录。
-
-+++
-[了解更多 »](release_notes/release-notes.md)
-:::
-
-:::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` 参考资料
+:::{grid-item-card} {octicon}`file-directory;1.5em;sd-mr-1` 参考资料
 :link: reference/reference
 :link-type: doc
 
@@ -61,15 +61,6 @@ ggml-fl 是针对未修改的 `llama.cpp` 构建的树外后端，构建在 Flag
 [了解更多 »](reference/reference.md)
 :::
 
-:::{grid-item-card} {octicon}`list-unordered;1.5em;sd-mr-1` 仓库结构
-:link: overview/directory-layout
-:link-type: doc
-
-后端、共享核心、厂商插件与测试工具各自的位置。
-
-+++
-[了解更多 »](overview/directory-layout.md)
-:::
 ::::
 
 ---

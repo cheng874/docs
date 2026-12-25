@@ -11,6 +11,16 @@ Getting Started
 ::::{grid} 1 2 2 3
 :gutter: 1 1 1 2
 
+:::{grid-item-card} {octicon}`tag;1.5em;sd-mr-1` Release notes
+:link: release_notes/release-notes
+:link-type: doc
+
+Version history of the backend, its providers and their acceptance results.
+
++++
+[Learn more »](release_notes/release-notes.md)
+:::
+
 :::{grid-item-card} {octicon}`browser;1.5em;sd-mr-1` Overview
 :link: overview/overview
 :link-type: doc
@@ -41,17 +51,7 @@ Load the backend into stock llama.cpp binaries, configure it, test it and measur
 [Learn more »](user_guide/user-guide.md)
 :::
 
-:::{grid-item-card} {octicon}`tag;1.5em;sd-mr-1` Release notes
-:link: release_notes/release-notes
-:link-type: doc
-
-Version history of the backend, its providers and their acceptance results.
-
-+++
-[Learn more »](release_notes/release-notes.md)
-:::
-
-:::{grid-item-card} {octicon}`book;1.5em;sd-mr-1` Reference
+:::{grid-item-card} {octicon}`file-directory;1.5em;sd-mr-1` Reference
 :link: reference/reference
 :link-type: doc
 
@@ -59,16 +59,6 @@ Measurement reports and investigation notes, with links to their upstream source
 
 +++
 [Learn more »](reference/reference.md)
-:::
-
-:::{grid-item-card} {octicon}`list-unordered;1.5em;sd-mr-1` Repository layout
-:link: overview/directory-layout
-:link-type: doc
-
-Where the backend, the shared core, the provider plugins and the test tools live.
-
-+++
-[Learn more »](overview/directory-layout.md)
 :::
 
 ::::
