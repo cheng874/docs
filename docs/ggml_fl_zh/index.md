@@ -5,7 +5,7 @@
 :color: primary
 :class: sd-btn-lg sd-px-4 sd-py-2 sd-fw-bold
 
-快速开始
+入门指南
 ```
 
 ::::{grid} 1 2 2 3
