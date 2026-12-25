@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="getting_started/quick-start.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="ggml-fl 的加载方式是运行时注入：原版 llama.cpp 可执行程序无需任何补丁，只要通过 GGML_BACKEND_PATH 指向 libggml-fl.so ，后端就会在同目录下自动查找 libflagos-provider-*.{so,dylib} 插件并注册对应设备。先按 安装 完成构建，再执行下面的命令。 列出设备并运行算子: 通过 GGML_BACKEND_PATH 将 libggml-fl.so 加载进原版 llama.cpp （后端会自动在同目录下查找 libflagos-provider-*.{so,dylib} 插件）： 第一条命令应列出 FlagOS 设备；..." />
+<meta property="og:description" content="ggml-fl 的加载方式是运行时注入：原版 llama.cpp 可执行程序无需任何补丁，只要通过 GGML_BACKEND_PATH 指向 libggml-fl.so ，后端就会在同目录下自动查找 libflagos-provider-*.{so,dylib} 插件并注册对应设备。本节用主机测试构建模拟运行，无需加速卡；先按 安装 的主机测试构建准备好产物，再执行下面的命令。 列出设备并运行算子: 通过 GGML_BACKEND_PATH 将 libggml-fl.so 加载进原版 llama.cpp （后端会自动在同目录下查找 libflagos-provider-*.{so,dyl..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="ggml-fl 的加载方式是运行时注入：原版 llama.cpp 可执行程序无需任何补丁，只要通过 GGML_BACKEND_PATH 指向 libggml-fl.so ，后端就会在同目录下自动查找 libflagos-provider-*.{so,dylib} 插件并注册对应设备。先按 安装 完成构建，再执行下面的命令。 列出设备并运行算子: 通过 GGML_BACKEND_PATH 将 libggml-fl.so 加载进原版 llama.cpp （后端会自动在同目录下查找 libflagos-provider-*.{so,dylib} 插件）： 第一条命令应列出 FlagOS 设备；..." />
+<meta name="description" content="ggml-fl 的加载方式是运行时注入：原版 llama.cpp 可执行程序无需任何补丁，只要通过 GGML_BACKEND_PATH 指向 libggml-fl.so ，后端就会在同目录下自动查找 libflagos-provider-*.{so,dylib} 插件并注册对应设备。本节用主机测试构建模拟运行，无需加速卡；先按 安装 的主机测试构建准备好产物，再执行下面的命令。 列出设备并运行算子: 通过 GGML_BACKEND_PATH 将 libggml-fl.so 加载进原版 llama.cpp （后端会自动在同目录下查找 libflagos-provider-*.{so,dyl..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>快速开始 &#8212; ggml-fl 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/quick-start.129c4504-308f-4bd9-bc02-ddce21fb7e1e.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/quick-start.5a85c080-1f45-4ed4-9715-417fdb2f0baa.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/quick-start';</script>
@@ -79,8 +79,8 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="用户指南" href="../user_guide/user-guide.html" />
-    <link rel="prev" title="安装" href="install.html" />
+    <link rel="next" title="安装" href="install.html" />
+    <link rel="prev" title="环境要求" href="requirements.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -389,8 +389,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../overview/features.html">功能特性</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="getting-started.html">入门指南</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="requirements.html">环境要求</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html">安装</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">快速开始</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install.html">安装</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/user-guide.html">用户指南</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -567,7 +567,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>快速开始<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> 的加载方式是运行时注入：原版 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 可执行程序无需任何补丁，只要通过 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 指向 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>，后端就会在同目录下自动查找 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> 插件并注册对应设备。先按<a class="reference internal" href="install.html"><span class="std std-doc">安装</span></a>完成构建，再执行下面的命令。</p>
+<p><code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> 的加载方式是运行时注入：原版 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 可执行程序无需任何补丁，只要通过 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 指向 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>，后端就会在同目录下自动查找 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> 插件并注册对应设备。本节用主机测试构建模拟运行，无需加速卡；先按<a class="reference internal" href="install.html"><span class="std std-doc">安装</span></a>的主机测试构建准备好产物，再执行下面的命令。</p>
 <section id="id2">
 <h2>列出设备并运行算子<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>通过 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 将 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code> 加载进原版 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>（后端会自动在同目录下查找 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> 插件）：</p>
@@ -621,20 +621,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="install.html"
+       href="requirements.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">安装</p>
+        <p class="prev-next-title">环境要求</p>
       </div>
     </a>
     <a class="right-next"
-       href="../user_guide/user-guide.html"
+       href="install.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">用户指南</p>
+        <p class="prev-next-title">安装</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

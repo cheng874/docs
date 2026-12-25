@@ -1,6 +1,6 @@
 # 快速开始
 
-`ggml-fl` 的加载方式是运行时注入：原版 `llama.cpp` 可执行程序无需任何补丁，只要通过 `GGML_BACKEND_PATH` 指向 `libggml-fl.so`，后端就会在同目录下自动查找 `libflagos-provider-*.{so,dylib}` 插件并注册对应设备。先按[安装](install.md)完成构建，再执行下面的命令。
+`ggml-fl` 的加载方式是运行时注入：原版 `llama.cpp` 可执行程序无需任何补丁，只要通过 `GGML_BACKEND_PATH` 指向 `libggml-fl.so`，后端就会在同目录下自动查找 `libflagos-provider-*.{so,dylib}` 插件并注册对应设备。本节用主机测试构建模拟运行，无需加速卡；先按[安装](install.md)的主机测试构建准备好产物，再执行下面的命令。
 
 ## 列出设备并运行算子
 

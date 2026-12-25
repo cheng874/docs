@@ -1,6 +1,6 @@
 # Quick start
 
-Stock `llama.cpp` binaries load the FlagOS backend at runtime through `GGML_BACKEND_PATH`. The backend locates sibling `libflagos-provider-*.{so,dylib}` plugins automatically beside itself, so no provider path needs to be set for a normal in-tree build.
+This walkthrough uses the simulated host test build, so no accelerator hardware is needed. Stock `llama.cpp` binaries load the FlagOS backend at runtime through `GGML_BACKEND_PATH`. The backend locates sibling `libflagos-provider-*.{so,dylib}` plugins automatically beside itself, so no provider path needs to be set for a normal in-tree build.
 
 ## List devices and run operators
 
