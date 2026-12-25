@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/install.a6f7d98f-3b34-4f8c-ba0c-1463c395321f.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/install.900a93c2-effb-482b-a062-5115d6420413.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/install';</script>
@@ -638,6 +638,10 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-iluvatar<span 
 <section id="id2">
 <h2>安装到指定前缀<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>对于 Iluvatar，将编译好的 AOT 算子包放入 <code class="docutils literal notranslate"><span class="pre">/path/to/prefix/share/ggml/flagos/iluvatar/&lt;arch&gt;/</span></code> 后，已安装的插件无需设置 <code class="docutils literal notranslate"><span class="pre">GGML_FLAGOS_KERNEL_DIR</span></code> 即可自动定位 <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>。</p>
+<p>若只安装后端及其插件——<code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>、已启用的 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> 插件（并列安装于同目录）及 FlagOS 公开头文件，不含 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 工具——可把 <code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> 子目录作为安装组件传入：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--install<span class="w"> </span>build-spacemit/ggml-fl<span class="w"> </span>--prefix<span class="w"> </span>/path/to/prefix
+</pre></div>
+</div>
 <p>如需将 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> 与 <code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> 一同安装，请先编译全部目标（或配置 <code class="docutils literal notranslate"><span class="pre">-DLLAMA_TESTS_INSTALL=OFF</span></code>），再执行：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--install<span class="w"> </span>build-spacemit<span class="w"> </span>--prefix<span class="w"> </span>/path/to/prefix
 </pre></div>

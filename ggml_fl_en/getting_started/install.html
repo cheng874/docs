@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/install.a7d93e1f-4d8a-49da-9cae-19319e0aab47.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/install.005c6afc-e81c-48e9-8e6e-6a96964810fa.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/install';</script>
@@ -637,6 +637,10 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-iluvatar<span 
 </section>
 <section id="install-to-a-prefix">
 <h2>Install to a prefix<a class="headerlink" href="#install-to-a-prefix" title="Link to this heading">#</a></h2>
+<p>To install only the backend and its plugins — <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>, the enabled <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> plugins (placed side by side) and the FlagOS public headers, without the <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> tools — pass the <code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> subdirectory as the install component:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--install<span class="w"> </span>build-spacemit/ggml-fl<span class="w"> </span>--prefix<span class="w"> </span>/path/to/prefix
+</pre></div>
+</div>
 <p>To install <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> and <code class="docutils literal notranslate"><span class="pre">ggml-fl</span></code> together, build all targets first (or configure with <code class="docutils literal notranslate"><span class="pre">-DLLAMA_TESTS_INSTALL=OFF</span></code>) and run:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--install<span class="w"> </span>build-spacemit<span class="w"> </span>--prefix<span class="w"> </span>/path/to/prefix
 </pre></div>
