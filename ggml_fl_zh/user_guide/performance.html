@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/performance.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagOS 2.3 真机验收仅覆盖云端 SpacemiT K3。 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试；BI-V150 数据来自历史实测。 FlagOS 2.3 云端 SpacemiT K3: 云端 K3 实测（2026-12-22）搭配 SPERT 0.7.2 和 llama.cpp b13186 ，快速套件通过 59/59 项检查。四个模型的选定检查另计，共通过 60/60 项。两种 4B 量化均检查了缓存和四槽位功能，未测并发性能。最初的模型验收对两..." />
+<meta property="og:description" content="ggml-fl v0.1.0 真机验收仅覆盖云端 SpacemiT K3。 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试；BI-V150 数据来自历史实测。 ggml-fl v0.1.0 云端 SpacemiT K3: 云端 K3 实测（2026-12-22）搭配 SPERT 0.7.2 和 llama.cpp b13186 ，快速套件通过 59/59 项检查。四个模型的选定检查另计，共通过 60/60 项。两种 4B 量化均检查了缓存和四槽位功能，未测并发性能。最..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagOS 2.3 真机验收仅覆盖云端 SpacemiT K3。 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试；BI-V150 数据来自历史实测。 FlagOS 2.3 云端 SpacemiT K3: 云端 K3 实测（2026-12-22）搭配 SPERT 0.7.2 和 llama.cpp b13186 ，快速套件通过 59/59 项检查。四个模型的选定检查另计，共通过 60/60 项。两种 4B 量化均检查了缓存和四槽位功能，未测并发性能。最初的模型验收对两..." />
+<meta name="description" content="ggml-fl v0.1.0 真机验收仅覆盖云端 SpacemiT K3。 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试；BI-V150 数据来自历史实测。 ggml-fl v0.1.0 云端 SpacemiT K3: 云端 K3 实测（2026-12-22）搭配 SPERT 0.7.2 和 llama.cpp b13186 ，快速套件通过 59/59 项检查。四个模型的选定检查另计，共通过 60/60 项。两种 4B 量化均检查了缓存和四槽位功能，未测并发性能。最..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>性能 &#8212; ggml-fl 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/performance.ba42db33-59e2-4fc7-83e3-414c2da1b375.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/performance.15cca913-9d1b-43c9-aa5d-cf6bf407cde3.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/performance';</script>
@@ -557,7 +557,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagos-2-3-spacemit-k3">FlagOS 2.3 云端 SpacemiT K3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ggml-fl-v0-1-0-spacemit-k3">ggml-fl v0.1.0 云端 SpacemiT K3</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spacemit-k3">SpacemiT K3 历史实测</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iluvatar-bi-v150">Iluvatar BI-V150 服务</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">参考资料</a></li>
@@ -575,10 +575,10 @@
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>性能<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <blockquote>
-<div><p><strong>FlagOS 2.3 真机验收仅覆盖云端 SpacemiT K3。</strong> 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试；BI-V150 数据来自历史实测。</p>
+<div><p><strong>ggml-fl v0.1.0 真机验收仅覆盖云端 SpacemiT K3。</strong> 本版保留面向 BI-V150 的 Iluvatar CoreX 插件，仍在开发中（WIP）。本轮仅用主机模拟驱动验证 CoreX 集成，未在 BI-V150 真机上测试；BI-V150 数据来自历史实测。</p>
 </div></blockquote>
-<section id="flagos-2-3-spacemit-k3">
-<h2>FlagOS 2.3 云端 SpacemiT K3<a class="headerlink" href="#flagos-2-3-spacemit-k3" title="Link to this heading">#</a></h2>
+<section id="ggml-fl-v0-1-0-spacemit-k3">
+<h2>ggml-fl v0.1.0 云端 SpacemiT K3<a class="headerlink" href="#ggml-fl-v0-1-0-spacemit-k3" title="Link to this heading">#</a></h2>
 <p>云端 K3 实测（2026-12-22）搭配 SPERT 0.7.2 和 <code class="docutils literal notranslate"><span class="pre">llama.cpp</span> <span class="pre">b13186</span></code>，快速套件通过 59/59 项检查。四个模型的选定检查另计，共通过 60/60 项。两种 4B 量化均检查了缓存和四槽位功能，未测并发性能。最初的模型验收对两种 35B 量化均跳过缓存和服务检查。下列单槽位服务实测另计。</p>
 <p><strong>相对同板原版 CPU 的吞吐提升。</strong> <code class="docutils literal notranslate"><span class="pre">llama-bench</span></code> 使用 8 个线程，开启 Flash Attention，初始上下文为空，每项重复 3 次，微批量为 128。PP128 处理 128 个提示 token，TG32 单独测量生成 32 个 token 的速度。两端在 4B 上都使用 <code class="docutils literal notranslate"><span class="pre">-lm</span> <span class="pre">none</span></code>，在 35B 上都使用按需映射加载。</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -908,7 +908,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagos-2-3-spacemit-k3">FlagOS 2.3 云端 SpacemiT K3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ggml-fl-v0-1-0-spacemit-k3">ggml-fl v0.1.0 云端 SpacemiT K3</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spacemit-k3">SpacemiT K3 历史实测</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iluvatar-bi-v150">Iluvatar BI-V150 服务</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">参考资料</a></li>

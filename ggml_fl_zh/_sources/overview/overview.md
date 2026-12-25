@@ -12,7 +12,7 @@ ggml 即 [llama.cpp](https://github.com/ggml-org/llama.cpp) 底层的张量计�
 
 ggml-fl 以树外方式针对未修改的上游 `llama.cpp`（固定在发布标签 `v1.2.0`，即 `b13368`）构建，通过 `GGML_BACKEND_PATH` 在运行时注入，因此原版 `llama.cpp` 可执行程序（`llama-bench`、`llama-completion`、`llama-perplexity`、`llama-server`、`test-backend-ops`）无需任何补丁。构建流程见[环境要求](../getting_started/requirements.md)与[安装](../getting_started/install.md)，后端提供的能力见[功能特性](features.md)。
 
-FlagOS 2.3 验收覆盖云端 SpacemiT K3（`llama.cpp` `b13186`）；面向 BI-V150 的 Iluvatar CoreX 插件仍在开发中（WIP）；本轮仅用主机模拟驱动验证 CoreX 集成，BI-V150 真机数据来自此前测试。[支持的硬件、模型与算子](supported-hardware.md)列出各厂商、算子覆盖范围与加载期权重转换行为。
+ggml-fl v0.1.0 验收覆盖云端 SpacemiT K3（`llama.cpp` `b13186`）；面向 BI-V150 的 Iluvatar CoreX 插件仍在开发中（WIP）；本轮仅用主机模拟驱动验证 CoreX 集成，BI-V150 真机数据来自此前测试。[支持的硬件、模型与算子](supported-hardware.md)列出各厂商、算子覆盖范围与加载期权重转换行为。
 
 ### 计算图如何执行
 

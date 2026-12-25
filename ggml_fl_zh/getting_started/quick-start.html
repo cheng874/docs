@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/quick-start.d2d14b2f-af2f-4ea7-9ed5-b81fe8346141.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/quick-start.f2e87968-b2dd-4e0f-a56f-4cbb916e6ac0.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/quick-start';</script>
@@ -606,12 +606,12 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-host<span clas
 <section id="id3">
 <h2>真机构建运行<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>在模拟器上完成设备发现与算子调度验证后，再按<a class="reference internal" href="install.html"><span class="std std-doc">安装</span></a>构建目标平台（SpacemiT K3 或 Iluvatar BI-V150）。</p>
-<p><strong>前提条件——安装 <code class="docutils literal notranslate"><span class="pre">libggml-flagos.so</span></code>。</strong> 只安装后端及其插件到指定前缀：</p>
+<p><strong>前提条件——安装 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>。</strong> 只安装后端及其插件到指定前缀：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--install<span class="w"> </span>build-spacemit/ggml-fl<span class="w"> </span>--prefix<span class="w"> </span>/path/to/prefix
 </pre></div>
 </div>
-<p>该命令安装 <code class="docutils literal notranslate"><span class="pre">libggml-flagos.so</span></code>、已启用的 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> 插件（并列安装于同目录）及 FlagOS 公开头文件。将 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 指向已安装的库，用目标构建的工具重复模拟器部分的检查：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"/path/to/prefix/lib/libggml-flagos.so"</span>
+<p>该命令安装 <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>、已启用的 <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> 插件（并列安装于同目录）及 FlagOS 公开头文件。将 <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> 指向已安装的库，用目标构建的工具重复模拟器部分的检查：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"/path/to/prefix/lib/libggml-fl.so"</span>
 ./build-spacemit/bin/llama-bench<span class="w"> </span>--list-devices
 ./build-spacemit/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:SpacemiT:0
 </pre></div>

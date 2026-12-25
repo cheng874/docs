@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/quick-start.8ee31e0c-2cb3-4e3e-a9b1-ea194fdfa8bf.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/quick-start.cca1e641-4fba-4c39-92b7-4247a8ba9048.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/quick-start';</script>
@@ -606,12 +606,12 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build-host<span clas
 <section id="build-and-run-on-real-hardware">
 <h2>Build and run on real hardware<a class="headerlink" href="#build-and-run-on-real-hardware" title="Link to this heading">#</a></h2>
 <p>Once device discovery and operator dispatch are verified on the simulator, build for your target as described in <a class="reference internal" href="install.html"><span class="std std-doc">Installation</span></a> — SpacemiT K3 or Iluvatar BI-V150.</p>
-<p><strong>Prerequisite — install <code class="docutils literal notranslate"><span class="pre">libggml-flagos.so</span></code>.</strong> Install only the backend and its plugins to a prefix:</p>
+<p><strong>Prerequisite — install <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>.</strong> Install only the backend and its plugins to a prefix:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--install<span class="w"> </span>build-spacemit/ggml-fl<span class="w"> </span>--prefix<span class="w"> </span>/path/to/prefix
 </pre></div>
 </div>
-<p>This installs <code class="docutils literal notranslate"><span class="pre">libggml-flagos.so</span></code>, the enabled <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> plugins (placed side by side), and the FlagOS public headers. Point <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> at the installed library and repeat the simulator checks with the target build’s tools:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"/path/to/prefix/lib/libggml-flagos.so"</span>
+<p>This installs <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code>, the enabled <code class="docutils literal notranslate"><span class="pre">libflagos-provider-*.{so,dylib}</span></code> plugins (placed side by side), and the FlagOS public headers. Point <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> at the installed library and repeat the simulator checks with the target build’s tools:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GGML_BACKEND_PATH</span><span class="o">=</span><span class="s2">"/path/to/prefix/lib/libggml-fl.so"</span>
 ./build-spacemit/bin/llama-bench<span class="w"> </span>--list-devices
 ./build-spacemit/bin/test-backend-ops<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span>FlagOS:SpacemiT:0
 </pre></div>
