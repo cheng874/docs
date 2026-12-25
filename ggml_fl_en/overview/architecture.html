@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="overview/architecture.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="ggml-fl is an out-of-tree backend that builds against unmodified llama.cpp. Set GGML_BACKEND_PATH to libggml-fl.so to load the backend from a stock llama.cpp executable. By default, the backend looks for provider plugins in the same directory.,, Component, Responsibility,,, Shared runtime core (L..." />
+<meta property="og:description" content="ggml-fl architecture: stock llama.cpp, shared L0 core, C11 dlopen ABI boundary and isolated vendor plugins ggml-fl is an out-of-tree backend that builds against unmodified llama.cpp. Set GGML_BACKEND_PATH to libggml-fl.so to load the backend from a stock llama.cpp executable. By default, the back..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="ggml-fl is an out-of-tree backend that builds against unmodified llama.cpp. Set GGML_BACKEND_PATH to libggml-fl.so to load the backend from a stock llama.cpp executable. By default, the backend looks for provider plugins in the same directory.,, Component, Responsibility,,, Shared runtime core (L..." />
+<meta name="description" content="ggml-fl architecture: stock llama.cpp, shared L0 core, C11 dlopen ABI boundary and isolated vendor plugins ggml-fl is an out-of-tree backend that builds against unmodified llama.cpp. Set GGML_BACKEND_PATH to libggml-fl.so to load the backend from a stock llama.cpp executable. By default, the back..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Architecture &#8212; ggml-fl Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/architecture.efe44f4a-5db3-4c68-b9fc-1f22cf4d8fe0.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/architecture.e8e57e17-2a5d-47b8-8acb-fddae9ce6774.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/architecture';</script>
@@ -567,6 +567,9 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="architecture">
 <h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h1>
+<p><a href="../_images/architecture-light.svg" data-lightbox="image-set">
+<img alt="ggml-fl architecture: stock llama.cpp, shared L0 core, C11 dlopen ABI boundary and isolated vendor plugins" src="../_images/architecture-light.svg" /></a>
+</p>
 <p>ggml-fl is an out-of-tree backend that builds against unmodified <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>. Set <code class="docutils literal notranslate"><span class="pre">GGML_BACKEND_PATH</span></code> to <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code> to load the backend from a stock <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> executable. By default, the backend looks for provider plugins in the same directory.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -589,9 +592,6 @@
 </div>
 <p><strong>SpacemiT K3</strong> runs RVV 1.0 and IME2 kernels on A100 AI cores through SPERT. By default, the plugin (ABI v4) submits each graph split in one launch.</p>
 <p><strong>Iluvatar BI-V150</strong> uses CoreX to run kernels compiled ahead of time with <a class="reference external" href="https://github.com/flagos-ai/FlagTree">FlagTree</a>, with support for autotuning and CoreX graph capture. Kernel sources include <a class="reference external" href="https://github.com/flagos-ai/FlagGems">FlagGems</a>, optional FlagGems-vllm kernels and local Triton implementations.</p>
-<p><a href="../_images/architecture-light.svg" data-lightbox="image-set">
-<img alt="ggml-fl architecture: stock llama.cpp, shared L0 core, C11 dlopen ABI boundary and isolated vendor plugins" src="../_images/architecture-light.svg" /></a>
-</p>
 <section id="deployment-layout">
 <h2>Deployment layout<a class="headerlink" href="#deployment-layout" title="Link to this heading">#</a></h2>
 <p>The architectural contract is the <strong>plugin boundary</strong>: <code class="docutils literal notranslate"><span class="pre">libggml-fl.so</span></code> links zero vendor SDKs. Hardware runtimes, drivers and AOT kernel bundles live strictly behind C11 <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> plugin ABIs, so new FlagOS hardware targets can be added without modifying <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> or coupling the shared core to vendor toolchains.</p>
