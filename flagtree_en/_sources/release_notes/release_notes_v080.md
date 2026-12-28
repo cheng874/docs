@@ -1,7 +1,5 @@
 # FlagTree 0.8.0 Release Notes
 
-- Part of FlagOS 2.3.
-
 - **Added Features**
   - Backends:
     - Added the [intellifusion](https://github.com/flagos-ai/FlagTree/tree/triton_v3.8.x/third_party/intellifusion/) backend integration (Intellifusion, 云天励飞; based on Triton 3.8).

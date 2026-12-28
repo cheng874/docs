@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/FlagTree_overview/features.ea3d097d-42c1-4f02-94ee-ef5c60ba9832.js"></script>
+    <script defer="defer" src="../_static/tippy/FlagTree_overview/features.53e1b1a0-14c4-4b88-82cf-0ab6047756f5.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/features';</script>
@@ -639,6 +639,8 @@ FlagTree provides three levels of compiler languages tailored for different user
 <li><p><strong>TLE-CPU</strong>：TLE-CPU extends TLE’s philosophy of layering hardware optimizations on top of <code class="docutils literal notranslate"><span class="pre">&#64;triton.jit</span></code> to CPUs, providing a unified Triton programming model across Arm64, RISC-V, and x86 ISAs for edge-side inference. Correctness is shared across ISAs via plain Triton + LLVM, while per-ISA high-performance implementations are contributed separately and routed through FlagGems vendor dispatch. Arm64 is the first fully implemented backend with 6 TLE extension operations covering decode hotspots (GEMV, normalization, activation, attention), featuring self-managed OMP thread parallelism and tuning for significant decode performance gains.</p></li>
 <li><p><strong>FLIR</strong>:
 FlagTree Linalg Intermediate Representation, which is a multi-backend unified intermediate layer that serves as the central hub for lowering TTIR Ext Triton extension intermediate representations (for example, Hints, Ops, and TLE) to hardware-specific dialect.</p></li>
+<li><p><strong>Common IR</strong>
+A unified intermediate representation between Triton IR and the hardware backends: the <code class="docutils literal notranslate"><span class="pre">tile</span></code> dialect (<code class="docutils literal notranslate"><span class="pre">!tile.buf</span></code>, <code class="docutils literal notranslate"><span class="pre">!tile.tensor</span></code>) is lowered per backend (<code class="docutils literal notranslate"><span class="pre">CommonIRToTTGIR</span></code> on GPU builds, <code class="docutils literal notranslate"><span class="pre">CommonIRToHIVM</span></code> on Ascend, layout and async-copy passes on MetaX), so every backend shares one set of optimization passes. For more information, see <a class="reference internal" href="../user_guide/use-common-ir.html"><span class="std std-doc">Use Common IR</span></a>.</p></li>
 <li><p><strong>Hints</strong>:
 The topmost-level compiler language, tailored for beginners, providing lightweight performance optimizations without altering program semantics or underlying hardware behavior. Hints is fully backward-compatible with native Triton code.</p></li>
 </ul>

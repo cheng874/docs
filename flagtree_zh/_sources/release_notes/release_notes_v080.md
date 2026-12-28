@@ -1,7 +1,5 @@
 # FlagTree 0.8.0 发布说明
 
-- 属于 FlagOS 2.3。
-
 - **新增特性**
   - 后端：
     - 新增 [intellifusion](https://github.com/flagos-ai/FlagTree/tree/triton_v3.8.x/third_party/intellifusion/) 后端集成（云天励飞，基于 Triton 3.8）。

@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.aeb32e43-8196-40a4-9f59-14656f2bf379.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.7b789047-c5b9-4b9e-aca9-334cf44f0f42.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/flir';</script>
@@ -695,6 +695,14 @@
 </section>
 <section id="common-ir">
 <h2>Common IR<a class="headerlink" href="#common-ir" title="Link to this heading">#</a></h2>
+<p>下图说明 Common IR 在编译流水线中的位置。</p>
+<p><a href="../../_images/commonir.png" data-lightbox="image-set">
+<img alt="alt text" src="../../_images/commonir.png" /></a>
+</p>
+<p>下图说明 Common IR 的细节：</p>
+<p><a href="../../_images/commonir1.png" data-lightbox="image-set">
+<img alt="alt text" src="../../_images/commonir1.png" /></a>
+</p>
 <p>Common IR 方言本身由 FLIR 承载：方言名为 <code class="docutils literal notranslate"><span class="pre">tile</span></code>，类型为 <code class="docutils literal notranslate"><span class="pre">!tile.buf</span></code> 与 <code class="docutils literal notranslate"><span class="pre">!tile.tensor</span></code>，操作覆盖分配、子视图、拷贝、加载与存储、Cube 与 Vector 计算、跨单元同步以及显式布局。FlagTree 仅在编译了 Common IR 支持的构建中注册该方言与转换编译遍，并通过 <code class="docutils literal notranslate"><span class="pre">triton._common_ir</span></code> 向 Python 暴露统一的能力查询接口，其中 <code class="docutils literal notranslate"><span class="pre">AVAILABLE</span></code> 表示编译期能力，<code class="docutils literal notranslate"><span class="pre">ENABLED</span></code> 表示叠加运行期开关后的实际生效状态。</p>
 <p>从 Common IR 向外的转换按后端划分：GPU 构建使用 <code class="docutils literal notranslate"><span class="pre">CommonIRToTTGIR</span></code>，昇腾使用 <code class="docutils literal notranslate"><span class="pre">CommonIRToHIVM</span></code>，MetaX 使用 Common IR 的布局与异步拷贝编译遍。方言、类型与操作见<a class="reference internal" href="features-tle.html"><span class="std std-doc">TLE-Lite、TLE-Struct 和 TLE-Raw</span></a>；构建期与运行期开关见<a class="reference internal" href="../../user_guide/use-common-ir.html"><span class="std std-doc">使用 Common IR</span></a>。</p>
 </section>

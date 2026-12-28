@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.71dae1e1-79a5-461a-8f33-69db0c44fe60.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.7dc2f111-1271-4414-a0d6-ac6866a3e0b7.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/flir';</script>
@@ -696,6 +696,15 @@ position of the FLIR in the compilation pipeline.</p>
 </section>
 <section id="common-ir">
 <h2>Common IR<a class="headerlink" href="#common-ir" title="Link to this heading">#</a></h2>
+<p>The following diagram indicates the
+position of the Common IR in the compilation pipeline.</p>
+<p><a href="../../_images/commonir.png" data-lightbox="image-set">
+<img alt="alt text" src="../../_images/commonir.png" /></a>
+</p>
+<p>The following diagram illustrates the Common IR details:</p>
+<p><a href="../../_images/commonir1.png" data-lightbox="image-set">
+<img alt="alt text" src="../../_images/commonir1.png" /></a>
+</p>
 <p>FLIR hosts the Common IR dialect itself: the dialect is named <code class="docutils literal notranslate"><span class="pre">tile</span></code>, its types are <code class="docutils literal notranslate"><span class="pre">!tile.buf</span></code> and <code class="docutils literal notranslate"><span class="pre">!tile.tensor</span></code>, and its operations cover allocation, sub-views, copies, loads and stores, Cube and Vector work, cross-engine synchronization and explicit layouts. FlagTree registers that dialect and the conversion pass only in a build that compiles Common IR support, and exposes a single capability query to Python through <code class="docutils literal notranslate"><span class="pre">triton._common_ir</span></code>, which reports <code class="docutils literal notranslate"><span class="pre">AVAILABLE</span></code> for the compiled-in capability and <code class="docutils literal notranslate"><span class="pre">ENABLED</span></code> for the effective switch after the run-time gate.</p>
 <p>The conversion out of Common IR is per backend: <code class="docutils literal notranslate"><span class="pre">CommonIRToTTGIR</span></code> on GPU builds, <code class="docutils literal notranslate"><span class="pre">CommonIRToHIVM</span></code> on Ascend, and the Common IR layout and asynchronous-copy passes on MetaX. The dialect, the types and the operations are described in <a class="reference internal" href="features-tle.html"><span class="std std-doc">TLE-Lite, TLE-Struct, and TLE-Raw</span></a>; the build-time and run-time switches are described in <a class="reference internal" href="../../user_guide/use-common-ir.html"><span class="std std-doc">Use Common IR</span></a>.</p>
 </section>
