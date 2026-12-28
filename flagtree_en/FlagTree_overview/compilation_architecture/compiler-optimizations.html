@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.a3da1f6a-4b0d-44d2-9f1f-04fd2b7ea6ed.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.afb99a09-af0b-4b44-859d-1ad0b14f7692.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/compiler-optimizations';</script>
@@ -392,7 +392,6 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../FlagTree-overview.html">FlagTree Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../features.html">Features</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flagmega.html">FlagMega</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="compilation-architecture.html">FlagTree compilation architecture</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="common-architecture.html">Common architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
@@ -450,6 +449,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/use-common-ir.html">Use Common IR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/use-flagtune.html">Use FlagTune</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/examples.html">Examples</a></li>
 </ul>
 </details></li>
@@ -626,41 +626,9 @@
 <p>FlagOS 2.3 extends FlagTree’s compiler optimizations and FlagTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combinations across NVIDIA, T-Head PPU, Hygon, MetaX and Moore Threads. The twenty-pair target is cumulative rather than twenty new pairs in this release, each operator/device pair is counted once regardless of the number of shapes, tuning variants or optimizations, and the five-vendor scope does not require every optimization on every vendor.</p>
 <section id="flagtune-model-guided-autotuning">
 <h2>FlagTune: model-guided autotuning<a class="headerlink" href="#flagtune-model-guided-autotuning" title="Link to this heading">#</a></h2>
-<p>FlagTune ranks the legal configurations of a kernel with a model of that kernel on that platform, and measures only the candidates the model keeps. On an adapted kernel it replaces <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">triton.flagtune</span><span class="w"> </span><span class="kn">import</span> <span class="n">flagtune</span>
-
-<span class="nd">@flagtune</span><span class="p">(</span>
-    <span class="n">configs</span><span class="o">=</span><span class="p">[</span><span class="o">...</span><span class="p">],</span>
-    <span class="n">key</span><span class="o">=</span><span class="p">[</span><span class="s2">"M"</span><span class="p">,</span> <span class="s2">"N"</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">],</span>
-    <span class="n">op_id</span><span class="o">=</span><span class="s2">"flaggems/mm"</span><span class="p">,</span>
-    <span class="n">variant</span><span class="o">=</span><span class="s2">"general_tma"</span><span class="p">,</span>
-    <span class="n">prune_configs_by</span><span class="o">=</span><span class="p">{</span><span class="s2">"perf_model"</span><span class="p">:</span> <span class="n">estimate_time</span><span class="p">,</span> <span class="s2">"top_k"</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span>
-<span class="p">)</span>
-<span class="nd">@triton</span><span class="o">.</span><span class="n">jit</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">kernel</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
-    <span class="o">...</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">configs</span></code> and <code class="docutils literal notranslate"><span class="pre">key</span></code> keep the meaning they have in <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>; they remain the baseline and the fallback configuration set.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">op_id</span></code> is a globally namespaced operator identifier and <code class="docutils literal notranslate"><span class="pre">variant</span></code> a single-segment implementation variant. The two must be supplied together.</p></li>
-<li><p>A model bundle is identified by <code class="docutils literal notranslate"><span class="pre">(platform_key,</span> <span class="pre">op_id,</span> <span class="pre">variant,</span> <span class="pre">dtype_key)</span></code>. The bundle supplies the parameter space, input rules, safe feature expressions, version metadata and the XGBoost model, so no prior operator registration is required and model loading is lazy.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">prune_configs_by</span></code> keeps the standard Triton pruning keys; when the model is used, the pruned list is replaced by the predicted Top-K candidates.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">benchmark_mode</span></code> selects <code class="docutils literal notranslate"><span class="pre">replay</span></code> (the default) or <code class="docutils literal notranslate"><span class="pre">event</span></code> timing, and <code class="docutils literal notranslate"><span class="pre">benchmark_retries</span></code> splits the <code class="docutils literal notranslate"><span class="pre">rep</span></code> budget over timed replay samples. The other arguments keep their Triton autotuner meaning.</p></li>
-</ul>
-<p>FlagTune is enabled per process with <code class="docutils literal notranslate"><span class="pre">FLAGTUNE_ENABLE=1</span></code>; the value must be exactly <code class="docutils literal notranslate"><span class="pre">1</span></code> after whitespace stripping, and the switch is read once. With the switch unset, the decorator behaves exactly like Triton’s autotuner and ordinary autotuning runs. Contract errors from an enabled model propagate to the caller, so an integration can apply its own fallback policy, and XGBoost is imported only when a model is actually requested.</p>
-<p>The model can also be driven directly:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">triton.flagtune</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_enabled</span><span class="p">,</span> <span class="n">load_model_bundle</span><span class="p">,</span> <span class="n">make_config_proposer</span>
-
-<span class="n">proposer</span> <span class="o">=</span> <span class="n">make_config_proposer</span><span class="p">(</span>
-    <span class="s2">"flaggems/mm"</span><span class="p">,</span>
-    <span class="s2">"general_tma"</span><span class="p">,</span>
-    <span class="n">platform_key</span><span class="o">=</span><span class="s2">"nvidia-h800-80gb-hbm3"</span><span class="p">,</span>
-    <span class="n">dtype_key</span><span class="o">=</span><span class="s2">"bf16-bf16-bf16"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">make_config_proposer</span></code> resolves, compiles and validates the model bundle and returns the XGBoost/GA proposer, <code class="docutils literal notranslate"><span class="pre">load_model_bundle</span></code> returns the bundle itself, and <code class="docutils literal notranslate"><span class="pre">is_enabled()</span></code> reports the process switch. Predictor packages are distributed separately from the FlagTree wheel, so keep the matching package and child-model versions with the release artifacts. Report tuning cost and selected-kernel latency as two separate measurements; one does not replace the other.</p>
+<p>FlagTune ranks the legal configurations of a kernel with a model of that kernel on that platform, and measures only the candidates the model keeps. On an adapted kernel it replaces <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>.</p>
+<p>A model bundle is identified by <code class="docutils literal notranslate"><span class="pre">(platform_key,</span> <span class="pre">op_id,</span> <span class="pre">variant,</span> <span class="pre">dtype_key)</span></code>. The bundle supplies the parameter space, input rules, safe feature expressions, version metadata and the XGBoost model, so no prior operator registration is required and model loading is lazy.</p>
+<p>FlagTune is opt-in per process; when it is off, the decorator behaves exactly like Triton’s autotuner. How to enable it, the decorator arguments, the direct proposer API and the packaging rules are described in <a class="reference internal" href="../../user_guide/use-flagtune.html"><span class="std std-doc">Use FlagTune</span></a>.</p>
 </section>
 <section id="layout-conversion">
 <h2>Layout conversion<a class="headerlink" href="#layout-conversion" title="Link to this heading">#</a></h2>

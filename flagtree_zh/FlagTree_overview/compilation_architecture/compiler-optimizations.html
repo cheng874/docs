@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.09757efc-4ba9-42ad-9f2f-c461018faedf.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.f72653a3-3952-40e5-8dcd-9c7e3865e222.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/compiler-optimizations';</script>
@@ -392,7 +392,6 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../FlagTree-overview.html">FlagTree 概述</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../features.html">特性</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../flagmega.html">FlagMega</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="compilation-architecture.html">FlagTree 编译架构</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="common-architecture.html">通用架构</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flagtree-extensible-framework.html">FlagTree 可扩展框架</a></li>
@@ -450,6 +449,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/use-common-ir.html">使用 Common IR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/use-flagtune.html">使用 FlagTune</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/examples.html">示例</a></li>
 </ul>
 </details></li>
@@ -626,41 +626,9 @@
 <p>FlagOS 2.3 面向 Qwen 与 DeepSeek 的关键算子扩展 FlagTree 的编译器优化与 FlagTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。</p>
 <section id="id1">
 <h2>FlagTune：模型引导的自动调优<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>FlagTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。对已适配的 kernel，它替代 <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">triton.flagtune</span><span class="w"> </span><span class="kn">import</span> <span class="n">flagtune</span>
-
-<span class="nd">@flagtune</span><span class="p">(</span>
-    <span class="n">configs</span><span class="o">=</span><span class="p">[</span><span class="o">...</span><span class="p">],</span>
-    <span class="n">key</span><span class="o">=</span><span class="p">[</span><span class="s2">"M"</span><span class="p">,</span> <span class="s2">"N"</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">],</span>
-    <span class="n">op_id</span><span class="o">=</span><span class="s2">"flaggems/mm"</span><span class="p">,</span>
-    <span class="n">variant</span><span class="o">=</span><span class="s2">"general_tma"</span><span class="p">,</span>
-    <span class="n">prune_configs_by</span><span class="o">=</span><span class="p">{</span><span class="s2">"perf_model"</span><span class="p">:</span> <span class="n">estimate_time</span><span class="p">,</span> <span class="s2">"top_k"</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span>
-<span class="p">)</span>
-<span class="nd">@triton</span><span class="o">.</span><span class="n">jit</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">kernel</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
-    <span class="o">...</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">configs</span></code> 与 <code class="docutils literal notranslate"><span class="pre">key</span></code> 的含义与 <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code> 相同，仍是基线配置集与回退配置集。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">op_id</span></code> 是全局命名空间下的算子标识，<code class="docutils literal notranslate"><span class="pre">variant</span></code> 是单段的实现变体；两者必须同时给出。</p></li>
-<li><p>模型包由 <code class="docutils literal notranslate"><span class="pre">(platform_key,</span> <span class="pre">op_id,</span> <span class="pre">variant,</span> <span class="pre">dtype_key)</span></code> 标识。模型包提供参数空间、输入规则、安全特征表达式、版本元数据与 XGBoost 模型，因此无需预先注册算子，且模型按需加载。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">prune_configs_by</span></code> 沿用 Triton 的裁剪键；启用模型时，裁剪后的候选列表由预测出的 Top-K 候选替换。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">benchmark_mode</span></code> 选择 <code class="docutils literal notranslate"><span class="pre">replay</span></code>（默认）或 <code class="docutils literal notranslate"><span class="pre">event</span></code> 计时，<code class="docutils literal notranslate"><span class="pre">benchmark_retries</span></code> 把 <code class="docutils literal notranslate"><span class="pre">rep</span></code> 预算分摊到多次计时采样；其余参数保持 Triton autotuner 的含义。</p></li>
-</ul>
-<p>FlagTune 按进程启用：<code class="docutils literal notranslate"><span class="pre">FLAGTUNE_ENABLE=1</span></code>，去掉空白后必须严格为 <code class="docutils literal notranslate"><span class="pre">1</span></code>，且该开关只在首次读取时生效。开关未设置时，装饰器的行为与 Triton autotuner 完全一致，走普通自动调优。启用模型后若契约出错，错误会向上抛给调用方，便于集成层套用自己的回退策略；XGBoost 只在真正请求模型时才导入。</p>
-<p>也可以直接驱动模型：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">triton.flagtune</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_enabled</span><span class="p">,</span> <span class="n">load_model_bundle</span><span class="p">,</span> <span class="n">make_config_proposer</span>
-
-<span class="n">proposer</span> <span class="o">=</span> <span class="n">make_config_proposer</span><span class="p">(</span>
-    <span class="s2">"flaggems/mm"</span><span class="p">,</span>
-    <span class="s2">"general_tma"</span><span class="p">,</span>
-    <span class="n">platform_key</span><span class="o">=</span><span class="s2">"nvidia-h800-80gb-hbm3"</span><span class="p">,</span>
-    <span class="n">dtype_key</span><span class="o">=</span><span class="s2">"bf16-bf16-bf16"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">make_config_proposer</span></code> 解析、编译并校验模型包，返回 XGBoost/GA 提案器；<code class="docutils literal notranslate"><span class="pre">load_model_bundle</span></code> 返回模型包本身；<code class="docutils literal notranslate"><span class="pre">is_enabled()</span></code> 报告进程开关状态。预测器包与 FlagTree wheel 分开分发，因此发布产物需保留配套的包版本与子模型版本。调优成本与选中 kernel 的延迟是两项独立测量，需分别报告，不能用其一替代另一项。</p>
+<p>FlagTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。对已适配的 kernel，它替代 <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>。</p>
+<p>模型包由 <code class="docutils literal notranslate"><span class="pre">(platform_key,</span> <span class="pre">op_id,</span> <span class="pre">variant,</span> <span class="pre">dtype_key)</span></code> 标识。模型包提供参数空间、输入规则、安全特征表达式、版本元数据与 XGBoost 模型，因此无需预先注册算子，且模型按需加载。</p>
+<p>FlagTune 按进程按需开启；未开启时，装饰器的行为与 Triton autotuner 完全一致。启用方式、装饰器参数、直接驱动模型的 API 与分发约定见<a class="reference internal" href="../../user_guide/use-flagtune.html"><span class="std std-doc">使用 FlagTune</span></a>。</p>
 </section>
 <section id="layout">
 <h2>Layout 转换<a class="headerlink" href="#layout" title="Link to this heading">#</a></h2>
