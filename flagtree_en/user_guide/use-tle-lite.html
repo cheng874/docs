@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/use-tle-lite.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="This section introduces how to use TLE-Lite. TLE-Lite is available on triton_v3.6.x branch. Memory management: You can use the following operations to manage the memory. tle.load: tle.load loads a tensor asynchronously from GMEM. It supports asynchronously hint. Tensor slicing: Splits the input t..." />
+<meta property="og:description" content="This section introduces how to use TLE-Lite. TLE-Lite is available on triton_v3.6.x branch. Memory management: You can use the following operations to manage the memory. tle.load: Signature: tle.load(ptr, mask=None, other=None, is_async=False), It keeps tl.load semantics and adds an asynchronous ..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="This section introduces how to use TLE-Lite. TLE-Lite is available on triton_v3.6.x branch. Memory management: You can use the following operations to manage the memory. tle.load: tle.load loads a tensor asynchronously from GMEM. It supports asynchronously hint. Tensor slicing: Splits the input t..." />
+<meta name="description" content="This section introduces how to use TLE-Lite. TLE-Lite is available on triton_v3.6.x branch. Memory management: You can use the following operations to manage the memory. tle.load: Signature: tle.load(ptr, mask=None, other=None, is_async=False), It keeps tl.load semantics and adds an asynchronous ..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Use TLE-Lite &#8212; FlagTree Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.dbea687a-eae4-4179-9037-4b0cbef01058.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.963c5113-8b6f-442d-a8aa-2387e4feee6c.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-lite';</script>
@@ -377,14 +377,14 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">📑 Release Notes</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../release_notes/release-notes.html">Release Notes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v080.html">FlagTree 0.8.0 Release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v070.html">FlagTree 0.7.0 Release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v060.html">FlagTree 0.6.0 Release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v050.html">FlagTree 0.5.0 Release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v040.html">FlagTree 0.4.0 release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v030.html">FlagTree 0.3.0 release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v020.html">FlagTree 0.2.0 release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v010.html">FlagTree 0.1.0 release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v080.html">FlagTree 0.8.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v070.html">FlagTree 0.7.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v060.html">FlagTree 0.6.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v050.html">FlagTree 0.5.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v040.html">FlagTree 0.4.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v030.html">FlagTree 0.3.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v020.html">FlagTree 0.2.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v010.html">FlagTree 0.1.0 Release Notes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -611,6 +611,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tensor-slicing">Tensor slicing</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-extract-tile">tle.extract_tile</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-insert-tile">tle.insert_tile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tensor-views">Tensor views</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scan-and-sort-ops">Scan and sort Ops</a><ul class="nav section-nav flex-column">
@@ -618,6 +619,7 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline">Pipeline</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-range">tle.range</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pipe-and-stage">Pipe and stage</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#producer">Producer</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#consumer">Consumer</a></li>
@@ -682,8 +684,21 @@
 <p>You can use the following operations to manage the memory.</p>
 <section id="tle-load">
 <h3>tle.load<a class="headerlink" href="#tle-load" title="Link to this heading">#</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">tle.load</span></code> loads a tensor asynchronously from GMEM. It supports asynchronously hint.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">is_async</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<ul class="simple">
+<li><p>Signature: <code class="docutils literal notranslate"><span class="pre">tle.load(ptr,</span> <span class="pre">mask=None,</span> <span class="pre">other=None,</span> <span class="pre">is_async=False)</span></code></p></li>
+<li><p>It keeps <code class="docutils literal notranslate"><span class="pre">tl.load</span></code> semantics and adds an asynchronous scheduling hint.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">is_async=True</span></code> for global-memory reads whose results are reused in compute-heavy regions.</p></li>
+<li><p>Keep <code class="docutils literal notranslate"><span class="pre">mask</span></code> and <code class="docutils literal notranslate"><span class="pre">other</span></code> explicit on boundary tiles so out-of-range lanes do not read undefined values.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">offs</span> <span class="o">=</span> <span class="n">base</span> <span class="o">+</span> <span class="n">tl</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BLOCK</span><span class="p">)</span>
+<span class="n">mask</span> <span class="o">=</span> <span class="n">offs</span> <span class="o">&lt;</span> <span class="n">n_elements</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">x_ptr</span> <span class="o">+</span> <span class="n">offs</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">other</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">is_async</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">tl</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">BK</span><span class="p">,</span> <span class="n">num_stages</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">a_ptr</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">stride_a</span><span class="p">,</span> <span class="n">is_async</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">b_ptr</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">stride_b</span><span class="p">,</span> <span class="n">is_async</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">acc</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">acc</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -710,6 +725,36 @@ GPU: Supports extraction into registers and shared memory.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># x is [4, 4], y is [2, 2], z is [4, 4]</span>
 <span class="c1"># Split x into sub-tiles of shape=[2, 2], update the [0, 0] sub-tile with y, and return the full [4, 4] tensor</span>
 <span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">insert_tile</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="tensor-views">
+<h3>Tensor views<a class="headerlink" href="#tensor-views" title="Link to this heading">#</a></h3>
+<p>Three view constructors describe a tile grid over a global-memory tensor, so a kernel selects tiles by index instead of computing addresses. <code class="docutils literal notranslate"><span class="pre">tle.tile_load(view,</span> <span class="pre">index)</span></code> loads the tile that <code class="docutils literal notranslate"><span class="pre">index</span></code> selects.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tle.make_partition_view(ptr,</span> <span class="pre">shape,</span> <span class="pre">strides,</span> <span class="pre">tile,</span> <span class="pre">padding_value=...)</span></code>: a regular tiled view of a tensor with shape <code class="docutils literal notranslate"><span class="pre">shape</span></code> and element strides <code class="docutils literal notranslate"><span class="pre">strides</span></code>, cut into <code class="docutils literal notranslate"><span class="pre">tile</span></code>-shaped tiles; <code class="docutils literal notranslate"><span class="pre">padding_value</span></code> decides what out-of-range tiles read.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tle.make_strided_view(ptr,</span> <span class="pre">shape,</span> <span class="pre">strides,</span> <span class="pre">tile,</span> <span class="pre">traversal_strides=...)</span></code>: a tiled view whose tile origin advances by <code class="docutils literal notranslate"><span class="pre">traversal_strides</span></code> instead of by the tile size.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tle.make_gather_scatter_view(ptr,</span> <span class="pre">shape,</span> <span class="pre">strides,</span> <span class="pre">tile,</span> <span class="pre">sparse_dim=...,</span> <span class="pre">padding_value=...,</span> <span class="pre">bounds_check=...)</span></code>: a tiled view whose index along <code class="docutils literal notranslate"><span class="pre">sparse_dim</span></code> is supplied at each load, for gather and scatter patterns.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Regular tiled view</span>
+<span class="n">p_view</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">make_partition_view</span><span class="p">(</span>
+    <span class="n">x_ptr</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span> <span class="n">strides</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">tile</span><span class="o">=</span><span class="p">(</span><span class="n">BM</span><span class="p">,</span> <span class="n">BN</span><span class="p">),</span> <span class="n">padding_value</span><span class="o">=</span><span class="s2">"zero"</span>
+<span class="p">)</span>
+<span class="n">tile</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">tile_load</span><span class="p">(</span><span class="n">p_view</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="n">pid_m</span><span class="p">,</span> <span class="n">pid_n</span><span class="p">))</span>
+
+<span class="c1"># Strided-origin tiled view</span>
+<span class="n">s_view</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">make_strided_view</span><span class="p">(</span>
+    <span class="n">x_ptr</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span> <span class="n">strides</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">tile</span><span class="o">=</span><span class="p">(</span><span class="n">BM</span><span class="p">,</span> <span class="n">BN</span><span class="p">),</span> <span class="n">traversal_strides</span><span class="o">=</span><span class="p">(</span><span class="n">SM</span><span class="p">,</span> <span class="n">SN</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># Gather/scatter view on the row dimension</span>
+<span class="n">gs_view</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">make_gather_scatter_view</span><span class="p">(</span>
+    <span class="n">x_ptr</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span> <span class="n">strides</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">tile</span><span class="o">=</span><span class="p">(</span><span class="n">BM</span><span class="p">,</span> <span class="n">BN</span><span class="p">),</span> <span class="n">sparse_dim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,),</span>
+    <span class="n">padding_value</span><span class="o">=</span><span class="s2">"zero"</span><span class="p">,</span> <span class="n">bounds_check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">gathered</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">tile_load</span><span class="p">(</span><span class="n">gs_view</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="n">row_indices</span><span class="p">,</span> <span class="n">pid_n</span><span class="p">))</span>
 </pre></div>
 </div>
 </section>
@@ -742,6 +787,26 @@ GPU: Supports extraction into registers and shared memory.</p>
 </section>
 <section id="pipeline">
 <h2>Pipeline<a class="headerlink" href="#pipeline" title="Link to this heading">#</a></h2>
+<section id="tle-range">
+<h3>tle.range<a class="headerlink" href="#tle-range" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">tle.range</span></code> is the TLE loop range controller: it accepts the <code class="docutils literal notranslate"><span class="pre">range</span></code> and <code class="docutils literal notranslate"><span class="pre">tl.range</span></code> arguments and adds loop-scheduling hints.</p>
+<ul class="simple">
+<li><p>Signature: <code class="docutils literal notranslate"><span class="pre">tle.range(arg1,</span> <span class="pre">arg2=None,</span> <span class="pre">step=None,</span> <span class="pre">num_stages=None,</span> <span class="pre">loop_unroll_factor=None,</span> <span class="pre">disallow_acc_multi_buffer=False,</span> <span class="pre">flatten=False,</span> <span class="pre">warp_specialize=False,</span> <span class="pre">disable_licm=False,</span> <span class="pre">reorder=False,</span> <span class="pre">loop_vectorize_factor=None)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_stages</span></code>: software-pipeline depth of the loop.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loop_unroll_factor</span></code>: unroll factor applied to the loop body.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">disallow_acc_multi_buffer</span></code>: forbids multi-buffering of the accumulator.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flatten</span></code>: flattens the nested loops into one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warp_specialize</span></code>: enables warp-specialized execution of the loop.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">disable_licm</span></code>: disables loop-invariant code motion.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reorder</span></code>: reorders the loop body at the given depth.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loop_vectorize_factor</span></code>: vectorization factor applied to the loop.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">tle</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">BK</span><span class="p">,</span> <span class="n">num_stages</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">loop_unroll_factor</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">reorder</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">a_ptr</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">stride_a</span><span class="p">)</span>
+    <span class="n">acc</span> <span class="o">+=</span> <span class="n">a</span>
+</pre></div>
+</div>
+</section>
 <section id="pipe-and-stage">
 <h3>Pipe and stage<a class="headerlink" href="#pipe-and-stage" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">tle.pipe</span></code> describes an explicit dataflow edge between a producer and one or more consumers. It simultaneously records the shared-memory stage holding the logical chunk and the synchronization required to make that chunk visible to consumers, enabling CTA-level load/compute overlap and warp-specialized producer/consumer code to use a typed descriptor instead of manually writing multiple barriers.</p>
@@ -1423,6 +1488,7 @@ This API supports sub-mesh synchronization, meaning that within a large physical
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tensor-slicing">Tensor slicing</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-extract-tile">tle.extract_tile</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-insert-tile">tle.insert_tile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tensor-views">Tensor views</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scan-and-sort-ops">Scan and sort Ops</a><ul class="nav section-nav flex-column">
@@ -1430,6 +1496,7 @@ This API supports sub-mesh synchronization, meaning that within a large physical
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline">Pipeline</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-range">tle.range</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pipe-and-stage">Pipe and stage</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#producer">Producer</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#consumer">Consumer</a></li>

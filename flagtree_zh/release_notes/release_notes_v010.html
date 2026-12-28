@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="FlagTree 0.1.0 发布" />
+<meta property="og:title" content="FlagTree 0.1.0 发布说明" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release_notes_v010.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
@@ -17,7 +17,7 @@
 <meta name="description" content="亮点: FlagTree 初始版本基于 Triton 3.1 构建，引入对多种 AI 芯片后端的支持。在早期阶段，项目旨在保持与现有后端适配方案的兼容性，同时统一代码库，实现快速的单版本多后端支持。 新特性: 多后端支持 目前支持的后端包括 iluvatar、xpu (klx)、mthreads 和 cambricon。, 双编译路径支持 在此初始阶段，项目为 TritonGPU 方言和 Linalg 方言编译路径提供基本兼容性。, 可插拔高差异模块架构 通过插件架构实现芯片特定的后端定制。这些非通用模块由各芯片厂商维护，并通过工程实践与 FlagTree 主仓库保持结构一致性。, 交叉..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>FlagTree 0.1.0 发布 &#8212; FlagTree 文档中心</title>
+    <title>FlagTree 0.1.0 发布说明 &#8212; FlagTree 文档中心</title>
   
   
   
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v010.a78627f0-59b0-4857-a7d5-5f7914f58fec.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v010.2fd18b36-7b5c-4681-b922-8b07c5f0be5f.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v010';</script>
@@ -80,7 +80,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="FlagTree 概述" href="../FlagTree_overview/FlagTree-overview.html" />
-    <link rel="prev" title="FlagTree 0.2.0 发布" href="release_notes_v020.html" />
+    <link rel="prev" title="FlagTree 0.2.0 发布说明" href="release_notes_v020.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -378,13 +378,13 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="release-notes.html">发布说明</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="release_notes_v080.html">FlagTree 0.8.0 发布说明</a></li>
-<li class="toctree-l2"><a class="reference internal" href="release_notes_v070.html">FlagTree 0.7.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="release_notes_v060.html">FlagTree 0.6.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="release_notes_v050.html">FlagTree 0.5.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="release_notes_v040.html">FlagTree 0.4.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="release_notes_v030.html">FlagTree 0.3.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="release_notes_v020.html">FlagTree 0.2.0 发布</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">FlagTree 0.1.0 发布</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release_notes_v070.html">FlagTree 0.7.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release_notes_v060.html">FlagTree 0.6.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release_notes_v050.html">FlagTree 0.5.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release_notes_v040.html">FlagTree 0.4.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release_notes_v030.html">FlagTree 0.3.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release_notes_v020.html">FlagTree 0.2.0 发布说明</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">FlagTree 0.1.0 发布说明</a></li>
 </ul>
 </details></li>
 </ul>
@@ -594,7 +594,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>FlagTree 0.1.0 发布</h1>
+    <h1>FlagTree 0.1.0 发布说明</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -620,7 +620,7 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="flagtree-0-1-0">
-<h1>FlagTree 0.1.0 发布<a class="headerlink" href="#flagtree-0-1-0" title="Link to this heading">#</a></h1>
+<h1>FlagTree 0.1.0 发布说明<a class="headerlink" href="#flagtree-0-1-0" title="Link to this heading">#</a></h1>
 <section id="id1">
 <h2>亮点<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>FlagTree 初始版本基于 Triton 3.1 构建，引入对多种 AI 芯片后端的支持。在早期阶段，项目旨在保持与现有后端适配方案的兼容性，同时统一代码库，实现快速的单版本多后端支持。</p>
@@ -677,7 +677,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">FlagTree 0.2.0 发布</p>
+        <p class="prev-next-title">FlagTree 0.2.0 发布说明</p>
       </div>
     </a>
     <a class="right-next"

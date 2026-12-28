@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/use-tle-lite.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="本节介绍如何使用 TLE-Lite。TLE-Lite 在 triton_v3.6.x 分支上可用。 内存管理: 您可以使用以下操作来管理内存。 tle.load: tle.load 从 GMEM 异步加载张量。它支持异步提示。 张量切片: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 GPU：支持提取到寄存器和共享内存中。 tle.extract_tile: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 支持提取到寄存器和共享内存中。 tle.insert_tile: 根据子切片形状将输入张量分割为子切片网格，并用新的切片更新指..." />
+<meta property="og:description" content="本节介绍如何使用 TLE-Lite。TLE-Lite 在 triton_v3.6.x 分支上可用。 内存管理: 您可以使用以下操作来管理内存。 tle.load: 签名： tle.load(ptr, mask=None, other=None, is_async=False), 保留 tl.load 的语义，并追加异步调度提示。, 对结果会在计算密集区域复用的全局内存读取，使用 is_async=True 。, 边界瓦片上显式给出 mask 与 other ，避免越界通道读到未定义值。. 张量切片: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 GPU：支持..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="本节介绍如何使用 TLE-Lite。TLE-Lite 在 triton_v3.6.x 分支上可用。 内存管理: 您可以使用以下操作来管理内存。 tle.load: tle.load 从 GMEM 异步加载张量。它支持异步提示。 张量切片: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 GPU：支持提取到寄存器和共享内存中。 tle.extract_tile: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 支持提取到寄存器和共享内存中。 tle.insert_tile: 根据子切片形状将输入张量分割为子切片网格，并用新的切片更新指..." />
+<meta name="description" content="本节介绍如何使用 TLE-Lite。TLE-Lite 在 triton_v3.6.x 分支上可用。 内存管理: 您可以使用以下操作来管理内存。 tle.load: 签名： tle.load(ptr, mask=None, other=None, is_async=False), 保留 tl.load 的语义，并追加异步调度提示。, 对结果会在计算密集区域复用的全局内存读取，使用 is_async=True 。, 边界瓦片上显式给出 mask 与 other ，避免越界通道读到未定义值。. 张量切片: 根据指定的子切片形状将输入张量分割为子切片网格，并提取给定坐标处的子切片。 GPU：支持..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>使用 TLE-Lite &#8212; FlagTree 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.81c3c98b-ac68-4734-adcb-0f2b2d16fbe0.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.b3540e7f-f1b7-4372-b619-ef8663039be2.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-lite';</script>
@@ -378,13 +378,13 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../release_notes/release-notes.html">发布说明</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v080.html">FlagTree 0.8.0 发布说明</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v070.html">FlagTree 0.7.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v060.html">FlagTree 0.6.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v050.html">FlagTree 0.5.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v040.html">FlagTree 0.4.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v030.html">FlagTree 0.3.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v020.html">FlagTree 0.2.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v010.html">FlagTree 0.1.0 发布</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v070.html">FlagTree 0.7.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v060.html">FlagTree 0.6.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v050.html">FlagTree 0.5.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v040.html">FlagTree 0.4.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v030.html">FlagTree 0.3.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v020.html">FlagTree 0.2.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v010.html">FlagTree 0.1.0 发布说明</a></li>
 </ul>
 </details></li>
 </ul>
@@ -611,41 +611,43 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">张量切片</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-extract-tile">tle.extract_tile</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-insert-tile">tle.insert_tile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">张量视图</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">扫描和排序操作</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">扫描和排序操作</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-cumsum">tle.cumsum</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">流水线</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">管道与阶段</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">生产者</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">消费者</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">负载字段</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">生命周期</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">简单示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">流水线</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-range">tle.range</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">管道与阶段</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">生产者</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">消费者</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">负载字段</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">生命周期</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">简单示例</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">分布式</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">跨后端的分布式原语</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">分布式内核的自动调优</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">设备网格</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">分布式</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">跨后端的分布式原语</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">分布式内核的自动调优</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">设备网格</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-device-mesh">tle.device_mesh</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">分片规范</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">同步</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">分片规范</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">同步</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-distributed-barrier">tle.distributed_barrier</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">远程访问</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">设备网格坐标与重分片</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">远程访问</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">设备网格坐标与重分片</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-shard-id">tle.shard_id</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-reshard">tle.reshard</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-distributed-dot">tle.distributed_dot</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">远程访问的目标域</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">远程访问的目标域</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dsmem">簇路径（簇内通信，DSMEM）</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#gpu-nvlink">设备路径（节点内跨 GPU 通信，NVLink 点对点传输）</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flagcx-rdma">节点路径（节点间通信，FlagCX/RDMA）</a></li>
@@ -653,11 +655,11 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-signal-wait">tle.signal_wait</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">组合示例</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">异步过滤与压缩</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">流水化瓦片后处理</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">多字段管道与选择性读取器</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">分布式交换与重分片</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">组合示例</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">异步过滤与压缩</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">流水化瓦片后处理</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">多字段管道与选择性读取器</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">分布式交换与重分片</a></li>
 </ul>
 </li>
 </ul>
@@ -682,8 +684,21 @@
 <p>您可以使用以下操作来管理内存。</p>
 <section id="tle-load">
 <h3>tle.load<a class="headerlink" href="#tle-load" title="Link to this heading">#</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">tle.load</span></code> 从 GMEM 异步加载张量。它支持异步提示。</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">is_async</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<ul class="simple">
+<li><p>签名：<code class="docutils literal notranslate"><span class="pre">tle.load(ptr,</span> <span class="pre">mask=None,</span> <span class="pre">other=None,</span> <span class="pre">is_async=False)</span></code></p></li>
+<li><p>保留 <code class="docutils literal notranslate"><span class="pre">tl.load</span></code> 的语义，并追加异步调度提示。</p></li>
+<li><p>对结果会在计算密集区域复用的全局内存读取，使用 <code class="docutils literal notranslate"><span class="pre">is_async=True</span></code>。</p></li>
+<li><p>边界瓦片上显式给出 <code class="docutils literal notranslate"><span class="pre">mask</span></code> 与 <code class="docutils literal notranslate"><span class="pre">other</span></code>，避免越界通道读到未定义值。</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">offs</span> <span class="o">=</span> <span class="n">base</span> <span class="o">+</span> <span class="n">tl</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BLOCK</span><span class="p">)</span>
+<span class="n">mask</span> <span class="o">=</span> <span class="n">offs</span> <span class="o">&lt;</span> <span class="n">n_elements</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">x_ptr</span> <span class="o">+</span> <span class="n">offs</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">other</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">is_async</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">tl</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">BK</span><span class="p">,</span> <span class="n">num_stages</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">a_ptr</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">stride_a</span><span class="p">,</span> <span class="n">is_async</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">b_ptr</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">stride_b</span><span class="p">,</span> <span class="n">is_async</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">acc</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">acc</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -713,9 +728,39 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </pre></div>
 </div>
 </section>
-</section>
 <section id="id3">
-<h2>扫描和排序操作<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<h3>张量视图<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>三种视图构造函数在全局内存张量上描述瓦片网格，内核按索引选择瓦片，不必自己计算地址。<code class="docutils literal notranslate"><span class="pre">tle.tile_load(view,</span> <span class="pre">index)</span></code> 加载 <code class="docutils literal notranslate"><span class="pre">index</span></code> 选中的瓦片。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tle.make_partition_view(ptr,</span> <span class="pre">shape,</span> <span class="pre">strides,</span> <span class="pre">tile,</span> <span class="pre">padding_value=...)</span></code>：常规分块视图，张量形状为 <code class="docutils literal notranslate"><span class="pre">shape</span></code>、元素步长为 <code class="docutils literal notranslate"><span class="pre">strides</span></code>，按 <code class="docutils literal notranslate"><span class="pre">tile</span></code> 切成瓦片；<code class="docutils literal notranslate"><span class="pre">padding_value</span></code> 决定越界瓦片读到什么值。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tle.make_strided_view(ptr,</span> <span class="pre">shape,</span> <span class="pre">strides,</span> <span class="pre">tile,</span> <span class="pre">traversal_strides=...)</span></code>：分块视图，瓦片起点按 <code class="docutils literal notranslate"><span class="pre">traversal_strides</span></code> 推进，而不是按瓦片尺寸推进。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tle.make_gather_scatter_view(ptr,</span> <span class="pre">shape,</span> <span class="pre">strides,</span> <span class="pre">tile,</span> <span class="pre">sparse_dim=...,</span> <span class="pre">padding_value=...,</span> <span class="pre">bounds_check=...)</span></code>：分块视图，沿 <code class="docutils literal notranslate"><span class="pre">sparse_dim</span></code> 的索引在每次加载时给出，用于收集与分散模式。</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 常规分块视图</span>
+<span class="n">p_view</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">make_partition_view</span><span class="p">(</span>
+    <span class="n">x_ptr</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span> <span class="n">strides</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">tile</span><span class="o">=</span><span class="p">(</span><span class="n">BM</span><span class="p">,</span> <span class="n">BN</span><span class="p">),</span> <span class="n">padding_value</span><span class="o">=</span><span class="s2">"zero"</span>
+<span class="p">)</span>
+<span class="n">tile</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">tile_load</span><span class="p">(</span><span class="n">p_view</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="n">pid_m</span><span class="p">,</span> <span class="n">pid_n</span><span class="p">))</span>
+
+<span class="c1"># 起点按步长推进的分块视图</span>
+<span class="n">s_view</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">make_strided_view</span><span class="p">(</span>
+    <span class="n">x_ptr</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span> <span class="n">strides</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">tile</span><span class="o">=</span><span class="p">(</span><span class="n">BM</span><span class="p">,</span> <span class="n">BN</span><span class="p">),</span> <span class="n">traversal_strides</span><span class="o">=</span><span class="p">(</span><span class="n">SM</span><span class="p">,</span> <span class="n">SN</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># 行维度上的收集与分散视图</span>
+<span class="n">gs_view</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">make_gather_scatter_view</span><span class="p">(</span>
+    <span class="n">x_ptr</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">N</span><span class="p">),</span> <span class="n">strides</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">tile</span><span class="o">=</span><span class="p">(</span><span class="n">BM</span><span class="p">,</span> <span class="n">BN</span><span class="p">),</span> <span class="n">sparse_dim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,),</span>
+    <span class="n">padding_value</span><span class="o">=</span><span class="s2">"zero"</span><span class="p">,</span> <span class="n">bounds_check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">gathered</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">tile_load</span><span class="p">(</span><span class="n">gs_view</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">(</span><span class="n">row_indices</span><span class="p">,</span> <span class="n">pid_n</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2>扫描和排序操作<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>扫描和排序操作提供了部分张量原语，如前缀、排名和选择，适用于基于直方图的 top-k、流压缩以及块级排序和分桶场景。</p>
 <p>TLE-Lite 将这些操作保持为高级语义，而不是将其绑定到特定的硬件实现：用户描述扫描和排序意图，后端根据硬件选择寄存器或共享内存的下层策略。</p>
 <section id="tle-cumsum">
@@ -740,10 +785,30 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </div>
 </section>
 </section>
-<section id="id4">
-<h2>流水线<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <section id="id5">
-<h3>管道与阶段<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<h2>流水线<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="tle-range">
+<h3>tle.range<a class="headerlink" href="#tle-range" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">tle.range</span></code> 是 TLE 的循环范围控制器：接受 <code class="docutils literal notranslate"><span class="pre">range</span></code> 与 <code class="docutils literal notranslate"><span class="pre">tl.range</span></code> 的参数，并追加循环调度提示。</p>
+<ul class="simple">
+<li><p>签名：<code class="docutils literal notranslate"><span class="pre">tle.range(arg1,</span> <span class="pre">arg2=None,</span> <span class="pre">step=None,</span> <span class="pre">num_stages=None,</span> <span class="pre">loop_unroll_factor=None,</span> <span class="pre">disallow_acc_multi_buffer=False,</span> <span class="pre">flatten=False,</span> <span class="pre">warp_specialize=False,</span> <span class="pre">disable_licm=False,</span> <span class="pre">reorder=False,</span> <span class="pre">loop_vectorize_factor=None)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_stages</span></code>：循环的软件流水级数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loop_unroll_factor</span></code>：作用于循环体的展开因子。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">disallow_acc_multi_buffer</span></code>：禁止累加器多缓冲。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flatten</span></code>：把嵌套循环折叠为单个循环。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warp_specialize</span></code>：为循环启用线程束专用化执行。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">disable_licm</span></code>：关闭循环不变量外提。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reorder</span></code>：按给定深度重排循环体。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loop_vectorize_factor</span></code>：作用于循环的向量化因子。</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">tle</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">BK</span><span class="p">,</span> <span class="n">num_stages</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">loop_unroll_factor</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">reorder</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">a_ptr</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">stride_a</span><span class="p">)</span>
+    <span class="n">acc</span> <span class="o">+=</span> <span class="n">a</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>管道与阶段<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">tle.pipe</span></code> 描述了生产者与一个或多个消费者之间的显式数据流边。它同时记录持有逻辑块的共享内存阶段以及使该块对消费者可见所需的同步，使得 CTA 级别的加载/计算重叠和线程束专用的生产者/消费者代码能够使用类型化描述符，而不是手动编写多个屏障。</p>
 <ul class="simple">
 <li><p><strong>签名</strong>: <code class="docutils literal notranslate"><span class="pre">tle.pipe(*,</span> <span class="pre">capacity,</span> <span class="pre">scope=&quot;cta&quot;,</span> <span class="pre">name=None,</span> <span class="pre">readers=None,</span> <span class="pre">one_shot=False,</span> <span class="pre">**fields)</span></code></p></li>
@@ -769,8 +834,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">capacity</span></code> 个阶段形成一个环形缓冲区。<code class="docutils literal notranslate"><span class="pre">iter</span></code> 映射到 <code class="docutils literal notranslate"><span class="pre">stage</span> <span class="pre">=</span> <span class="pre">iter</span> <span class="pre">%</span> <span class="pre">capacity</span></code>，使用相位位来区分重用轮次。</p></li>
 </ul>
 </section>
-<section id="id6">
-<h3>生产者<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="id7">
+<h3>生产者<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <p>生产者持有 <code class="docutils literal notranslate"><span class="pre">pipe.writer()</span></code>。它获取一个可写阶段，为逻辑块填充所有必要的字段，然后提交该块，使数据对消费者可见。</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">pipe_value.writer()</span></code> → <code class="docutils literal notranslate"><span class="pre">pipe_writer</span></code>: 为当前管道创建单个写入器端点。</p></li>
@@ -782,8 +847,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <li><p>提交是生产者侧的可见性边界。</p></li>
 </ul>
 </section>
-<section id="id7">
-<h3>消费者<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<section id="id8">
+<h3>消费者<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <p>消费者持有 <code class="docutils literal notranslate"><span class="pre">pipe.reader(...)</span></code>。它等待已发布的块，读取返回的槽位，并在所有读取完成后释放阶段。</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">pipe_value.reader(name=None,</span> <span class="pre">fields=None)</span></code> → <code class="docutils literal notranslate"><span class="pre">pipe_reader</span></code>: 创建一个消费者端点。</p></li>
@@ -797,8 +862,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <li><p>等待是消费者侧的可见性边界；释放是消费者侧的释放信号。</p></li>
 </ul>
 </section>
-<section id="id8">
-<h3>负载字段<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<section id="id9">
+<h3>负载字段<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">**fields</span></code> 定义了每个阶段携带的数据。每个字段通过名称在 <code class="docutils literal notranslate"><span class="pre">pipe_slot</span></code> 上暴露，例如 <code class="docutils literal notranslate"><span class="pre">slot.q</span></code> 或 <code class="docutils literal notranslate"><span class="pre">slot.scale</span></code>。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pipe_slot</span></code> 还暴露 <code class="docutils literal notranslate"><span class="pre">fields:</span> <span class="pre">dict[str,</span> <span class="pre">tle.gpu.buffered_tensor]</span></code>。</p></li>
@@ -811,8 +876,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <li><p>NVIDIA 下层将 CTA 作用域的 SMEM 管道映射到 NVWS/mbarrier 同步。多字段负载需要在管道字段根粒度上证明负载窗口、字段所有权、参与者数量和源顺序安全性。</p></li>
 </ul>
 </section>
-<section id="id9">
-<h3>生命周期<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id10">
+<h3>生命周期<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>SPSC 管道表示一个生产者向一个默认消费者发布数据。</p></li>
 <li><p>SPMC 管道表示一个生产者向多个命名消费者发布相同的逻辑块，例如 <code class="docutils literal notranslate"><span class="pre">(&quot;mma&quot;,</span> <span class="pre">&quot;epilogue&quot;)</span></code>。</p></li>
@@ -821,8 +886,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">one_shot=True</span></code> 表示单次就绪/完成边，通常与 <code class="docutils literal notranslate"><span class="pre">capacity=1</span></code> 一起使用；在此模式下不要依赖环形重用或 <code class="docutils literal notranslate"><span class="pre">close</span></code>。</p></li>
 </ul>
 </section>
-<section id="id10">
-<h3>简单示例<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<section id="id11">
+<h3>简单示例<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <p>自动软件流水线仍然可以通过 <code class="docutils literal notranslate"><span class="pre">tl.range(...,</span> <span class="pre">num_stages=...)</span></code> 触发。显式管道适用于需要在程序中可见生产者/消费者拆分的场景。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stage_buf</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">gpu</span><span class="o">.</span><span class="n">alloc</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="n">BLOCK</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tl</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="n">tle</span><span class="o">.</span><span class="n">gpu</span><span class="o">.</span><span class="n">smem</span><span class="p">)</span>
 <span class="n">pipe</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">pipe</span><span class="p">(</span><span class="n">capacity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="s2">"cta"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"x_pipe"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">stage_buf</span><span class="p">)</span>
@@ -841,17 +906,17 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </div>
 </section>
 </section>
-<section id="id11">
-<h2>分布式<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<section id="id12">
+<h2>分布式<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
 <p>Triton 分布式 API 由四个核心部分组成：设备网格定义、分片规范描述、同步和远程访问（点对点通信）。</p>
 <p>跨卡/跨节点的底层通信在不同层级上提供：TLE-Lite 和 TLE-Struct 的分布式原语通过 FlagCX 完成跨设备通信；TLE-Raw 则更底层，与 Raw 处于同一级别，通过 NVSHMEM 直接提供设备端通信接口（见<a class="reference internal" href="use-tle-raw.html"><span class="std std-doc">使用 TLE-Raw</span></a>），且 NVSHMEM 仅用于 NVIDIA 卡。</p>
-<section id="id12">
-<h3>跨后端的分布式原语<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<section id="id13">
+<h3>跨后端的分布式原语<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
 <p>由于 TLE-Lite 与 TLE-Struct 的分布式原语走 FlagCX 而不是某个厂商私有传输，同一份内核源码可以同时到达 NVIDIA 与国产硬件。在 FlagOS 2.3 中，分布式原语集已支持至少四个国产后端。目标集合为天数智芯、海光、昆仑芯和达摩院；2.3 验证了天数智芯、海光与昆仑芯，因为验证环境中没有达摩院的机器。每个已验证后端覆盖至少三个通算融合算子，其性能与等价的 PyTorch 实现对比测量，而不是对比理论峰值。</p>
 <p>构成这套能力的原语即下文所述的：<code class="docutils literal notranslate"><span class="pre">tle.device_mesh</span></code>（拓扑）、<code class="docutils literal notranslate"><span class="pre">tle.sharding</span></code>（分布状态）、<code class="docutils literal notranslate"><span class="pre">tle.remote</span></code>（点对点访问）、<code class="docutils literal notranslate"><span class="pre">tle.signal</span></code> / <code class="docutils literal notranslate"><span class="pre">tle.signal_wait</span></code>（信令）以及 <code class="docutils literal notranslate"><span class="pre">tle.distributed_barrier</span></code>（子网格同步）。实现了这些原语的后端，在内核层面提供与 NVIDIA 相同的契约，只是底层硬件支持程度不同。</p>
 </section>
-<section id="id13">
-<h3>分布式内核的自动调优<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<section id="id14">
+<h3>分布式内核的自动调优<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
 <p>分布式内核也参与自动调优：搜索覆盖内核的可调参数（块与瓦片尺寸、流水深度、通信阶段的启动几何），并按形状记录最优配置。搜索既可由图模式（<code class="docutils literal notranslate"><span class="pre">torch.compile</span></code> 下）触发，也可由即时模式触发，因此先在即时模式下运行、随后被编译的内核会保留已调优的配置，而不会退回默认值。</p>
 <p>自动调优按内核选择启用：未配置自动调优的内核保持静态启动参数，这对配置已由外层调度固定的内核是正确的选择。</p>
 <p>自动调优本身由 <code class="docutils literal notranslate"><span class="pre">flagtree.tune.autotune</span></code> 提供。它包装一个 Python 函数，函数的关键字参数即可调参数，因此同一个包装器既覆盖单次内核启动，也覆盖由多次启动组成的融合算子：</p>
@@ -885,8 +950,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <li><p>每个候选先跑 5 次预热，再跑 10 次计时，最后执行选中的配置以产生结果。</p></li>
 </ul>
 </section>
-<section id="id14">
-<h3>设备网格<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<section id="id15">
+<h3>设备网格<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
 <section id="tle-device-mesh">
 <h4>tle.device_mesh<a class="headerlink" href="#tle-device-mesh" title="Link to this heading">#</a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">tle.device_mesh</span></code> 定义物理设备的拓扑结构。它是所有分布式操作的基础上下文。</p>
@@ -953,8 +1018,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </div>
 </section>
 </section>
-<section id="id15">
-<h3>分片规范<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<section id="id16">
+<h3>分片规范<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">tle.sharding</span></code> 用于声明张量在设备网格上的当前分布状态。分割列表描述了张量的每个维度如何在网格上分区，而部分和列表指示张量是否处于部分和状态。任何未显式提及的网格轴被视为广播（复制）。</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">tle.S(axis)</span></code>：分割——表示张量维度沿指定的网格轴分区。</p></li>
@@ -984,8 +1049,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </pre></div>
 </div>
 </section>
-<section id="id16">
-<h3>同步<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<section id="id17">
+<h3>同步<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
 <p>在复杂的分布式算子中——例如 Ring-AllReduce 或具有独立行/列通信的流水线执行——我们通常只需要同步同一”行”或”列”内的线程块，而不是整个集群。全局同步会引入不必要的等待开销。
 此 API 支持子网格同步，这意味着在大型物理集群中，我们可以定义多个逻辑”通信组”，并在每个组内独立执行同步。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">distributed_barrier</span><span class="p">(</span><span class="n">mesh</span><span class="p">):</span>
@@ -1011,8 +1076,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </div>
 </section>
 </section>
-<section id="id17">
-<h3>远程访问<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<section id="id18">
+<h3>远程访问<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">tle.remote</span></code> 用于获取位于另一设备上的张量的句柄。这对应于点对点通信或直接内存访问（例如 RDMA/NVLink 加载）。它使内核能够显式地从特定分片访问数据。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">remote</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">shard_id</span><span class="p">,</span> <span class="n">scope</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -1035,8 +1100,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </pre></div>
 </div>
 </section>
-<section id="id18">
-<h3>设备网格坐标与重分片<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<section id="id19">
+<h3>设备网格坐标与重分片<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
 <section id="tle-shard-id">
 <h4>tle.shard_id<a class="headerlink" href="#tle-shard-id" title="Link to this heading">#</a></h4>
 <ul class="simple">
@@ -1078,8 +1143,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <p>该接口在当前版本中仍为预留入口，尚未实现（调用会抛出 <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>）。</p>
 </section>
 </section>
-<section id="id19">
-<h3>远程访问的目标域<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<section id="id20">
+<h3>远程访问的目标域<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">tle.remote</span></code> 获取其他设备上数据分片的访问句柄，对应点对点通信或直接内存访问（RDMA/NVLink 加载）。当前实现按 <code class="docutils literal notranslate"><span class="pre">space</span></code> 区分三种目标域：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">remote</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">shard_id</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
            <span class="n">offset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">coopkind</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">context_id</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -1242,10 +1307,10 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <p><code class="docutils literal notranslate"><span class="pre">wait_kind</span></code> 选择等待模式：<code class="docutils literal notranslate"><span class="pre">&quot;signal&quot;</span></code> 等待槽位值达到 <code class="docutils literal notranslate"><span class="pre">target</span></code>；<code class="docutils literal notranslate"><span class="pre">&quot;counter&quot;</span></code> 等待槽位中的计数器达到 <code class="docutils literal notranslate"><span class="pre">target</span></code>；<code class="docutils literal notranslate"><span class="pre">&quot;shadow&quot;</span></code> 从运行时本地维护的影子缓冲区读取目标值，因此必须省略 <code class="docutils literal notranslate"><span class="pre">target</span></code>。<code class="docutils literal notranslate"><span class="pre">slot_id</span></code> 与 <code class="docutils literal notranslate"><span class="pre">tle.signal</span></code> 共享同一信号槽位命名空间。<code class="docutils literal notranslate"><span class="pre">group_kind</span></code> 和 <code class="docutils literal notranslate"><span class="pre">context_idx</span></code> 的语义与 <code class="docutils literal notranslate"><span class="pre">tle.signal</span></code> 一致。<code class="docutils literal notranslate"><span class="pre">order</span></code> 约束等待操作的内存序，由于 <code class="docutils literal notranslate"><span class="pre">tle.signal_wait</span></code> 是读取操作，仅允许 <code class="docutils literal notranslate"><span class="pre">&quot;relaxed&quot;</span></code> 和 <code class="docutils literal notranslate"><span class="pre">&quot;acquire&quot;</span></code>，大多数情况下默认值 <code class="docutils literal notranslate"><span class="pre">&quot;acquire&quot;</span></code> 是正确的选择。</p>
 </section>
 </section>
-<section id="id20">
-<h3>组合示例<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
 <section id="id21">
-<h4>异步过滤与压缩<a class="headerlink" href="#id21" title="Link to this heading">#</a></h4>
+<h3>组合示例<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
+<section id="id22">
+<h4>异步过滤与压缩<a class="headerlink" href="#id22" title="Link to this heading">#</a></h4>
 <p>组合 <code class="docutils literal notranslate"><span class="pre">tle.load</span></code> 和 <code class="docutils literal notranslate"><span class="pre">tle.cumsum</span></code>：先用带掩码的异步加载读入一个瓦片，再根据谓词生成有效标志，最后用 <code class="docutils literal notranslate"><span class="pre">tle.cumsum</span></code> 生成紧凑写回偏移和当前块的有效总数。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pid</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">program_id</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">offs</span> <span class="o">=</span> <span class="n">pid</span> <span class="o">*</span> <span class="n">BLOCK</span> <span class="o">+</span> <span class="n">tl</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BLOCK</span><span class="p">)</span>
@@ -1263,8 +1328,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </pre></div>
 </div>
 </section>
-<section id="id22">
-<h4>流水化瓦片后处理<a class="headerlink" href="#id22" title="Link to this heading">#</a></h4>
+<section id="id23">
+<h4>流水化瓦片后处理<a class="headerlink" href="#id23" title="Link to this heading">#</a></h4>
 <p>组合 <code class="docutils literal notranslate"><span class="pre">tle.pipe</span></code>、共享内存指针视图和张量切片。生产者把全局瓦片分阶段写入共享内存；消费者读取就绪阶段，对其中一个子瓦片做局部变换，再把更新后的完整瓦片写回输出。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tile_buf</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">gpu</span><span class="o">.</span><span class="n">alloc</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="n">BM</span><span class="p">,</span> <span class="n">BN</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tl</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="n">tle</span><span class="o">.</span><span class="n">gpu</span><span class="o">.</span><span class="n">smem</span><span class="p">)</span>
 <span class="n">pipe</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">pipe</span><span class="p">(</span><span class="n">capacity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="s2">"cta"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"post_pipe"</span><span class="p">,</span> <span class="n">tile</span><span class="o">=</span><span class="n">tile_buf</span><span class="p">)</span>
@@ -1291,8 +1356,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </pre></div>
 </div>
 </section>
-<section id="id23">
-<h4>多字段管道与选择性读取器<a class="headerlink" href="#id23" title="Link to this heading">#</a></h4>
+<section id="id24">
+<h4>多字段管道与选择性读取器<a class="headerlink" href="#id24" title="Link to this heading">#</a></h4>
 <p>组合多字段管道负载和读取器字段子集。一条管道槽位同时承载 TMA 产生的瓦片和本地写入的缩放向量；矩阵乘读取器只订阅瓦片，尾声读取器同时消费瓦片和缩放。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">gpu</span><span class="o">.</span><span class="n">alloc</span><span class="p">([</span><span class="n">PIPE_CAPACITY</span><span class="p">,</span> <span class="n">BM</span><span class="p">,</span> <span class="n">BK</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tl</span><span class="o">.</span><span class="n">float16</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="n">tle</span><span class="o">.</span><span class="n">gpu</span><span class="o">.</span><span class="n">smem</span><span class="p">)</span>
 <span class="n">scale</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">gpu</span><span class="o">.</span><span class="n">alloc</span><span class="p">(</span>
@@ -1331,8 +1396,8 @@ GPU：支持提取到寄存器和共享内存中。</p>
 </pre></div>
 </div>
 </section>
-<section id="id24">
-<h4>分布式交换与重分片<a class="headerlink" href="#id24" title="Link to this heading">#</a></h4>
+<section id="id25">
+<h4>分布式交换与重分片<a class="headerlink" href="#id25" title="Link to this heading">#</a></h4>
 <p>组合 <code class="docutils literal notranslate"><span class="pre">tle.device_mesh</span></code>、<code class="docutils literal notranslate"><span class="pre">tle.sharding</span></code>、<code class="docutils literal notranslate"><span class="pre">tle.shard_id</span></code>、<code class="docutils literal notranslate"><span class="pre">tle.remote</span></code>、<code class="docutils literal notranslate"><span class="pre">tle.distributed_barrier</span></code> 和 <code class="docutils literal notranslate"><span class="pre">tle.reshard</span></code>。当前分片读取相邻设备的瓦片完成环风格交换，然后构造复制的视图进入本地计算。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mesh</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">device_mesh</span><span class="p">({</span><span class="s2">"node"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"device"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>
 <span class="n">x_spec</span> <span class="o">=</span> <span class="n">tle</span><span class="o">.</span><span class="n">sharding</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="p">[</span><span class="s2">"device"</span><span class="p">],</span> <span class="n">partial</span><span class="o">=</span><span class="p">[])</span>
@@ -1418,41 +1483,43 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">张量切片</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-extract-tile">tle.extract_tile</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-insert-tile">tle.insert_tile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">张量视图</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">扫描和排序操作</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">扫描和排序操作</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-cumsum">tle.cumsum</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">流水线</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">管道与阶段</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">生产者</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">消费者</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">负载字段</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">生命周期</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">简单示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">流水线</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-range">tle.range</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">管道与阶段</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">生产者</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">消费者</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">负载字段</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">生命周期</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">简单示例</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">分布式</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">跨后端的分布式原语</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">分布式内核的自动调优</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">设备网格</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">分布式</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">跨后端的分布式原语</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">分布式内核的自动调优</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">设备网格</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-device-mesh">tle.device_mesh</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">分片规范</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">同步</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">分片规范</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">同步</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-distributed-barrier">tle.distributed_barrier</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">远程访问</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">设备网格坐标与重分片</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">远程访问</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">设备网格坐标与重分片</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-shard-id">tle.shard_id</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-reshard">tle.reshard</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-distributed-dot">tle.distributed_dot</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">远程访问的目标域</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">远程访问的目标域</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dsmem">簇路径（簇内通信，DSMEM）</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#gpu-nvlink">设备路径（节点内跨 GPU 通信，NVLink 点对点传输）</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flagcx-rdma">节点路径（节点间通信，FlagCX/RDMA）</a></li>
@@ -1460,11 +1527,11 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-signal-wait">tle.signal_wait</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">组合示例</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">异步过滤与压缩</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">流水化瓦片后处理</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">多字段管道与选择性读取器</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">分布式交换与重分片</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">组合示例</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">异步过滤与压缩</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">流水化瓦片后处理</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">多字段管道与选择性读取器</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">分布式交换与重分片</a></li>
 </ul>
 </li>
 </ul>

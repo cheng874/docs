@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-common-ir.b578ca2c-1bea-4fd5-9c6a-8f0c38cabb9f.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-common-ir.f15fe033-bf2b-4730-82b7-bae649030c07.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-common-ir';</script>
@@ -377,14 +377,14 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">📑 Release Notes</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../release_notes/release-notes.html">Release Notes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v080.html">FlagTree 0.8.0 Release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v070.html">FlagTree 0.7.0 Release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v060.html">FlagTree 0.6.0 Release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v050.html">FlagTree 0.5.0 Release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v040.html">FlagTree 0.4.0 release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v030.html">FlagTree 0.3.0 release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v020.html">FlagTree 0.2.0 release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v010.html">FlagTree 0.1.0 release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v080.html">FlagTree 0.8.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v070.html">FlagTree 0.7.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v060.html">FlagTree 0.6.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v050.html">FlagTree 0.5.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v040.html">FlagTree 0.4.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v030.html">FlagTree 0.3.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v020.html">FlagTree 0.2.0 Release Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v010.html">FlagTree 0.1.0 Release Notes</a></li>
 </ul>
 </details></li>
 </ul>
@@ -715,10 +715,13 @@ python<span class="w"> </span>test/CommonIR/native_matmul_gpu.py
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tle.dsa.workspace</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">workspace(base,</span> <span class="pre">capacity,</span> <span class="pre">shape,</span> <span class="pre">dtype,</span> <span class="pre">strides=None,</span> <span class="pre">stage_stride=None)</span></code></p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tle.dsa.hint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hint(**kwargs)</span></code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">tle.dsa.workspace</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Workspace</span></code> over a caller-provided global-memory ring buffer; <code class="docutils literal notranslate"><span class="pre">slot(stage)</span></code> returns the pointer of one stage. The memory spaces are the Ascend ones (<code class="docutils literal notranslate"><span class="pre">tle.dsa.ascend.UB</span></code>, <code class="docutils literal notranslate"><span class="pre">L1</span></code>, <code class="docutils literal notranslate"><span class="pre">L0A</span></code>, <code class="docutils literal notranslate"><span class="pre">L0B</span></code>, <code class="docutils literal notranslate"><span class="pre">L0C</span></code>), and the pipe and event enumerations come from <code class="docutils literal notranslate"><span class="pre">tle.dsa.ascend.PIPE</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">tle.dsa.hint(...)</span></code> declares hints that stay active until the end of the block. <code class="docutils literal notranslate"><span class="pre">tle.dsa.workspace</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Workspace</span></code> over a caller-provided global-memory ring buffer; <code class="docutils literal notranslate"><span class="pre">slot(stage)</span></code> returns the pointer of one stage. The memory spaces are the Ascend ones (<code class="docutils literal notranslate"><span class="pre">tle.dsa.ascend.UB</span></code>, <code class="docutils literal notranslate"><span class="pre">L1</span></code>, <code class="docutils literal notranslate"><span class="pre">L0A</span></code>, <code class="docutils literal notranslate"><span class="pre">L0B</span></code>, <code class="docutils literal notranslate"><span class="pre">L0C</span></code>), and the pipe and event enumerations come from <code class="docutils literal notranslate"><span class="pre">tle.dsa.ascend.PIPE</span></code>.</p>
 </section>
 <section id="verify-a-common-ir-build">
 <h2>Verify a Common IR build<a class="headerlink" href="#verify-a-common-ir-build" title="Link to this heading">#</a></h2>

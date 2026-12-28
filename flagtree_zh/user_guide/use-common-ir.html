@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-common-ir.8ffed3f7-1121-40b8-abff-161191635508.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-common-ir.ff5b89f8-baf5-4238-9adc-b87007855616.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-common-ir';</script>
@@ -378,13 +378,13 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../release_notes/release-notes.html">发布说明</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v080.html">FlagTree 0.8.0 发布说明</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v070.html">FlagTree 0.7.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v060.html">FlagTree 0.6.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v050.html">FlagTree 0.5.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v040.html">FlagTree 0.4.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v030.html">FlagTree 0.3.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v020.html">FlagTree 0.2.0 发布</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v010.html">FlagTree 0.1.0 发布</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v070.html">FlagTree 0.7.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v060.html">FlagTree 0.6.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v050.html">FlagTree 0.5.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v040.html">FlagTree 0.4.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v030.html">FlagTree 0.3.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v020.html">FlagTree 0.2.0 发布说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release_notes/release_notes_v010.html">FlagTree 0.1.0 发布说明</a></li>
 </ul>
 </details></li>
 </ul>
@@ -721,7 +721,7 @@ python<span class="w"> </span>test/CommonIR/native_matmul_gpu.py
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">tle.dsa.workspace</span></code> 返回一个基于调用方提供的全局内存环形缓冲区的 <code class="docutils literal notranslate"><span class="pre">Workspace</span></code>，<code class="docutils literal notranslate"><span class="pre">slot(stage)</span></code> 返回其中一个阶段的指针。存储空间使用昇腾的地址空间（<code class="docutils literal notranslate"><span class="pre">tle.dsa.ascend.UB</span></code>、<code class="docutils literal notranslate"><span class="pre">L1</span></code>、<code class="docutils literal notranslate"><span class="pre">L0A</span></code>、<code class="docutils literal notranslate"><span class="pre">L0B</span></code>、<code class="docutils literal notranslate"><span class="pre">L0C</span></code>），流水与事件枚举来自 <code class="docutils literal notranslate"><span class="pre">tle.dsa.ascend.PIPE</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">tle.dsa.hint(...)</span></code> 在块内声明提示，块结束前一直有效。<code class="docutils literal notranslate"><span class="pre">tle.dsa.workspace</span></code> 返回一个基于调用方提供的全局内存环形缓冲区的 <code class="docutils literal notranslate"><span class="pre">Workspace</span></code>，<code class="docutils literal notranslate"><span class="pre">slot(stage)</span></code> 返回其中一个阶段的指针。存储空间使用昇腾的地址空间（<code class="docutils literal notranslate"><span class="pre">tle.dsa.ascend.UB</span></code>、<code class="docutils literal notranslate"><span class="pre">L1</span></code>、<code class="docutils literal notranslate"><span class="pre">L0A</span></code>、<code class="docutils literal notranslate"><span class="pre">L0B</span></code>、<code class="docutils literal notranslate"><span class="pre">L0C</span></code>），流水与事件枚举来自 <code class="docutils literal notranslate"><span class="pre">tle.dsa.ascend.PIPE</span></code>。</p>
 </section>
 <section id="id5">
 <h2>验证 Common IR 构建<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
