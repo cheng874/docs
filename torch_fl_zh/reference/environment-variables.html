@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/environment-variables.44d448f4-bbcc-4376-8e69-5dff2f3726fe.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/environment-variables.80c1fcd7-4a82-40b7-aad1-c297d47bf01c.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/environment-variables';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -788,6 +788,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 <td><p>保留 flex-attention 硬编码的 <code class="docutils literal notranslate"><span class="pre">{cuda,</span> <span class="pre">cpu,</span> <span class="pre">xpu,</span> <span class="pre">hpu}</span></code> 设备白名单</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TORCH_DEVICE_BACKEND_AUTOLOAD</span></code></p></td>
+<td><p>未设置时由 torch_fl 设定</p></td>
+<td><p>PyTorch 的设备后端 entry-point 自动加载（变量归 PyTorch 所有）。torch_fl 在 MUSA 构建上把它设为 <code class="docutils literal notranslate"><span class="pre">0</span></code>，避免 <code class="docutils literal notranslate"><span class="pre">torch_musa</span></code> 等厂商插件在 <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">torch</span></code> 期间抢占 <code class="docutils literal notranslate"><span class="pre">PrivateUse1</span></code>；自行设为 <code class="docutils literal notranslate"><span class="pre">0</span></code> 会关闭全部后端 entry point，此时进程必须显式 <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">torch_fl</span></code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -957,7 +961,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 25, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

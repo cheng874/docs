@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/features.db9e71f5-1280-486f-a8c2-ab285fffe185.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/features.81e4f93f-d76e-4656-a6de-06dd37eb3447.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/features';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -552,6 +552,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-hardware-backends">Supported Hardware Backends</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-maturity-lifecycle">Operator Maturity Lifecycle</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-rules">Design Rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-with-flaggems-and-vllm-plugin-fl">Relationship with FlagGems and vllm-plugin-fl</a></li>
 </ul>
             </nav>
         </div>
@@ -706,6 +707,23 @@
 </ul>
 <p>See the <a class="reference internal" href="../reference/operator_list.html"><span class="std std-doc">Operator List</span></a> for the full 254-operator inventory.</p>
 </section>
+<section id="relationship-with-flaggems-and-vllm-plugin-fl">
+<h2>Relationship with FlagGems and vllm-plugin-fl<a class="headerlink" href="#relationship-with-flaggems-and-vllm-plugin-fl" title="Link to this heading">#</a></h2>
+<p>The three repositories work together, each with a distinct role:</p>
+<ul class="simple">
+<li><p><strong>FlagGems</strong>: The general-purpose FlagGems operator library. It provides common PyTorch/Triton operator replacements and registers them into PyTorch dispatch via <code class="docutils literal notranslate"><span class="pre">flag_gems.enable()</span></code> / <code class="docutils literal notranslate"><span class="pre">flag_gems.use_gems()</span></code>.</p></li>
+<li><p><strong>FlagGems-vllm</strong>: This repository. It contains vLLM-scenario operator implementations plus tests and benchmarks, keeping implementations aligned with FlagGems for shared operators. Operators are exposed through the <code class="docutils literal notranslate"><span class="pre">flaggems_vllm</span></code> Python package — for example <code class="docutils literal notranslate"><span class="pre">flaggems_vllm.grouped_topk</span></code>, <code class="docutils literal notranslate"><span class="pre">flaggems_vllm.fused_experts_impl</span></code>, and <code class="docutils literal notranslate"><span class="pre">flaggems_vllm.moe_align_block_size</span></code>.</p></li>
+<li><p><strong>vllm-plugin-fl</strong>: The vLLM plugin layer. It imports FlagGems and calls <code class="docutils literal notranslate"><span class="pre">flag_gems.enable()</span></code> to use FlagGems as the global operator backend; for vLLM-specific fused kernels that are not enabled through PyTorch dispatch, it imports and calls operators from FlagGems-vLLM explicitly.</p></li>
+</ul>
+<p>The call flow in a typical vLLM plugin environment:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>vLLM
+    -&gt; vllm-plugin-fl
+            -&gt; flag_gems.enable()  registers general FlagGems operators
+            -&gt; flaggems_vllm.&lt;operator&gt;()  calls vLLM-specific fused operators
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">FlagGems</span></code> and <code class="docutils literal notranslate"><span class="pre">FlagGems-vllm</span></code> are complementary: <code class="docutils literal notranslate"><span class="pre">FlagGems</span></code> provides the general operator foundation, while <code class="docutils literal notranslate"><span class="pre">FlagGems-vllm</span></code> provides vLLM-oriented kernels and the compatibility tests/benchmarks consumed by <code class="docutils literal notranslate"><span class="pre">vllm-plugin-fl</span></code>.</p>
+</section>
 </section>
 
 
@@ -758,6 +776,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-hardware-backends">Supported Hardware Backends</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-maturity-lifecycle">Operator Maturity Lifecycle</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-rules">Design Rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-with-flaggems-and-vllm-plugin-fl">Relationship with FlagGems and vllm-plugin-fl</a></li>
 </ul>
   </nav></div>
 
@@ -791,7 +810,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 25, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

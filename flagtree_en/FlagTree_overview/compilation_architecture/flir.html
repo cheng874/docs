@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.82f3174d-3ac9-49db-a88e-28d086701e68.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.722add81-f279-4bf8-87d1-b69553664884.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/flir';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -449,6 +449,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../user_guide/arm64.html">Arm64</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/use-common-ir.html">Use Common IR</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/examples.html">Examples</a></li>
 </ul>
 </details></li>
@@ -612,6 +613,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-layout-and-vectorization-decisions">Inspecting layout and vectorization decisions</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-ir">Common IR</a></li>
 </ul>
             </nav>
         </div>
@@ -692,6 +694,11 @@ position of the FLIR in the compilation pipeline.</p>
 <p>The MetaX layout surface is still proposed: <code class="docutils literal notranslate"><span class="pre">tle.gpu.set_layout</span></code> and the <code class="docutils literal notranslate"><span class="pre">&#64;triton.layout_tune()</span></code> integration are pending design, together with the layout cost model, the L1 reuse model and the Warp integration case (FEP-0166 is <code class="docutils literal notranslate"><span class="pre">Provisional</span></code>). Until those land, the switches above describe how the existing passes are inspected — they are not a supported tuning API.</p>
 </section>
 </section>
+<section id="common-ir">
+<h2>Common IR<a class="headerlink" href="#common-ir" title="Link to this heading">#</a></h2>
+<p>FLIR hosts the Common IR dialect itself: the dialect is named <code class="docutils literal notranslate"><span class="pre">tile</span></code>, its types are <code class="docutils literal notranslate"><span class="pre">!tile.buf</span></code> and <code class="docutils literal notranslate"><span class="pre">!tile.tensor</span></code>, and its operations cover allocation, sub-views, copies, loads and stores, Cube and Vector work, cross-engine synchronization and explicit layouts. FlagTree registers that dialect and the conversion pass only in a build that compiles Common IR support, and exposes a single capability query to Python through <code class="docutils literal notranslate"><span class="pre">triton._common_ir</span></code>, which reports <code class="docutils literal notranslate"><span class="pre">AVAILABLE</span></code> for the compiled-in capability and <code class="docutils literal notranslate"><span class="pre">ENABLED</span></code> for the effective switch after the run-time gate.</p>
+<p>The conversion out of Common IR is per backend: <code class="docutils literal notranslate"><span class="pre">CommonIRToTTGIR</span></code> on GPU builds, <code class="docutils literal notranslate"><span class="pre">CommonIRToHIVM</span></code> on Ascend, and the Common IR layout and asynchronous-copy passes on MetaX. The dialect, the types and the operations are described in <a class="reference internal" href="features-tle.html"><span class="std std-doc">TLE-Lite, TLE-Struct, and TLE-Raw</span></a>; the build-time and run-time switches are described in <a class="reference internal" href="../../user_guide/use-common-ir.html"><span class="std std-doc">Use Common IR</span></a>.</p>
+</section>
 </section>
 
 
@@ -750,6 +757,7 @@ position of the FLIR in the compilation pipeline.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-layout-and-vectorization-decisions">Inspecting layout and vectorization decisions</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-ir">Common IR</a></li>
 </ul>
   </nav></div>
 
@@ -783,7 +791,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 25, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

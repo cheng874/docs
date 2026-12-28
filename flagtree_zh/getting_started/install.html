@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/install.a1f84cc2-6dcf-4efa-9397-8f12784d0e6c.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/install.73e12b8e-caa8-4d81-ac93-e5b9f9ca15a1.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/install';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -449,6 +449,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../user_guide/arm64.html">Arm64</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/use-common-ir.html">使用 Common IR</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/examples.html">示例</a></li>
 </ul>
 </details></li>
@@ -607,6 +608,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#docker">方式一：从预构建的 Docker 镜像安装</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">方式二：从源码安装</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wheel">方式三：安装 wheel 包</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-ir">构建 Common IR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">运行测试</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">常见问题</a></li>
 </ul>
@@ -822,6 +824,18 @@ python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </s
 <p>带 <code class="docutils literal notranslate"><span class="pre">a1</span></code> 后缀的版本（iluvatar <code class="docutils literal notranslate"><span class="pre">0.8.0a1</span></code>、tsingmicro <code class="docutils literal notranslate"><span class="pre">0.8.1a1</span></code>）为上游 alpha 预发布：可以安装，但不是稳定版。</p>
 <p>FlagTree 的历史版本可在 https://resource.flagos.net/#browse/search/pypi/=repository_name%3Dflagos-pypi-hosted%20AND%20name.raw%3Dflagtree 找到。</p>
 </section>
+<section id="common-ir">
+<h2>构建 Common IR<a class="headerlink" href="#common-ir" title="Link to this heading">#</a></h2>
+<p>Common IR 支持在构建期决定。<code class="docutils literal notranslate"><span class="pre">enflame</span></code>、<code class="docutils literal notranslate"><span class="pre">hcu</span></code>、<code class="docutils literal notranslate"><span class="pre">iluvatar</span></code>、<code class="docutils literal notranslate"><span class="pre">metax</span></code>、<code class="docutils literal notranslate"><span class="pre">mthreads</span></code> 构建默认下载 <a class="reference external" href="https://github.com/flagos-ai/flir">FLIR</a> 到 <code class="docutils literal notranslate"><span class="pre">third_party/flir</span></code> 并编译 Common IR 支持；<code class="docutils literal notranslate"><span class="pre">ascend</span></code> 与 <code class="docutils literal notranslate"><span class="pre">tsingmicro</span></code> 构建同样使用 FLIR。NVIDIA 与 AMD 构建默认不编译 Common IR；在 NVIDIA 上需在安装时显式开启：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">FLAGTREE_COMMON_IR</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.<span class="w"> </span>--no-build-isolation<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>构建完成后，确认编译期能力与实际生效的开关：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">python3</span> <span class="o">-</span><span class="n">c</span> <span class="s1">'from triton._common_ir import AVAILABLE, ENABLED; print(AVAILABLE, ENABLED)'</span>
+</pre></div>
+</div>
+<p>含 Common IR 支持的构建默认走 Common IR 路径；在启动进程前导出 <code class="docutils literal notranslate"><span class="pre">FLAGTREE_COMMON_IR=0</span></code> 可回退到原生路径。开启或关闭编译支持需要重新构建 FlagTree，因为它不是逐内核的选项。使用方法见<a class="reference internal" href="../user_guide/use-common-ir.html"><span class="std std-doc">使用 Common IR</span></a>。</p>
+</section>
 <section id="id3">
 <h2>运行测试<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>安装完成后，您通常可以运行以下测试。有关特定后端支持的测试，请参考对应分支中的 .github/workflow/${backend_name}-build-and-test.yml。</p>
@@ -903,6 +917,7 @@ strings<span class="w"> </span>/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30<spa
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#docker">方式一：从预构建的 Docker 镜像安装</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">方式二：从源码安装</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wheel">方式三：安装 wheel 包</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-ir">构建 Common IR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">运行测试</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">常见问题</a></li>
 </ul>
@@ -938,7 +953,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 25, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

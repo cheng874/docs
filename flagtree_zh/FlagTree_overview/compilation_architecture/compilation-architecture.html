@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="FlagTree_overview/compilation_architecture/compilation-architecture.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagTree 保留了 Triton 的核心架构，但引入了一个可扩展框架。该框架专门设计用于支持多后端编译和三级编译器语言，如 特性 部分所述。 通用架构, FlagTree 可扩展框架, Hints- Hints 简介, Hints 在编译过程中的处理., TLE-Lite、TLE-Struct 和 TLE-Raw- TLE-Lite、TLE-Struct 和 TLE-Raw 简介, TLE 在编译过程中的处理, 可选的 GPU CommonIR Lowering., FLIR：统一中间层- 概述, 在编译管线中的位置, 核心能力, FlagOS 2.3 的平台升级- 昇腾平台, G..." />
+<meta property="og:description" content="FlagTree 保留了 Triton 的核心架构，但引入了一个可扩展框架。该框架专门设计用于支持多后端编译和三级编译器语言，如 特性 部分所述。 通用架构, FlagTree 可扩展框架, Hints- Hints 简介, Hints 在编译过程中的处理., TLE-Lite、TLE-Struct 和 TLE-Raw- TLE-Lite、TLE-Struct 和 TLE-Raw 简介, TLE 在编译过程中的处理, Common IR, 可选的 GPU Common IR 下沉., FLIR：统一中间层- 概述, 在编译管线中的位置, 核心能力, FlagOS 2.3 的平台升级- 昇..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagTree 保留了 Triton 的核心架构，但引入了一个可扩展框架。该框架专门设计用于支持多后端编译和三级编译器语言，如 特性 部分所述。 通用架构, FlagTree 可扩展框架, Hints- Hints 简介, Hints 在编译过程中的处理., TLE-Lite、TLE-Struct 和 TLE-Raw- TLE-Lite、TLE-Struct 和 TLE-Raw 简介, TLE 在编译过程中的处理, 可选的 GPU CommonIR Lowering., FLIR：统一中间层- 概述, 在编译管线中的位置, 核心能力, FlagOS 2.3 的平台升级- 昇腾平台, G..." />
+<meta name="description" content="FlagTree 保留了 Triton 的核心架构，但引入了一个可扩展框架。该框架专门设计用于支持多后端编译和三级编译器语言，如 特性 部分所述。 通用架构, FlagTree 可扩展框架, Hints- Hints 简介, Hints 在编译过程中的处理., TLE-Lite、TLE-Struct 和 TLE-Raw- TLE-Lite、TLE-Struct 和 TLE-Raw 简介, TLE 在编译过程中的处理, Common IR, 可选的 GPU Common IR 下沉., FLIR：统一中间层- 概述, 在编译管线中的位置, 核心能力, FlagOS 2.3 的平台升级- 昇..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagTree 编译架构 &#8212; FlagTree 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compilation-architecture.051ca3b7-d799-4637-9c31-1fb5fda80c5c.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compilation-architecture.d27b9296-c7f3-4a61-b137-2304790be146.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/compilation-architecture';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -445,6 +445,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../user_guide/arm64.html">Arm64</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user_guide/use-common-ir.html">使用 Common IR</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../user_guide/examples.html">示例</a></li>
 </ul>
 </details></li>
@@ -616,7 +617,8 @@
 <li class="toctree-l1"><a class="reference internal" href="features-tle.html">TLE-Lite、TLE-Struct 和 TLE-Raw</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="features-tle.html#id1">TLE-Lite、TLE-Struct 和 TLE-Raw 简介</a></li>
 <li class="toctree-l2"><a class="reference internal" href="features-tle.html#tle">TLE 在编译过程中的处理</a></li>
-<li class="toctree-l2"><a class="reference internal" href="features-tle.html#gpu-commonir-lowering">可选的 GPU CommonIR Lowering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features-tle.html#common-ir">Common IR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features-tle.html#gpu-common-ir">可选的 GPU Common IR 下沉</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="flir.html">FLIR：统一中间层</a><ul>
@@ -626,9 +628,10 @@
 <li class="toctree-l2"><a class="reference internal" href="flir.html#flagos-2-3">FlagOS 2.3 的平台升级</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="flir.html#id4">昇腾平台</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html#gpgpu">GPGPU 平台</a></li>
-<li class="toctree-l3"><a class="reference internal" href="flir.html#layout">检查 Layout 与向量化的决策过程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flir.html#id5">检查布局与向量化的决策过程</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="flir.html#common-ir">Common IR</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="compiler-optimizations.html">编译器优化与 FlagTune</a><ul>
@@ -708,7 +711,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 25, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>

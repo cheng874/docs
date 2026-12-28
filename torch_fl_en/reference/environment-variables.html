@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/reference/environment-variables.b388e86b-389a-42f2-a5ae-0e6ea6839f36.js"></script>
+    <script defer="defer" src="../_static/tippy/reference/environment-variables.2bbff34b-8fbc-4ce1-871e-c8ea24aa3d8f.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/environment-variables';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -788,6 +788,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 <td><p>Leave flex-attention’s hard-coded <code class="docutils literal notranslate"><span class="pre">{cuda,</span> <span class="pre">cpu,</span> <span class="pre">xpu,</span> <span class="pre">hpu}</span></code> device gate in place</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TORCH_DEVICE_BACKEND_AUTOLOAD</span></code></p></td>
+<td><p>set if unset</p></td>
+<td><p>PyTorch’s device-backend entry-point autoload (owned by PyTorch). torch_fl sets it to <code class="docutils literal notranslate"><span class="pre">0</span></code> on MUSA builds so vendor plugins such as <code class="docutils literal notranslate"><span class="pre">torch_musa</span></code> do not claim <code class="docutils literal notranslate"><span class="pre">PrivateUse1</span></code> during <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">torch</span></code>; setting <code class="docutils literal notranslate"><span class="pre">0</span></code> yourself disables every backend entry point, so that process must <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">torch_fl</span></code> explicitly</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -957,7 +961,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 25, 2026.
+  Last updated on Dec 28, 2026.
   <br/>
 </p>
   </div>
