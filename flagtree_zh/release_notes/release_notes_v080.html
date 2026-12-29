@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release_notes_v080.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="新增特性- 后端：- 新增 intellifusion 后端集成（云天励飞，基于 Triton 3.8）。, 新增 evas 后端集成（奕行智能，基于 Triton 3.6）。普通@triton.jit kernel 经 FLIR 降到 Linalg 与厂商 SDK，再交由厂商编译器完成。, 以下后端升级支持新硬件： nvidia 支持 NVIDIA B200（SM100）、 iluvatar 支持天数 BI300、 ppu 支持平头哥 890、 hcu 支持海光 BW1100、 ascend 支持华为 950。., Triton 3.7 接口兼容：- 分析了需要兼容的 Python A..." />
+<meta property="og:description" content="新增特性- 后端：- 新增 intellifusion 后端集成（云天励飞，基于 Triton 3.8）。, 新增 evas 后端集成（奕行智能，基于 Triton 3.6）。, 以下后端升级支持新硬件： ppu 支持平头哥 890、 hcu 支持海光 BW1100。., Triton 3.7 接口兼容：- 分析了需要兼容的 Python API 列表，新增 plugin-fl 下一版本所需的 Triton 3.7 接口，同时保留 Triton 3.6 的接口。, 两套接口在同一次发布中并存，FlagGems 的算子实现无需修改。., FlagMega v0.1，端到端模型到 megak..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="新增特性- 后端：- 新增 intellifusion 后端集成（云天励飞，基于 Triton 3.8）。, 新增 evas 后端集成（奕行智能，基于 Triton 3.6）。普通@triton.jit kernel 经 FLIR 降到 Linalg 与厂商 SDK，再交由厂商编译器完成。, 以下后端升级支持新硬件： nvidia 支持 NVIDIA B200（SM100）、 iluvatar 支持天数 BI300、 ppu 支持平头哥 890、 hcu 支持海光 BW1100、 ascend 支持华为 950。., Triton 3.7 接口兼容：- 分析了需要兼容的 Python A..." />
+<meta name="description" content="新增特性- 后端：- 新增 intellifusion 后端集成（云天励飞，基于 Triton 3.8）。, 新增 evas 后端集成（奕行智能，基于 Triton 3.6）。, 以下后端升级支持新硬件： ppu 支持平头哥 890、 hcu 支持海光 BW1100。., Triton 3.7 接口兼容：- 分析了需要兼容的 Python API 列表，新增 plugin-fl 下一版本所需的 Triton 3.7 接口，同时保留 Triton 3.6 的接口。, 两套接口在同一次发布中并存，FlagGems 的算子实现无需修改。., FlagMega v0.1，端到端模型到 megak..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagTree 0.8.0 发布说明 &#8212; FlagTree 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.6ce8d26b-5a57-451e-85ef-14c8f78d6833.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.73172b34-3e3b-41c2-a8f2-4c6cfeca3103.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v080';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -610,8 +610,8 @@
 <li><p>后端：</p>
 <ul>
 <li><p>新增 <a class="reference external" href="https://github.com/flagos-ai/FlagTree/tree/triton_v3.8.x/third_party/intellifusion/">intellifusion</a> 后端集成（云天励飞，基于 Triton 3.8）。</p></li>
-<li><p>新增 <a class="reference external" href="https://github.com/flagos-ai/FlagTree/tree/main/third_party/evas/">evas</a> 后端集成（奕行智能，基于 Triton 3.6）。普通 <code class="docutils literal notranslate"><span class="pre">&#64;triton.jit</span></code> kernel 经 FLIR 降到 Linalg 与厂商 SDK，再交由厂商编译器完成。</p></li>
-<li><p>以下后端升级支持新硬件：<a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-nv.html"><span class="std std-doc">nvidia</span></a> 支持 NVIDIA B200（SM100）、<a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-iluvatar.html"><span class="std std-doc">iluvatar</span></a> 支持天数 BI300、<a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-ppu.html"><span class="std std-doc">ppu</span></a> 支持平头哥 890、<a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-hcu.html"><span class="std std-doc">hcu</span></a> 支持海光 BW1100、<a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-ascend.html"><span class="std std-doc">ascend</span></a> 支持华为 950。</p></li>
+<li><p>新增 <a class="reference external" href="https://github.com/flagos-ai/FlagTree/tree/main/third_party/evas/">evas</a> 后端集成（奕行智能，基于 Triton 3.6）。</p></li>
+<li><p>以下后端升级支持新硬件：<a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-ppu.html"><span class="std std-doc">ppu</span></a> 支持平头哥 890、<a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-hcu.html"><span class="std std-doc">hcu</span></a> 支持海光 BW1100。</p></li>
 </ul>
 </li>
 <li><p>Triton 3.7 接口兼容：</p>
@@ -622,9 +622,9 @@
 </li>
 <li><p>FlagMega v0.1，端到端模型到 megakernel 编译器（参见 <a class="reference external" href="../../flagmega_zh/index.html"><span class="xref myst">FlagMega</span></a>）：</p>
 <ul>
-<li><p>支持将完整模型编译为单个融合的 decode kernel，覆盖主流的 Qwen3.8 与 GLM5.3 Flash 模型。</p></li>
+<li><p>支持将完整模型编译为单个融合的 decode kernel，覆盖主流的 Qwen3.8 与 GLM-5.3 Flash 模型。</p></li>
 <li><p>面向 batch-one（<code class="docutils literal notranslate"><span class="pre">bs=1</span></code>）decode 场景，可集成到 vLLM。支持的后端为 NVIDIA、AMD 和天数（CoreX 5.0）。</p></li>
-<li><p>支持单机多卡；在 4 卡 H800 节点上运行 GLM5.3 Flash decode，decode 路径相比 vLLM 提升 5% 以上。</p></li>
+<li><p>支持单机多卡；在 4 卡 H800 节点上运行 GLM-5.3 Flash decode，decode 路径相比 vLLM 提升 5% 以上。该数字为 FlagOS 在 4 卡 H800 节点上的内部实测值，未在上游组件仓库中发布。</p></li>
 </ul>
 </li>
 <li><p>国产后端的 TLE-Raw：</p>
@@ -720,7 +720,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

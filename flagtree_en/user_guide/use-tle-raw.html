@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.f23c1c55-d7a6-4f53-bcdc-f69eb09a1216.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.1f73bba1-0eba-4bb0-944c-d218bd8954c1.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-raw';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -621,6 +621,12 @@
 </li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-raw-kernel-contract-and-code-generation">TLE-Raw kernel contract and code generation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-llvm-with-python-bindings">Setup: LLVM with Python bindings</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-a-build-llvm-project-from-source">Route A: build llvm-project from source</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-b-build-the-llvm-wheel">Route B: build the LLVM wheel</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -1048,6 +1054,63 @@
 </section>
 </section>
 </section>
+<section id="tle-raw-kernel-contract-and-code-generation">
+<h2>TLE-Raw kernel contract and code generation<a class="headerlink" href="#tle-raw-kernel-contract-and-code-generation" title="Link to this heading">#</a></h2>
+<p>The MLIR route compiles in two stages: the compiler compiles the TLE-Raw kernel and extracts the generated code as a string, and a separate pipeline injects that string into the original Triton IR. The entry point that triggers kernel compilation is the <code class="docutils literal notranslate"><span class="pre">dialect</span></code> function in <code class="docutils literal notranslate"><span class="pre">python/triton/experimental/tle/raw/runtime.py</span></code>, which constructs an <code class="docutils literal notranslate"><span class="pre">MLIRJITFunction</span></code> that stores the kernel metadata and compilation state. <code class="docutils literal notranslate"><span class="pre">MLIRCodeGenerator</span></code>, defined in <code class="docutils literal notranslate"><span class="pre">python/triton/experimental/tle/raw/mlir/codegen.py</span></code>, specifies the frontend parsing rules and how Python code is lowered to the corresponding MLIR; the result is MLIR largely based on the <code class="docutils literal notranslate"><span class="pre">LLVM</span> <span class="pre">Dialect</span></code>, extracted as a string for the injection stage.</p>
+<p>Function parameters require annotations and fall into two categories: <code class="docutils literal notranslate"><span class="pre">InOut</span></code>, which may be modified inside the function, and <code class="docutils literal notranslate"><span class="pre">Input</span></code>, which is read-only and must not be modified. A parameter annotated <code class="docutils literal notranslate"><span class="pre">InOut</span></code> is returned automatically in the generated MLIR, so that value changes on the Triton side can be analyzed with SSA. The annotations carry shape and type information in MLIR text format; that text is parsed as MLIR types and used to build the function signature for the subsequent LLVM lowering.</p>
+<p>Inside the <code class="docutils literal notranslate"><span class="pre">DSLRegionOp</span></code> body, <code class="docutils literal notranslate"><span class="pre">SignaturePattern::apply</span></code> inserts the protocol operations (such as <code class="docutils literal notranslate"><span class="pre">ExtractOp</span></code>) that map Triton-side operands onto the LLVM callee signature, and the kernel call is materialized as <code class="docutils literal notranslate"><span class="pre">LLVM::CallOp</span></code>. Return values are converted back by <code class="docutils literal notranslate"><span class="pre">ReturnPattern::apply</span></code> and propagated to the outer scope through <code class="docutils literal notranslate"><span class="pre">tle::YieldOp</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ExtractOp</span></code> operations are lowered from the converted operand forms (<code class="docutils literal notranslate"><span class="pre">MemDesc</span></code> or LLVM values) in <code class="docutils literal notranslate"><span class="pre">third_party/tle/dialect/lib/Conversion/TleToLLVM/ExtractOpToLLVM.cpp</span></code>. The current strategies are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtractAllocatedPtrOp</span></code> is lowered to the pointer of the shared memory allocation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtractAlignedPtrOp</span></code> is lowered to the pointer of the shared memory allocation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtractOffsetOp</span></code> is lowered to a constant zero.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtractSizesOp</span></code> is lowered to constants derived from the memdesc shape.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtractStridesOp</span></code> computes per-dimension strides from the memdesc shape and memory order.</p></li>
+</ul>
+</section>
+<section id="setup-llvm-with-python-bindings">
+<h2>Setup: LLVM with Python bindings<a class="headerlink" href="#setup-llvm-with-python-bindings" title="Link to this heading">#</a></h2>
+<p>The MLIR route depends on a customized <code class="docutils literal notranslate"><span class="pre">llvm-project</span></code> build that provides Python bindings. The development build is still unstable, so install it inside a virtual environment to avoid affecting your system setup. Two routes are available.</p>
+<section id="route-a-build-llvm-project-from-source">
+<h3>Route A: build llvm-project from source<a class="headerlink" href="#route-a-build-llvm-project-from-source" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/flagos-ai/llvm-project.git
+git<span class="w"> </span>checkout<span class="w"> </span>triton_3.6.x
+</pre></div>
+</div>
+<p>Then build it, with the dependencies required to compile <code class="docutils literal notranslate"><span class="pre">llvm-project</span></code> already installed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-G<span class="w"> </span>Ninja<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>llvm<span class="w"> </span>-DLLVM_ENABLE_PROJECTS<span class="o">=</span><span class="s2">"mlir;llvm;lld"</span><span class="w"> </span>-DLLVM_TARGETS_TO_BUILD<span class="o">=</span><span class="s2">"host;NVPTX;AMDGPU"</span><span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span>-DCMAKE_EXPORT_COMPILE_COMMANDS<span class="o">=</span>ON<span class="w"> </span>-DCMAKE_C_COMPILER<span class="o">=</span>clang<span class="w"> </span>-DCMAKE_CXX_COMPILER<span class="o">=</span>clang++<span class="w"> </span>-DLLVM_ENABLE_LLD<span class="o">=</span>ON<span class="w"> </span>-DMLIR_ENABLE_BINDINGS_PYTHON<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build
+</pre></div>
+</div>
+<p>The Python artifacts land in <code class="docutils literal notranslate"><span class="pre">build/tools/mlir/python_packages/mlir_core/mlir/</span></code>. Make them visible to the interpreter either through an environment variable, or by linking them into site-packages when you are confident it will not affect the host environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span>&lt;LLVM_PROJECT_PREFIX_PATH&gt;/build/tools/mlir/python_packages/mlir_core/mlir/:<span class="si">${</span><span class="nv">PYTHONPATH</span><span class="si">}</span>
+ln<span class="w"> </span>-s<span class="w"> </span>&lt;LLVM_PROJECT_PREFIX_PATH&gt;/build/tools/mlir/python_packages/mlir_core/mlir/<span class="w"> </span>&lt;PYTHON_PREFIX_PATH&gt;/lib64/python3.10/site-packages/mlir
+</pre></div>
+</div>
+</section>
+<section id="route-b-build-the-llvm-wheel">
+<h3>Route B: build the LLVM wheel<a class="headerlink" href="#route-b-build-the-llvm-wheel" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>install<span class="w"> </span>clang
+git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/flagos-ai/flagtree_mlir.git
+<span class="nb">cd</span><span class="w"> </span>llvm-wheel
+python<span class="w"> </span>-m<span class="w"> </span>build<span class="w"> </span>-w
+pip<span class="w"> </span>install<span class="w"> </span>./dist/llvm_wheel-0.1.0-cp<span class="o">{}</span>-cp<span class="o">{}</span>-linux_x86_64.whl<span class="w"> </span>--force-reinstall
+</pre></div>
+</div>
+<p>The wheel builder packages the matching LLVM version; the default LLVM source is <code class="docutils literal notranslate"><span class="pre">https://github.com/flagos-ai/llvm-project/tree/triton_v3.6.x</span></code>. Once the wheel is installed, build FlagTree itself:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>triton_v3.6.x<span class="w"> </span>https://github.com/flagos-ai/flagtree.git
+<span class="nb">cd</span><span class="w"> </span>flagtree
+apt<span class="w"> </span>install<span class="w"> </span>zlib1g<span class="w"> </span>zlib1g-dev<span class="w"> </span>libxml2<span class="w"> </span>libxml2-dev<span class="w">  </span><span class="c1"># Ubuntu</span>
+<span class="nb">cd</span><span class="w"> </span>python
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>flagtree
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.<span class="w"> </span>--no-build-isolation<span class="w"> </span>-v
+</pre></div>
+</div>
+</section>
+</section>
 </section>
 
 
@@ -1114,6 +1177,12 @@
 </li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tle-raw-kernel-contract-and-code-generation">TLE-Raw kernel contract and code generation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-llvm-with-python-bindings">Setup: LLVM with Python bindings</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-a-build-llvm-project-from-source">Route A: build llvm-project from source</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-b-build-the-llvm-wheel">Route B: build the LLVM wheel</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
@@ -1147,7 +1216,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

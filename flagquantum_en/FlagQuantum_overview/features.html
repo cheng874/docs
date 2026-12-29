@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/FlagQuantum_overview/features.63ced0b1-b670-4806-a4dc-385982eda490.js"></script>
+    <script defer="defer" src="../_static/tippy/FlagQuantum_overview/features.ad201635-174c-4c3c-91d1-7f9727482d86.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagQuantum_overview/features';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -581,6 +581,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measurement-noise-and-error-correction">Measurement, noise and error correction</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distributed-and-accelerator-execution">Distributed and accelerator execution</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment-interop-and-ecosystem">Deployment, interop and ecosystem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#research-capability-services">Research capability services</a></li>
 </ul>
             </nav>
         </div>
@@ -681,6 +682,26 @@ classification, feature selection as a QUBO, and QUBO-to-Ising mapping.</p></li>
 drawer for publication figures.</p></li>
 </ul>
 </section>
+<section id="research-capability-services">
+<h2>Research capability services<a class="headerlink" href="#research-capability-services" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Bounded research capabilities</strong>: <code class="docutils literal notranslate"><span class="pre">flagquantum.services</span></code> discovers and
+describes bounded research capabilities, validates and estimates typed
+requests, executes the supported local CPU operations and validates the
+structured evidence.</p></li>
+<li><p><strong>Ground-state path</strong>: the supplied two-qubit Pauli-sum ground-state VQE path
+ships with a versioned evidence bundle.</p></li>
+<li><p><strong>Stable ABI wheels</strong>: the 0.3.1 release publishes <code class="docutils literal notranslate"><span class="pre">cp310-abi3</span></code> wheels for Python 3.10–3.12 on macOS Apple Silicon (<code class="docutils literal notranslate"><span class="pre">macosx_11_0_arm64</span></code>), Linux x86-64 (<code class="docutils literal notranslate"><span class="pre">manylinux_2_24_x86_64.manylinux_2_28_x86_64</span></code>) and Windows x64 (<code class="docutils literal notranslate"><span class="pre">win_amd64</span></code>); macOS Intel, Linux ARM64, Windows ARM64, 32-bit and musl-based Linux have no matching wheel in this release.</p></li>
+<li><p><strong>Recoverable remote jobs</strong>: <code class="docutils literal notranslate"><span class="pre">fq.submit</span></code> returns a job that can be saved and
+resumed later, Jiuding and Quafu jobs support opt-in receipts, and Quafu
+multi-circuit results come back in order.</p></li>
+<li><p><strong>Workshop material</strong>: the six-lesson FlagOS 2026 workshop is available in
+English and Chinese.</p></li>
+<li><p><strong>Boundary</strong>: the services layer does not construct molecular Hamiltonians
+from chemical specifications, does not run on quantum hardware, and does not
+include an MCP server or agent runtime; the MCP adapter is a separate package.</p></li>
+</ul>
+</section>
 </section>
 
 
@@ -736,6 +757,7 @@ drawer for publication figures.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measurement-noise-and-error-correction">Measurement, noise and error correction</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distributed-and-accelerator-execution">Distributed and accelerator execution</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment-interop-and-ecosystem">Deployment, interop and ecosystem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#research-capability-services">Research capability services</a></li>
 </ul>
   </nav></div>
 
@@ -769,7 +791,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

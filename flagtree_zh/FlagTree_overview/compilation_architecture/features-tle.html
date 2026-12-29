@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/features-tle.58b89edd-0372-472d-a8ba-4f9a2305e0c9.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/features-tle.e2f5c4c7-1a6f-4cda-af51-d29d933426e5.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/features-tle';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -667,7 +667,7 @@
 </li>
 <li><p>TLE-Raw 和 EDSL 层</p>
 <ul>
-<li><p>TLE-Raw（<code class="docutils literal notranslate"><span class="pre">raw</span></code>）暴露了一个轻量级的基于 MLIR 的 EDSL（嵌入式领域特定语言），用于直接编写方言特定的内建函数。像 <code class="docutils literal notranslate"><span class="pre">&#64;dialect(name=&quot;mlir&quot;)</span></code> 这样的装饰器通过 <code class="docutils literal notranslate"><span class="pre">EdslMLIRJITFunction</span></code> 从 Python AST 构建 LLVM IR，使后端开发者能够在高层 Triton 语法之外原型化内核或辅助操作。</p></li>
+<li><p>TLE-Raw（<code class="docutils literal notranslate"><span class="pre">raw</span></code>）暴露了一个轻量级的基于 clang/llvm 的 EDSL（第三方编程语言），用于直接编写方言特定的内建函数。像 <code class="docutils literal notranslate"><span class="pre">&#64;dialect(name=&quot;cuda&quot;)</span></code> 这样的装饰器走 <code class="docutils literal notranslate"><span class="pre">CUDAJITFunction</span></code>，而 <code class="docutils literal notranslate"><span class="pre">&#64;dialect(name=&quot;mlir&quot;)</span></code> 则通过 <code class="docutils literal notranslate"><span class="pre">EdslMLIRJITFunction</span></code> 从 Python AST 构建 LLVM IR，使后端开发者能够在高层 Triton 语法之外原型化内核或辅助操作。</p></li>
 <li><p>TLE-Raw 运行时（<code class="docutils literal notranslate"><span class="pre">call()</span></code> 辅助函数）物化 <code class="docutils literal notranslate"><span class="pre">tle::DSLRegionOp</span></code> 节点，其主体随后由编译遍内联。</p></li>
 </ul>
 </li>
@@ -967,7 +967,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

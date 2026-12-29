@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/hardware-and-remote.0fa0b23d-9d7f-47e8-a64e-72149a8a4975.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/hardware-and-remote.5ab5e4e0-0bcd-4254-ab0d-12498b462594.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/hardware-and-remote';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -663,6 +663,11 @@
 </pre></div>
 </div>
 <p>提供方的支持范围与凭据行为各不相同，能力目录中没有任何提供方获得发布认证。远程路径需要真实的提供方访问权限，本地检查并不覆盖它们。</p>
+<p>两条不同的 preflight 路径，不应混为一谈：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">flagquantum.services.preflight_deployment</span></code>（同模块还有 <code class="docutils literal notranslate"><span class="pre">preflight_execution</span></code>）属于 <code class="docutils literal notranslate"><span class="pre">flagquantum==0.3.1</span></code> 交付的<strong>研究能力服务层</strong>；它把预期内的失败转换成结构化阻塞项，并报告某个部署包是否被批准提交。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flagquantum.runtime.planner.preflight</span></code> 是<strong>运行时规划</strong>路径，用于可复用的多步执行 preflight。单步操作应直接调用其稳定 API（<code class="docutils literal notranslate"><span class="pre">fq.plan</span></code>、<code class="docutils literal notranslate"><span class="pre">fq.run</span></code>），不要为它再加一层服务包装；MCP、REST、CLI 或 Jupyter 这类边缘适配器只解码各自的请求，然后调用同一套稳定 API。</p></li>
+</ul>
 </section>
 <section id="id5">
 <h2>边界<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
@@ -759,7 +764,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

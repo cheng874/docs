@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.96ee1649-cec0-471e-a362-819b6cc98453.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.63f0f600-e75d-47fc-a34f-1166e870b494.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -570,7 +570,7 @@
 <h3>End-to-end megakernel compilation<a class="headerlink" href="#end-to-end-megakernel-compilation" title="Link to this heading">#</a></h3>
 <p>FlagMega compiles a model checkpoint end to end into a verified executable artifact — generated kernels, a manifest, and packed read-only weights — with a stop/resume point at every registered stage boundary.</p>
 <ul class="simple">
-<li><p>Supported models: Qwen3.8 and GLM5.3 Flash.</p></li>
+<li><p>Supported models: Qwen3.8 and GLM-5.3 Flash.</p></li>
 <li><p>Execution mode: <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> decode, ready to integrate into the vLLM serving stack.</p></li>
 <li><p>The compiler pipeline registers 46 stages. Each stage reads a module at one state, verifies it, and writes a new state; input and output states are part of a stage’s identity, so an edit cannot silently skip a boundary.</p></li>
 <li><p>An emitted checkpoint at any boundary is editable and resumable: <code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">stage</span></code>, <code class="docutils literal notranslate"><span class="pre">resume</span></code>, <code class="docutils literal notranslate"><span class="pre">replay</span></code>, <code class="docutils literal notranslate"><span class="pre">diff</span></code>, and <code class="docutils literal notranslate"><span class="pre">select</span></code> form a complete edit loop.</p></li>
@@ -624,7 +624,7 @@
 </section>
 <section id="performance">
 <h3>Performance<a class="headerlink" href="#performance" title="Link to this heading">#</a></h3>
-<p>On a single H800 node with 4 GPUs, GLM5.3 Flash decode shows more than 5% end-to-end speedup over vLLM. Performance numbers are measured; roofline estimates guide selection only — measure the selected artifact on the target device before reporting performance.</p>
+<p>On a single H800 node with 4 GPUs, GLM-5.3 Flash decode shows more than 5% end-to-end speedup over vLLM. Performance numbers are measured; roofline estimates guide selection only — measure the selected artifact on the target device before reporting performance. The 5% figure was measured internally by FlagOS on a 4-card H800 node and is not published in the upstream component repositories.</p>
 </section>
 <section id="examples">
 <h3>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h3>
@@ -774,7 +774,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

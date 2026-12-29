@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.526ace70-362f-4a20-9085-57eacff3422b.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.722d5227-3146-46cc-9558-6504acfe3160.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-raw';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -621,6 +621,12 @@
 </li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">TLE-Raw 内核契约与代码生成</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-llvm">环境准备：带 Python 绑定的 LLVM</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-llvm-project">路径 A：从源码构建 llvm-project</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-llvm-wheel">路径 B：构建 LLVM wheel</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -1048,6 +1054,63 @@
 </section>
 </section>
 </section>
+<section id="id7">
+<h2>TLE-Raw 内核契约与代码生成<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>MLIR 路线分两个阶段编译：编译器先编译 TLE-Raw 内核并把生成的代码提取为字符串，再由一条独立的流水线把该字符串注入原始的 Triton IR。触发内核编译的入口是 <code class="docutils literal notranslate"><span class="pre">python/triton/experimental/tle/raw/runtime.py</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">dialect</span></code> 函数，它构造一个 <code class="docutils literal notranslate"><span class="pre">MLIRJITFunction</span></code> 对象来保存内核元数据与编译状态。<code class="docutils literal notranslate"><span class="pre">MLIRCodeGenerator</span></code> 定义在 <code class="docutils literal notranslate"><span class="pre">python/triton/experimental/tle/raw/mlir/codegen.py</span></code> 中，规定前端解析规则以及如何把 Python 代码下降为对应的 MLIR；产物是「大体基于 <code class="docutils literal notranslate"><span class="pre">LLVM</span> <span class="pre">Dialect</span></code>」的 MLIR，被提取为字符串交给注入阶段。</p>
+<p>函数参数必须带注解，分两类：<code class="docutils literal notranslate"><span class="pre">InOut</span></code> 表示参数可能在函数内被修改，<code class="docutils literal notranslate"><span class="pre">Input</span></code> 表示参数只读、不得修改。标注为 <code class="docutils literal notranslate"><span class="pre">InOut</span></code> 的参数会在生成的 MLIR 中被自动返回，以便用 SSA 分析 Triton 侧的值变化。注解需按 MLIR 文本格式给出 shape 与类型信息，该文本会被解析为 MLIR 类型，用于构建后续 LLVM 下降所需的函数签名。</p>
+<p>在 <code class="docutils literal notranslate"><span class="pre">DSLRegionOp</span></code> 的 region 内部，<code class="docutils literal notranslate"><span class="pre">SignaturePattern::apply</span></code> 插入协议操作（如 <code class="docutils literal notranslate"><span class="pre">ExtractOp</span></code>），把 Triton 侧操作数映射到 LLVM 被调用函数的签名，内核调用落成 <code class="docutils literal notranslate"><span class="pre">LLVM::CallOp</span></code>；返回值由 <code class="docutils literal notranslate"><span class="pre">ReturnPattern::apply</span></code> 转换回，并经 <code class="docutils literal notranslate"><span class="pre">tle::YieldOp</span></code> 传播到外层作用域。</p>
+<p><code class="docutils literal notranslate"><span class="pre">ExtractOp</span></code> 在 <code class="docutils literal notranslate"><span class="pre">third_party/tle/dialect/lib/Conversion/TleToLLVM/ExtractOpToLLVM.cpp</span></code> 中按转换后的操作数形态（<code class="docutils literal notranslate"><span class="pre">MemDesc</span></code> 或 LLVM 值）下降，当前策略为：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtractAllocatedPtrOp</span></code> 下降为共享内存分配的指针。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtractAlignedPtrOp</span></code> 下降为共享内存分配的指针。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtractOffsetOp</span></code> 下降为常量 0。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtractSizesOp</span></code> 下降为由 memdesc shape 导出的常量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtractStridesOp</span></code> 按 memdesc shape 与内存序计算逐维 stride。</p></li>
+</ul>
+</section>
+<section id="python-llvm">
+<h2>环境准备：带 Python 绑定的 LLVM<a class="headerlink" href="#python-llvm" title="Link to this heading">#</a></h2>
+<p>MLIR 路线依赖一份提供 Python 绑定的定制 <code class="docutils literal notranslate"><span class="pre">llvm-project</span></code> 构建。开发版本仍不稳定，建议装在虚拟环境里以免影响系统环境。有两条路径。</p>
+<section id="a-llvm-project">
+<h3>路径 A：从源码构建 llvm-project<a class="headerlink" href="#a-llvm-project" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/flagos-ai/llvm-project.git
+git<span class="w"> </span>checkout<span class="w"> </span>triton_3.6.x
+</pre></div>
+</div>
+<p>在已装好编译 <code class="docutils literal notranslate"><span class="pre">llvm-project</span></code> 所需依赖的前提下构建：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-G<span class="w"> </span>Ninja<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>llvm<span class="w"> </span>-DLLVM_ENABLE_PROJECTS<span class="o">=</span><span class="s2">"mlir;llvm;lld"</span><span class="w"> </span>-DLLVM_TARGETS_TO_BUILD<span class="o">=</span><span class="s2">"host;NVPTX;AMDGPU"</span><span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span>-DCMAKE_EXPORT_COMPILE_COMMANDS<span class="o">=</span>ON<span class="w"> </span>-DCMAKE_C_COMPILER<span class="o">=</span>clang<span class="w"> </span>-DCMAKE_CXX_COMPILER<span class="o">=</span>clang++<span class="w"> </span>-DLLVM_ENABLE_LLD<span class="o">=</span>ON<span class="w"> </span>-DMLIR_ENABLE_BINDINGS_PYTHON<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build
+</pre></div>
+</div>
+<p>Python 产物落在 <code class="docutils literal notranslate"><span class="pre">build/tools/mlir/python_packages/mlir_core/mlir/</span></code>。让解释器找到它有两种方式：设置环境变量，或在确认不影响宿主环境后软链进 site-packages：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span>&lt;LLVM_PROJECT_PREFIX_PATH&gt;/build/tools/mlir/python_packages/mlir_core/mlir/:<span class="si">${</span><span class="nv">PYTHONPATH</span><span class="si">}</span>
+ln<span class="w"> </span>-s<span class="w"> </span>&lt;LLVM_PROJECT_PREFIX_PATH&gt;/build/tools/mlir/python_packages/mlir_core/mlir/<span class="w"> </span>&lt;PYTHON_PREFIX_PATH&gt;/lib64/python3.10/site-packages/mlir
+</pre></div>
+</div>
+</section>
+<section id="b-llvm-wheel">
+<h3>路径 B：构建 LLVM wheel<a class="headerlink" href="#b-llvm-wheel" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>install<span class="w"> </span>clang
+git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/flagos-ai/flagtree_mlir.git
+<span class="nb">cd</span><span class="w"> </span>llvm-wheel
+python<span class="w"> </span>-m<span class="w"> </span>build<span class="w"> </span>-w
+pip<span class="w"> </span>install<span class="w"> </span>./dist/llvm_wheel-0.1.0-cp<span class="o">{}</span>-cp<span class="o">{}</span>-linux_x86_64.whl<span class="w"> </span>--force-reinstall
+</pre></div>
+</div>
+<p>该 wheel 构建器把对应版本的 LLVM 打包，默认 LLVM 源为 <code class="docutils literal notranslate"><span class="pre">https://github.com/flagos-ai/llvm-project/tree/triton_v3.6.x</span></code>。装好 wheel 后再构建 FlagTree 自身：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>triton_v3.6.x<span class="w"> </span>https://github.com/flagos-ai/flagtree.git
+<span class="nb">cd</span><span class="w"> </span>flagtree
+apt<span class="w"> </span>install<span class="w"> </span>zlib1g<span class="w"> </span>zlib1g-dev<span class="w"> </span>libxml2<span class="w"> </span>libxml2-dev<span class="w">  </span><span class="c1"># Ubuntu</span>
+<span class="nb">cd</span><span class="w"> </span>python
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>flagtree
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.<span class="w"> </span>--no-build-isolation<span class="w"> </span>-v
+</pre></div>
+</div>
+</section>
+</section>
 </section>
 
 
@@ -1114,6 +1177,12 @@
 </li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">TLE-Raw 内核契约与代码生成</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-llvm">环境准备：带 Python 绑定的 LLVM</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-llvm-project">路径 A：从源码构建 llvm-project</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-llvm-wheel">路径 B：构建 LLVM wheel</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
@@ -1147,7 +1216,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

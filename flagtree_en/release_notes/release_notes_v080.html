@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release_notes_v080.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="Added Features- Backends:- Added the intellifusion backend integration (Intellifusion, 云天励飞; based on Triton 3.8)., Added the evas backend integration (EVAS Intelligence, 奕行智能; based on Triton 3.6). Ordinary@triton.jit kernels are lowered through FLIR to Linalg and the vendor SDK before the vendo..." />
+<meta property="og:description" content="Added Features- Backends:- Added the intellifusion backend integration (Intellifusion, 云天励飞; based on Triton 3.8)., Added the evas backend integration (EVAS Intelligence, 奕行智能; based on Triton 3.6)., Upgraded the following backends to new hardware targets: T-Head 890 on ppu, HYGON BW1100 on hcu....." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="Added Features- Backends:- Added the intellifusion backend integration (Intellifusion, 云天励飞; based on Triton 3.8)., Added the evas backend integration (EVAS Intelligence, 奕行智能; based on Triton 3.6). Ordinary@triton.jit kernels are lowered through FLIR to Linalg and the vendor SDK before the vendo..." />
+<meta name="description" content="Added Features- Backends:- Added the intellifusion backend integration (Intellifusion, 云天励飞; based on Triton 3.8)., Added the evas backend integration (EVAS Intelligence, 奕行智能; based on Triton 3.6)., Upgraded the following backends to new hardware targets: T-Head 890 on ppu, HYGON BW1100 on hcu....." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagTree 0.8.0 Release Notes &#8212; FlagTree Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.77f410e6-fe93-4ba3-9502-f31d7066e22e.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.9f98789b-5101-4704-8ba6-3c62685d1a84.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v080';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -610,8 +610,8 @@
 <li><p>Backends:</p>
 <ul>
 <li><p>Added the <a class="reference external" href="https://github.com/flagos-ai/FlagTree/tree/triton_v3.8.x/third_party/intellifusion/">intellifusion</a> backend integration (Intellifusion, 云天励飞; based on Triton 3.8).</p></li>
-<li><p>Added the <a class="reference external" href="https://github.com/flagos-ai/FlagTree/tree/main/third_party/evas/">evas</a> backend integration (EVAS Intelligence, 奕行智能; based on Triton 3.6). Ordinary <code class="docutils literal notranslate"><span class="pre">&#64;triton.jit</span></code> kernels are lowered through FLIR to Linalg and the vendor SDK before the vendor compiler takes over.</p></li>
-<li><p>Upgraded the following backends to new hardware targets: NVIDIA B200 (SM100) on the <a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-nv.html"><span class="std std-doc">nvidia</span></a> backend, Iluvatar BI300 on <a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-iluvatar.html"><span class="std std-doc">iluvatar</span></a>, T-Head 890 on <a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-ppu.html"><span class="std std-doc">ppu</span></a>, HYGON BW1100 on <a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-hcu.html"><span class="std std-doc">hcu</span></a>, and Huawei Ascend 950 on <a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-ascend.html"><span class="std std-doc">ascend</span></a>.</p></li>
+<li><p>Added the <a class="reference external" href="https://github.com/flagos-ai/FlagTree/tree/main/third_party/evas/">evas</a> backend integration (EVAS Intelligence, 奕行智能; based on Triton 3.6).</p></li>
+<li><p>Upgraded the following backends to new hardware targets: T-Head 890 on <a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-ppu.html"><span class="std std-doc">ppu</span></a>, HYGON BW1100 on <a class="reference internal" href="../getting_started/multi-backend-prebuilt-docker-image-install/install-hcu.html"><span class="std std-doc">hcu</span></a>.</p></li>
 </ul>
 </li>
 <li><p>Triton 3.7 interface compatibility:</p>
@@ -622,9 +622,9 @@
 </li>
 <li><p>FlagMega v0.1, an end-to-end model-to-megakernel compiler (see <a class="reference external" href="../../flagmega_en/index.html"><span class="xref myst">FlagMega</span></a>):</p>
 <ul>
-<li><p>Compiles a full model into a single fused decode kernel, covering the mainstream Qwen3.8 and GLM5.3 Flash models.</p></li>
+<li><p>Compiles a full model into a single fused decode kernel, covering the mainstream Qwen3.8 and GLM-5.3 Flash models.</p></li>
 <li><p>Targets the batch-one (<code class="docutils literal notranslate"><span class="pre">bs=1</span></code>) decode path and can be integrated into vLLM. Supported targets: NVIDIA, AMD, and Iluvatar (CoreX 5.0).</p></li>
-<li><p>Single-node multi-card is supported; on a 4-card H800 node running GLM5.3 Flash decode, the decode path is more than 5% faster than vLLM.</p></li>
+<li><p>Single-node multi-card is supported; on a 4-card H800 node running GLM-5.3 Flash decode, the decode path is more than 5% faster than vLLM. This figure was measured internally by FlagOS on a 4-card H800 node and is not published in the upstream component repositories.</p></li>
 </ul>
 </li>
 <li><p>TLE-Raw for domestic backends:</p>
@@ -720,7 +720,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/hardware-and-remote.2aa21c59-0049-467f-8f89-cba0121491b1.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/hardware-and-remote.66e369ae-9167-4f87-82aa-d6d5170025c7.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/hardware-and-remote';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -698,6 +698,11 @@ identity-checks the exact package without contacting a provider:</p>
 <p>Provider support and credential behaviour vary, and no provider is
 release-certified by the capability catalog. Live provider access is required
 for remote paths and is not covered by local checks.</p>
+<p>Two different preflight paths exist and should not be conflated:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">flagquantum.services.preflight_deployment</span></code> (and <code class="docutils literal notranslate"><span class="pre">preflight_execution</span></code> in the same module) belongs to the <strong>research capability services layer</strong> shipped in <code class="docutils literal notranslate"><span class="pre">flagquantum==0.3.1</span></code>; it converts expected failures into structured blockers and reports whether a deployment package is approved for submission.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flagquantum.runtime.planner.preflight</span></code> is the <strong>runtime planning</strong> path for a reusable multi-step preflight of an execution. A one-step operation should call its stable API directly (<code class="docutils literal notranslate"><span class="pre">fq.plan</span></code>, <code class="docutils literal notranslate"><span class="pre">fq.run</span></code>) rather than adding a service wrapper around it; edge adapters such as MCP, REST, CLI or Jupyter decode their request and invoke the same stable API.</p></li>
+</ul>
 </section>
 <section id="boundaries">
 <h2>Boundaries<a class="headerlink" href="#boundaries" title="Link to this heading">#</a></h2>
@@ -799,7 +804,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>

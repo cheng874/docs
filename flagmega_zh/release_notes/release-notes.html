@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="v0.1: FlagMega v0.1 随 FlagOS 2.3 发布（GA 2026-12-30）。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共注..." />
+<meta property="og:description" content="v0.1: FlagMega v0.1 随 FlagOS 2.3 发布（GA 2026-12-30）。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM-5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="v0.1: FlagMega v0.1 随 FlagOS 2.3 发布（GA 2026-12-30）。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共注..." />
+<meta name="description" content="v0.1: FlagMega v0.1 随 FlagOS 2.3 发布（GA 2026-12-30）。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM-5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>发布说明 &#8212; FlagMega 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.a067b3af-ac8e-487b-91a0-1dd37088114d.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.2dbca2f2-43e3-4197-b17a-35a21c0529e5.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -84,7 +84,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 28, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -570,7 +570,7 @@
 <h3>端到端 megakernel 编译<a class="headerlink" href="#megakernel" title="Link to this heading">#</a></h3>
 <p>FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。</p>
 <ul class="simple">
-<li><p>支持模型：Qwen3.8、GLM5.3 Flash。</p></li>
+<li><p>支持模型：Qwen3.8、GLM-5.3 Flash。</p></li>
 <li><p>执行模式：<code class="docutils literal notranslate"><span class="pre">bs=1</span></code> decode，可集成到 vLLM 服务栈。</p></li>
 <li><p>编译器流水线共注册 46 个阶段。每个阶段读取一个状态下的模块、验证后写出新状态；输入与输出状态是阶段身份的一部分，因此编辑无法静默跳过任何边界。</p></li>
 <li><p>任意边界导出的检查点均可编辑、可续跑：<code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">stage</span></code>、<code class="docutils literal notranslate"><span class="pre">resume</span></code>、<code class="docutils literal notranslate"><span class="pre">replay</span></code>、<code class="docutils literal notranslate"><span class="pre">diff</span></code>、<code class="docutils literal notranslate"><span class="pre">select</span></code> 构成完整的编辑闭环。</p></li>
@@ -624,7 +624,7 @@
 </section>
 <section id="id2">
 <h3>性能<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
-<p>在 H800 单机 4 卡上，GLM5.3 Flash decode 相比 vLLM 端到端提升 5% 以上。性能数字为实测值，roofline 模型的估算分数仅用于指导选择，报告性能前请在目标设备上实测所选产物。</p>
+<p>在 H800 单机 4 卡上，GLM-5.3 Flash decode 相比 vLLM 端到端提升 5% 以上。性能数字为实测值，roofline 模型的估算分数仅用于指导选择，报告性能前请在目标设备上实测所选产物。该 5% 数字为 FlagOS 在 4 卡 H800 节点上的内部实测值，未在上游组件仓库中发布。</p>
 </section>
 <section id="id3">
 <h3>示例<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
@@ -774,7 +774,7 @@ By FlagOS Community
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 28, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>
