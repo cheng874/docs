@@ -2,12 +2,9 @@
 
 本节包含 vllm-plugin-FL 的发布信息。
 
-## v0.5.0（未发布；`0.5.0-dev` 分支，vLLM 0.32.0）
+## v0.5.0
 
-vllm-plugin-FL v0.5.0 面向 [vllm v0.32.0](https://github.com/vllm-project/vllm/tree/v0.32.0)，是 FlagOS 2.3
-计划中的主发布版本，在 [`0.5.0-dev`](https://github.com/flagos-ai/vllm-plugin-FL/tree/0.5.0-dev) 分支上开发，
-**尚未打 tag 发布**；`main` 分支继续对应 vLLM 0.24.0（v0.3.0）。v0.5.0 之前是 `0.4.0-dev`（对应 vLLM 0.28.0），
-同样是未发布的开发分支，不在本文档集覆盖范围内。
+vllm-plugin-FL v0.5.0 面向 [vLLM 0.32.0](https://github.com/vllm-project/vllm/tree/v0.32.0)，tag 打在 `release/v0.5.0` 分支上，是最新发布。vLLM 0.24.0 版本线继续在 `main` 上，其最新发布为 v0.3.1。
 
 - **新增功能**
 
@@ -23,10 +20,50 @@ vllm-plugin-FL v0.5.0 面向 [vllm v0.32.0](https://github.com/vllm-project/vllm
   - ARM64 CPU 推理未记录在 vLLM 0.32.0 版本线上，继续保留在 vLLM 0.24.0 线上。
 
 ```{note}
-在同一 FlagOS 2.3 周期内，vLLM 0.24.0 版本线完成 Ascend、昆仑芯、燧原、清微与地平线
+在同一发布周期内，vLLM 0.24.0 版本线完成 Ascend、昆仑芯、燧原、清微与地平线
 的厂商适配，摩尔线程、T-Head、海光、沐曦与天数维持 2.2 基线（FEP 0140）。各版本线
 在仓库中有文档记录的硬件见[要求](../getting_started/requirements.md)。
 ```
+
+- **发布状态（发布清单）**
+
+  - GA 清单并列两条：`vllm-plugin-fl` 为 `v0.3.1`（vLLM 0.24.0 线），`vllm-plugin-fl-vllm0.32` 为 `v0.5.0`（vLLM 0.32.0 线）。`v0.3.1` 补齐 vLLM 0.24 剩余五家后端；`v0.5.0` 在十家厂商加 NVIDIA 与 AMD 的全矩阵上发布 0.32 版本。两个 tag 均包含算子 profiling。
+  - profiling 导出器记录 kernel 调用次数与耗时，并映射可获得的 shape 与 dtype 元数据，可与原生 vLLM 基线对比。
+  - 部署需求页另列 EVAS E100/E200（经厂商 LPU 后端），不在本次发布跟踪的十二家厂商矩阵内。
+
+- 来源：`release/2.3/release-2.3.yaml` 与 FEP-0140。
+- **已知问题**
+
+  - 12 月 28 日快照中昇腾与清微共八项精度与性能用例的逐用例结果仍缺失（community #239、#240）。
+## v0.3.1
+
+vllm-plugin-FL v0.3.1 是 vLLM 0.24.0 版本线的收尾发布：在 `v0.3.0` 之后有 47 个提交，tag 打在 `main` 上。
+
+- **新增功能**
+
+  - 新增壁仞 SUPA 厂商后端。
+  - 燧原 S60 适配到 vLLM 0.24 版本线。
+  - 昆仑芯 P800 升级到 vLLM 0.24.0，并支持 FlagTree。
+  - 天数智芯 Iluvatar BI-V150 适配到 vLLM 0.24 版本线。
+  - 曦望 Sunrise graph 模式，并将 0.2.1 补丁集移植到 `main` 的 Sunrise 后端。
+  - GCU300 通过 inductor 与 CUDA graph 启用 graph 模式。
+  - 支持 HY4 H100 的 FlagOS 适配。
+  - 昇腾在 vLLM 0.24 上支持 full-decode graph 与 Qwen3.6。
+  - 新增 adaptation gate 用例与算子 profiling 工具。
+  - 支持 MiniMax-M3.1 并提供推理示例。
+
+- **变更**
+
+  - 引入 FlagGems-vllm，作为兼容的显式融合算子的提供方。
+  - CI 改为三档（PR / nightly / weekly），按差异路由平台并以标签门控 PR 测试；新增 T-Head PPU CI，MetaX CI 启用并把 vLLM 提到 0.24.0。
+  - 在加速器 graph 中捕获通用 attention 元数据，并在 graph 捕获前预热缓存算子。
+
+- **修复问题**
+
+  - 昆仑芯导入失败后残留的 FlashAttention 模块，以及昆仑芯/昇腾 Triton 兼容钩子。
+  - MiniMax-M3 经 FL dispatch 的部分 RoPE。
+  - 天数智芯多路 attention 缓存在无 CUDA capability 覆盖时的绑定。
+  - 昇腾的 graph dispatch、流水并行缓存与混合注意力路径。
 
 ## v0.3.0
 
@@ -58,9 +95,17 @@ vllm-plugin-FL v0.2.2 需要 [vllm v0.20.2](https://github.com/vllm-project/vllm
   - 扩展 NVIDIA 平台测试矩阵，覆盖 Qwen3.6 模型
   - 更新 vLLM 兼容性至 v0.20.x
 
-## v0.1.0
+## v0.2.1
 
-vllm-plugin-FL v0.1.0 需要 [vllm v0.13.0](https://github.com/vllm-project/vllm/tree/v0.13.0)。支持的平台：NVIDIA、Ascend、T-Head、MetaX、Iluvatar。
+vllm-plugin-FL v0.2.1 是 vLLM 0.20.2 版本线上的补丁发布。提交清单见上游 tag，本文档集不重复罗列。
+
+## v0.2.0
+
+vllm-plugin-FL v0.2.0 开启 vLLM 0.20.2 版本线，相对 `v0.1.1+vllm0.13.0` 的变更见上游发布页。
+
+## v0.1.0+vllm0.13.0
+
+vllm-plugin-FL v0.1.0+vllm0.13.0 需要 [vllm v0.13.0](https://github.com/vllm-project/vllm/tree/v0.13.0)。支持的平台：NVIDIA、Ascend、T-Head、MetaX、Iluvatar。
 
 - **新增功能**
 

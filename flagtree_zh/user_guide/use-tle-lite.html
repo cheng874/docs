@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.8c2b0163-a859-40d6-9e28-6fc5ea01d591.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.28cbed0e-2ba8-43ba-9e24-1aa30367eda0.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-lite';</script>
@@ -392,9 +392,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../FlagTree_overview/FlagTree-overview.html">FlagTree 概述</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/features.html">特性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/workflow.html">工作流程</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compilation-architecture.html">FlagTree 编译架构</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/common-architecture.html">通用架构</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flagtree-extensible-framework.html">FlagTree 可扩展框架</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/backend-specialization.html">后端特化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/triton-version-compatibility.html">Triton 3.6 到 3.7 兼容性</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite、TLE-Struct 和 TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR：统一中间层</a></li>
@@ -912,7 +915,7 @@ GPU：支持提取到寄存器和共享内存中。</p>
 <p>跨卡/跨节点的底层通信在不同层级上提供：TLE-Lite 和 TLE-Struct 的分布式原语通过 FlagCX 完成跨设备通信；TLE-Raw 则更底层，与 Raw 处于同一级别，通过 NVSHMEM 直接提供设备端通信接口（见<a class="reference internal" href="use-tle-raw.html"><span class="std std-doc">使用 TLE-Raw</span></a>），且 NVSHMEM 仅用于 NVIDIA 卡。</p>
 <section id="id13">
 <h3>跨后端的分布式原语<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
-<p>由于 TLE-Lite 与 TLE-Struct 的分布式原语走 FlagCX 而不是某个厂商私有传输，同一份内核源码可以同时到达 NVIDIA 与国产硬件。在 FlagOS 2.3 中，分布式原语集已支持至少四个国产后端。目标集合为天数智芯、海光、昆仑芯和达摩院；2.3 验证了天数智芯、海光与昆仑芯，因为验证环境中没有达摩院的机器。每个已验证后端覆盖至少三个通算融合算子，其性能与等价的 PyTorch 实现对比测量，而不是对比理论峰值。</p>
+<p>由于 TLE-Lite 与 TLE-Struct 的分布式原语走 FlagCX 而不是某个厂商私有传输，同一份内核源码可以同时到达 NVIDIA 与国产硬件。在 FlagTree 0.8.0 中，分布式原语集已支持至少四个国产后端。目标集合为天数智芯、海光、昆仑芯和达摩院；0.8.0 验证了天数智芯、海光与昆仑芯，因为验证环境中没有达摩院的机器。每个已验证后端覆盖至少三个通算融合算子，其性能与等价的 PyTorch 实现对比测量，而不是对比理论峰值。</p>
 <p>构成这套能力的原语即下文所述的：<code class="docutils literal notranslate"><span class="pre">tle.device_mesh</span></code>（拓扑）、<code class="docutils literal notranslate"><span class="pre">tle.sharding</span></code>（分布状态）、<code class="docutils literal notranslate"><span class="pre">tle.remote</span></code>（点对点访问）、<code class="docutils literal notranslate"><span class="pre">tle.signal</span></code> / <code class="docutils literal notranslate"><span class="pre">tle.signal_wait</span></code>（信令）以及 <code class="docutils literal notranslate"><span class="pre">tle.distributed_barrier</span></code>（子网格同步）。实现了这些原语的后端，在内核层面提供与 NVIDIA 相同的契约，只是底层硬件支持程度不同。</p>
 </section>
 <section id="id14">

@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.1f73bba1-0eba-4bb0-944c-d218bd8954c1.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.33529980-9d01-4161-adc8-075d83e33517.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-raw';</script>
@@ -392,9 +392,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../FlagTree_overview/FlagTree-overview.html">FlagTree Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/workflow.html">Workflow</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compilation-architecture.html">FlagTree compilation architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/common-architecture.html">Common architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/backend-specialization.html">Backend specialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/triton-version-compatibility.html">Triton 3.6 to 3.7 compatibility</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR: Unified intermediate layer</a></li>
@@ -644,7 +647,7 @@
 <p>TLE Raw provides a low-level extension interface for Triton, allowing users to fill capability gaps and gain fine-grained control via third-party dialects and languages (for example, using CUDA for thread-level scheduling, synchronization, and memory access). Users can choose between portability and composable optimization (via MLIR dialect integration) and maximum fine-grained control (via CUDA  integration) based on the target hardware and toolchain maturity.</p>
 <section id="supported-backends">
 <h2>Supported backends<a class="headerlink" href="#supported-backends" title="Link to this heading">#</a></h2>
-<p>FlagOS 2.3 completes TLE-Raw primitive support on five domestic backends, and T-Head also carries TLE-Raw on the Triton 3.6 branch. The vendor compiler stays in charge of the final code generation; TLE-Raw only supplies the inline region and the parameter bridging described below.</p>
+<p>FlagTree 0.8.0 completes TLE-Raw primitive support on five domestic backends, and T-Head also carries TLE-Raw on the Triton 3.6 branch. The vendor compiler stays in charge of the final code generation; TLE-Raw only supplies the inline region and the parameter bridging described below.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Backend</p></th>
@@ -715,7 +718,7 @@
 </section>
 <section id="verified-backends-and-test-entry-points">
 <h2>Verified backends and test entry points<a class="headerlink" href="#verified-backends-and-test-entry-points" title="Link to this heading">#</a></h2>
-<p>The following table records what the 2.3 TLE-Raw tests actually run on each backend, with the branch or CI workflow the test needs and the entry script to start from.</p>
+<p>The following table records what the 0.8.0 TLE-Raw tests actually run on each backend, with the branch or CI workflow the test needs and the entry script to start from.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Backend</p></th>

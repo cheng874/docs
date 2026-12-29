@@ -1,8 +1,8 @@
 # Release notes
 
-## v0.1
+## v0.1.0
 
-FlagMega v0.1 ships with FlagOS 2.3 (GA 2026-12-30). It is the first public release of the staged model compiler and runtime, delivering end-to-end compilation from a model checkpoint to a verified executable artifact with stop/edit/resume at every stage boundary.
+FlagMega ships as the `v0.1.0` tag. It is the first public release of the staged model compiler and runtime, delivering end-to-end compilation from a model checkpoint to a verified executable artifact with stop/edit/resume at every stage boundary.
 
 ### End-to-end megakernel compilation
 
@@ -45,13 +45,20 @@ On a single H800 node with 4 GPUs, GLM-5.3 Flash decode shows more than 5% end-t
 
 ### Agent-ready by construction
 
-v0.1 is built for agent driving at the API level: every command returns a stable `flagmega.cli/v1` JSON envelope and typed exit codes; `AGENTS.md` and `llms.txt` give an agent a short contract; `flagmega opt` enforces the optimization workflow in code. See the Agent guide chapter for details.
+v0.1.0 is built for agent driving at the API level: every command returns a stable `flagmega.cli/v1` JSON envelope and typed exit codes; `AGENTS.md` and `llms.txt` give an agent a short contract; `flagmega opt` enforces the optimization workflow in code. See the Agent guide chapter for details.
 
 ### Known limitations
 
-- v0.1 focuses on `bs=1` decode; prefill, denoise-step, and training paths are not covered.
+- v0.1.0 focuses on `bs=1` decode; prefill, denoise-step, and training paths are not covered.
 - The C++ backend is validated on BI-V150; coverage on other targets is expanding.
 - Automatic fusion on the PyFTT path currently covers unary casts/activations around elementwise and scalar-axis softmax kernels; other families need explicit boundary-emitter support.
+
+- **Release status (release manifest)**
+  - Ships the Qwen3.8-27B IQ4_XS examples for NVIDIA and AMD.
+- Source: `release/2.3/release-2.3.yaml` and FEP-0163.
+- **Known issues**
+  - Full-model validation on Iluvatar CoreX 5.0 is missing.
+  - The four-H800 GLM5.3 Flash `bs=1` comparison against vLLM, measured against the >5% throughput target, is missing.
 
 ## Next
 

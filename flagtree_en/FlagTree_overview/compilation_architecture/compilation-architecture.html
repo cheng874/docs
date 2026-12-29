@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="FlagTree_overview/compilation_architecture/compilation-architecture.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagTree retains Triton’s core architecture but introduces an extensible framework. This framework is specifically designed to support multi-backend compilation and three-level compiler languages, as mentioned in the Features section. Common architecture, FlagTree extensible framework, Hints- Hin..." />
+<meta property="og:description" content="FlagTree retains Triton’s core architecture but introduces an extensible framework. This framework is specifically designed to support multi-backend compilation and three-level compiler languages, as mentioned in the Features section. Common architecture, FlagTree extensible framework, Backend sp..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagTree retains Triton’s core architecture but introduces an extensible framework. This framework is specifically designed to support multi-backend compilation and three-level compiler languages, as mentioned in the Features section. Common architecture, FlagTree extensible framework, Hints- Hin..." />
+<meta name="description" content="FlagTree retains Triton’s core architecture but introduces an extensible framework. This framework is specifically designed to support multi-backend compilation and three-level compiler languages, as mentioned in the Features section. Common architecture, FlagTree extensible framework, Backend sp..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagTree compilation architecture &#8212; FlagTree Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compilation-architecture.b1ce08d6-a6e9-4db1-82c2-62081ecbcecf.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compilation-architecture.f0f9d216-b5c5-4f4b-b3d8-f652dc6fd2d4.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/compilation-architecture';</script>
@@ -80,7 +80,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Common architecture" href="common-architecture.html" />
-    <link rel="prev" title="Features" href="../features.html" />
+    <link rel="prev" title="Workflow" href="../workflow.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -388,9 +388,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../FlagTree-overview.html">FlagTree Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workflow.html">Workflow</a></li>
 <li class="toctree-l2 current active has-children"><a class="current reference internal" href="#">FlagTree compilation architecture</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="common-architecture.html">Common architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="backend-specialization.html">Backend specialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="triton-version-compatibility.html">Triton 3.6 to 3.7 compatibility</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html">FLIR: Unified intermediate layer</a></li>
@@ -604,11 +607,24 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="flagtree-compilation-architecture">
 <h1>FlagTree compilation architecture<a class="headerlink" href="#flagtree-compilation-architecture" title="Link to this heading">#</a></h1>
-<p>FlagTree retains Triton’s core architecture but introduces an extensible framework. This framework is specifically designed to support multi-backend compilation and three-level compiler languages, as mentioned in the <a class="reference internal" href="features.html"><span class="std std-doc">Features</span></a> section.</p>
+<p>FlagTree retains Triton’s core architecture but introduces an extensible framework. This framework is specifically designed to support multi-backend compilation and three-level compiler languages, as mentioned in the <a class="reference internal" href="../features.html"><span class="std std-doc">Features</span></a> section.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="common-architecture.html">Common architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backend-specialization.html">Backend specialization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="backend-specialization.html#setup">Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backend-specialization.html#python-specialization">Python specialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backend-specialization.html#c-specialization">C++ specialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backend-specialization.html#what-validation-requires">What validation requires</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="triton-version-compatibility.html">Triton 3.6 to 3.7 compatibility</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="triton-version-compatibility.html#scope">Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="triton-version-compatibility.html#priority-compatibility-changes">Priority compatibility changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="triton-version-compatibility.html#upgrade-checklist">Upgrade checklist</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="features-hints.html">Hints</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="features-hints.html#hints-introduction">Hints introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="features-hints.html#hints-in-the-compilation-process">Hints in the compilation process</a></li>
@@ -625,7 +641,7 @@
 <li class="toctree-l2"><a class="reference internal" href="flir.html#overview">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flir.html#position-in-the-compilation-pipeline">Position in the compilation pipeline</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flir.html#core-capabilities">Core capabilities</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flir.html#platform-upgrades-in-flagos-2-3">Platform upgrades in FlagOS 2.3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="flir.html#platform-upgrades-in-flagtree-0-8-0">Platform upgrades in FlagTree 0.8.0</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="flir.html#ascend-platform">Ascend platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html#gpgpu-platform">GPGPU platform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html#inspecting-layout-and-vectorization-decisions">Inspecting layout and vectorization decisions</a></li>
@@ -659,12 +675,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../features.html"
+       href="../workflow.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Features</p>
+        <p class="prev-next-title">Workflow</p>
       </div>
     </a>
     <a class="right-next"

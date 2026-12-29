@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="v0.3.1: 发布日期 ：2026-10-16 新增特性- 通过 flagquantum.services 发现并描述有界的研究能力。, 校验并估算类型化请求、执行受支持的本地 CPU 操作，并校验结构化证据。, 提供两比特 Pauli-sum 基态 VQE 路径以及一份版本化证据包。., 变更特性- 保留 0.3.0 的公开 API 与 Python 3.10–3.12 支持。., 已知限制- 本版本不从化学规格构造分子哈密顿量、不在量子硬件上运行，也不包含 MCP server 或 agent runtime。MCP 适配器是另一个包与另一次发布。.. v0.3.0: 发布日期 ：..." />
+<meta property="og:description" content="v0.3.1: 新增特性- 通过 flagquantum.services 发现并描述有界的研究能力。, 校验并估算类型化请求、执行受支持的本地 CPU 操作，并校验结构化证据。, 提供两比特 Pauli-sum 基态 VQE 路径以及一份版本化证据包。., 变更特性- 保留 0.3.0 的公开 API 与 Python 3.10–3.12 支持。., 已知限制- 本版本不从化学规格构造分子哈密顿量、不在量子硬件上运行，也不包含 MCP server 或 agent runtime。MCP 适配器是另一个包与另一次发布。.. v0.3.0: 新增特性- 面向 Python 3.10–3...." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="v0.3.1: 发布日期 ：2026-10-16 新增特性- 通过 flagquantum.services 发现并描述有界的研究能力。, 校验并估算类型化请求、执行受支持的本地 CPU 操作，并校验结构化证据。, 提供两比特 Pauli-sum 基态 VQE 路径以及一份版本化证据包。., 变更特性- 保留 0.3.0 的公开 API 与 Python 3.10–3.12 支持。., 已知限制- 本版本不从化学规格构造分子哈密顿量、不在量子硬件上运行，也不包含 MCP server 或 agent runtime。MCP 适配器是另一个包与另一次发布。.. v0.3.0: 发布日期 ：..." />
+<meta name="description" content="v0.3.1: 新增特性- 通过 flagquantum.services 发现并描述有界的研究能力。, 校验并估算类型化请求、执行受支持的本地 CPU 操作，并校验结构化证据。, 提供两比特 Pauli-sum 基态 VQE 路径以及一份版本化证据包。., 变更特性- 保留 0.3.0 的公开 API 与 Python 3.10–3.12 支持。., 已知限制- 本版本不从化学规格构造分子哈密顿量、不在量子硬件上运行，也不包含 MCP server 或 agent runtime。MCP 适配器是另一个包与另一次发布。.. v0.3.0: 新增特性- 面向 Python 3.10–3...." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>发布说明 &#8212; FlagQuantum 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.a5954983-093f-4c8a-92c4-27486ed92de3.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.d403186c-b290-4558-b417-47fa956bc640.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -389,6 +389,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting-started.html">快速入门</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/requirements.html">环境要求</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/install.html">安装 FlagQuantum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/accelerator-setup.html">加速器环境</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting_started/requirements.html">环境要求</a></li>
@@ -401,12 +402,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/circuits-and-ir.html">线路与 FlagQuantum IR</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/training-with-pytorch.html">使用 PyTorch 训练</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/measurement-and-noise.html">测量与噪声</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/result-conventions.html">结果约定</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/simulation-representations.html">模拟表示</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/distributed-execution.html">分布式执行</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/hardware-and-remote.html">硬件与远程目标</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/algorithms.html">算法、纠错与数字孪生</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/tutorials.html">教程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/reproducibility.html">可复现性与基准</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/run-tests.html">运行测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/troubleshooting.html">常见问题与排查</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_guide/basic-usage.html">基本用法</a></li>
@@ -594,7 +598,6 @@
 <h1>发布说明<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <section id="v0-3-1">
 <h2>v0.3.1<a class="headerlink" href="#v0-3-1" title="Link to this heading">#</a></h2>
-<p><strong>发布日期</strong>：2026-10-16</p>
 <ul class="simple">
 <li><p><strong>新增特性</strong></p>
 <ul>
@@ -617,7 +620,6 @@
 </section>
 <section id="v0-3-0">
 <h2>v0.3.0<a class="headerlink" href="#v0-3-0" title="Link to this heading">#</a></h2>
-<p><strong>发布日期</strong>：2026-10-16</p>
 <ul class="simple">
 <li><p><strong>新增特性</strong></p>
 <ul>
@@ -631,7 +633,6 @@
 </section>
 <section id="v0-2-0">
 <h2>v0.2.0<a class="headerlink" href="#v0-2-0" title="Link to this heading">#</a></h2>
-<p><strong>发布日期</strong>：2026-09-11</p>
 <ul class="simple">
 <li><p><strong>新增特性</strong></p>
 <ul>
@@ -658,7 +659,6 @@
 </section>
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
-<p><strong>发布日期</strong>：2026-06-24</p>
 <ul class="simple">
 <li><p>FlagQuantum 首个版本，作为构建在 PyTorch 之上的分布式量子态向量模拟器发布。</p></li>
 <li><p>使用 <code class="docutils literal notranslate"><span class="pre">DTensor</span></code> 进行多卡分布式态向量模拟，并在门操作期间自动重分片。</p></li>

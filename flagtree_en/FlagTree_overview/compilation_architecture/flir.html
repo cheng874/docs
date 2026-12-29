@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.b50ad965-2280-4ad9-86fa-793fbe10256f.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flir.d9e58af1-6426-4f18-9245-f9d9c3d4b940.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/flir';</script>
@@ -392,9 +392,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../FlagTree-overview.html">FlagTree Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workflow.html">Workflow</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="compilation-architecture.html">FlagTree compilation architecture</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="common-architecture.html">Common architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="backend-specialization.html">Backend specialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="triton-version-compatibility.html">Triton 3.6 to 3.7 compatibility</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3 current active"><a class="current reference internal" href="#">FLIR: Unified intermediate layer</a></li>
@@ -607,7 +610,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#position-in-the-compilation-pipeline">Position in the compilation pipeline</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-capabilities">Core capabilities</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-upgrades-in-flagos-2-3">Platform upgrades in FlagOS 2.3</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-upgrades-in-flagtree-0-8-0">Platform upgrades in FlagTree 0.8.0</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-platform">Ascend platform</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpgpu-platform">GPGPU platform</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-layout-and-vectorization-decisions">Inspecting layout and vectorization decisions</a></li>
@@ -664,8 +667,8 @@ position of the FLIR in the compilation pipeline.</p>
 </table>
 </div>
 </section>
-<section id="platform-upgrades-in-flagos-2-3">
-<h2>Platform upgrades in FlagOS 2.3<a class="headerlink" href="#platform-upgrades-in-flagos-2-3" title="Link to this heading">#</a></h2>
+<section id="platform-upgrades-in-flagtree-0-8-0">
+<h2>Platform upgrades in FlagTree 0.8.0<a class="headerlink" href="#platform-upgrades-in-flagtree-0-8-0" title="Link to this heading">#</a></h2>
 <p>The 2.3 work on FLIR goes in two directions: deepening the Ascend path, and giving domestic GPGPU platforms the layout and warp-level machinery that used to live only in vendor compilers. Both are dialect and pass additions inside FLIR, so they are used through the existing Hints and TLE front ends and do not change the user-facing kernel source.</p>
 <section id="ascend-platform">
 <h3>Ascend platform<a class="headerlink" href="#ascend-platform" title="Link to this heading">#</a></h3>
@@ -686,7 +689,7 @@ position of the FLIR in the compilation pipeline.</p>
 </section>
 <section id="inspecting-layout-and-vectorization-decisions">
 <h3>Inspecting layout and vectorization decisions<a class="headerlink" href="#inspecting-layout-and-vectorization-decisions" title="Link to this heading">#</a></h3>
-<p>Two compiler-side switches make the 2.3 optimizations observable on a real kernel:</p>
+<p>Two compiler-side switches make the 0.8.0 optimizations observable on a real kernel:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">MLIR_ENABLE_DUMP=1</span></code> dumps the MLIR of every pass, and <code class="docutils literal notranslate"><span class="pre">TRITON_ALWAYS_COMPILE=1</span></code> forces a recompilation so a dump is never served from cache. Set both to compare the IR before lane vectorization with the IR before the following pass, and check that eligible operations were packed along the leading lane dimension.</p></li>
 <li><p>When an autotuning candidate is being evaluated, keep <code class="docutils literal notranslate"><span class="pre">commonir-candidates.json</span></code>; when several candidates are timed, keep <code class="docutils literal notranslate"><span class="pre">commonir-autolayout.json</span></code> as well. A layout plan is only reproducible together with the candidates it was selected from.</p></li>
@@ -760,7 +763,7 @@ position of the Common IR in the compilation pipeline.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#position-in-the-compilation-pipeline">Position in the compilation pipeline</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-capabilities">Core capabilities</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-upgrades-in-flagos-2-3">Platform upgrades in FlagOS 2.3</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-upgrades-in-flagtree-0-8-0">Platform upgrades in FlagTree 0.8.0</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-platform">Ascend platform</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpgpu-platform">GPGPU platform</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-layout-and-vectorization-decisions">Inspecting layout and vectorization decisions</a></li>

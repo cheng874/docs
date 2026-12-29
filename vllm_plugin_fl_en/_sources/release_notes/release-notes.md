@@ -2,9 +2,9 @@
 
 This section includes the vllm-plugin-FL release information.
 
-## v0.5.0 (unreleased; `0.5.0-dev` branch, vLLM 0.32.0)
+## v0.5.0
 
-vllm-plugin-FL v0.5.0 targets [vllm v0.32.0](https://github.com/vllm-project/vllm/tree/v0.32.0) and is the planned main release of FlagOS 2.3. It is developed on the [`0.5.0-dev`](https://github.com/flagos-ai/vllm-plugin-FL/tree/0.5.0-dev) branch and has **not yet been tagged as a release**; `main` continues to target vLLM 0.24.0 (v0.3.0). v0.5.0 follows `0.4.0-dev`, which targets vLLM 0.28.0 and is also an unreleased development branch not covered by this documentation set.
+vllm-plugin-FL v0.5.0 targets [vLLM 0.32.0](https://github.com/vllm-project/vllm/tree/v0.32.0), is tagged on the `release/v0.5.0` branch, and is the newest release. The vLLM 0.24.0 line continues on `main` and its newest release is v0.3.1.
 
 - **Added Features**
 
@@ -20,12 +20,52 @@ vllm-plugin-FL v0.5.0 targets [vllm v0.32.0](https://github.com/vllm-project/vll
   - ARM64 CPU inference is not documented on the vLLM 0.32.0 line and remains on vLLM 0.24.0.
 
 ```{note}
-In the same FlagOS 2.3 cycle, the vLLM 0.24.0 line completes vendor adaptation for
+In the same release cycle, the vLLM 0.24.0 line completes vendor adaptation for
 Ascend, Kunlunxin, Enflame, Tsingmicro and Horizon, while Moore Threads, T-Head,
 Hygon, MetaX and Iluvatar stay on the 2.2 baseline (FEP 0140). See
 [Requirements](../getting_started/requirements.md) for the hardware that the
 repository documents on each line.
 ```
+
+- **Release status (release manifest)**
+
+  - The GA manifest carries two entries: `vllm-plugin-fl` at `v0.3.1` for the vLLM 0.24.0 line and `vllm-plugin-fl-vllm0.32` at `v0.5.0` for the vLLM 0.32.0 line. `v0.3.1` adds the five remaining vLLM 0.24 backends; `v0.5.0` releases 0.32 on the full matrix of ten vendors plus NVIDIA and AMD. Both tags ship operator profiling.
+  - The profiling exporter records kernel call counts and durations and maps the available shape and dtype metadata, so a run can be compared with a native vLLM baseline.
+  - The deployment requirements page additionally lists EVAS E100/E200 through the vendor LPU backend, which is outside the twelve-vendor matrix tracked by this release.
+
+- Source: `release/2.3/release-2.3.yaml` and FEP-0140.
+- **Known issues**
+
+  - Per-case results for the eight Ascend and Tsingmicro accuracy and performance checks are still missing from the December 28 snapshot (community #239, #240).
+## v0.3.1
+
+vllm-plugin-FL v0.3.1 is the final release of the vLLM 0.24.0 line: 47 commits after `v0.3.0`, tagged on `main`.
+
+- **Added Features**
+
+  - Biren SUPA vendor backend.
+  - Enflame S60 adapted to the vLLM 0.24 line.
+  - Kunlunxin P800 upgraded to vLLM 0.24.0, with FlagTree support.
+  - Iluvatar BI-V150 adapted to the vLLM 0.24 line.
+  - Sunrise graph mode, and the 0.2.1 patch set ported to the `main` Sunrise backend.
+  - GCU300 graph mode through inductor plus CUDA graph.
+  - HY4 H100 FlagOS support.
+  - Ascend full-decode graphs and Qwen3.6 support on vLLM 0.24.
+  - Adaptation gate cases and the operator profiling tool.
+  - MiniMax-M3.1 support with an inference example.
+
+- **Changed Features**
+
+  - FlagGems-vllm introduced as the provider for compatible explicit fused operators.
+  - Three-stage CI (pull request, nightly, weekly) with diff-based platform routing and label-gated pull request tests; T-Head PPU CI added, MetaX CI enabled with vLLM bumped to 0.24.0.
+  - Common attention metadata captured in accelerator graphs, and cached operators prewarmed before graph capture.
+
+- **Fixed Issues**
+
+  - Stale FlashAttention modules left after a failed Kunlunxin import, and the Kunlunxin/Ascend Triton compatibility hook.
+  - Partial RoPE for MiniMax-M3 through FL dispatch.
+  - Iluvatar multiple attention caches bound without a CUDA capability override.
+  - Ascend graph dispatch, pipeline-parallel cache and mixed-attention paths.
 
 ## v0.3.0
 
@@ -57,9 +97,17 @@ vllm-plugin-FL v0.2.2 requires [vllm v0.20.2](https://github.com/vllm-project/vl
   - Extended NVIDIA platform test matrix with Qwen3.6 model coverage
   - Updated vLLM compatibility to v0.20.x
 
-## v0.1.0
+## v0.2.1
 
-vllm-plugin-FL v0.1.0 requires [vllm v0.13.0](https://github.com/vllm-project/vllm/tree/v0.13.0). Supported platforms: NVIDIA, Ascend, T-Head, MetaX, Iluvatar.
+vllm-plugin-FL v0.2.1 is a patch release on the vLLM 0.20.2 line. The upstream tag carries the commit list; this docset does not restate it.
+
+## v0.2.0
+
+vllm-plugin-FL v0.2.0 opens the vLLM 0.20.2 line and lists its changes since `v0.1.1+vllm0.13.0` in the upstream release.
+
+## v0.1.0+vllm0.13.0
+
+vllm-plugin-FL v0.1.0+vllm0.13.0 requires [vllm v0.13.0](https://github.com/vllm-project/vllm/tree/v0.13.0). Supported platforms: NVIDIA, Ascend, T-Head, MetaX, Iluvatar.
 
 - **Added Features**
 

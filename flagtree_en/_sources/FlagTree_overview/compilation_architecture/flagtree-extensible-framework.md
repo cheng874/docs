@@ -1,6 +1,6 @@
 # FlagTree extensible framework
 
-FlagTree extensible framework is specifically designed to support multi-backend compilation and three-level compiler languages, as mentioned in the [Features](features.md) section. 
+FlagTree extensible framework is specifically designed to support multi-backend compilation and three-level compiler languages, as mentioned in the [Features](../features.md) section. 
 
 - **Backend extensions**: FlagTree follows a plugin-based architecture, where each backend is self-contained in `third_party/[backend_name]/`. Each backend implements the BaseBackend interface, defines its compilation pipeline through `add_stages()`, and provides backend-specific optimizations and code generation. This design allows adding new backends without modifying the core Triton code.
 
@@ -9,7 +9,7 @@ FlagTree extensible framework is specifically designed to support multi-backend 
 
   - New Files Added: FlagTree introduces a complete TLE module as new files in `third_party/tle/`, including dialect definitions (operations like `tle.dsl_region`), transformation pass implementations (memory space assignment, async load lowering, and so on.), LLVM conversion passes, and Python language bindings. This modular design keeps TLE independent from core Triton while integrating through the extended TTIR attributes and backend pass registration mechanism, enabling features like shared memory management and pipeline optimizations without modifying the common architecture.
 
-- **Unified Python/C++ backend specialization**: FlagOS 2.3 completes the planned specialization migration for the `hcu`, `iluvatar`, `metax`, `mthreads`, `ppu`, `xpu`, `enflame`, `rpu`, `spacemit` and `sunrise` backends, so backend-specific implementations stay in the backend directory while everything that is not overridden keeps reusing the shared code:
+- **Unified Python/C++ backend specialization** (mechanisms and rules: [Backend specialization](backend-specialization.md)): FlagTree 0.8.0 completes the planned specialization migration for the `hcu`, `iluvatar`, `metax`, `mthreads`, `ppu`, `xpu`, `enflame`, `rpu`, `spacemit` and `sunrise` backends, so backend-specific implementations stay in the backend directory while everything that is not overridden keeps reusing the shared code:
   - Python specialization: backend-specific module paths and function overrides are loaded through the shared mechanism in `python/triton/_flagtree_spec.py`, and the installed package selects the intended backend implementations.
   - C++ specialization: backend source overrides are kept under `spec_cpp/lib` and selected for the corresponding build targets through `cmake/FlagTreeBackendSpec.cmake`; backend-only sources without a shared counterpart are registered explicitly in the backend's CMake files.
   - Documented per-backend exceptions still apply. Each migration item is validated by its build and regression results, not by the presence of the mechanism, and a shared change that touches an overridden component still requires reviewing the backend implementation.

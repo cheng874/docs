@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/use-tle-raw.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="本节介绍如何使用 TLE-Raw。TLE-Raw 在 triton_v3.6.x 分支上可用；昇腾后端目前在 triton_v3.5.x 上运行。 TLE Raw 为 Triton 提供了低级扩展接口，允许用户通过第三方方言和语言（例如使用 CUDA 进行线程级调度、同步和内存访问）来填补能力空白并获得细粒度控制。用户可以根据目标硬件和工具链成熟度，在可移植性和可组合优化（通过 MLIR 方言集成）与最大细粒度控制（通过 CUDA 集成）之间进行选择。 支持的后端: FlagOS 2.3 在五个国产后端上完成了 TLE-Raw 原语支持，平头哥在 Triton 3.6 分支上也提供 TL..." />
+<meta property="og:description" content="本节介绍如何使用 TLE-Raw。TLE-Raw 在 triton_v3.6.x 分支上可用；昇腾后端目前在 triton_v3.5.x 上运行。 TLE Raw 为 Triton 提供了低级扩展接口，允许用户通过第三方方言和语言（例如使用 CUDA 进行线程级调度、同步和内存访问）来填补能力空白并获得细粒度控制。用户可以根据目标硬件和工具链成熟度，在可移植性和可组合优化（通过 MLIR 方言集成）与最大细粒度控制（通过 CUDA 集成）之间进行选择。 支持的后端: FlagTree 0.8.0 在五个国产后端上完成了 TLE-Raw 原语支持，平头哥在 Triton 3.6 分支上也提..." />
 <meta property="og:image" content="_images/cuda-to-vllm-line-pass.png" />
 <meta property="og:image:alt" content="alt text" />
-<meta name="description" content="本节介绍如何使用 TLE-Raw。TLE-Raw 在 triton_v3.6.x 分支上可用；昇腾后端目前在 triton_v3.5.x 上运行。 TLE Raw 为 Triton 提供了低级扩展接口，允许用户通过第三方方言和语言（例如使用 CUDA 进行线程级调度、同步和内存访问）来填补能力空白并获得细粒度控制。用户可以根据目标硬件和工具链成熟度，在可移植性和可组合优化（通过 MLIR 方言集成）与最大细粒度控制（通过 CUDA 集成）之间进行选择。 支持的后端: FlagOS 2.3 在五个国产后端上完成了 TLE-Raw 原语支持，平头哥在 Triton 3.6 分支上也提供 TL..." />
+<meta name="description" content="本节介绍如何使用 TLE-Raw。TLE-Raw 在 triton_v3.6.x 分支上可用；昇腾后端目前在 triton_v3.5.x 上运行。 TLE Raw 为 Triton 提供了低级扩展接口，允许用户通过第三方方言和语言（例如使用 CUDA 进行线程级调度、同步和内存访问）来填补能力空白并获得细粒度控制。用户可以根据目标硬件和工具链成熟度，在可移植性和可组合优化（通过 MLIR 方言集成）与最大细粒度控制（通过 CUDA 集成）之间进行选择。 支持的后端: FlagTree 0.8.0 在五个国产后端上完成了 TLE-Raw 原语支持，平头哥在 Triton 3.6 分支上也提..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>使用 TLE-Raw &#8212; FlagTree 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.722d5227-3146-46cc-9558-6504acfe3160.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.29041006-4089-4340-84bb-fdd7056ba457.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-raw';</script>
@@ -392,9 +392,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../FlagTree_overview/FlagTree-overview.html">FlagTree 概述</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/features.html">特性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/workflow.html">工作流程</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compilation-architecture.html">FlagTree 编译架构</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/common-architecture.html">通用架构</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flagtree-extensible-framework.html">FlagTree 可扩展框架</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/backend-specialization.html">后端特化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/triton-version-compatibility.html">Triton 3.6 到 3.7 兼容性</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite、TLE-Struct 和 TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR：统一中间层</a></li>
@@ -644,7 +647,7 @@
 <p>TLE Raw 为 Triton 提供了低级扩展接口，允许用户通过第三方方言和语言（例如使用 CUDA 进行线程级调度、同步和内存访问）来填补能力空白并获得细粒度控制。用户可以根据目标硬件和工具链成熟度，在可移植性和可组合优化（通过 MLIR 方言集成）与最大细粒度控制（通过 CUDA 集成）之间进行选择。</p>
 <section id="id1">
 <h2>支持的后端<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>FlagOS 2.3 在五个国产后端上完成了 TLE-Raw 原语支持，平头哥在 Triton 3.6 分支上也提供 TLE-Raw。最终代码生成仍由厂商编译器负责，TLE-Raw 只提供下文描述的内联区域与参数桥接。</p>
+<p>FlagTree 0.8.0 在五个国产后端上完成了 TLE-Raw 原语支持，平头哥在 Triton 3.6 分支上也提供 TLE-Raw。最终代码生成仍由厂商编译器负责，TLE-Raw 只提供下文描述的内联区域与参数桥接。</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>后端</p></th>

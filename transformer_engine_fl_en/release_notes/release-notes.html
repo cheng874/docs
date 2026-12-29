@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="This section includes the TransformerEngine-FL release information. 2.3 (planned): The 2.3 release carries the TransformerEngine-FL architecture upgrade to TE-Plugin-FL. Everything in this section is planned work for 2.3, not shipped behaviour; the sections below describe the released versions. P..." />
+<meta property="og:description" content="This section includes the TransformerEngine-FL release information. v0.4.0: TransformerEngine-FL v0.4.0 continues the upstream TransformerEngine synchronization and expands vendor coverage and CI infrastructure. Added Features- Biren SUPA vendor backend., NPU vendor implementations for LayerNorm ..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="This section includes the TransformerEngine-FL release information. 2.3 (planned): The 2.3 release carries the TransformerEngine-FL architecture upgrade to TE-Plugin-FL. Everything in this section is planned work for 2.3, not shipped behaviour; the sections below describe the released versions. P..." />
+<meta name="description" content="This section includes the TransformerEngine-FL release information. v0.4.0: TransformerEngine-FL v0.4.0 continues the upstream TransformerEngine synchronization and expands vendor coverage and CI infrastructure. Added Features- Biren SUPA vendor backend., NPU vendor implementations for LayerNorm ..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Release Notes &#8212; Transformer-Engine-FL Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.2bfd016f-a285-44e4-8c27-d2f5666a8fb0.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.ef7f51ca-a6a9-4921-9d4b-aec80dbe111d.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -548,7 +548,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#planned">2.3 (planned)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-4-0">v0.4.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
@@ -566,13 +566,41 @@
   <section class="tex2jax_ignore mathjax_ignore" id="release-notes">
 <h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">#</a></h1>
 <p>This section includes the TransformerEngine-FL release information.</p>
-<section id="planned">
-<h2>2.3 (planned)<a class="headerlink" href="#planned" title="Link to this heading">#</a></h2>
-<p>The 2.3 release carries the TransformerEngine-FL architecture upgrade to <strong>TE-Plugin-FL</strong>. Everything in this section is planned work for 2.3, not shipped behaviour; the sections below describe the released versions.</p>
+<section id="v0-4-0">
+<h2>v0.4.0<a class="headerlink" href="#v0-4-0" title="Link to this heading">#</a></h2>
+<p>TransformerEngine-FL v0.4.0 continues the upstream TransformerEngine synchronization and expands vendor coverage and CI infrastructure.</p>
 <ul class="simple">
-<li><p><strong>Planned — TE-Plugin-FL architecture upgrade (high risk).</strong> With the TE plugin pull request merged into the NVIDIA upstream repository, the code base moves to a plugin-only layout: generic capabilities converge upstream in NVIDIA TransformerEngine, and this repository keeps only the self-developed plugin code. The goal is lower long-term maintenance cost, faster synchronization with upstream releases, and shorter iteration cycles for plugin capabilities.</p></li>
-<li><p><strong>Planned — version upgrade.</strong> TransformerEngine-FL moves to the next release line together with the architecture upgrade.</p></li>
-<li><p><strong>Planned — FSA sparse attention backend.</strong> A new sparse attention backend, FSA, with both a Triton implementation and a CUDA implementation. The Triton implementation targets the FlagOS operator tier; the CUDA implementation targets the CUDA vendor tier. No sparse attention backend is present in the repository yet.</p></li>
+<li><p><strong>Added Features</strong></p>
+<ul>
+<li><p>Biren SUPA vendor backend.</p></li>
+<li><p>NPU vendor implementations for LayerNorm and <code class="docutils literal notranslate"><span class="pre">multi_tensor_adam</span></code>.</p></li>
+<li><p>Enflame backend modules resolved through a migration provider.</p></li>
+<li><p>MetaX support for the vanilla (&gt;=2.13) TE package layout through <code class="docutils literal notranslate"><span class="pre">TE_METAX_TE_HOME</span></code>.</p></li>
+<li><p>Hygon support for both multi-tensor scale interfaces.</p></li>
+<li><p>Reference fallback for THD partition indices.</p></li>
+<li><p>PPU unit and integration test support.</p></li>
+</ul>
+</li>
+<li><p><strong>Changed Features</strong></p>
+<ul>
+<li><p>Unified FlagCICD entry with L0–L4 test levels and plan-driven execution, plus platform matrix filtering, a CI-complete gate, bounded retries and a <code class="docutils literal notranslate"><span class="pre">/ci</span></code> run command.</p></li>
+<li><p>Triton dispatch and portability fixes across Triton, NPU and FlagOS backends, driven by the full plugin test suite.</p></li>
+<li><p>MetaX TP overlap compatibility with legacy native Userbuffers.</p></li>
+<li><p>Third-party submodules reverted to the upstream v2.17 baseline.</p></li>
+</ul>
+</li>
+<li><p><strong>Fixed Issues</strong></p>
+<ul>
+<li><p>Fused cross-entropy precision and memory usage.</p></li>
+</ul>
+</li>
+<li><p><strong>Release status (release manifest)</strong></p>
+<ul>
+<li><p>The GA manifest pins <code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code> and ships the TE-FL fork with Enflame provider resolution (PR #165). The separately versioned FL plugin and the matching pinned upstream TE release are not part of this release; they are the FlagOS 2.4 scope.</p></li>
+<li><p>The Triton and CUDA FSA backends are not part of <code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code>: no tagged implementation of both kernels together with their TE dispatch selector was identified, and the Megatron context-parallel prototype closed without merge (Megatron-LM-FL #88). Delivery is tracked for FlagOS 2.4 (community #244).</p></li>
+</ul>
+</li>
+<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0146, FEP-0147.</p></li>
 </ul>
 </section>
 <section id="v0-3-0">
@@ -665,7 +693,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#planned">2.3 (planned)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-4-0">v0.4.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>

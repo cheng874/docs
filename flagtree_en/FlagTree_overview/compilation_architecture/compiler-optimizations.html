@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="FlagTree_overview/compilation_architecture/compiler-optimizations.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagOS 2.3 extends FlagTree’s compiler optimizations and FlagTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combinat..." />
+<meta property="og:description" content="FlagTree 0.8.0 extends its compiler optimizations and FlagTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combination..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagOS 2.3 extends FlagTree’s compiler optimizations and FlagTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combinat..." />
+<meta name="description" content="FlagTree 0.8.0 extends its compiler optimizations and FlagTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combination..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Compiler optimizations and FlagTune &#8212; FlagTree Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.63d3d7f5-a15d-4ba4-873d-e5f2bd0ced8f.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.9c85d377-fb96-4ad3-b205-c400a774f807.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/compiler-optimizations';</script>
@@ -392,9 +392,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../FlagTree-overview.html">FlagTree Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workflow.html">Workflow</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="compilation-architecture.html">FlagTree compilation architecture</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="common-architecture.html">Common architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="backend-specialization.html">Backend specialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="triton-version-compatibility.html">Triton 3.6 to 3.7 compatibility</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html">FLIR: Unified intermediate layer</a></li>
@@ -623,7 +626,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="compiler-optimizations-and-flagtune">
 <h1>Compiler optimizations and FlagTune<a class="headerlink" href="#compiler-optimizations-and-flagtune" title="Link to this heading">#</a></h1>
-<p>FlagOS 2.3 extends FlagTree’s compiler optimizations and FlagTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combinations across NVIDIA, T-Head PPU, Hygon, MetaX and Moore Threads. The twenty-pair target is cumulative rather than twenty new pairs in this release, each operator/device pair is counted once regardless of the number of shapes, tuning variants or optimizations, and the five-vendor scope does not require every optimization on every vendor.</p>
+<p>FlagTree 0.8.0 extends its compiler optimizations and FlagTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combinations across NVIDIA, T-Head PPU, Hygon, MetaX and Moore Threads. The twenty-pair target is cumulative rather than twenty new pairs in this release, each operator/device pair is counted once regardless of the number of shapes, tuning variants or optimizations, and the five-vendor scope does not require every optimization on every vendor.</p>
 <section id="flagtune-model-guided-autotuning">
 <h2>FlagTune: model-guided autotuning<a class="headerlink" href="#flagtune-model-guided-autotuning" title="Link to this heading">#</a></h2>
 <p>FlagTune ranks the legal configurations of a kernel with a model of that kernel on that platform, and measures only the candidates the model keeps. On an adapted kernel it replaces <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>.</p>

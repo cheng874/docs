@@ -2,29 +2,104 @@
 
 This section includes the Megatron-LM-FL release information.
 
-## 2.3 (planned)
+## v0.4.0
 
-The 2.3 release targets multi-vendor model coverage and the TE-Plugin-FL architecture upgrade. Everything in this section is planned work for 2.3, not shipped behaviour; the sections below describe the released versions.
+Megatron-LM-FL v0.4.0 stays aligned with upstream Megatron-LM v0.18.2.
 
-- **Planned — vendor adaptation for three models.** Qwen3.5-27B, Qwen3.5-35B-A3B and DeepSeek-V4-Flash-Base are adapted and released on three vendor platforms — MetaX, Ascend and Hygon — with a published performance matrix.
-- **Planned — TE-Plugin-FL coordination.** Megatron-LM-FL follows the TransformerEngine-FL architecture upgrade to TE-Plugin-FL, so the training engine keeps working against the plugin-only operator layer.
-- **Planned — version upgrade.** Megatron-LM-FL moves to the next release line together with the architecture upgrade.
-- **Planned — ViT Colocated mode.** A new ViT colocated mode, with adaptation of the CSA, HCA and DSA core modules and their optimization strategies, aimed at higher execution efficiency and better scaling in multimodal scenarios.
+- **Added features**
 
+  - Biren SUPA platform backend.
+  - DeepSeek-V4 synchronization with upstream: DSA CP/THD support and the core cuDNN backend, mHC with expert-parallel overlap, packed THD context parallelism, and SBHD CSA with DSv4 hybrid attention in the fused kernels.
+  - Fused gated normalization (`rmsnorm` + `silu`).
+  - TransformerEngine fused cross-entropy through the TE-FL 2.17 backport.
+  - Full-scope wheel packaging, so platform builds ship the complete package set.
+  - Opt-in deterministic FLA flag.
+
+- **Changed features**
+
+  - Formatting aligned with `core_v0.18.2`, with platform adaptations refined.
+  - `jit_fuser` becomes a no-op on MetaX builds to avoid memory leaks.
+  - Supervised token projection and packed transformer training optimizations.
+
+- **Release status (release manifest)**
+
+  - The GA manifest pins `v0.4.0`; FlagScale `v2.2.0` carries the training recipes for this release: Qwen3.5-27B, Qwen3.5-35B-A3B and a DeepSeek-V4-Flash smoke configuration. The Enflame Flash throughput recipe uses eight layers.
+  - The December 28 Megatron-LM-FL and TransformerEngine-FL tally records 60/60 component checks complete, including tensor-parallel training, checkpoint conversion and checkpoint resume.
+  - The tag includes DSA and CSA attention.
+
+- Source: `release/2.3/release-2.3.yaml` and FEP-0144, FEP-0145.
+- **Known issues**
+
+  - The nine full-model training and checkpoint-resume results still lack a complete model/platform mapping with recipes, throughput, step time and peak memory (community #240).
+  - Colocated-training gradient exchange, checkpoint resume, throughput and peak memory lack release-revision results; independent vision/language placement is scheduled for the next release.
 ## v0.3.0
 
 Megatron-LM-FL v0.3.0 synchronizes with upstream Megatron-LM v0.18.2 and requires Python >= 3.12.
 
-- **Added Features**
+- **Added features**
 
-  - New platform backends: Enflame, KunlunXin, and MUSA.
-  - DSA structure support for the `GLM5` / `GLM5.1` / `GLM5.2` model family.
+  - Upgrade to upstream Megatron-LM v0.18.2.
+  - `flag_gems` paged-attention fallback for CUDA-facing accelerator builds, with the paged-attention branch selected by capability rather than device name.
+  - Non-CUDA accelerator runtimes supported through the platform abstraction layer.
+  - Full-scope wheel packaging restored on the `0.3.0` release-candidate line.
+
+- **Changed features**
+
+  - Platform and device detection prefer the native accelerator instead of a CUDA-specific path.
+  - Expert data parallelism uses the process-group world size.
+  - Pipeline P2P communicator stage properties are no longer duplicated.
+  - Plugin platform and device names corrected; the rerun state machine uses the platform device.
+  - `jit_fuser` kept as a no-op on MetaX builds to avoid memory leaks.
+  - RL path: restored `NullTokenizer` BOS and the local-implementation `packed_seq` guard.
+
+## v0.2.3
+
+- **Added features**
+
+  - Sunrise PT-PU platform support.
+  - Cambricon MLU platform registration.
+  - Ascend NPU: paged attention and platform convergence for inference and RL.
+  - Full-scope wheel packaging across all four build scenarios, with top-level entry modules.
+  - Training and RL runtime extras declared with verified pins; `psutil` declared as a runtime dependency.
+
+- **Changed features**
+
+  - Paged-attention branch picked by capability rather than device name, with non-FlashAttention platforms opting in explicitly.
+  - RL hardened for non-NVIDIA platforms; single-sequence `packed_seq_params` built only when RL CUDA graphs are enabled; RL enabled on local-attention (non-TE) backends.
+  - Raw `torch.cuda` calls platformized for non-CUDA backends.
+  - `jit_fuser` turned into a lazy decorator so `--disable-jit-fuser` takes effect.
+  - TXDA reports the true graph-capture state so optimizers can step.
+  - Startup timestamp synchronization uses float32, since ECCL rejects fp64/int64 `all_reduce`.
+  - `persist_layer_norm` degrades gracefully when unsupported.
+
+## v0.2.2
+
+- **Added features**
+
   - Chunked cross-entropy to reduce memory usage.
-  - Ascend native integration of the MegatronAdaptor module.
+  - Incremental TransformerEngine-FL build and runtime integration in CI.
 
-- **Improved Features**
+- **Changed features**
+
+  - Enflame unit-test CI support, retry handling for the TE-FL prepare checkout step, and refreshed platform test images and runner labels.
+
+## v0.2.1
+
+- **Added features**
+
+  - DSA structure support for the `GLM5` / `GLM5.1` / `GLM5.2` model family.
+  - Fused DSA kernel for SM90.
+  - KunLunXin platform support, with the remaining XME core patches migrated into KunLunXin and Megatron-LM-FL overrides.
+  - Enflame backend.
+  - Native integration of the MegatronAdaptor module on Ascend.
+  - Tsingmicro TXDA platform upgraded to Megatron v0.17.0.
+  - Engram sequence parallelism, and compatibility between MoE 1F1B overlap and MHC.
+  - Triton MHC fused kernel.
+
+- **Changed features**
 
   - Override mechanism upgrade.
+  - Fixes: Megatron-FSDP cherry-pick, Engram `sequence_parallel` flag, MoE activation and MHC precision against upstream Megatron-LM, `dualpipev` and DSv4, shared storage path, device-type detection, and undefined `tp_cp_size`.
 
 ## v0.2.0
 

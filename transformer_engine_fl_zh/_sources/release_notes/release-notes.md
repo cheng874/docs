@@ -2,14 +2,36 @@
 
 本节包含 TransformerEngine-FL 的发布信息。
 
-## 2.3（计划）
+## v0.4.0
 
-2.3 版本将完成 TransformerEngine-FL 向 **TE-Plugin-FL** 的架构升级。本节内容均为 2.3 的计划项，不代表已交付能力；下文各版本小节描述的是已发布版本。
+TransformerEngine-FL v0.4.0 继续同步上游 TransformerEngine，并扩展厂商覆盖与 CI 基础设施。
 
-- **计划 — TE-Plugin-FL 架构升级（高风险）。** 随着 TE Plugin PR 正式合入 NVIDIA 上游主仓，代码库切换为纯插件形态：通用能力收敛至 NVIDIA TransformerEngine 上游，本仓库仅保留自研 Plugin 相关代码。目标是降低长期维护成本、提升与上游版本的同步效率，并加快插件能力的迭代速度。
-- **计划 — 版本升级。** 随架构升级一同进入下一版本线。
-- **计划 — FSA 稀疏注意力后端。** 新增稀疏注意力后端 FSA，同时提供 Triton 实现与 CUDA 实现：Triton 实现面向 FlagOS 算子层，CUDA 实现面向 CUDA 厂商层。当前仓库中尚无稀疏注意力后端。
+- **新增特性**
 
+  - 新增壁仞 SUPA 厂商后端。
+  - 为 NPU 增加 LayerNorm 与 `multi_tensor_adam` 的厂商实现。
+  - 燧原后端模块通过迁移 provider 解析。
+  - 沐曦支持 vanilla（>=2.13）TE 包布局，通过 `TE_METAX_TE_HOME` 指定。
+  - 海光同时支持两种多张量缩放接口。
+  - THD 分区索引的参考回退实现。
+  - 支持 PPU 单元测试与集成测试。
+
+- **变更特性**
+
+  - 统一 FlagCICD 入口，支持 L0–L4 测试层级与按计划执行，并加入平台矩阵过滤、CI 完成门禁、有界重试与 `/ci` 触发命令。
+  - Triton dispatch 调整，并依据完整插件测试套件修复 Triton、NPU 与 FlagOS 后端的可移植性问题。
+  - 修复沐曦 TP overlap 与旧版原生 Userbuffers 的兼容性。
+  - 第三方子模块回退到上游 v2.17 基线。
+
+- **修复问题**
+
+  - 融合 cross-entropy 的精度与显存占用。
+
+- **发布状态（发布清单）**
+
+  - GA 清单钉住 `v0.4.0`，交付的 TE-FL fork 使用燧原迁移 provider 解析后端模块（PR #165）。单独版本化的 FL 插件与配套钉住的上游 TE 版本不在本次发布内，属 FlagOS 2.4 范围。
+  - Triton 与 CUDA 两套 FSA 后端不在 `v0.4.0` 内：未找到同时包含两套 kernel 与其 TE 调度选择器的已打 tag 实现，Megatron 上下文并行原型已关闭且未合并（Megatron-LM-FL #88）。该工作列入 FlagOS 2.4（community #244）。
+- 来源：`release/2.3/release-2.3.yaml` 与 FEP-0146, FEP-0147。
 ## v0.3.0
 
 TransformerEngine-FL v0.3.0 已同步上游 NVIDIA TransformerEngine v2.17。

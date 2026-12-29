@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.3ad8f93f-942d-422a-a94a-023e8d389477.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.3dfc01cd-88cd-4e53-bb1f-3fe5cf34f931.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -381,6 +381,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Guides</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../overview/overview.html">verl-hardware-plugin Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/features.html">Features</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting-started.html">Getting Started with verl-hardware-plugin</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/requirements.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/install.html">Installation</a></li>
@@ -584,6 +585,7 @@
 <li><p>SMI-based hardware detection for CUDA-compatible devices (<code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code>, <code class="docutils literal notranslate"><span class="pre">mx-smi</span></code>) to disambiguate vendors during auto-detection.</p></li>
 <li><p>Dedicated FlagOS engines (<code class="docutils literal notranslate"><span class="pre">FSDPFlagOSEngineWithLMHead</span></code>/<code class="docutils literal notranslate"><span class="pre">WithValueHead</span></code>, <code class="docutils literal notranslate"><span class="pre">MegatronFlagOSEngineWithLMHead</span></code>) that transparently inject FlagGems acceleration.</p></li>
 <li><p>Cambricon CNCL and CNI XL checkpoint engines.</p></li>
+<li><p>Cambricon MLU <code class="docutils literal notranslate"><span class="pre">torch.profiler</span></code> support and Megatron value-model registration.</p></li>
 <li><p>Per-platform user guides and the GSM8K GRPO acceptance baseline script.</p></li>
 <li><p>Validated platforms — the end-to-end GRPO run on GSM8K with Qwen3-0.6B has been completed on MetaX and Iluvatar; the remaining platforms ship as reference implementations.</p></li>
 </ul>

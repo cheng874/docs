@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flagtree-extensible-framework.2614d743-288f-4c16-8262-1d212cadb843.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/flagtree-extensible-framework.7cdf1f5d-23bb-42a3-9c96-52935b4ef3c0.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/flagtree-extensible-framework';</script>
@@ -79,7 +79,7 @@
     <link rel="icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Hints" href="features-hints.html" />
+    <link rel="next" title="Backend specialization" href="backend-specialization.html" />
     <link rel="prev" title="Common architecture" href="common-architecture.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -388,9 +388,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../FlagTree-overview.html">FlagTree Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workflow.html">Workflow</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="compilation-architecture.html">FlagTree compilation architecture</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="common-architecture.html">Common architecture</a></li>
 <li class="toctree-l3 current active"><a class="current reference internal" href="#">FlagTree extensible framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="backend-specialization.html">Backend specialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="triton-version-compatibility.html">Triton 3.6 to 3.7 compatibility</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html">FLIR: Unified intermediate layer</a></li>
@@ -604,7 +607,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="flagtree-extensible-framework">
 <h1>FlagTree extensible framework<a class="headerlink" href="#flagtree-extensible-framework" title="Link to this heading">#</a></h1>
-<p>FlagTree extensible framework is specifically designed to support multi-backend compilation and three-level compiler languages, as mentioned in the <a class="reference internal" href="features.html"><span class="std std-doc">Features</span></a> section.</p>
+<p>FlagTree extensible framework is specifically designed to support multi-backend compilation and three-level compiler languages, as mentioned in the <a class="reference internal" href="../features.html"><span class="std std-doc">Features</span></a> section.</p>
 <ul class="simple">
 <li><p><strong>Backend extensions</strong>: FlagTree follows a plugin-based architecture, where each backend is self-contained in <code class="docutils literal notranslate"><span class="pre">third_party/[backend_name]/</span></code>. Each backend implements the BaseBackend interface, defines its compilation pipeline through <code class="docutils literal notranslate"><span class="pre">add_stages()</span></code>, and provides backend-specific optimizations and code generation. This design allows adding new backends without modifying the core Triton code.</p></li>
 <li><p><strong>Language and compiler optimization extensions</strong>: For existing Triton code, FlagTree adopts incremental extensions for full compatibility with native Triton. These extensions include the following modification to the common architecture:</p>
@@ -613,7 +616,7 @@
 <li><p>New Files Added: FlagTree introduces a complete TLE module as new files in <code class="docutils literal notranslate"><span class="pre">third_party/tle/</span></code>, including dialect definitions (operations like <code class="docutils literal notranslate"><span class="pre">tle.dsl_region</span></code>), transformation pass implementations (memory space assignment, async load lowering, and so on.), LLVM conversion passes, and Python language bindings. This modular design keeps TLE independent from core Triton while integrating through the extended TTIR attributes and backend pass registration mechanism, enabling features like shared memory management and pipeline optimizations without modifying the common architecture.</p></li>
 </ul>
 </li>
-<li><p><strong>Unified Python/C++ backend specialization</strong>: FlagOS 2.3 completes the planned specialization migration for the <code class="docutils literal notranslate"><span class="pre">hcu</span></code>, <code class="docutils literal notranslate"><span class="pre">iluvatar</span></code>, <code class="docutils literal notranslate"><span class="pre">metax</span></code>, <code class="docutils literal notranslate"><span class="pre">mthreads</span></code>, <code class="docutils literal notranslate"><span class="pre">ppu</span></code>, <code class="docutils literal notranslate"><span class="pre">xpu</span></code>, <code class="docutils literal notranslate"><span class="pre">enflame</span></code>, <code class="docutils literal notranslate"><span class="pre">rpu</span></code>, <code class="docutils literal notranslate"><span class="pre">spacemit</span></code> and <code class="docutils literal notranslate"><span class="pre">sunrise</span></code> backends, so backend-specific implementations stay in the backend directory while everything that is not overridden keeps reusing the shared code:</p>
+<li><p><strong>Unified Python/C++ backend specialization</strong> (mechanisms and rules: <a class="reference internal" href="backend-specialization.html"><span class="std std-doc">Backend specialization</span></a>): FlagTree 0.8.0 completes the planned specialization migration for the <code class="docutils literal notranslate"><span class="pre">hcu</span></code>, <code class="docutils literal notranslate"><span class="pre">iluvatar</span></code>, <code class="docutils literal notranslate"><span class="pre">metax</span></code>, <code class="docutils literal notranslate"><span class="pre">mthreads</span></code>, <code class="docutils literal notranslate"><span class="pre">ppu</span></code>, <code class="docutils literal notranslate"><span class="pre">xpu</span></code>, <code class="docutils literal notranslate"><span class="pre">enflame</span></code>, <code class="docutils literal notranslate"><span class="pre">rpu</span></code>, <code class="docutils literal notranslate"><span class="pre">spacemit</span></code> and <code class="docutils literal notranslate"><span class="pre">sunrise</span></code> backends, so backend-specific implementations stay in the backend directory while everything that is not overridden keeps reusing the shared code:</p>
 <ul>
 <li><p>Python specialization: backend-specific module paths and function overrides are loaded through the shared mechanism in <code class="docutils literal notranslate"><span class="pre">python/triton/_flagtree_spec.py</span></code>, and the installed package selects the intended backend implementations.</p></li>
 <li><p>C++ specialization: backend source overrides are kept under <code class="docutils literal notranslate"><span class="pre">spec_cpp/lib</span></code> and selected for the corresponding build targets through <code class="docutils literal notranslate"><span class="pre">cmake/FlagTreeBackendSpec.cmake</span></code>; backend-only sources without a shared counterpart are registered explicitly in the backend’s CMake files.</p></li>
@@ -702,11 +705,11 @@
       </div>
     </a>
     <a class="right-next"
-       href="features-hints.html"
+       href="backend-specialization.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Hints</p>
+        <p class="prev-next-title">Backend specialization</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

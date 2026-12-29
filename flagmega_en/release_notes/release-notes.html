@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="v0.1: FlagMega v0.1 ships with FlagOS 2.3 (GA 2026-12-30). It is the first public release of the staged model compiler and runtime, delivering end-to-end compilation from a model checkpoint to a verified executable artifact with stop/edit/resume at every stage boundary. End-to-end megakernel comp..." />
+<meta property="og:description" content="v0.1.0: FlagMega ships as the v0.1.0 tag. It is the first public release of the staged model compiler and runtime, delivering end-to-end compilation from a model checkpoint to a verified executable artifact with stop/edit/resume at every stage boundary. End-to-end megakernel compilation: FlagMega..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="v0.1: FlagMega v0.1 ships with FlagOS 2.3 (GA 2026-12-30). It is the first public release of the staged model compiler and runtime, delivering end-to-end compilation from a model checkpoint to a verified executable artifact with stop/edit/resume at every stage boundary. End-to-end megakernel comp..." />
+<meta name="description" content="v0.1.0: FlagMega ships as the v0.1.0 tag. It is the first public release of the staged model compiler and runtime, delivering end-to-end compilation from a model checkpoint to a verified executable artifact with stop/edit/resume at every stage boundary. End-to-end megakernel compilation: FlagMega..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Release notes &#8212; FlagMega Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.63f0f600-e75d-47fc-a34f-1166e870b494.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.1f256e57-d2b3-4504-9bc8-9f38c89db39c.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -540,7 +540,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1">v0.1</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#end-to-end-megakernel-compilation">End-to-end megakernel compilation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#targets-and-codegen-backends">Targets and codegen backends</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#performance">Performance</a></li>
@@ -563,9 +563,9 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="release-notes">
 <h1>Release notes<a class="headerlink" href="#release-notes" title="Link to this heading">#</a></h1>
-<section id="v0-1">
-<h2>v0.1<a class="headerlink" href="#v0-1" title="Link to this heading">#</a></h2>
-<p>FlagMega v0.1 ships with FlagOS 2.3 (GA 2026-12-30). It is the first public release of the staged model compiler and runtime, delivering end-to-end compilation from a model checkpoint to a verified executable artifact with stop/edit/resume at every stage boundary.</p>
+<section id="v0-1-0">
+<h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
+<p>FlagMega ships as the <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> tag. It is the first public release of the staged model compiler and runtime, delivering end-to-end compilation from a model checkpoint to a verified executable artifact with stop/edit/resume at every stage boundary.</p>
 <section id="end-to-end-megakernel-compilation">
 <h3>End-to-end megakernel compilation<a class="headerlink" href="#end-to-end-megakernel-compilation" title="Link to this heading">#</a></h3>
 <p>FlagMega compiles a model checkpoint end to end into a verified executable artifact — generated kernels, a manifest, and packed read-only weights — with a stop/resume point at every registered stage boundary.</p>
@@ -663,14 +663,26 @@
 </section>
 <section id="agent-ready-by-construction">
 <h3>Agent-ready by construction<a class="headerlink" href="#agent-ready-by-construction" title="Link to this heading">#</a></h3>
-<p>v0.1 is built for agent driving at the API level: every command returns a stable <code class="docutils literal notranslate"><span class="pre">flagmega.cli/v1</span></code> JSON envelope and typed exit codes; <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> and <code class="docutils literal notranslate"><span class="pre">llms.txt</span></code> give an agent a short contract; <code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code> enforces the optimization workflow in code. See the Agent guide chapter for details.</p>
+<p>v0.1.0 is built for agent driving at the API level: every command returns a stable <code class="docutils literal notranslate"><span class="pre">flagmega.cli/v1</span></code> JSON envelope and typed exit codes; <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> and <code class="docutils literal notranslate"><span class="pre">llms.txt</span></code> give an agent a short contract; <code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code> enforces the optimization workflow in code. See the Agent guide chapter for details.</p>
 </section>
 <section id="known-limitations">
 <h3>Known limitations<a class="headerlink" href="#known-limitations" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>v0.1 focuses on <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> decode; prefill, denoise-step, and training paths are not covered.</p></li>
+<li><p>v0.1.0 focuses on <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> decode; prefill, denoise-step, and training paths are not covered.</p></li>
 <li><p>The C++ backend is validated on BI-V150; coverage on other targets is expanding.</p></li>
 <li><p>Automatic fusion on the PyFTT path currently covers unary casts/activations around elementwise and scalar-axis softmax kernels; other families need explicit boundary-emitter support.</p></li>
+<li><p><strong>Release status (release manifest)</strong></p>
+<ul>
+<li><p>Ships the Qwen3.8-27B IQ4_XS examples for NVIDIA and AMD.</p></li>
+</ul>
+</li>
+<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0163.</p></li>
+<li><p><strong>Known issues</strong></p>
+<ul>
+<li><p>Full-model validation on Iluvatar CoreX 5.0 is missing.</p></li>
+<li><p>The four-H800 GLM5.3 Flash <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> comparison against vLLM, measured against the &gt;5% throughput target, is missing.</p></li>
+</ul>
+</li>
 </ul>
 </section>
 </section>
@@ -731,7 +743,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1">v0.1</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#end-to-end-megakernel-compilation">End-to-end megakernel compilation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#targets-and-codegen-backends">Targets and codegen backends</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#performance">Performance</a></li>

@@ -2,14 +2,36 @@
 
 This section includes the TransformerEngine-FL release information.
 
-## 2.3 (planned)
+## v0.4.0
 
-The 2.3 release carries the TransformerEngine-FL architecture upgrade to **TE-Plugin-FL**. Everything in this section is planned work for 2.3, not shipped behaviour; the sections below describe the released versions.
+TransformerEngine-FL v0.4.0 continues the upstream TransformerEngine synchronization and expands vendor coverage and CI infrastructure.
 
-- **Planned — TE-Plugin-FL architecture upgrade (high risk).** With the TE plugin pull request merged into the NVIDIA upstream repository, the code base moves to a plugin-only layout: generic capabilities converge upstream in NVIDIA TransformerEngine, and this repository keeps only the self-developed plugin code. The goal is lower long-term maintenance cost, faster synchronization with upstream releases, and shorter iteration cycles for plugin capabilities.
-- **Planned — version upgrade.** TransformerEngine-FL moves to the next release line together with the architecture upgrade.
-- **Planned — FSA sparse attention backend.** A new sparse attention backend, FSA, with both a Triton implementation and a CUDA implementation. The Triton implementation targets the FlagOS operator tier; the CUDA implementation targets the CUDA vendor tier. No sparse attention backend is present in the repository yet.
+- **Added Features**
 
+  - Biren SUPA vendor backend.
+  - NPU vendor implementations for LayerNorm and `multi_tensor_adam`.
+  - Enflame backend modules resolved through a migration provider.
+  - MetaX support for the vanilla (>=2.13) TE package layout through `TE_METAX_TE_HOME`.
+  - Hygon support for both multi-tensor scale interfaces.
+  - Reference fallback for THD partition indices.
+  - PPU unit and integration test support.
+
+- **Changed Features**
+
+  - Unified FlagCICD entry with L0–L4 test levels and plan-driven execution, plus platform matrix filtering, a CI-complete gate, bounded retries and a `/ci` run command.
+  - Triton dispatch and portability fixes across Triton, NPU and FlagOS backends, driven by the full plugin test suite.
+  - MetaX TP overlap compatibility with legacy native Userbuffers.
+  - Third-party submodules reverted to the upstream v2.17 baseline.
+
+- **Fixed Issues**
+
+  - Fused cross-entropy precision and memory usage.
+
+- **Release status (release manifest)**
+
+  - The GA manifest pins `v0.4.0` and ships the TE-FL fork with Enflame provider resolution (PR #165). The separately versioned FL plugin and the matching pinned upstream TE release are not part of this release; they are the FlagOS 2.4 scope.
+  - The Triton and CUDA FSA backends are not part of `v0.4.0`: no tagged implementation of both kernels together with their TE dispatch selector was identified, and the Megatron context-parallel prototype closed without merge (Megatron-LM-FL #88). Delivery is tracked for FlagOS 2.4 (community #244).
+- Source: `release/2.3/release-2.3.yaml` and FEP-0146, FEP-0147.
 ## v0.3.0
 
 TransformerEngine-FL v0.3.0 synchronizes with upstream NVIDIA TransformerEngine v2.17.

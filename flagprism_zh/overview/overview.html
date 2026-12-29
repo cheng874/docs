@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/overview/overview.426ea857-c2eb-4627-a778-045837c66f8b.js"></script>
+    <script defer="defer" src="../_static/tippy/overview/overview.a829f5a2-fd8c-462f-8592-a6276178d5d6.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview/overview';</script>
@@ -578,7 +578,7 @@
 <tbody>
 <tr class="row-even"><td><p>NVIDIA</p></td>
 <td><p>已支持</p></td>
-<td><p>Debugger 已在 NVIDIA CUDA 上验证；Profiler 提供 <code class="docutils literal notranslate"><span class="pre">nvidia</span></code>/<code class="docutils literal notranslate"><span class="pre">cupti</span></code> 后端，含指令采样与硬件计数器。</p></td>
+<td><p>Debugger 已在 NVIDIA CUDA 上验证；Profiler 提供 <code class="docutils literal notranslate"><span class="pre">nvidia</span></code>/<code class="docutils literal notranslate"><span class="pre">cupti</span></code> 后端，含指令采样与硬件计数器。上游路线图表仍把该集成列为进行中。</p></td>
 </tr>
 <tr class="row-odd"><td><p>华为昇腾</p></td>
 <td><p>已支持</p></td>
@@ -615,7 +615,7 @@
 </tbody>
 </table>
 </div>
-<p>FlagOS 2.3 交付的是 v0.1.0 工具集；XPU 与 PPU 适配器属于 v0.2 范围，不在本次发布内。</p>
+<p>本次发布交付的是 v0.1.0 工具集。上游 v0.1.0 的路线图表覆盖八个平台：昇腾、海光、沐曦与天数智芯已启用，NVIDIA 与燧原为进行中，摩尔线程合并中，平头哥不可用。上表记录的是 Debugger 与 Profiler 在各后端实际能采集到的内容，因此 NVIDIA 在此为「已支持」，而上游路线图表仍把该集成列为进行中。</p>
 <p>Debugger 动态采集与 hidden-argument launch 路径已在昇腾/CANN9、天数/CoreX 4.4（LLVM 22）、MUSA/mthreads 4.3.5 与 NVIDIA CUDA 上验证。</p>
 <p>Profiler 支持 <code class="docutils literal notranslate"><span class="pre">nvidia</span></code>、<code class="docutils literal notranslate"><span class="pre">cupti</span></code>、<code class="docutils literal notranslate"><span class="pre">roctracer</span></code>、<code class="docutils literal notranslate"><span class="pre">instrumentation</span></code>、<code class="docutils literal notranslate"><span class="pre">cann</span></code>、<code class="docutils literal notranslate"><span class="pre">mthreads</span></code>、<code class="docutils literal notranslate"><span class="pre">tianshu</span></code>、<code class="docutils literal notranslate"><span class="pre">metax</span></code>、<code class="docutils literal notranslate"><span class="pre">hcu</span></code> 与 <code class="docutils literal notranslate"><span class="pre">enflame</span></code> 后端。</p>
 </section>

@@ -1,8 +1,8 @@
 # 发布说明
 
-## v0.1
+## v0.1.0
 
-FlagMega v0.1 随 FlagOS 2.3 发布（GA 2026-12-30）。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。
+FlagMega 以 `v0.1.0` 标签发布。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。
 
 ### 端到端 megakernel 编译
 
@@ -45,13 +45,20 @@ FlagMega 将模型检查点端到端编译为经验证的可执行产物——�
 
 ### Agent 就绪
 
-v0.1 从 API 层面为 agent 驱动做好准备：每条命令返回稳定的 `flagmega.cli/v1` JSON 信封与带类型的退出码；`AGENTS.md` 与 `llms.txt` 为 agent 提供简短契约；`flagmega opt` 在代码层面强制执行优化工作流。详细说明见 Agent 指南章节。
+v0.1.0 从 API 层面为 agent 驱动做好准备：每条命令返回稳定的 `flagmega.cli/v1` JSON 信封与带类型的退出码；`AGENTS.md` 与 `llms.txt` 为 agent 提供简短契约；`flagmega opt` 在代码层面强制执行优化工作流。详细说明见 Agent 指南章节。
 
 ### 已知限制
 
-- v0.1 聚焦 `bs=1` decode;prefill、去噪步与训练路径暂未覆盖。
+- v0.1.0 聚焦 `bs=1` decode;prefill、去噪步与训练路径暂未覆盖。
 - C++ 后端在 BI-V150 上完成验证；其他 target 的覆盖正在扩展。
 - PyFTT 路径上的自动融合目前覆盖逐元素和标量轴 softmax kernel 周边的一元 cast 与激活；其他算子族需要显式的边界发射器支持。
+
+- **发布状态（发布清单）**
+  - 交付 NVIDIA 与 AMD 上的 Qwen3.8-27B IQ4_XS 示例。
+- 来源：`release/2.3/release-2.3.yaml` 与 FEP-0163。
+- **已知问题**
+  - 缺少天数 CoreX 5.0 上的全模型验证。
+  - 缺少四卡 H800 上 GLM5.3 Flash `bs=1` 与 vLLM 的对比结果（对标 >5% 吞吐目标）。
 
 ## 下一步
 

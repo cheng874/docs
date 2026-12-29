@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.f44e9d8b-d55a-409c-9df7-d1a86e311b41.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.978256ce-689b-4213-9c1b-48b25041776a.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -381,6 +381,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 指南</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../overview/overview.html">verl-hardware-plugin 概述</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/features.html">特性</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/getting-started.html">verl-hardware-plugin 快速开始</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/requirements.html">要求</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/install.html">安装</a></li>
@@ -584,6 +585,7 @@
 <li><p>CUDA 兼容设备的基于 SMI 的硬件探测（<code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code>、<code class="docutils literal notranslate"><span class="pre">mx-smi</span></code>），用于自动检测时区分厂商。</p></li>
 <li><p>专用 FlagOS 引擎（<code class="docutils literal notranslate"><span class="pre">FSDPFlagOSEngineWithLMHead</span></code>/<code class="docutils literal notranslate"><span class="pre">WithValueHead</span></code>、<code class="docutils literal notranslate"><span class="pre">MegatronFlagOSEngineWithLMHead</span></code>），透明注入 FlagGems 加速。</p></li>
 <li><p>寒武纪 CNCL 与 CNI XL checkpoint 引擎。</p></li>
+<li><p>寒武纪 MLU 的 <code class="docutils literal notranslate"><span class="pre">torch.profiler</span></code> 支持与 Megatron value model 注册。</p></li>
 <li><p>各平台用户指南与 GSM8K GRPO 验收基线脚本。</p></li>
 <li><p>已验证平台 —— Qwen3-0.6B 在 GSM8K 上的端到端 GRPO 训练已在沐曦 MetaX 与天数智芯 Iluvatar 完成；其余平台以参考实现形式提供。</p></li>
 </ul>

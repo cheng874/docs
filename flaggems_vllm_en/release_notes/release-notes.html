@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="This section includes the release information for FlagGems-vLLM. v0.2.0 (FlagOS 2.3): Operator coverage: 254 registered operators in conf/operators.yaml(up from 109 in v0.1.0), covering MoE, Flash Attention (standard, varlen, MLA, sparse, NSA), Flash Linear Attention (FLA/KDA), DSA/deep-sparse at..." />
+<meta property="og:description" content="This section includes the release information for FlagGems-vLLM. v0.3.0: Added features:- EVAS backend: a dedicated FlagGems-vLLM backend with optimized attention and MoE paths., Kunlunxin Runner V2 sampling and grammar operators., Ascend hc_split_sinkhorn as a 3D tiled kernel, and a single-kerne..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="This section includes the release information for FlagGems-vLLM. v0.2.0 (FlagOS 2.3): Operator coverage: 254 registered operators in conf/operators.yaml(up from 109 in v0.1.0), covering MoE, Flash Attention (standard, varlen, MLA, sparse, NSA), Flash Linear Attention (FLA/KDA), DSA/deep-sparse at..." />
+<meta name="description" content="This section includes the release information for FlagGems-vLLM. v0.3.0: Added features:- EVAS backend: a dedicated FlagGems-vLLM backend with optimized attention and MoE paths., Kunlunxin Runner V2 sampling and grammar operators., Ascend hc_split_sinkhorn as a 3D tiled kernel, and a single-kerne..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Release Notes &#8212; FlagGems-vLLM Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.03542971-c136-40ac-83ab-b89bdbd1cd89.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.5fd763ea-1d64-40a9-aafc-0ff2c0579bc5.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -549,7 +549,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0-flagos-2-3">v0.2.0 (FlagOS 2.3)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upcoming-planned">Upcoming (planned)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#versioning">Versioning</a></li>
@@ -567,11 +568,45 @@
   <section class="tex2jax_ignore mathjax_ignore" id="release-notes">
 <h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">#</a></h1>
 <p>This section includes the release information for FlagGems-vLLM.</p>
-<section id="v0-2-0-flagos-2-3">
-<h2>v0.2.0 (FlagOS 2.3)<a class="headerlink" href="#v0-2-0-flagos-2-3" title="Link to this heading">#</a></h2>
+<section id="v0-3-0">
+<h2>v0.3.0<a class="headerlink" href="#v0-3-0" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Added features</strong>:</p>
+<ul>
+<li><p>EVAS backend: a dedicated FlagGems-vLLM backend with optimized attention and MoE paths.</p></li>
+<li><p>Kunlunxin Runner V2 sampling and grammar operators.</p></li>
+<li><p>Ascend <code class="docutils literal notranslate"><span class="pre">hc_split_sinkhorn</span></code> as a 3D tiled kernel, and a single-kernel <code class="docutils literal notranslate"><span class="pre">MegaGate</span></code> for 910B.</p></li>
+<li><p>Flash Linear Attention: <code class="docutils literal notranslate"><span class="pre">chunk_kda_fwd</span></code> on six vendor backends, <code class="docutils literal notranslate"><span class="pre">fused_kda_gate</span></code> / <code class="docutils literal notranslate"><span class="pre">fused_kda_gate_beta</span></code>, and a packed-decode fused-recurrent variant.</p></li>
+<li><p>Fused norm and RoPE operator; tensorview pack/unpack; <code class="docutils literal notranslate"><span class="pre">marlin_gemm</span></code> for BW1000; <code class="docutils literal notranslate"><span class="pre">dsv41_o_proj</span></code> for MTT S5000.</p></li>
+</ul>
+</li>
+<li><p><strong>Changed features</strong>:</p>
+<ul>
+<li><p>MetaX fused MoE rejects invalid routes safely.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">moe_align_block_size</span></code> ignores invalid padding expert IDs.</p></li>
+<li><p>T-Head sparse QSA skips unselected tiles with a retuned PPU launch, and the Qwen4 HC combine norm is optimized.</p></li>
+<li><p>Hygon <code class="docutils literal notranslate"><span class="pre">build_flashinfer_mixed_sparse</span></code> gets tuned <code class="docutils literal notranslate"><span class="pre">&#64;libentry</span></code> dispatch and tile configurations.</p></li>
+</ul>
+</li>
+<li><p><strong>Release status (release manifest)</strong></p>
+<ul>
+<li><p>G1–G4 are implemented. FlagGems exports 295 default operators, three conditional copy overrides and 17 compatibility operators; FlagGems-vLLM exports 79 operators, and each backend has 73 tuning entries.</p></li>
+<li><p>The EPOCH100 reports cover 23 compatibility cases and 36 inference cases.</p></li>
+</ul>
+</li>
+<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0218.</p></li>
+<li><p><strong>Known issues</strong></p>
+<ul>
+<li><p>G5 lacks matched EPOCH100 wheel hashes and complete CPU-reference results.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="v0-2-0">
+<h2>v0.2.0<a class="headerlink" href="#v0-2-0" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Operator coverage</strong>: 254 registered operators in <code class="docutils literal notranslate"><span class="pre">conf/operators.yaml</span></code> (up from 109 in v0.1.0), covering MoE, Flash Attention (standard, varlen, MLA, sparse, NSA), Flash Linear Attention (FLA/KDA), DSA/deep-sparse attention, quantization (FP8, FP4, INT8, W8A8, MXFP4), fused normalization/RoPE, activation fusions, linear algebra, and model-specific kernels for Qwen4, DeepSeek-v4, RWKV, and MiniMax M3.</p></li>
-<li><p><strong>Hardware backends</strong>: 17 hardware backends supported — NVIDIA, AMD, Ascend, Hygon, MetaX, Moore Threads, Iluvatar, Cambricon, Enflame, Kunlunxin, T-Head, Tsingmicro, Biren, SpacemiT, Sunrise, AIPU, ARM. Driven by the <code class="docutils literal notranslate"><span class="pre">src/flaggems_vllm/backends.yaml</span></code> registry with 21 setup profiles. EVAS/EPOCH100 is <strong>planned (FEP-0218, Provisional)</strong> and is not yet available.</p></li>
+<li><p><strong>Hardware backends</strong>: 17 hardware backends supported — NVIDIA, AMD, Ascend, Hygon, MetaX, Moore Threads, Iluvatar, Cambricon, Enflame, Kunlunxin, T-Head, Tsingmicro, Biren, SpacemiT, Sunrise, AIPU, ARM. Driven by the <code class="docutils literal notranslate"><span class="pre">src/flaggems_vllm/backends.yaml</span></code> registry with 21 setup profiles. EVAS/EPOCH100 was <strong>planned at v0.2.0 (FEP-0218, Provisional)</strong> and is delivered in v0.3.0.</p></li>
 <li><p><strong>Installation</strong>: <code class="docutils literal notranslate"><span class="pre">tools/setup.sh</span></code> rewritten to be registry-driven; adds <code class="docutils literal notranslate"><span class="pre">--no-venv</span></code> mode for vendor images, <code class="docutils literal notranslate"><span class="pre">--list</span></code>, <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code>, <code class="docutils literal notranslate"><span class="pre">--skip-vllm</span></code>, <code class="docutils literal notranslate"><span class="pre">--skip-compiler</span></code>, <code class="docutils literal notranslate"><span class="pre">--skip-smoke</span></code>; splits CUDA-only <code class="docutils literal notranslate"><span class="pre">cupy-cuda12x</span></code> into <code class="docutils literal notranslate"><span class="pre">[test-nvidia]</span></code> extra; accepts both <code class="docutils literal notranslate"><span class="pre">DNN_VENDOR</span></code> and <code class="docutils literal notranslate"><span class="pre">FLAGGEMS_VENDOR</span></code>.</p></li>
 <li><p><strong>Compiler support</strong>: OpenAI Triton for NVIDIA/AMD; FlagTree for all 17 backends with TLE (warp-specialization) fast paths.</p></li>
 <li><p><strong>DeepSeek V4 operators</strong>: Mega-MoE input staging, fused Q-norm/RoPE/KV-RoPE/quantize/insert, fused KV compress/norm/RoPE/insert sparse attention (cutedsl), fused Q/KV RMSNorm.</p></li>
@@ -626,7 +661,6 @@
 <li><p>Improved multi-backend autotune coverage.</p></li>
 <li><p>Performance database integration.</p></li>
 <li><p>Enhanced debugging tools.</p></li>
-<li><p>EVAS/EPOCH100 backend support (FEP-0218, Provisional).</p></li>
 </ul>
 </section>
 <section id="versioning">
@@ -637,7 +671,7 @@
 <li><p><strong>Minor</strong> (0.x.0): New operators, features, backward-compatible changes.</p></li>
 <li><p><strong>Patch</strong> (0.0.x): Bug fixes, performance improvements.</p></li>
 </ul>
-<p>Releases are coordinated with <strong>FlagGems</strong> (upstream dependency, currently <code class="docutils literal notranslate"><span class="pre">flag-gems==5.4.0</span></code>) and <strong>vllm-plugin-fl</strong> (downstream consumer).</p>
+<p>Releases are coordinated with <strong>FlagGems</strong> (upstream dependency; the package declares <code class="docutils literal notranslate"><span class="pre">flag-gems</span></code> without a version pin, and the FlagOS release manifest pins <code class="docutils literal notranslate"><span class="pre">v5.5.0</span></code>) and <strong>vllm-plugin-fl</strong> (downstream consumer).</p>
 </section>
 </section>
 
@@ -688,7 +722,8 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0-flagos-2-3">v0.2.0 (FlagOS 2.3)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upcoming-planned">Upcoming (planned)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#versioning">Versioning</a></li>

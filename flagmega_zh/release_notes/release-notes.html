@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="v0.1: FlagMega v0.1 随 FlagOS 2.3 发布（GA 2026-12-30）。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM-5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共..." />
+<meta property="og:description" content="v0.1.0: FlagMega 以 v0.1.0 标签发布。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM-5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共注册 46 个阶段。每个阶段读取一个状态..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="v0.1: FlagMega v0.1 随 FlagOS 2.3 发布（GA 2026-12-30）。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM-5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共..." />
+<meta name="description" content="v0.1.0: FlagMega 以 v0.1.0 标签发布。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM-5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共注册 46 个阶段。每个阶段读取一个状态..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>发布说明 &#8212; FlagMega 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.2dbca2f2-43e3-4197-b17a-35a21c0529e5.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.05edd0d9-e5c0-4f03-9d03-bce3b0f368c2.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -540,7 +540,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1">v0.1</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#megakernel">端到端 megakernel 编译</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#target">Target 与代码生成后端</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">性能</a></li>
@@ -563,9 +563,9 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>发布说明<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<section id="v0-1">
-<h2>v0.1<a class="headerlink" href="#v0-1" title="Link to this heading">#</a></h2>
-<p>FlagMega v0.1 随 FlagOS 2.3 发布（GA 2026-12-30）。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。</p>
+<section id="v0-1-0">
+<h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
+<p>FlagMega 以 <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> 标签发布。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。</p>
 <section id="megakernel">
 <h3>端到端 megakernel 编译<a class="headerlink" href="#megakernel" title="Link to this heading">#</a></h3>
 <p>FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。</p>
@@ -663,14 +663,26 @@
 </section>
 <section id="agent">
 <h3>Agent 就绪<a class="headerlink" href="#agent" title="Link to this heading">#</a></h3>
-<p>v0.1 从 API 层面为 agent 驱动做好准备：每条命令返回稳定的 <code class="docutils literal notranslate"><span class="pre">flagmega.cli/v1</span></code> JSON 信封与带类型的退出码；<code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> 与 <code class="docutils literal notranslate"><span class="pre">llms.txt</span></code> 为 agent 提供简短契约；<code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code> 在代码层面强制执行优化工作流。详细说明见 Agent 指南章节。</p>
+<p>v0.1.0 从 API 层面为 agent 驱动做好准备：每条命令返回稳定的 <code class="docutils literal notranslate"><span class="pre">flagmega.cli/v1</span></code> JSON 信封与带类型的退出码；<code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> 与 <code class="docutils literal notranslate"><span class="pre">llms.txt</span></code> 为 agent 提供简短契约；<code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code> 在代码层面强制执行优化工作流。详细说明见 Agent 指南章节。</p>
 </section>
 <section id="id4">
 <h3>已知限制<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>v0.1 聚焦 <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> decode;prefill、去噪步与训练路径暂未覆盖。</p></li>
+<li><p>v0.1.0 聚焦 <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> decode;prefill、去噪步与训练路径暂未覆盖。</p></li>
 <li><p>C++ 后端在 BI-V150 上完成验证；其他 target 的覆盖正在扩展。</p></li>
 <li><p>PyFTT 路径上的自动融合目前覆盖逐元素和标量轴 softmax kernel 周边的一元 cast 与激活；其他算子族需要显式的边界发射器支持。</p></li>
+<li><p><strong>发布状态（发布清单）</strong></p>
+<ul>
+<li><p>交付 NVIDIA 与 AMD 上的 Qwen3.8-27B IQ4_XS 示例。</p></li>
+</ul>
+</li>
+<li><p>来源：<code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> 与 FEP-0163。</p></li>
+<li><p><strong>已知问题</strong></p>
+<ul>
+<li><p>缺少天数 CoreX 5.0 上的全模型验证。</p></li>
+<li><p>缺少四卡 H800 上 GLM5.3 Flash <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> 与 vLLM 的对比结果（对标 &gt;5% 吞吐目标）。</p></li>
+</ul>
+</li>
 </ul>
 </section>
 </section>
@@ -731,7 +743,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1">v0.1</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#megakernel">端到端 megakernel 编译</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#target">Target 与代码生成后端</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">性能</a></li>

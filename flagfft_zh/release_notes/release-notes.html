@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="v0.2.0: 新增特性- 支持全部六种变换类型的 rank-2 与 rank-3 变换（C2C、Z2Z、R2C、D2Z、C2R、Z2D）。, 素数长度与大尺寸 rank-1 变换加速。, 新增 MUSA 与 PPU 后端，构建时通过-DBACKEND=MUSA|PPU 选择。, 新增 flagfft-cli 基准测试与 plan 检查工具。., 增强特性- 大尺寸 rank-1 变换的 plan 选择与 mixed-radix/四步算法路径优化。.. v0.1.0: FlagFFT 首次发布。 新增功能- 实验性 C++ FFT 库，提供与 cuFFT 风格兼容的 C API。, 基于..." />
+<meta property="og:description" content="v0.3.0: 新增特性- 本版本对应上游稳定 tag v0.3.0 。详细变更列表请参见上游仓库对应 tag。.. v0.2.0: 新增特性- 支持全部六种变换类型的 rank-2 与 rank-3 变换（C2C、Z2Z、R2C、D2Z、C2R、Z2D）。, 素数长度与大尺寸 rank-1 变换加速。, 新增 MUSA 与 PPU 后端，构建时通过-DBACKEND=MUSA|PPU 选择。, 新增 flagfft-cli 基准测试与 plan 检查工具。., 增强特性- 大尺寸 rank-1 变换的 plan 选择与 mixed-radix/四步算法路径优化。.. v0.1.0: F..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="v0.2.0: 新增特性- 支持全部六种变换类型的 rank-2 与 rank-3 变换（C2C、Z2Z、R2C、D2Z、C2R、Z2D）。, 素数长度与大尺寸 rank-1 变换加速。, 新增 MUSA 与 PPU 后端，构建时通过-DBACKEND=MUSA|PPU 选择。, 新增 flagfft-cli 基准测试与 plan 检查工具。., 增强特性- 大尺寸 rank-1 变换的 plan 选择与 mixed-radix/四步算法路径优化。.. v0.1.0: FlagFFT 首次发布。 新增功能- 实验性 C++ FFT 库，提供与 cuFFT 风格兼容的 C API。, 基于..." />
+<meta name="description" content="v0.3.0: 新增特性- 本版本对应上游稳定 tag v0.3.0 。详细变更列表请参见上游仓库对应 tag。.. v0.2.0: 新增特性- 支持全部六种变换类型的 rank-2 与 rank-3 变换（C2C、Z2Z、R2C、D2Z、C2R、Z2D）。, 素数长度与大尺寸 rank-1 变换加速。, 新增 MUSA 与 PPU 后端，构建时通过-DBACKEND=MUSA|PPU 选择。, 新增 flagfft-cli 基准测试与 plan 检查工具。., 增强特性- 大尺寸 rank-1 变换的 plan 选择与 mixed-radix/四步算法路径优化。.. v0.1.0: F..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagFFT 发布说明 &#8212; FlagFFT 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.19d38b00-6f39-4de7-9715-9df06292213b.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.1fa8072d-989f-430a-bdac-d04d855f4612.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -545,6 +545,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
 </ul>
@@ -560,6 +561,16 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="flagfft">
 <h1>FlagFFT 发布说明<a class="headerlink" href="#flagfft" title="Link to this heading">#</a></h1>
+<section id="v0-3-0">
+<h2>v0.3.0<a class="headerlink" href="#v0-3-0" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>新增特性</strong></p>
+<ul>
+<li><p>本版本对应上游稳定 tag <code class="docutils literal notranslate"><span class="pre">v0.3.0</span></code>。详细变更列表请参见上游仓库对应 tag。</p></li>
+</ul>
+</li>
+</ul>
+</section>
 <section id="v0-2-0">
 <h2>v0.2.0<a class="headerlink" href="#v0-2-0" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -654,6 +665,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
 </ul>

@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="FlagTree_overview/features.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagTree includes the following main features: Multi-backend support FlagTree supports a wide range of hardware platforms and has been extensively tested across different hardware configurations. For more information, see Supported hardware platforms. In FlagOS 2.3 the integrated backend set cove..." />
+<meta property="og:description" content="FlagTree includes the following main features: Multi-backend support FlagTree supports a wide range of hardware platforms and has been extensively tested across different hardware configurations. For more information, see Supported hardware platforms. In FlagTree 0.8.0 the integrated backend set ..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagTree includes the following main features: Multi-backend support FlagTree supports a wide range of hardware platforms and has been extensively tested across different hardware configurations. For more information, see Supported hardware platforms. In FlagOS 2.3 the integrated backend set cove..." />
+<meta name="description" content="FlagTree includes the following main features: Multi-backend support FlagTree supports a wide range of hardware platforms and has been extensively tested across different hardware configurations. For more information, see Supported hardware platforms. In FlagTree 0.8.0 the integrated backend set ..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Features &#8212; FlagTree Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/FlagTree_overview/features.ba3d0191-574f-4211-84c9-514a0be412c7.js"></script>
+    <script defer="defer" src="../_static/tippy/FlagTree_overview/features.764778eb-a1f7-4c77-a7d9-0ea417966139.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/features';</script>
@@ -79,7 +79,7 @@
     <link rel="icon" href="../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="FlagTree compilation architecture" href="compilation_architecture/compilation-architecture.html" />
+    <link rel="next" title="Workflow" href="workflow.html" />
     <link rel="prev" title="FlagTree Overview" href="FlagTree-overview.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -388,9 +388,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="FlagTree-overview.html">FlagTree Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflow.html">Workflow</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="compilation_architecture/compilation-architecture.html">FlagTree compilation architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/common-architecture.html">Common architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/backend-specialization.html">Backend specialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/triton-version-compatibility.html">Triton 3.6 to 3.7 compatibility</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/flir.html">FLIR: Unified intermediate layer</a></li>
@@ -608,7 +611,7 @@
 <ul class="simple">
 <li><p><strong>Multi-backend support</strong>
 FlagTree supports a wide range of hardware platforms and has been extensively tested across different hardware configurations. For more information, see <a class="reference internal" href="../getting_started/requirements.html#supported-hardware-platforms"><span class="std std-ref">Supported hardware platforms</span></a>.
-In FlagOS 2.3 the integrated backend set covers NVIDIA (up to B200), AMD, Iluvatar, HYGON, T-Head, Enflame, Moore Threads, MetaX, Sunrise, KLX, SpacemiT, Tsingmicro, Huixi, EVAS Intelligence, Intellifusion, Damo Academy, and the ARM64 and x86 CPUs.</p></li>
+In FlagTree 0.8.0 the integrated backend set covers NVIDIA (up to B200), AMD, Iluvatar, HYGON, T-Head, Enflame, Moore Threads, MetaX, Sunrise, KLX, SpacemiT, Tsingmicro, Huixi, EVAS Intelligence, Intellifusion, Damo Academy, and the ARM64 and x86 CPUs.</p></li>
 <li><p><strong>Triton 3.6 and 3.7 interface compatibility</strong>
 FlagTree keeps the Triton 3.6 interface set that most of its backend branches are based on, and adds the Triton 3.7 interfaces required by the next plugin-fl release. Both interface sets are available in the same release, so operator libraries such as FlagGems run without implementation changes.</p></li>
 <li><p><strong>Three levels of compiler languages</strong>
@@ -665,11 +668,11 @@ The topmost-level compiler language, tailored for beginners, providing lightweig
       </div>
     </a>
     <a class="right-next"
-       href="compilation_architecture/compilation-architecture.html"
+       href="workflow.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">FlagTree compilation architecture</p>
+        <p class="prev-next-title">Workflow</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

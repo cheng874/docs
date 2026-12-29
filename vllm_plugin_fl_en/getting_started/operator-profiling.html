@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/operator-profiling.3f2e180c-30a2-45b0-b0ad-8c9385bfb170.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/operator-profiling.f386f079-bef7-4f0b-810f-90e93d0d8dc8.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/operator-profiling';</script>
@@ -393,6 +393,7 @@
 <li class="toctree-l2"><a class="reference internal" href="adaptation-gate.html">Adaptation gate</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Operator profiling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="arm-cpu-inference.html">ARM CPU + empty vLLM 0.24.0 + vllm-plugin-FL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="example-qwen2.5-bv150.html">Qwen2.5-1.5B inference on Iluvatar BI-V150</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../dispatch_user_guide/dispatch-user-guide.html">Operator dispatch user guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -585,7 +586,7 @@ profiling run exports, for a fixed serving workload:</p>
 <li><p>the kernel time of each row and its share of total runtime.</p></li>
 </ul>
 <p>The tools live in
-<a class="reference external" href="https://github.com/flagos-ai/vllm-plugin-FL/tree/0.5.0-dev/tools/operator_profile"><code class="docutils literal notranslate"><span class="pre">tools/operator_profile</span></code></a>
+<a class="reference external" href="https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/tools/operator_profile"><code class="docutils literal notranslate"><span class="pre">tools/operator_profile</span></code></a>
 of the plugin repository. They wrap vLLM’s native torch profiler, so a run
 compares a plugin deployment with a native vLLM baseline without changing
 vLLM’s rank policy: every rank profiles normally, and the offline extractor

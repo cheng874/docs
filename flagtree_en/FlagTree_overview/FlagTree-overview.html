@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/FlagTree_overview/FlagTree-overview.d902d822-2045-4824-aa76-1dddbde4946b.js"></script>
+    <script defer="defer" src="../_static/tippy/FlagTree_overview/FlagTree-overview.59e161d6-8618-442b-b8e0-c84bccc0b7be.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/FlagTree-overview';</script>
@@ -388,9 +388,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">FlagTree Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflow.html">Workflow</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="compilation_architecture/compilation-architecture.html">FlagTree compilation architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/common-architecture.html">Common architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/backend-specialization.html">Backend specialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/triton-version-compatibility.html">Triton 3.6 to 3.7 compatibility</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/flir.html">FLIR: Unified intermediate layer</a></li>
@@ -608,9 +611,23 @@
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html">Workflow</a></li>
 <li class="toctree-l1"><a class="reference internal" href="compilation_architecture/compilation-architecture.html">FlagTree compilation architecture</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="compilation_architecture/common-architecture.html">Common architecture</a></li>
 <li class="toctree-l2"><a class="reference internal" href="compilation_architecture/flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compilation_architecture/backend-specialization.html">Backend specialization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/backend-specialization.html#setup">Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/backend-specialization.html#python-specialization">Python specialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/backend-specialization.html#c-specialization">C++ specialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/backend-specialization.html#what-validation-requires">What validation requires</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="compilation_architecture/triton-version-compatibility.html">Triton 3.6 to 3.7 compatibility</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/triton-version-compatibility.html#scope">Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/triton-version-compatibility.html#priority-compatibility-changes">Priority compatibility changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/triton-version-compatibility.html#upgrade-checklist">Upgrade checklist</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="compilation_architecture/features-hints.html">Hints</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/features-hints.html#hints-introduction">Hints introduction</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/features-hints.html#hints-in-the-compilation-process">Hints in the compilation process</a></li>
@@ -627,7 +644,7 @@
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/flir.html#overview">Overview</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/flir.html#position-in-the-compilation-pipeline">Position in the compilation pipeline</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compilation_architecture/flir.html#core-capabilities">Core capabilities</a></li>
-<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/flir.html#platform-upgrades-in-flagos-2-3">Platform upgrades in FlagOS 2.3</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="compilation_architecture/flir.html#platform-upgrades-in-flagtree-0-8-0">Platform upgrades in FlagTree 0.8.0</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="compilation_architecture/flir.html#ascend-platform">Ascend platform</a></li>
 <li class="toctree-l4"><a class="reference internal" href="compilation_architecture/flir.html#gpgpu-platform">GPGPU platform</a></li>
 <li class="toctree-l4"><a class="reference internal" href="compilation_architecture/flir.html#inspecting-layout-and-vectorization-decisions">Inspecting layout and vectorization decisions</a></li>

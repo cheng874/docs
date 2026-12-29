@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="FlagTree_overview/compilation_architecture/compiler-optimizations.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagOS 2.3 面向 Qwen 与 DeepSeek 的关键算子扩展 FlagTree 的编译器优化与 FlagTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。 FlagTune：模型引导的自动调优: FlagTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。..." />
+<meta property="og:description" content="FlagTree 0.8.0 面向 Qwen 与 DeepSeek 的关键算子扩展自身的编译器优化与 FlagTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。 FlagTune：模型引导的自动调优: FlagTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。对已适配..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagOS 2.3 面向 Qwen 与 DeepSeek 的关键算子扩展 FlagTree 的编译器优化与 FlagTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。 FlagTune：模型引导的自动调优: FlagTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。..." />
+<meta name="description" content="FlagTree 0.8.0 面向 Qwen 与 DeepSeek 的关键算子扩展自身的编译器优化与 FlagTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。 FlagTune：模型引导的自动调优: FlagTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。对已适配..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>编译器优化与 FlagTune &#8212; FlagTree 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.22143179-f32b-4435-97f8-403fe37725c4.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.0d2e8292-9ed5-4e1a-9bd6-541bae10510f.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/compiler-optimizations';</script>
@@ -392,9 +392,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../FlagTree-overview.html">FlagTree 概述</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../features.html">特性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workflow.html">工作流程</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="compilation-architecture.html">FlagTree 编译架构</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="common-architecture.html">通用架构</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flagtree-extensible-framework.html">FlagTree 可扩展框架</a></li>
+<li class="toctree-l3"><a class="reference internal" href="backend-specialization.html">后端特化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="triton-version-compatibility.html">Triton 3.6 到 3.7 兼容性</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite、TLE-Struct 和 TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html">FLIR：统一中间层</a></li>
@@ -623,7 +626,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="flagtune">
 <h1>编译器优化与 FlagTune<a class="headerlink" href="#flagtune" title="Link to this heading">#</a></h1>
-<p>FlagOS 2.3 面向 Qwen 与 DeepSeek 的关键算子扩展 FlagTree 的编译器优化与 FlagTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。</p>
+<p>FlagTree 0.8.0 面向 Qwen 与 DeepSeek 的关键算子扩展自身的编译器优化与 FlagTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。</p>
 <section id="id1">
 <h2>FlagTune：模型引导的自动调优<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>FlagTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。对已适配的 kernel，它替代 <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>。</p>

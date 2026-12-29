@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="This section includes the vllm-plugin-FL release information. v0.5.0 (unreleased; 0.5.0-dev branch, vLLM 0.32.0): vllm-plugin-FL v0.5.0 targets vllm v0.32.0 and is the planned main release of FlagOS 2.3. It is developed on the 0.5.0-dev branch and has not yet been tagged as a release; main contin..." />
+<meta property="og:description" content="This section includes the vllm-plugin-FL release information. v0.5.0: vllm-plugin-FL v0.5.0 targets vLLM 0.32.0, is tagged on the release/v0.5.0 branch, and is the newest release. The vLLM 0.24.0 line continues on main and its newest release is v0.3.1. Added Features- Support for vLLM 0.32.0 on t..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="This section includes the vllm-plugin-FL release information. v0.5.0 (unreleased; 0.5.0-dev branch, vLLM 0.32.0): vllm-plugin-FL v0.5.0 targets vllm v0.32.0 and is the planned main release of FlagOS 2.3. It is developed on the 0.5.0-dev branch and has not yet been tagged as a release; main contin..." />
+<meta name="description" content="This section includes the vllm-plugin-FL release information. v0.5.0: vllm-plugin-FL v0.5.0 targets vLLM 0.32.0, is tagged on the release/v0.5.0 branch, and is the newest release. The vLLM 0.24.0 line continues on main and its newest release is v0.3.1. Added Features- Support for vLLM 0.32.0 on t..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Release Notes &#8212; VLLM-Plugin-FL Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.0028495b-d9b4-4e47-8eab-d48e4f0b49b8.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.fc82a082-978d-40d4-9629-cf2173b7afbf.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -393,6 +393,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/adaptation-gate.html">Adaptation gate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/operator-profiling.html">Operator profiling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting_started/arm-cpu-inference.html">ARM CPU + empty vLLM 0.24.0 + vllm-plugin-FL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/example-qwen2.5-bv150.html">Qwen2.5-1.5B inference on Iluvatar BI-V150</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../dispatch_user_guide/dispatch-user-guide.html">Operator dispatch user guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -557,10 +558,13 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-5-0-unreleased-0-5-0-dev-branch-vllm-0-32-0">v0.5.0 (unreleased; <code class="docutils literal notranslate"><span class="pre">0.5.0-dev</span></code> branch, vLLM 0.32.0)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-5-0">v0.5.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-1">v0.3.1</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-2">v0.2.2</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-1">v0.2.1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0-vllm0-13-0">v0.1.0+vllm0.13.0</a></li>
 </ul>
             </nav>
         </div>
@@ -575,9 +579,9 @@
   <section class="tex2jax_ignore mathjax_ignore" id="release-notes">
 <h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">#</a></h1>
 <p>This section includes the vllm-plugin-FL release information.</p>
-<section id="v0-5-0-unreleased-0-5-0-dev-branch-vllm-0-32-0">
-<h2>v0.5.0 (unreleased; <code class="docutils literal notranslate"><span class="pre">0.5.0-dev</span></code> branch, vLLM 0.32.0)<a class="headerlink" href="#v0-5-0-unreleased-0-5-0-dev-branch-vllm-0-32-0" title="Link to this heading">#</a></h2>
-<p>vllm-plugin-FL v0.5.0 targets <a class="reference external" href="https://github.com/vllm-project/vllm/tree/v0.32.0">vllm v0.32.0</a> and is the planned main release of FlagOS 2.3. It is developed on the <a class="reference external" href="https://github.com/flagos-ai/vllm-plugin-FL/tree/0.5.0-dev"><code class="docutils literal notranslate"><span class="pre">0.5.0-dev</span></code></a> branch and has <strong>not yet been tagged as a release</strong>; <code class="docutils literal notranslate"><span class="pre">main</span></code> continues to target vLLM 0.24.0 (v0.3.0). v0.5.0 follows <code class="docutils literal notranslate"><span class="pre">0.4.0-dev</span></code>, which targets vLLM 0.28.0 and is also an unreleased development branch not covered by this documentation set.</p>
+<section id="v0-5-0">
+<h2>v0.5.0<a class="headerlink" href="#v0-5-0" title="Link to this heading">#</a></h2>
+<p>vllm-plugin-FL v0.5.0 targets <a class="reference external" href="https://github.com/vllm-project/vllm/tree/v0.32.0">vLLM 0.32.0</a>, is tagged on the <code class="docutils literal notranslate"><span class="pre">release/v0.5.0</span></code> branch, and is the newest release. The vLLM 0.24.0 line continues on <code class="docutils literal notranslate"><span class="pre">main</span></code> and its newest release is v0.3.1.</p>
 <ul class="simple">
 <li><p><strong>Added Features</strong></p>
 <ul>
@@ -597,12 +601,62 @@
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>In the same FlagOS 2.3 cycle, the vLLM 0.24.0 line completes vendor adaptation for
+<p>In the same release cycle, the vLLM 0.24.0 line completes vendor adaptation for
 Ascend, Kunlunxin, Enflame, Tsingmicro and Horizon, while Moore Threads, T-Head,
 Hygon, MetaX and Iluvatar stay on the 2.2 baseline (FEP 0140). See
 <a class="reference internal" href="../getting_started/requirements.html"><span class="std std-doc">Requirements</span></a> for the hardware that the
 repository documents on each line.</p>
 </div>
+<ul class="simple">
+<li><p><strong>Release status (release manifest)</strong></p>
+<ul>
+<li><p>The GA manifest carries two entries: <code class="docutils literal notranslate"><span class="pre">vllm-plugin-fl</span></code> at <code class="docutils literal notranslate"><span class="pre">v0.3.1</span></code> for the vLLM 0.24.0 line and <code class="docutils literal notranslate"><span class="pre">vllm-plugin-fl-vllm0.32</span></code> at <code class="docutils literal notranslate"><span class="pre">v0.5.0</span></code> for the vLLM 0.32.0 line. <code class="docutils literal notranslate"><span class="pre">v0.3.1</span></code> adds the five remaining vLLM 0.24 backends; <code class="docutils literal notranslate"><span class="pre">v0.5.0</span></code> releases 0.32 on the full matrix of ten vendors plus NVIDIA and AMD. Both tags ship operator profiling.</p></li>
+<li><p>The profiling exporter records kernel call counts and durations and maps the available shape and dtype metadata, so a run can be compared with a native vLLM baseline.</p></li>
+<li><p>The deployment requirements page additionally lists EVAS E100/E200 through the vendor LPU backend, which is outside the twelve-vendor matrix tracked by this release.</p></li>
+</ul>
+</li>
+<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0140.</p></li>
+<li><p><strong>Known issues</strong></p>
+<ul>
+<li><p>Per-case results for the eight Ascend and Tsingmicro accuracy and performance checks are still missing from the December 28 snapshot (community #239, #240).</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="v0-3-1">
+<h2>v0.3.1<a class="headerlink" href="#v0-3-1" title="Link to this heading">#</a></h2>
+<p>vllm-plugin-FL v0.3.1 is the final release of the vLLM 0.24.0 line: 47 commits after <code class="docutils literal notranslate"><span class="pre">v0.3.0</span></code>, tagged on <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p>
+<ul class="simple">
+<li><p><strong>Added Features</strong></p>
+<ul>
+<li><p>Biren SUPA vendor backend.</p></li>
+<li><p>Enflame S60 adapted to the vLLM 0.24 line.</p></li>
+<li><p>Kunlunxin P800 upgraded to vLLM 0.24.0, with FlagTree support.</p></li>
+<li><p>Iluvatar BI-V150 adapted to the vLLM 0.24 line.</p></li>
+<li><p>Sunrise graph mode, and the 0.2.1 patch set ported to the <code class="docutils literal notranslate"><span class="pre">main</span></code> Sunrise backend.</p></li>
+<li><p>GCU300 graph mode through inductor plus CUDA graph.</p></li>
+<li><p>HY4 H100 FlagOS support.</p></li>
+<li><p>Ascend full-decode graphs and Qwen3.6 support on vLLM 0.24.</p></li>
+<li><p>Adaptation gate cases and the operator profiling tool.</p></li>
+<li><p>MiniMax-M3.1 support with an inference example.</p></li>
+</ul>
+</li>
+<li><p><strong>Changed Features</strong></p>
+<ul>
+<li><p>FlagGems-vllm introduced as the provider for compatible explicit fused operators.</p></li>
+<li><p>Three-stage CI (pull request, nightly, weekly) with diff-based platform routing and label-gated pull request tests; T-Head PPU CI added, MetaX CI enabled with vLLM bumped to 0.24.0.</p></li>
+<li><p>Common attention metadata captured in accelerator graphs, and cached operators prewarmed before graph capture.</p></li>
+</ul>
+</li>
+<li><p><strong>Fixed Issues</strong></p>
+<ul>
+<li><p>Stale FlashAttention modules left after a failed Kunlunxin import, and the Kunlunxin/Ascend Triton compatibility hook.</p></li>
+<li><p>Partial RoPE for MiniMax-M3 through FL dispatch.</p></li>
+<li><p>Iluvatar multiple attention caches bound without a CUDA capability override.</p></li>
+<li><p>Ascend graph dispatch, pipeline-parallel cache and mixed-attention paths.</p></li>
+</ul>
+</li>
+</ul>
 </section>
 <section id="v0-3-0">
 <h2>v0.3.0<a class="headerlink" href="#v0-3-0" title="Link to this heading">#</a></h2>
@@ -638,9 +692,17 @@ repository documents on each line.</p>
 </li>
 </ul>
 </section>
-<section id="v0-1-0">
-<h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
-<p>vllm-plugin-FL v0.1.0 requires <a class="reference external" href="https://github.com/vllm-project/vllm/tree/v0.13.0">vllm v0.13.0</a>. Supported platforms: NVIDIA, Ascend, T-Head, MetaX, Iluvatar.</p>
+<section id="v0-2-1">
+<h2>v0.2.1<a class="headerlink" href="#v0-2-1" title="Link to this heading">#</a></h2>
+<p>vllm-plugin-FL v0.2.1 is a patch release on the vLLM 0.20.2 line. The upstream tag carries the commit list; this docset does not restate it.</p>
+</section>
+<section id="v0-2-0">
+<h2>v0.2.0<a class="headerlink" href="#v0-2-0" title="Link to this heading">#</a></h2>
+<p>vllm-plugin-FL v0.2.0 opens the vLLM 0.20.2 line and lists its changes since <code class="docutils literal notranslate"><span class="pre">v0.1.1+vllm0.13.0</span></code> in the upstream release.</p>
+</section>
+<section id="v0-1-0-vllm0-13-0">
+<h2>v0.1.0+vllm0.13.0<a class="headerlink" href="#v0-1-0-vllm0-13-0" title="Link to this heading">#</a></h2>
+<p>vllm-plugin-FL v0.1.0+vllm0.13.0 requires <a class="reference external" href="https://github.com/vllm-project/vllm/tree/v0.13.0">vllm v0.13.0</a>. Supported platforms: NVIDIA, Ascend, T-Head, MetaX, Iluvatar.</p>
 <ul class="simple">
 <li><p><strong>Added Features</strong></p>
 <ul>
@@ -715,10 +777,13 @@ repository documents on each line.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-5-0-unreleased-0-5-0-dev-branch-vllm-0-32-0">v0.5.0 (unreleased; <code class="docutils literal notranslate"><span class="pre">0.5.0-dev</span></code> branch, vLLM 0.32.0)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-5-0">v0.5.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-1">v0.3.1</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-2">v0.2.2</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-1">v0.2.1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0-vllm0-13-0">v0.1.0+vllm0.13.0</a></li>
 </ul>
   </nav></div>
 

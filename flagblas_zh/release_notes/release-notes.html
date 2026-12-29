@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="v0.3.0: 新增特性- 新增 Level-1 旋转算子： rotg 、 rotm 、 rotmg 。, Level-2 覆盖范围扩展至 packed、带状、三角、对称/厄米及 rank-1/rank-2 更新等算子族，包含 hpmv 、 trsv 、 tpsv 、 tbsv 、 ger 、 syr 、 her 以及 packed 形式的 sspr/ sspr2/ dspr/ dspr2 更新。, 新增 GEMM 算子： dgemm 、 cgemm 、 zgemm ，以及 NVIDIA 后端的 Group GEMM。, 新增硬件后端：昇腾与海光 DCU，与 NVIDIA、Iluvata..." />
+<meta property="og:description" content="v0.4.0: 新增特性- 本版本对应上游稳定 tag v0.4.0 。详细变更列表请参见上游仓库对应 tag。.. v0.3.0: 新增特性- 新增 Level-1 旋转算子： rotg 、 rotm 、 rotmg 。, Level-2 覆盖范围扩展至 packed、带状、三角、对称/厄米及 rank-1/rank-2 更新等算子族，包含 hpmv 、 trsv 、 tpsv 、 tbsv 、 ger 、 syr 、 her 以及 packed 形式的 sspr/ sspr2/ dspr/ dspr2 更新。, 新增 GEMM 算子： dgemm 、 cgemm 、 zgemm ，以..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="v0.3.0: 新增特性- 新增 Level-1 旋转算子： rotg 、 rotm 、 rotmg 。, Level-2 覆盖范围扩展至 packed、带状、三角、对称/厄米及 rank-1/rank-2 更新等算子族，包含 hpmv 、 trsv 、 tpsv 、 tbsv 、 ger 、 syr 、 her 以及 packed 形式的 sspr/ sspr2/ dspr/ dspr2 更新。, 新增 GEMM 算子： dgemm 、 cgemm 、 zgemm ，以及 NVIDIA 后端的 Group GEMM。, 新增硬件后端：昇腾与海光 DCU，与 NVIDIA、Iluvata..." />
+<meta name="description" content="v0.4.0: 新增特性- 本版本对应上游稳定 tag v0.4.0 。详细变更列表请参见上游仓库对应 tag。.. v0.3.0: 新增特性- 新增 Level-1 旋转算子： rotg 、 rotm 、 rotmg 。, Level-2 覆盖范围扩展至 packed、带状、三角、对称/厄米及 rank-1/rank-2 更新等算子族，包含 hpmv 、 trsv 、 tpsv 、 tbsv 、 ger 、 syr 、 her 以及 packed 形式的 sspr/ sspr2/ dspr/ dspr2 更新。, 新增 GEMM 算子： dgemm 、 cgemm 、 zgemm ，以..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagBLAS 发布说明 &#8212; FlagBLAS 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.8c2b1de7-1219-4cd9-b137-785a865f16ba.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.02792efb-fec1-4d26-a6d8-36dcc2f33ca7.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -540,6 +540,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-4-0">v0.4.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
@@ -556,6 +557,16 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="flagblas">
 <h1>FlagBLAS 发布说明<a class="headerlink" href="#flagblas" title="Link to this heading">#</a></h1>
+<section id="v0-4-0">
+<h2>v0.4.0<a class="headerlink" href="#v0-4-0" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>新增特性</strong></p>
+<ul>
+<li><p>本版本对应上游稳定 tag <code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code>。详细变更列表请参见上游仓库对应 tag。</p></li>
+</ul>
+</li>
+</ul>
+</section>
 <section id="v0-3-0">
 <h2>v0.3.0<a class="headerlink" href="#v0-3-0" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -658,6 +669,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-4-0">v0.4.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>

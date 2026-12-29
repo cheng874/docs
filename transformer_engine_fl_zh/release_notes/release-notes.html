@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="本节包含 TransformerEngine-FL 的发布信息。 2.3（计划）: 2.3 版本将完成 TransformerEngine-FL 向 TE-Plugin-FL 的架构升级。本节内容均为 2.3 的计划项，不代表已交付能力；下文各版本小节描述的是已发布版本。 计划 — TE-Plugin-FL 架构升级（高风险）。 随着 TE Plugin PR 正式合入 NVIDIA 上游主仓，代码库切换为纯插件形态：通用能力收敛至 NVIDIA TransformerEngine 上游，本仓库仅保留自研 Plugin 相关代码。目标是降低长期维护成本、提升与上游版本的同步效率，并加快插..." />
+<meta property="og:description" content="本节包含 TransformerEngine-FL 的发布信息。 v0.4.0: TransformerEngine-FL v0.4.0 继续同步上游 TransformerEngine，并扩展厂商覆盖与 CI 基础设施。 新增特性- 新增壁仞 SUPA 厂商后端。, 为 NPU 增加 LayerNorm 与 multi_tensor_adam 的厂商实现。, 燧原后端模块通过迁移 provider 解析。, 沐曦支持 vanilla（&gt;=2.13）TE 包布局，通过 TE_METAX_TE_HOME 指定。, 海光同时支持两种多张量缩放接口。, THD 分区索引的参考回退实现。,..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="本节包含 TransformerEngine-FL 的发布信息。 2.3（计划）: 2.3 版本将完成 TransformerEngine-FL 向 TE-Plugin-FL 的架构升级。本节内容均为 2.3 的计划项，不代表已交付能力；下文各版本小节描述的是已发布版本。 计划 — TE-Plugin-FL 架构升级（高风险）。 随着 TE Plugin PR 正式合入 NVIDIA 上游主仓，代码库切换为纯插件形态：通用能力收敛至 NVIDIA TransformerEngine 上游，本仓库仅保留自研 Plugin 相关代码。目标是降低长期维护成本、提升与上游版本的同步效率，并加快插..." />
+<meta name="description" content="本节包含 TransformerEngine-FL 的发布信息。 v0.4.0: TransformerEngine-FL v0.4.0 继续同步上游 TransformerEngine，并扩展厂商覆盖与 CI 基础设施。 新增特性- 新增壁仞 SUPA 厂商后端。, 为 NPU 增加 LayerNorm 与 multi_tensor_adam 的厂商实现。, 燧原后端模块通过迁移 provider 解析。, 沐曦支持 vanilla（&gt;=2.13）TE 包布局，通过 TE_METAX_TE_HOME 指定。, 海光同时支持两种多张量缩放接口。, THD 分区索引的参考回退实现。,..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>发布说明 &#8212; Transformer-Engine-FL 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.120d8063-9a63-42a4-baae-d3ed78126862.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.4585f7d9-d71f-4771-a87f-789893adc275.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -548,7 +548,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2.3（计划）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-4-0">v0.4.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
@@ -566,13 +566,41 @@
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>发布说明<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <p>本节包含 TransformerEngine-FL 的发布信息。</p>
-<section id="id2">
-<h2>2.3（计划）<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<p>2.3 版本将完成 TransformerEngine-FL 向 <strong>TE-Plugin-FL</strong> 的架构升级。本节内容均为 2.3 的计划项，不代表已交付能力；下文各版本小节描述的是已发布版本。</p>
+<section id="v0-4-0">
+<h2>v0.4.0<a class="headerlink" href="#v0-4-0" title="Link to this heading">#</a></h2>
+<p>TransformerEngine-FL v0.4.0 继续同步上游 TransformerEngine，并扩展厂商覆盖与 CI 基础设施。</p>
 <ul class="simple">
-<li><p><strong>计划 — TE-Plugin-FL 架构升级（高风险）。</strong> 随着 TE Plugin PR 正式合入 NVIDIA 上游主仓，代码库切换为纯插件形态：通用能力收敛至 NVIDIA TransformerEngine 上游，本仓库仅保留自研 Plugin 相关代码。目标是降低长期维护成本、提升与上游版本的同步效率，并加快插件能力的迭代速度。</p></li>
-<li><p><strong>计划 — 版本升级。</strong> 随架构升级一同进入下一版本线。</p></li>
-<li><p><strong>计划 — FSA 稀疏注意力后端。</strong> 新增稀疏注意力后端 FSA，同时提供 Triton 实现与 CUDA 实现：Triton 实现面向 FlagOS 算子层，CUDA 实现面向 CUDA 厂商层。当前仓库中尚无稀疏注意力后端。</p></li>
+<li><p><strong>新增特性</strong></p>
+<ul>
+<li><p>新增壁仞 SUPA 厂商后端。</p></li>
+<li><p>为 NPU 增加 LayerNorm 与 <code class="docutils literal notranslate"><span class="pre">multi_tensor_adam</span></code> 的厂商实现。</p></li>
+<li><p>燧原后端模块通过迁移 provider 解析。</p></li>
+<li><p>沐曦支持 vanilla（&gt;=2.13）TE 包布局，通过 <code class="docutils literal notranslate"><span class="pre">TE_METAX_TE_HOME</span></code> 指定。</p></li>
+<li><p>海光同时支持两种多张量缩放接口。</p></li>
+<li><p>THD 分区索引的参考回退实现。</p></li>
+<li><p>支持 PPU 单元测试与集成测试。</p></li>
+</ul>
+</li>
+<li><p><strong>变更特性</strong></p>
+<ul>
+<li><p>统一 FlagCICD 入口，支持 L0–L4 测试层级与按计划执行，并加入平台矩阵过滤、CI 完成门禁、有界重试与 <code class="docutils literal notranslate"><span class="pre">/ci</span></code> 触发命令。</p></li>
+<li><p>Triton dispatch 调整，并依据完整插件测试套件修复 Triton、NPU 与 FlagOS 后端的可移植性问题。</p></li>
+<li><p>修复沐曦 TP overlap 与旧版原生 Userbuffers 的兼容性。</p></li>
+<li><p>第三方子模块回退到上游 v2.17 基线。</p></li>
+</ul>
+</li>
+<li><p><strong>修复问题</strong></p>
+<ul>
+<li><p>融合 cross-entropy 的精度与显存占用。</p></li>
+</ul>
+</li>
+<li><p><strong>发布状态（发布清单）</strong></p>
+<ul>
+<li><p>GA 清单钉住 <code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code>，交付的 TE-FL fork 使用燧原迁移 provider 解析后端模块（PR #165）。单独版本化的 FL 插件与配套钉住的上游 TE 版本不在本次发布内，属 FlagOS 2.4 范围。</p></li>
+<li><p>Triton 与 CUDA 两套 FSA 后端不在 <code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code> 内：未找到同时包含两套 kernel 与其 TE 调度选择器的已打 tag 实现，Megatron 上下文并行原型已关闭且未合并（Megatron-LM-FL #88）。该工作列入 FlagOS 2.4（community #244）。</p></li>
+</ul>
+</li>
+<li><p>来源：<code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> 与 FEP-0146, FEP-0147。</p></li>
 </ul>
 </section>
 <section id="v0-3-0">
@@ -665,7 +693,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2.3（计划）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-4-0">v0.4.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>

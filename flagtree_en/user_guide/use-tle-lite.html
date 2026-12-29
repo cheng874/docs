@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.0dfe428a-1a7c-4b06-881d-f0e2f0bd946e.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-lite.c83e6343-631f-4497-83b7-e4ef7292e5d8.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-lite';</script>
@@ -392,9 +392,12 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../FlagTree_overview/FlagTree-overview.html">FlagTree Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/features.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlagTree_overview/workflow.html">Workflow</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compilation-architecture.html">FlagTree compilation architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/common-architecture.html">Common architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flagtree-extensible-framework.html">FlagTree extensible framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/backend-specialization.html">Backend specialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/triton-version-compatibility.html">Triton 3.6 to 3.7 compatibility</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR: Unified intermediate layer</a></li>
@@ -912,7 +915,7 @@ GPU: Supports extraction into registers and shared memory.</p>
 <p>Low-level inter-GPU and inter-node communication is provided at different levels: the distributed primitives of TLE-Lite and TLE-Struct perform cross-device communication through FlagCX, whereas TLE-Raw is lower level, sitting at the same level as Raw, and provides device-side communication interfaces directly through NVSHMEM (see <a class="reference internal" href="use-tle-raw.html"><span class="std std-doc">Use TLE-Raw</span></a>); NVSHMEM is used only for NVIDIA GPUs.</p>
 <section id="distributed-primitives-across-backends">
 <h3>Distributed primitives across backends<a class="headerlink" href="#distributed-primitives-across-backends" title="Link to this heading">#</a></h3>
-<p>Because the distributed primitives of TLE-Lite and TLE-Struct go through FlagCX rather than through a vendor-specific transport, the same kernel source reaches both NVIDIA and domestic hardware. In FlagOS 2.3 the distributed primitive set is supported on at least four domestic backends. The target set is Iluvatar, HYGON, KLX and Damo Academy; the 2.3 release validates Iluvatar, HYGON and KLX, because no Damo Academy device was available in the validation environment. Each validated backend covers at least three compute-communication fusion operators, and their performance is measured against the equivalent torch implementation rather than against a theoretical peak.</p>
+<p>Because the distributed primitives of TLE-Lite and TLE-Struct go through FlagCX rather than through a vendor-specific transport, the same kernel source reaches both NVIDIA and domestic hardware. In FlagTree 0.8.0 the distributed primitive set is supported on at least four domestic backends. The target set is Iluvatar, HYGON, KLX and Damo Academy; the 0.8.0 release validates Iluvatar, HYGON and KLX, because no Damo Academy device was available in the validation environment. Each validated backend covers at least three compute-communication fusion operators, and their performance is measured against the equivalent torch implementation rather than against a theoretical peak.</p>
 <p>The primitives that make this up are the ones described below: <code class="docutils literal notranslate"><span class="pre">tle.device_mesh</span></code> for topology, <code class="docutils literal notranslate"><span class="pre">tle.sharding</span></code> for the distribution state, <code class="docutils literal notranslate"><span class="pre">tle.remote</span></code> for point-to-point access, <code class="docutils literal notranslate"><span class="pre">tle.signal</span></code> / <code class="docutils literal notranslate"><span class="pre">tle.signal_wait</span></code> for signalling, and <code class="docutils literal notranslate"><span class="pre">tle.distributed_barrier</span></code> for sub-mesh synchronization. A backend that implements these implements the same kernel-level contract as NVIDIA, at a different level of hardware support underneath.</p>
 </section>
 <section id="autotune-for-distributed-kernels">
