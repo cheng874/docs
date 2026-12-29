@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/features-tle.67f6f434-f9dd-4516-9ee3-6c5b05f13d19.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/features-tle.48a5aa26-8236-4255-81f6-fef44eb1d9a5.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/features-tle';</script>
@@ -670,7 +670,7 @@
 </li>
 <li><p>TLE-Raw and EDSL Layer</p>
 <ul>
-<li><p>TLE-Raw (raw) exposes a lightweight clang/LLVM-based EDSL (third-party programming language) for writing dialect-specific intrinsics directly. Decorators such as <code class="docutils literal notranslate"><span class="pre">&#64;dialect(name=&quot;cuda&quot;)</span></code> route through <code class="docutils literal notranslate"><span class="pre">CUDAJITFunction</span></code>, while <code class="docutils literal notranslate"><span class="pre">&#64;dialect(name=&quot;mlir&quot;)</span></code> builds LLVM IR from Python ASTs via <code class="docutils literal notranslate"><span class="pre">EdslMLIRJITFunction</span></code>, enabling backend developers to prototype kernels or helper ops outside the high-level Triton syntax.</p></li>
+<li><p>TLE-Raw (raw) exposes a lightweight EDSL (embedded DSL) for writing dialect-specific intrinsics directly. Decorators such as <code class="docutils literal notranslate"><span class="pre">&#64;dialect(name=&quot;cuda&quot;)</span></code> route through <code class="docutils literal notranslate"><span class="pre">CUDAJITFunction</span></code>, while <code class="docutils literal notranslate"><span class="pre">&#64;dialect(name=&quot;mlir&quot;)</span></code> builds LLVM IR from Python ASTs via <code class="docutils literal notranslate"><span class="pre">EdslMLIRJITFunction</span></code>, enabling backend developers to prototype kernels or helper ops outside the high-level Triton syntax.</p></li>
 <li><p>The TLE-Raw runtime (<code class="docutils literal notranslate"><span class="pre">call()</span></code> helper) materializes <code class="docutils literal notranslate"><span class="pre">tle::DSLRegionOp</span></code> nodes whose bodies are later inlined by passes.</p></li>
 </ul>
 </li>
