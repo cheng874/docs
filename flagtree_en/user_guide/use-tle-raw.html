@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="user_guide/use-tle-raw.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="This section introduces how to use TLE-Raw. TLE-Raw is available on the triton_v3.6.x branch; the Ascend backend currently runs it on triton_v3.5.x. TLE Raw provides a low-level extension interface for Triton, allowing users to fill capability gaps and gain fine-grained control via third-party di..." />
+<meta property="og:description" content="This section introduces how to use TLE-Raw. TLE-Raw is available on the triton_v3.6.x branch; the Ascend backend currently runs it on triton_v3.5.x. TLE Raw provides a low-level extension interface for Triton, letting users fill capability gaps and gain fine-grained control by registering their o..." />
 <meta property="og:image" content="_images/cuda-to-vllm-line-pass.png" />
 <meta property="og:image:alt" content="alt text" />
-<meta name="description" content="This section introduces how to use TLE-Raw. TLE-Raw is available on the triton_v3.6.x branch; the Ascend backend currently runs it on triton_v3.5.x. TLE Raw provides a low-level extension interface for Triton, allowing users to fill capability gaps and gain fine-grained control via third-party di..." />
+<meta name="description" content="This section introduces how to use TLE-Raw. TLE-Raw is available on the triton_v3.6.x branch; the Ascend backend currently runs it on triton_v3.5.x. TLE Raw provides a low-level extension interface for Triton, letting users fill capability gaps and gain fine-grained control by registering their o..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Use TLE-Raw &#8212; FlagTree Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.33529980-9d01-4161-adc8-075d83e33517.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-tle-raw.452ac2dd-e7bc-49b3-ab04-f8d1b30ef9da.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-tle-raw';</script>
@@ -611,7 +611,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verified-backends-and-test-entry-points">Verified backends and test entry points</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-tle-raw-to-a-vendor-backend">Adding TLE-Raw to a vendor backend</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrate-mlir-dialect-into-llvm-for-portability-and-composable-optimization">Integrate MLIR dialect into LLVM for portability and composable optimization</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrate-cuda-into-llvm-for-maximum-fine-grained-control">Integrate CUDA into LLVM for maximum fine-grained control</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrate-a-vendor-gpu-dialect-into-llvm-for-maximum-fine-grained-control">Integrate a vendor GPU dialect into LLVM for maximum fine-grained control</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llvm-route">LLVM route</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#usage-example">Usage example</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-gpu-communication-with-nvshmem">Multi-GPU communication with NVSHMEM</a></li>
@@ -644,7 +644,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="use-tle-raw">
 <h1>Use TLE-Raw<a class="headerlink" href="#use-tle-raw" title="Link to this heading">#</a></h1>
 <p>This section introduces how to use TLE-Raw. TLE-Raw is available on the <code class="docutils literal notranslate"><span class="pre">triton_v3.6.x</span></code> branch; the Ascend backend currently runs it on <code class="docutils literal notranslate"><span class="pre">triton_v3.5.x</span></code>.</p>
-<p>TLE Raw provides a low-level extension interface for Triton, allowing users to fill capability gaps and gain fine-grained control via third-party dialects and languages (for example, using CUDA for thread-level scheduling, synchronization, and memory access). Users can choose between portability and composable optimization (via MLIR dialect integration) and maximum fine-grained control (via CUDA  integration) based on the target hardware and toolchain maturity.</p>
+<p>TLE Raw provides a low-level extension interface for Triton, letting users fill capability gaps and gain fine-grained control by registering their own dialect: a vendor can expose thread-level scheduling, synchronization, and memory access from its own GPU dialect. Users can choose between portability and composable optimization (via MLIR dialect integration) and maximum fine-grained control (via a vendor-specific dialect) based on the target hardware and toolchain maturity.</p>
 <section id="supported-backends">
 <h2>Supported backends<a class="headerlink" href="#supported-backends" title="Link to this heading">#</a></h2>
 <p>FlagTree 0.8.0 completes TLE-Raw primitive support on five domestic backends, and T-Head also carries TLE-Raw on the Triton 3.6 branch. The vendor compiler stays in charge of the final code generation; TLE-Raw only supplies the inline region and the parameter bridging described below.</p>
@@ -763,7 +763,7 @@
 <p>A vendor that wants TLE-Raw in its own backend follows the same four steps as the NVIDIA integration:</p>
 <ol class="arabic simple">
 <li><p>Register the vendor language name in <code class="docutils literal notranslate"><span class="pre">&#64;dialect(name=...,</span> <span class="pre">file=...,</span> <span class="pre">extern_func_name=...)</span></code>, and keep the LLVM struct parameter declarations one-to-one with the Triton pointer conversion.</p></li>
-<li><p>Provide a compiler that emits LLVM IR as text (clang for CUDA, or the vendor’s own front end), so <code class="docutils literal notranslate"><span class="pre">make_llvm()</span></code> can produce a module that is plugged into the Triton builder.</p></li>
+<li><p>Provide a compiler that emits LLVM IR as text (the vendor’s own front end), so <code class="docutils literal notranslate"><span class="pre">make_llvm()</span></code> can produce a module that is plugged into the Triton builder.</p></li>
 <li><p>Reuse or adapt the TTGIR and LLIR passes: <code class="docutils literal notranslate"><span class="pre">TleConvertArgToMemDesc</span></code> for tensor operands and results, and <code class="docutils literal notranslate"><span class="pre">TleDSLRegionInline</span></code> for splicing the region back into the control flow.</p></li>
 <li><p>Implement the backend hooks under <code class="docutils literal notranslate"><span class="pre">third_party/&lt;backend&gt;/backend/compiler.py</span></code> so the passes above are inserted at the right stage of that backend’s pipeline.</p></li>
 </ol>
@@ -861,17 +861,17 @@
 </li>
 </ul>
 </section>
-<section id="integrate-cuda-into-llvm-for-maximum-fine-grained-control">
-<h2>Integrate CUDA into LLVM for maximum fine-grained control<a class="headerlink" href="#integrate-cuda-into-llvm-for-maximum-fine-grained-control" title="Link to this heading">#</a></h2>
-<p>This section only covers how to integrate CUDA kernel into LLVM inline path. Integrating other vendors into LLVM inline path can follow similar steps.</p>
-<p>TLE-Raw supports CUDA kernel integration via the LLVM inline path. Vendors integrating TLE-Raw on the CUDA side should evaluate:</p>
+<section id="integrate-a-vendor-gpu-dialect-into-llvm-for-maximum-fine-grained-control">
+<h2>Integrate a vendor GPU dialect into LLVM for maximum fine-grained control<a class="headerlink" href="#integrate-a-vendor-gpu-dialect-into-llvm-for-maximum-fine-grained-control" title="Link to this heading">#</a></h2>
+<p>The NVIDIA CUDA dialect is used below as the reference implementation; other vendors follow the same steps with their own dialect name and front end.</p>
+<p>TLE-Raw supports a vendor GPU kernel through the LLVM inline path. Vendors integrating TLE-Raw should evaluate:</p>
 <ul class="simple">
-<li><p>Whether clang can generate LLVM IR and serialize it as text</p></li>
+<li><p>Whether the vendor front end can generate LLVM IR and serialize it as text</p></li>
 <li><p>Whether TTGIR-related pass operations can be reused or adapted</p></li>
 </ul>
 <section id="llvm-route">
 <h3>LLVM route<a class="headerlink" href="#llvm-route" title="Link to this heading">#</a></h3>
-<p>Basic flow: use clang to translate CUDA code into LLVM IR, then apply the existing LLVM inline pass.</p>
+<p>Basic flow: translate the vendor kernel source into LLVM IR, then apply the existing LLVM inline pass.</p>
 <p><a href="../_images/cuda-to-vllm-line-pass.png" data-lightbox="image-set">
 <img alt="alt text" src="../_images/cuda-to-vllm-line-pass.png" /></a>
 </p>
@@ -1167,7 +1167,7 @@ python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </s
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verified-backends-and-test-entry-points">Verified backends and test entry points</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-tle-raw-to-a-vendor-backend">Adding TLE-Raw to a vendor backend</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrate-mlir-dialect-into-llvm-for-portability-and-composable-optimization">Integrate MLIR dialect into LLVM for portability and composable optimization</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrate-cuda-into-llvm-for-maximum-fine-grained-control">Integrate CUDA into LLVM for maximum fine-grained control</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrate-a-vendor-gpu-dialect-into-llvm-for-maximum-fine-grained-control">Integrate a vendor GPU dialect into LLVM for maximum fine-grained control</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llvm-route">LLVM route</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#usage-example">Usage example</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-gpu-communication-with-nvshmem">Multi-GPU communication with NVSHMEM</a></li>
