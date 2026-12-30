@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/operator-profiling.d5a44022-52bf-4518-8e7e-48e8f70f14ec.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/operator-profiling.7bfba32b-7433-4fce-8dad-7b9574b36068.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/operator-profiling';</script>
@@ -688,8 +688,8 @@ kernel 可用性与服务参数取决于所安装的分支和硬件。</p></li>
 </div>
 <p>graph 运行不要加 <code class="docutils literal notranslate"><span class="pre">--enforce-eager</span></code>，只有 eager 运行才需要加。不要设置
 <code class="docutils literal notranslate"><span class="pre">VLLM_USE_BREAKABLE_CUDAGRAPH</span></code>，vLLM 会保持其按模型和版本的原生选择。</p>
-<p><code class="docutils literal notranslate"><span class="pre">USE_FLAGTUNE=0</span></code> 关闭可选的远端 FlagTune 代价模型，同时保留 FlagGems kernel 及其
-本地 Triton 自动调优，使离线运行不依赖 FlagTune 模型下载。若远端 FlagTune 模型
+<p><code class="docutils literal notranslate"><span class="pre">USE_FLAGTUNE=0</span></code> 关闭可选的远端 FlagOSTune 代价模型，同时保留 FlagGems kernel 及其
+本地 Triton 自动调优，使离线运行不依赖 FlagOSTune 模型下载。若远端 FlagOSTune 模型
 可用且确属测试的一部分，再去掉该变量。</p>
 <p><code class="docutils literal notranslate"><span class="pre">serve.sh</span></code> 在启动前会删除旧的 FlagGems 证据文件。路径来自
 <code class="docutils literal notranslate"><span class="pre">FLAGGEMS_ENABLE_OPLIST_PATH</span></code>，默认为 <code class="docutils literal notranslate"><span class="pre">&lt;run-dir&gt;/flaggems_enable_oplist.txt</span></code>；

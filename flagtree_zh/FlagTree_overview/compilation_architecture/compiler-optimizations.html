@@ -7,17 +7,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="编译器优化与 FlagTune" />
+<meta property="og:title" content="编译器优化与 FlagOSTune" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="FlagTree_overview/compilation_architecture/compiler-optimizations.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagTree 0.8.0 面向 Qwen 与 DeepSeek 的关键算子扩展自身的编译器优化与 FlagTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。 FlagTune：模型引导的自动调优: FlagTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。对已适配..." />
+<meta property="og:description" content="FlagTree 0.8.0 面向 Qwen 与 DeepSeek 的关键算子扩展自身的编译器优化与 FlagOSTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。 FlagOSTune：模型引导的自动调优: FlagOSTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagTree 0.8.0 面向 Qwen 与 DeepSeek 的关键算子扩展自身的编译器优化与 FlagTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。 FlagTune：模型引导的自动调优: FlagTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。对已适配..." />
+<meta name="description" content="FlagTree 0.8.0 面向 Qwen 与 DeepSeek 的关键算子扩展自身的编译器优化与 FlagOSTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。 FlagOSTune：模型引导的自动调优: FlagOSTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>编译器优化与 FlagTune &#8212; FlagTree 文档中心</title>
+    <title>编译器优化与 FlagOSTune &#8212; FlagTree 文档中心</title>
   
   
   
@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.2497d6cb-d11f-48d2-a3bb-a86bed6df9a8.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.3903626c-3780-476b-aee8-c06eb95a964d.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/compiler-optimizations';</script>
@@ -401,7 +401,7 @@
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite、TLE-Struct 和 TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html">FLIR：统一中间层</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">编译器优化与 FlagTune</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">编译器优化与 FlagOSTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -597,7 +597,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>编译器优化与 FlagTune</h1>
+    <h1>编译器优化与 FlagOSTune</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -607,7 +607,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">FlagTune：模型引导的自动调优</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">FlagOSTune：模型引导的自动调优</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#layout">Layout 转换</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">调度</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">混合精度</a></li>
@@ -624,14 +624,14 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="flagtune">
-<h1>编译器优化与 FlagTune<a class="headerlink" href="#flagtune" title="Link to this heading">#</a></h1>
-<p>FlagTree 0.8.0 面向 Qwen 与 DeepSeek 的关键算子扩展自身的编译器优化与 FlagTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="flagostune">
+<h1>编译器优化与 FlagOSTune<a class="headerlink" href="#flagostune" title="Link to this heading">#</a></h1>
+<p>FlagTree 0.8.0 面向 Qwen 与 DeepSeek 的关键算子扩展自身的编译器优化与 FlagOSTune，目标是降低配置搜索成本，并优化 Layout 转换、调度、寄存器使用与同步。本页所述能力累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程。二十个组合是累计口径，不是本次发布新增二十个；每个算子/设备对只计一次，与 shape、调优变体或优化项的数量无关；五家厂商的范围也不要求每家都具备全部优化。</p>
 <section id="id1">
-<h2>FlagTune：模型引导的自动调优<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>FlagTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。对已适配的 kernel，它替代 <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>。</p>
+<h2>FlagOSTune：模型引导的自动调优<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>FlagOSTune 用该平台上该 kernel 的模型对合法配置排序，只测量模型保留的候选。对已适配的 kernel，它替代 <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>。</p>
 <p>模型包由 <code class="docutils literal notranslate"><span class="pre">(platform_key,</span> <span class="pre">op_id,</span> <span class="pre">variant,</span> <span class="pre">dtype_key)</span></code> 标识。模型包提供参数空间、输入规则、安全特征表达式、版本元数据与 XGBoost 模型，因此无需预先注册算子，且模型按需加载。</p>
-<p>FlagTune 按进程按需开启；未开启时，装饰器的行为与 Triton autotuner 完全一致。启用方式、装饰器参数、直接驱动模型的 API 与分发约定见<a class="reference internal" href="../../user_guide/use-flagtune.html"><span class="std std-doc">使用 FlagTune</span></a>。</p>
+<p>FlagOSTune 按进程按需开启；未开启时，装饰器的行为与 Triton autotuner 完全一致。启用方式、装饰器参数、直接驱动模型的 API 与分发约定见<a class="reference internal" href="../../user_guide/use-flagtune.html"><span class="std std-doc">使用 FlagOSTune</span></a>。</p>
 </section>
 <section id="layout">
 <h2>Layout 转换<a class="headerlink" href="#layout" title="Link to this heading">#</a></h2>
@@ -702,7 +702,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">FlagTune：模型引导的自动调优</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">FlagOSTune：模型引导的自动调优</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#layout">Layout 转换</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">调度</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">混合精度</a></li>

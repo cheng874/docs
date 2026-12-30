@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/operator-profiling.d4c091d8-4d1d-4db6-b4e4-3dd7d1da819e.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/operator-profiling.c508143c-7376-4fad-9e0e-90e65cd913a3.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/operator-profiling';</script>
@@ -697,9 +697,9 @@ selection:</p></li>
 <p>Omit <code class="docutils literal notranslate"><span class="pre">--enforce-eager</span></code> for a graph run and add it only for an eager run. Do not
 set <code class="docutils literal notranslate"><span class="pre">VLLM_USE_BREAKABLE_CUDAGRAPH</span></code>; vLLM keeps its native model- and
 version-specific selection.</p>
-<p><code class="docutils literal notranslate"><span class="pre">USE_FLAGTUNE=0</span></code> disables the optional remote FlagTune cost model while keeping
+<p><code class="docutils literal notranslate"><span class="pre">USE_FLAGTUNE=0</span></code> disables the optional remote FlagOSTune cost model while keeping
 FlagGems kernels and their local Triton autotuning enabled, so offline runs do
-not depend on FlagTune model downloads. Remove it when remote FlagTune models
+not depend on FlagOSTune model downloads. Remove it when remote FlagOSTune models
 are available and intentionally part of the test.</p>
 <p><code class="docutils literal notranslate"><span class="pre">serve.sh</span></code> removes any earlier FlagGems evidence file before startup. Its path
 is read from <code class="docutils literal notranslate"><span class="pre">FLAGGEMS_ENABLE_OPLIST_PATH</span></code>, defaulting to

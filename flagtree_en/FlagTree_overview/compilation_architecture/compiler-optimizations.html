@@ -7,17 +7,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Compiler optimizations and FlagTune" />
+<meta property="og:title" content="Compiler optimizations and FlagOSTune" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="FlagTree_overview/compilation_architecture/compiler-optimizations.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagTree 0.8.0 extends its compiler optimizations and FlagTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combination..." />
+<meta property="og:description" content="FlagTree 0.8.0 extends its compiler optimizations and FlagOSTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combinati..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagTree 0.8.0 extends its compiler optimizations and FlagTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combination..." />
+<meta name="description" content="FlagTree 0.8.0 extends its compiler optimizations and FlagOSTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combinati..." />
 <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Compiler optimizations and FlagTune &#8212; FlagTree Documentation</title>
+    <title>Compiler optimizations and FlagOSTune &#8212; FlagTree Documentation</title>
   
   
   
@@ -70,7 +70,7 @@
     <script src="../../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.6da3e6cd-955d-44e0-b86f-36e5389a0059.js"></script>
+    <script defer="defer" src="../../_static/tippy/FlagTree_overview/compilation_architecture/compiler-optimizations.798cf39a-65ca-4d59-abdc-32986b74c05d.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FlagTree_overview/compilation_architecture/compiler-optimizations';</script>
@@ -401,7 +401,7 @@
 <li class="toctree-l3"><a class="reference internal" href="features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="flir.html">FLIR: Unified intermediate layer</a></li>
-<li class="toctree-l3 current active"><a class="current reference internal" href="#">Compiler optimizations and FlagTune</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Compiler optimizations and FlagOSTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -597,7 +597,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Compiler optimizations and FlagTune</h1>
+    <h1>Compiler optimizations and FlagOSTune</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -607,7 +607,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagtune-model-guided-autotuning">FlagTune: model-guided autotuning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagostune-model-guided-autotuning">FlagOSTune: model-guided autotuning</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#layout-conversion">Layout conversion</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scheduling">Scheduling</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mixed-precision">Mixed precision</a></li>
@@ -624,14 +624,14 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="compiler-optimizations-and-flagtune">
-<h1>Compiler optimizations and FlagTune<a class="headerlink" href="#compiler-optimizations-and-flagtune" title="Link to this heading">#</a></h1>
-<p>FlagTree 0.8.0 extends its compiler optimizations and FlagTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combinations across NVIDIA, T-Head PPU, Hygon, MetaX and Moore Threads. The twenty-pair target is cumulative rather than twenty new pairs in this release, each operator/device pair is counted once regardless of the number of shapes, tuning variants or optimizations, and the five-vendor scope does not require every optimization on every vendor.</p>
-<section id="flagtune-model-guided-autotuning">
-<h2>FlagTune: model-guided autotuning<a class="headerlink" href="#flagtune-model-guided-autotuning" title="Link to this heading">#</a></h2>
-<p>FlagTune ranks the legal configurations of a kernel with a model of that kernel on that platform, and measures only the candidates the model keeps. On an adapted kernel it replaces <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="compiler-optimizations-and-flagostune">
+<h1>Compiler optimizations and FlagOSTune<a class="headerlink" href="#compiler-optimizations-and-flagostune" title="Link to this heading">#</a></h1>
+<p>FlagTree 0.8.0 extends its compiler optimizations and FlagOSTune over key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. The capabilities on this page are applied to a cumulative twenty operator/device combinations across NVIDIA, T-Head PPU, Hygon, MetaX and Moore Threads. The twenty-pair target is cumulative rather than twenty new pairs in this release, each operator/device pair is counted once regardless of the number of shapes, tuning variants or optimizations, and the five-vendor scope does not require every optimization on every vendor.</p>
+<section id="flagostune-model-guided-autotuning">
+<h2>FlagOSTune: model-guided autotuning<a class="headerlink" href="#flagostune-model-guided-autotuning" title="Link to this heading">#</a></h2>
+<p>FlagOSTune ranks the legal configurations of a kernel with a model of that kernel on that platform, and measures only the candidates the model keeps. On an adapted kernel it replaces <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code>.</p>
 <p>A model bundle is identified by <code class="docutils literal notranslate"><span class="pre">(platform_key,</span> <span class="pre">op_id,</span> <span class="pre">variant,</span> <span class="pre">dtype_key)</span></code>. The bundle supplies the parameter space, input rules, safe feature expressions, version metadata and the XGBoost model, so no prior operator registration is required and model loading is lazy.</p>
-<p>FlagTune is opt-in per process; when it is off, the decorator behaves exactly like Triton’s autotuner. How to enable it, the decorator arguments, the direct proposer API and the packaging rules are described in <a class="reference internal" href="../../user_guide/use-flagtune.html"><span class="std std-doc">Use FlagTune</span></a>.</p>
+<p>FlagOSTune is opt-in per process; when it is off, the decorator behaves exactly like Triton’s autotuner. How to enable it, the decorator arguments, the direct proposer API and the packaging rules are described in <a class="reference internal" href="../../user_guide/use-flagtune.html"><span class="std std-doc">Use FlagOSTune</span></a>.</p>
 </section>
 <section id="layout-conversion">
 <h2>Layout conversion<a class="headerlink" href="#layout-conversion" title="Link to this heading">#</a></h2>
@@ -702,7 +702,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagtune-model-guided-autotuning">FlagTune: model-guided autotuning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flagostune-model-guided-autotuning">FlagOSTune: model-guided autotuning</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#layout-conversion">Layout conversion</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scheduling">Scheduling</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mixed-precision">Mixed precision</a></li>

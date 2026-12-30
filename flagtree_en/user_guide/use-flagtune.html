@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/use-flagtune.746ff65f-65cf-4005-9311-6f424a753b33.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/use-flagtune.debca61d-7577-4a63-9ca7-e7b4ea184311.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/use-flagtune';</script>
@@ -401,7 +401,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-hints.html">Hints</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/features-tle.html">TLE-Lite, TLE-Struct, and TLE-Raw</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/flir.html">FLIR: Unified intermediate layer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compiler-optimizations.html">Compiler optimizations and FlagTune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FlagTree_overview/compilation_architecture/compiler-optimizations.html">Compiler optimizations and FlagOSTune</a></li>
 </ul>
 </details></li>
 </ul>
@@ -609,7 +609,7 @@
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-use-it">When to use it</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enable-flagtune-and-run-online-inference">Enable FlagTune and run online inference</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enable-flagostune-and-run-online-inference">Enable FlagOSTune and run online inference</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#call-an-adapted-operator">Call an adapted operator</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-tuning-mode">Choose a tuning mode</a></li>
 </ul>
@@ -656,17 +656,17 @@
 <img alt="FlagOSTune architecture" src="../_images/flagostune-architecture.png" /></a>
 </p>
 </section>
-<section id="enable-flagtune-and-run-online-inference">
-<h2>Enable FlagTune and run online inference<a class="headerlink" href="#enable-flagtune-and-run-online-inference" title="Link to this heading">#</a></h2>
+<section id="enable-flagostune-and-run-online-inference">
+<h2>Enable FlagOSTune and run online inference<a class="headerlink" href="#enable-flagostune-and-run-online-inference" title="Link to this heading">#</a></h2>
 <p>The example below uses an NVIDIA H20 with BF16 scalar multiplication. Run it in an environment that has PyTorch, FlagGems and a FlagTree build that provides <code class="docutils literal notranslate"><span class="pre">triton.flagtune</span></code>. First check the model dependencies and the current device.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
 <span class="s">import flag_gems, numpy, sklearn, torch, xgboost, yaml</span>
 <span class="s">from triton.flagtune import __version__</span>
-<span class="s">print("FlagTune", __version__, "device", flag_gems.device)</span>
+<span class="s">print("FlagOSTune", __version__, "device", flag_gems.device)</span>
 <span class="s">PY</span>
 </pre></div>
 </div>
-<p>If <code class="docutils literal notranslate"><span class="pre">triton.flagtune</span></code> cannot be imported, first confirm that the current Python environment uses a FlagTree build with FlagTune support. On a Python 3.12 environment that already has FlagTree installed, the model dependencies can be installed with the command below.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">triton.flagtune</span></code> cannot be imported, first confirm that the current Python environment uses a FlagTree build with FlagOSTune support. On a Python 3.12 environment that already has FlagTree installed, the model dependencies can be installed with the command below.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"numpy&gt;=1.26.4"</span><span class="w"> </span><span class="s2">"PyYAML&gt;=6"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s2">"scikit-learn&gt;=1.4,&lt;2"</span><span class="w"> </span><span class="s2">"xgboost==3.3.0"</span>
 </pre></div>
@@ -999,7 +999,7 @@
     <span class="n">tl</span><span class="o">.</span><span class="n">store</span><span class="p">(</span><span class="n">y</span> <span class="o">+</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">tl</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">*</span> <span class="n">factor</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The outer <code class="docutils literal notranslate"><span class="pre">&#64;libentry()</span></code> applies the tuning switches from the “Enable FlagTune” section at call time. <code class="docutils literal notranslate"><span class="pre">&#64;libtuner</span></code> selects the tuning policy through <code class="docutils literal notranslate"><span class="pre">policy=&quot;flagtune&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">flagtune_op_name</span></code> names the operator and <code class="docutils literal notranslate"><span class="pre">flagtune_expand_op_name</span></code> the extended search space; the latter can be omitted when both are the same. <code class="docutils literal notranslate"><span class="pre">flagtune_op_id</span></code> and <code class="docutils literal notranslate"><span class="pre">flagtune_variant</span></code> correspond to the <code class="docutils literal notranslate"><span class="pre">op_id</span></code> and <code class="docutils literal notranslate"><span class="pre">variant</span></code> of the previous section.</p>
+<p>The outer <code class="docutils literal notranslate"><span class="pre">&#64;libentry()</span></code> applies the tuning switches from the “Enable FlagOSTune” section at call time. <code class="docutils literal notranslate"><span class="pre">&#64;libtuner</span></code> selects the tuning policy through <code class="docutils literal notranslate"><span class="pre">policy=&quot;flagtune&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">flagtune_op_name</span></code> names the operator and <code class="docutils literal notranslate"><span class="pre">flagtune_expand_op_name</span></code> the extended search space; the latter can be omitted when both are the same. <code class="docutils literal notranslate"><span class="pre">flagtune_op_id</span></code> and <code class="docutils literal notranslate"><span class="pre">flagtune_variant</span></code> correspond to the <code class="docutils literal notranslate"><span class="pre">op_id</span></code> and <code class="docutils literal notranslate"><span class="pre">variant</span></code> of the previous section.</p>
 <p>Keep the existing kernel call and result check, and change the last line to <code class="docutils literal notranslate"><span class="pre">print(mul_scalar.fn.best_config)</span></code> to read the configuration from the tuner wrapped by <code class="docutils literal notranslate"><span class="pre">&#64;libentry()</span></code>. Run the command below in the FlagGems repository root.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">USE_FLAGTUNE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">USE_FLAGTUNE_COST_MODEL</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
 python<span class="w"> </span>mul_libtuner.py
@@ -1117,7 +1117,7 @@ python<span class="w"> </span><span class="s2">"</span><span class="nv">$ft</spa
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-use-it">When to use it</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enable-flagtune-and-run-online-inference">Enable FlagTune and run online inference</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enable-flagostune-and-run-online-inference">Enable FlagOSTune and run online inference</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#call-an-adapted-operator">Call an adapted operator</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-tuning-mode">Choose a tuning mode</a></li>
 </ul>
