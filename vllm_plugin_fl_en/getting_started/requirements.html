@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/getting_started/requirements.3377eca0-6ace-4448-9374-05fa16b57db5.js"></script>
+    <script defer="defer" src="../_static/tippy/getting_started/requirements.17b3d668-a02e-4f9d-b1bd-e1cc88359054.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/requirements';</script>
@@ -940,19 +940,6 @@ covers ARM64 CPU hosts.</p>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Release scope for vllm-plugin-FL v0.5.0, per FEP
-<a class="reference external" href="https://github.com/flagos-ai/community/blob/main/fep/sig-framework/0140-vllm-multi-version-platform-compatibility.md">0140</a>:
-on the vLLM 0.24.0 line this cycle completes adaptation for Ascend, Kunlunxin,
-Enflame, Tsingmicro and Horizon, while Moore Threads, T-Head, Hygon, MetaX and
-Iluvatar stay on the 2.2 baseline; vLLM 0.32.0 is released across the ten
-2.2-cycle vendors plus NVIDIA and AMD; the table above also lists EVAS E100/E200, which the plugin’s vLLM 0.32.0 branch documents as supported, making thirteen platforms in
-the table above.</p>
-<p>Horizon is named in the FEP as part of the 0.24.0-line adaptation scope; the
-vllm-plugin-FL repository has no vendor backend, branch or deployment guide for
-it yet, so it does not appear in either table.</p>
 </div>
 </section>
 </section>
