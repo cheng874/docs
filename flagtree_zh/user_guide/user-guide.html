@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/user_guide/user-guide.e23a660a-5bd7-4546-9526-5db060a6019f.js"></script>
+    <script defer="defer" src="../_static/tippy/user_guide/user-guide.90878167-19c5-46ef-b8c0-9f0a0f847828.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/user-guide';</script>
@@ -449,6 +449,10 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="use-common-ir.html">使用 Common IR</a></li>
 <li class="toctree-l2"><a class="reference internal" href="use-flagtune.html">FlagOSTune 用户手册</a></li>
+
+
+
+
 <li class="toctree-l2"><a class="reference internal" href="examples.html">示例</a></li>
 </ul>
 </details></li>
@@ -659,12 +663,25 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="use-flagtune.html">FlagOSTune 用户手册</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id1">应用场景</a></li>
-<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id2">整体架构</a></li>
-<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id3">启用 FlagOSTune 并运行在线推理</a></li>
-<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id6">已适配的算子与平台</a></li>
-<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#kernel-triton-autotune">在已适配的 kernel 上替代 <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id8">离线训练与本地部署</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id1"><strong>应用场景</strong></a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id2"><strong>整体架构</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="use-flagtune.html#flagtune">启用 FlagTune 并运行在线推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id3">调用已适配的算子</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id4">选择调优模式</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="use-flagtune.html#id5">已适配的算子与平台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-flagtune.html#kernel-triton-autotune">在已适配的 kernel 上替代 <code class="docutils literal notranslate"><span class="pre">triton.autotune</span></code></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#triton-flagtune">在独立 Triton 内核中使用 <code class="docutils literal notranslate"><span class="pre">&#64;flagtune</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#flaggems-libtuner">在 FlagGems 中使用 <code class="docutils literal notranslate"><span class="pre">&#64;libtuner</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="use-flagtune.html#id6">离线训练与本地部署</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id7">准备训练输入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id8">采集数据并训练模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-flagtune.html#id9">打包并加载本地模型</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">示例</a><ul>
