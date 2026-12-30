@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.a3fe7003-97ea-44fe-8d0b-d51c9572c5fb.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.c8b3c89b-de45-4dbb-9e62-c11195bf5c9a.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -568,12 +568,14 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">New features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-2">v0.2.2</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-1">v0.2.1</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">New features</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">New features</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0-vllm0-13-0">v0.1.0+vllm0.13.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0-vllm0-13-0">v0.1.0+vllm0.13.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Changed features</a></li>
 </ul>
             </nav>
         </div>
@@ -642,14 +644,10 @@ repository documents on each line.</p>
 <li><p>FlagGems-vllm introduced as the provider for compatible explicit fused operators.</p></li>
 <li><p>Three-stage CI (pull request, nightly, weekly) with diff-based platform routing and label-gated pull request tests; T-Head PPU CI added, MetaX CI enabled with vLLM bumped to 0.24.0.</p></li>
 <li><p>Common attention metadata captured in accelerator graphs, and cached operators prewarmed before graph capture.</p></li>
-<li><p><strong>Fixed Issues</strong></p>
-<ul>
 <li><p>Stale FlashAttention modules left after a failed Kunlunxin import, and the Kunlunxin/Ascend Triton compatibility hook.</p></li>
 <li><p>Partial RoPE for MiniMax-M3 through FL dispatch.</p></li>
 <li><p>Iluvatar multiple attention caches bound without a CUDA capability override.</p></li>
 <li><p>Ascend graph dispatch, pipeline-parallel cache and mixed-attention paths.</p></li>
-</ul>
-</li>
 </ul>
 </section>
 <section id="v0-3-0">
@@ -676,34 +674,35 @@ repository documents on each line.</p>
 <li><p>Qwen3.6-27B model support with text and image inference/serving</p></li>
 <li><p>Hygon DCU platform support with DTK container-based deployment</p></li>
 <li><p>Serving-based test workflow (vllm serve + OpenAI client) for multimodal models</p></li>
-<li><p><strong>Improved Features</strong></p>
-<ul>
+</ul>
+</section>
+<section id="id5">
+<h2>Changed features<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<ul class="simple">
 <li><p>Extended NVIDIA platform test matrix with Qwen3.6 model coverage</p></li>
 <li><p>Updated vLLM compatibility to v0.20.x</p></li>
-</ul>
-</li>
 </ul>
 </section>
 <section id="v0-2-1">
 <h2>v0.2.1<a class="headerlink" href="#v0-2-1" title="Link to this heading">#</a></h2>
 </section>
-<section id="id5">
-<h2>New features<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h2>New features<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <p>vllm-plugin-FL v0.2.1 is a patch release on the vLLM 0.20.2 line. The upstream tag carries the commit list; this docset does not restate it.</p>
 </section>
 <section id="v0-2-0">
 <h2>v0.2.0<a class="headerlink" href="#v0-2-0" title="Link to this heading">#</a></h2>
 </section>
-<section id="id6">
-<h2>New features<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h2>New features<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
 <p>vllm-plugin-FL v0.2.0 opens the vLLM 0.20.2 line and lists its changes since <code class="docutils literal notranslate"><span class="pre">v0.1.1+vllm0.13.0</span></code> in the upstream release.</p>
 </section>
 <section id="v0-1-0-vllm0-13-0">
 <h2>v0.1.0+vllm0.13.0<a class="headerlink" href="#v0-1-0-vllm0-13-0" title="Link to this heading">#</a></h2>
 <p>vllm-plugin-FL v0.1.0+vllm0.13.0 requires <a class="reference external" href="https://github.com/vllm-project/vllm/tree/v0.13.0">vllm v0.13.0</a>. Supported platforms: NVIDIA, Ascend, T-Head, MetaX, Iluvatar.</p>
 </section>
-<section id="id7">
-<h2>New features<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<section id="id8">
+<h2>New features<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Initial release of vllm-plugin-FL as a vLLM inference/serving framework plugin</p></li>
 <li><p>Unified multi-chip backend support via FlagGems and FlagCX integration</p></li>
@@ -714,15 +713,16 @@ repository documents on each line.</p>
 <li><p>Environment variable-based configuration for backend selection, vendor filtering, and operator control</p></li>
 <li><p>YAML configuration file support for complete dispatch policy override</p></li>
 <li><p>Multi-process safe operator registry with thread-safe cache operations</p></li>
-<li><p><strong>Improved Features</strong></p>
-<ul>
+</ul>
+</section>
+<section id="id9">
+<h2>Changed features<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<ul class="simple">
 <li><p>Optimized dispatch flow with caching for resolved operators</p></li>
 <li><p>Fallback mechanism from preferred backend to available alternatives on failure</p></li>
 <li><p>Per-operator backend selection order configuration</p></li>
 <li><p>Whitelist and blacklist support for FlagGems and OOT operators</p></li>
 <li><p>Debug logging mode for dispatch system troubleshooting</p></li>
-</ul>
-</li>
 </ul>
 </section>
 </section>
@@ -784,12 +784,14 @@ repository documents on each line.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">New features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-2">v0.2.2</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-1">v0.2.1</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">New features</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">New features</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0-vllm0-13-0">v0.1.0+vllm0.13.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0-vllm0-13-0">v0.1.0+vllm0.13.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Changed features</a></li>
 </ul>
   </nav></div>
 

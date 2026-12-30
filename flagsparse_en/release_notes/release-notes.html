@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.01f72f33-7958-453c-86fd-3c4ab12b54cc.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.5824dedb-f1a9-4c8d-8fe1-719f4972a9a6.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -548,10 +548,12 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-features">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">New features</a></li>
 </ul>
             </nav>
         </div>
@@ -582,11 +584,12 @@
 <ul class="simple">
 <li><p>New sparse operators and formats: SpMM CSR expansion, col-major and COO-optimized variants, SpMM CSC/BSR, SpMV CSC/BSR and BSR-optimized variants, and SpSV SELL.</p></li>
 <li><p>Backend coverage extended to Hygon DCU, MetaX (MACA), Moore Threads (MUSA) and Ascend (CANN), with backend selection through environment variables.</p></li>
-<li><p><strong>Enhanced Features</strong></p>
-<ul>
-<li><p>SpMV CSR, SpGEMM and SDDMM performance.</p></li>
 </ul>
-</li>
+</section>
+<section id="changed-features">
+<h2>Changed features<a class="headerlink" href="#changed-features" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>SpMV CSR, SpGEMM and SDDMM performance.</p></li>
 </ul>
 </section>
 <section id="v0-2-0">
@@ -635,23 +638,24 @@
 <li><p>Supported on NVIDIA.</p></li>
 </ul>
 </li>
-<li><p><strong>Enhanced Features</strong></p>
-<ul>
+</ul>
+</section>
+<section id="id3">
+<h2>Changed features<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ul class="simple">
 <li><p>SpMV CSR and COO operators underwent significant optimization and accuracy improvements.</p></li>
 <li><p>SpSV CSR and COO solvers expanded with comprehensive test coverage and descriptor-based API.</p></li>
 <li><p>Gather/Scatter operators enhanced with int64 support.</p></li>
 <li><p>Benchmark framework unified with standardized shape configurations.</p></li>
 <li><p>pytest accuracy suite expanded with dedicated test files for all operators.</p></li>
 </ul>
-</li>
-</ul>
 </section>
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
 <p>Initial release of FlagSparse.</p>
 </section>
-<section id="id3">
-<h2>New features<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h2>New features<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>GPU sparse operations package with SpMV, SpMM, SpGEMM, SDDMM, gather, and scatter operators.</p></li>
 <li><p>CSR and COO sparse format support.</p></li>
@@ -714,10 +718,12 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-features">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">New features</a></li>
 </ul>
   </nav></div>
 

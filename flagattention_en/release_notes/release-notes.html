@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.52b54221-4294-46d6-8fa9-0370c72eeb85.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.ef58e33c-68ad-4d62-9227-a90873f7106f.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -548,12 +548,14 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-4-0">v0.4.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-features">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">New features</a></li>
 </ul>
             </nav>
         </div>
@@ -586,11 +588,12 @@
 <li><p>MiniMax M3 sparse attention, SageAttention (per-block INT8 Q/K quantization) and Parallel NSA (native sparse attention and compression).</p></li>
 <li><p>Device detection with per-operator routing to vendor backends — NVIDIA, AMD, Hygon, Iluvatar, MetaX, Enflame, Ascend, Cambricon, Moore Threads, Intel and CPU — plus the <code class="docutils literal notranslate"><span class="pre">FLAG_ATTN_BACKEND</span></code> override.</p></li>
 <li><p>Operator inventory (<code class="docutils literal notranslate"><span class="pre">conf/operators.yaml</span></code>) and a multi-device test scheduler with FlagGems-compatible JSON recording.</p></li>
-<li><p><strong>Enhanced Features</strong></p>
-<ul>
-<li><p>Dense attention occupancy handling and auxiliary outputs.</p></li>
 </ul>
-</li>
+</section>
+<section id="changed-features">
+<h2>Changed features<a class="headerlink" href="#changed-features" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Dense attention occupancy handling and auxiliary outputs.</p></li>
 </ul>
 </section>
 <section id="v0-3-0">
@@ -602,33 +605,30 @@
 <li><p>Split-KV flash decoding for long KV sequences, and paged attention for paged KV caches.</p></li>
 <li><p>FlashAttention extended with MQA/GQA, dropout and auxiliary outputs.</p></li>
 <li><p>Device metadata exposed by the package (<code class="docutils literal notranslate"><span class="pre">vendor_name</span></code>, <code class="docutils literal notranslate"><span class="pre">device</span></code>, <code class="docutils literal notranslate"><span class="pre">backend_info</span></code>).</p></li>
-<li><p><strong>Enhanced Features</strong></p>
-<ul>
-<li><p>Piecewise Attention rewritten with the same tiled online-softmax strategy as FlashAttention.</p></li>
 </ul>
-</li>
+</section>
+<section id="id3">
+<h2>Changed features<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Piecewise Attention rewritten with the same tiled online-softmax strategy as FlashAttention.</p></li>
 </ul>
 </section>
 <section id="v0-2-0">
 <h2>v0.2.0<a class="headerlink" href="#v0-2-0" title="Link to this heading">#</a></h2>
 </section>
-<section id="id3">
-<h2>New features<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h2>Changed features<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Enhanced Features</strong></p>
-<ul>
 <li><p>Attention mask applied only when needed.</p></li>
 <li><p>A separate kernel computes the query gradient instead of atomic read-modify-write to global memory.</p></li>
-</ul>
-</li>
 </ul>
 </section>
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
 <p>Initial release of FlagAttention.</p>
 </section>
-<section id="id4">
-<h2>New features<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="id5">
+<h2>New features<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>FlashAttention and Piecewise Attention operators implemented in Triton.</p></li>
 </ul>
@@ -686,12 +686,14 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-4-0">v0.4.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-features">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">New features</a></li>
 </ul>
   </nav></div>
 
