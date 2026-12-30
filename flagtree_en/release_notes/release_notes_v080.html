@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.a2e211ad-1e80-442b-b2e0-c0ec927c9d5e.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.b7c7b72e-81e7-4cc0-9639-a5072b8f18f5.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v080';</script>
@@ -654,30 +654,6 @@
 <li><p>The optimizations cover a cumulative twenty operator/device combinations across NVIDIA, T-Head PPU, Hygon, MetaX and Moore Threads, each pair counted once.</p></li>
 </ul>
 </li>
-</ul>
-</li>
-<li><p><strong>Release status (release manifest)</strong></p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">0.8.0+triton3.5</span></code>, <code class="docutils literal notranslate"><span class="pre">0.8.0+triton3.6</span></code> and <code class="docutils literal notranslate"><span class="pre">0.8.0+triton3.7</span></code> are the three lines pinned by the GA manifest; the TLE Raw path is present for all five targets, and the 3.6 tag carries Hygon distributed primitives and cross-rank autotuning.</p></li>
-<li><p>FLIR ships Ascend TensorView lowering with lane vectorization, plus MetaX CommonIR registration.</p></li>
-<li><p>Compiler optimization coverage ships the FlagTune model packages together with the layout and scheduling passes.</p></li>
-<li><p>Device enablement ships EVAS on the Triton 3.6 line.</p></li>
-<li><p>The devtools integration covers Enflame, MetaX and Hygon through FlagPrism <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>.</p></li>
-</ul>
-</li>
-<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0164, FEP-0165, FEP-0166, FEP-0167, FEP-0168, FEP-0170.</p></li>
-<li><p><strong>Known issues</strong></p>
-<ul>
-<li><p>The XPU overlay imports <code class="docutils literal notranslate"><span class="pre">runtime</span></code>, <code class="docutils literal notranslate"><span class="pre">merge</span></code> and <code class="docutils literal notranslate"><span class="pre">source_store</span></code>, whose implementations are absent from the tagged overlay; the P800 wheel dependency that supplies those three imports is unidentified.</p></li>
-<li><p>DAMO ACADEMY communication and synchronization remain unverified, and the four-backend TLE matrix lacks correctness results and paired PyTorch timings for two fused operators per backend.</p></li>
-<li><p>The MetaX layout cost model and the Tile Op → Warp Op → TTGIR path remain unverified; matched Ascend and MetaX operator timings are missing.</p></li>
-<li><p>Package and device execution on D-Robotics S600 and Iluvatar BI300 remain unverified.</p></li>
-<li><p>Source-correlated debugger results and device profiler timings are missing for Kunlunxin and T-Head.</p></li>
-</ul>
-</li>
-<li><p><strong>Next release</strong></p>
-<ul>
-<li><p>Integrate Intellifusion on its target Triton 3.8 line; the 2.3 manifest ships the 3.5, 3.6 and 3.7 lines only.</p></li>
 </ul>
 </li>
 </ul>

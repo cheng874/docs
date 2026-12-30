@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.3f3b3c77-1a2f-4ea6-9f68-20968e9630a4.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.d75d4b08-bad9-4c2e-b3f9-5ed965f815d8.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -595,24 +595,6 @@
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">is_available()</span></code> behaviour</strong> across chips whose FlagGems builds differ in what they export (<code class="docutils literal notranslate"><span class="pre">device</span></code>, <code class="docutils literal notranslate"><span class="pre">vendor_name</span></code>, <code class="docutils literal notranslate"><span class="pre">rms_norm</span></code>, <code class="docutils literal notranslate"><span class="pre">layer_norm</span></code>, <code class="docutils literal notranslate"><span class="pre">apply_rotary_pos_emb</span></code>, <code class="docutils literal notranslate"><span class="pre">ops.attention</span></code>).</p></li>
 </ul>
 <p>Any of these can change the effective performance of the backend without changing its API, which is why the version is 0.1.0 and the README calls the repository a skeleton.</p>
-<ul class="simple">
-<li><p><strong>Release status (release manifest)</strong></p>
-<ul>
-<li><p>The plugin ships Wan T2V configurations and attention, normalization and RoPE dispatch.</p></li>
-</ul>
-</li>
-<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0143.</p></li>
-<li><p><strong>Known issues</strong></p>
-<ul>
-<li><p>The release record lacks the Qwen-Image-2.1 recipe and device-level quality and generation-time comparisons.</p></li>
-</ul>
-</li>
-<li><p><strong>Next release</strong></p>
-<ul>
-<li><p>Include the MiniMax-H3 PPU recipe merged after <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code>.</p></li>
-</ul>
-</li>
-</ul>
 </section>
 </section>
 </section>

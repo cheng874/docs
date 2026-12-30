@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.e2802443-9930-4d6b-a4f5-98b7dd00da78.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.1e8e8976-1f76-4bdb-9f73-1cc6f16dee08.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -671,18 +671,6 @@
 <li><p>v0.1.0 聚焦 <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> decode;prefill、去噪步与训练路径暂未覆盖。</p></li>
 <li><p>C++ 后端在 BI-V150 上完成验证；其他 target 的覆盖正在扩展。</p></li>
 <li><p>PyFTT 路径上的自动融合目前覆盖逐元素和标量轴 softmax kernel 周边的一元 cast 与激活；其他算子族需要显式的边界发射器支持。</p></li>
-<li><p><strong>发布状态（发布清单）</strong></p>
-<ul>
-<li><p>交付 NVIDIA 与 AMD 上的 Qwen3.8-27B IQ4_XS 示例。</p></li>
-</ul>
-</li>
-<li><p>来源：<code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> 与 FEP-0163。</p></li>
-<li><p><strong>已知问题</strong></p>
-<ul>
-<li><p>缺少天数 CoreX 5.0 上的全模型验证。</p></li>
-<li><p>缺少四卡 H800 上 GLM5.3 Flash <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> 与 vLLM 的对比结果（对标 &gt;5% 吞吐目标）。</p></li>
-</ul>
-</li>
 </ul>
 </section>
 </section>

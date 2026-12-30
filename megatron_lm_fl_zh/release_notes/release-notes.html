@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.7b65d481-45b8-4a21-88ce-b19452dde02b.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.2582cc57-9c0a-474c-aa43-4d132e61e0fd.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -582,20 +582,6 @@
 <li><p>格式与 <code class="docutils literal notranslate"><span class="pre">core_v0.18.2</span></code> 对齐，平台适配细节同步收敛。</p></li>
 <li><p>MetaX 构建上 <code class="docutils literal notranslate"><span class="pre">jit_fuser</span></code> 改为 no-op，避免显存泄漏。</p></li>
 <li><p>监督式 token 投影与 packed transformer 训练的优化。</p></li>
-</ul>
-</li>
-<li><p><strong>发布状态（发布清单）</strong></p>
-<ul>
-<li><p>GA 清单钉住 <code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code>；FlagScale <code class="docutils literal notranslate"><span class="pre">v2.2.0</span></code> 提供本次发布的训练 recipe：Qwen3.5-27B、Qwen3.5-35B-A3B 与 DeepSeek-V4-Flash 冒烟配置。燧原 Flash 吞吐 recipe 使用八层。</p></li>
-<li><p>12 月 28 日 Megatron-LM-FL 与 TransformerEngine-FL 的统计为 60/60 组件检查完成，含张量并行训练、权重转换与断点续训。</p></li>
-<li><p>该 tag 包含 DSA 与 CSA attention。</p></li>
-</ul>
-</li>
-<li><p>来源：<code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> 与 FEP-0144, FEP-0145。</p></li>
-<li><p><strong>已知问题</strong></p>
-<ul>
-<li><p>九项全模型训练与断点续训结果仍缺少完整的模型/平台对应关系，含 recipe、吞吐、单步耗时与峰值显存（community #240）。</p></li>
-<li><p>共置训练的梯度交换、断点续训、吞吐与峰值显存尚无发布修订版结果；视觉/语言独立放置排入下一版本。</p></li>
 </ul>
 </li>
 </ul>

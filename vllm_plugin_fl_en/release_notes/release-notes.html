@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.d682d852-6d40-4c71-acf6-ba0bdc4091b3.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.3b9dcaa2-2ffe-4dc5-9ed4-0658e356bb7e.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -607,21 +607,6 @@ Hygon, MetaX and Iluvatar stay on the 2.2 baseline (FEP 0140). See
 <a class="reference internal" href="../getting_started/requirements.html"><span class="std std-doc">Requirements</span></a> for the hardware that the
 repository documents on each line.</p>
 </div>
-<ul class="simple">
-<li><p><strong>Release status (release manifest)</strong></p>
-<ul>
-<li><p>The GA manifest carries two entries: <code class="docutils literal notranslate"><span class="pre">vllm-plugin-fl</span></code> at <code class="docutils literal notranslate"><span class="pre">v0.3.1</span></code> for the vLLM 0.24.0 line and <code class="docutils literal notranslate"><span class="pre">vllm-plugin-fl-vllm0.32</span></code> at <code class="docutils literal notranslate"><span class="pre">v0.5.0</span></code> for the vLLM 0.32.0 line. <code class="docutils literal notranslate"><span class="pre">v0.3.1</span></code> adds the five remaining vLLM 0.24 backends; <code class="docutils literal notranslate"><span class="pre">v0.5.0</span></code> releases 0.32 on the full matrix of ten vendors plus NVIDIA and AMD. Both tags ship operator profiling.</p></li>
-<li><p>The profiling exporter records kernel call counts and durations and maps the available shape and dtype metadata, so a run can be compared with a native vLLM baseline.</p></li>
-<li><p>The deployment requirements page additionally lists EVAS E100/E200 through the vendor LPU backend, which is outside the twelve-vendor matrix tracked by this release.</p></li>
-</ul>
-</li>
-<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0140.</p></li>
-<li><p><strong>Known issues</strong></p>
-<ul>
-<li><p>Per-case results for the eight Ascend and Tsingmicro accuracy and performance checks are still missing from the December 28 snapshot (community #239, #240).</p></li>
-</ul>
-</li>
-</ul>
 </section>
 <section id="v0-3-1">
 <h2>v0.3.1<a class="headerlink" href="#v0-3-1" title="Link to this heading">#</a></h2>

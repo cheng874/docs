@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.854ab1d7-098b-4633-86d3-fd5cb7f364c5.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.a3c70666-1129-45fa-8a9a-edd68fcc66d8.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v080';</script>
@@ -654,30 +654,6 @@
 <li><p>这些优化累计覆盖二十个算子/设备组合，涉及 NVIDIA、平头哥 PPU、海光、沐曦与摩尔线程，每个组合只计一次。</p></li>
 </ul>
 </li>
-</ul>
-</li>
-<li><p><strong>发布状态（发布清单）</strong></p>
-<ul>
-<li><p>GA 清单钉住 <code class="docutils literal notranslate"><span class="pre">0.8.0+triton3.5</span></code>、<code class="docutils literal notranslate"><span class="pre">0.8.0+triton3.6</span></code> 与 <code class="docutils literal notranslate"><span class="pre">0.8.0+triton3.7</span></code> 三条线；TLE Raw 路径覆盖全部五个目标，3.6 tag 含海光分布式原语与跨 rank 自动调优。</p></li>
-<li><p>FLIR 交付昇腾 TensorView lowering 与 lane 向量化，以及沐曦 CommonIR 注册。</p></li>
-<li><p>编译优化覆盖交付 FlagTune 模型包，以及 layout 与调度 pass。</p></li>
-<li><p>设备使能交付 EVAS（Triton 3.6 线）。</p></li>
-<li><p>开发工具集成经 FlagPrism <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> 覆盖燧原、沐曦与海光。</p></li>
-</ul>
-</li>
-<li><p>来源：<code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> 与 FEP-0164, FEP-0165, FEP-0166, FEP-0167, FEP-0168, FEP-0170。</p></li>
-<li><p><strong>已知问题</strong></p>
-<ul>
-<li><p>XPU overlay 依赖 <code class="docutils literal notranslate"><span class="pre">runtime</span></code>、<code class="docutils literal notranslate"><span class="pre">merge</span></code>、<code class="docutils literal notranslate"><span class="pre">source_store</span></code> 三个导入，但其实现在已打 tag 的 overlay 中缺失；提供这三个导入的 P800 wheel 依赖尚未确认。</p></li>
-<li><p>DAMO ACADEMY 的通信与同步仍未验证；四后端 TLE 矩阵缺少正确性结果与每后端两个融合算子的 PyTorch 配对计时。</p></li>
-<li><p>沐曦 layout cost model 与 Tile Op → Warp Op → TTGIR 路径仍未验证；昇腾与沐曦的匹配算子计时缺失。</p></li>
-<li><p>地瓜机器人 S600 与天数 BI300 的打包与设备执行仍未验证。</p></li>
-<li><p>昆仑芯与平头哥缺少源码关联的 debugger 结果与设备 profiler 计时。</p></li>
-</ul>
-</li>
-<li><p><strong>下一版本</strong></p>
-<ul>
-<li><p>云天励飞按其目标 Triton 3.8 线接入；2.3 清单只发 3.5、3.6、3.7 三条线。</p></li>
 </ul>
 </li>
 </ul>

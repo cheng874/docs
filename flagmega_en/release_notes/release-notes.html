@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.d32307de-3bfc-43a7-8013-5843b96df4c3.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.40c9523b-828e-41e6-aff3-06b64c0bf176.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -671,18 +671,6 @@
 <li><p>v0.1.0 focuses on <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> decode; prefill, denoise-step, and training paths are not covered.</p></li>
 <li><p>The C++ backend is validated on BI-V150; coverage on other targets is expanding.</p></li>
 <li><p>Automatic fusion on the PyFTT path currently covers unary casts/activations around elementwise and scalar-axis softmax kernels; other families need explicit boundary-emitter support.</p></li>
-<li><p><strong>Release status (release manifest)</strong></p>
-<ul>
-<li><p>Ships the Qwen3.8-27B IQ4_XS examples for NVIDIA and AMD.</p></li>
-</ul>
-</li>
-<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0163.</p></li>
-<li><p><strong>Known issues</strong></p>
-<ul>
-<li><p>Full-model validation on Iluvatar CoreX 5.0 is missing.</p></li>
-<li><p>The four-H800 GLM5.3 Flash <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> comparison against vLLM, measured against the &gt;5% throughput target, is missing.</p></li>
-</ul>
-</li>
 </ul>
 </section>
 </section>

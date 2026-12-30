@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.d123d9c5-654f-4268-ba9e-d7bbd654edf0.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.302369b6-3171-44f9-952e-926b40986cfd.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -582,20 +582,6 @@
 <li><p>Formatting aligned with <code class="docutils literal notranslate"><span class="pre">core_v0.18.2</span></code>, with platform adaptations refined.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">jit_fuser</span></code> becomes a no-op on MetaX builds to avoid memory leaks.</p></li>
 <li><p>Supervised token projection and packed transformer training optimizations.</p></li>
-</ul>
-</li>
-<li><p><strong>Release status (release manifest)</strong></p>
-<ul>
-<li><p>The GA manifest pins <code class="docutils literal notranslate"><span class="pre">v0.4.0</span></code>; FlagScale <code class="docutils literal notranslate"><span class="pre">v2.2.0</span></code> carries the training recipes for this release: Qwen3.5-27B, Qwen3.5-35B-A3B and a DeepSeek-V4-Flash smoke configuration. The Enflame Flash throughput recipe uses eight layers.</p></li>
-<li><p>The December 28 Megatron-LM-FL and TransformerEngine-FL tally records 60/60 component checks complete, including tensor-parallel training, checkpoint conversion and checkpoint resume.</p></li>
-<li><p>The tag includes DSA and CSA attention.</p></li>
-</ul>
-</li>
-<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0144, FEP-0145.</p></li>
-<li><p><strong>Known issues</strong></p>
-<ul>
-<li><p>The nine full-model training and checkpoint-resume results still lack a complete model/platform mapping with recipes, throughput, step time and peak memory (community #240).</p></li>
-<li><p>Colocated-training gradient exchange, checkpoint resume, throughput and peak memory lack release-revision results; independent vision/language placement is scheduled for the next release.</p></li>
 </ul>
 </li>
 </ul>

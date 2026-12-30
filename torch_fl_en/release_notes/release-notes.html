@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.5c5ad048-ddda-4451-be3a-08b1d6ba998a.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.9b93273b-39a3-4dfe-8df8-000e84713c9c.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -584,19 +584,6 @@
 <li><p>MUSA: boolean multiplication routed through FlagGems, eager Native Host L2 norm, strict CPU fallback in MuDNN kernels, CUDA alias opt-out honored.</p></li>
 <li><p>Apple: Metal event signals isolated when switching queues, non-finite softmax rows propagated.</p></li>
 <li><p>T-Head: pitched device copies; Enflame prebuilt Native Hosts adapted to TOPS 4 headers.</p></li>
-</ul>
-</li>
-<li><p><strong>Release status (release manifest)</strong></p>
-<ul>
-<li><p>The tag includes software FP8 GEMM and the MetaX FSDP2 regressions; the December 28 Torch-FL tally records 56/56 component checks complete.</p></li>
-<li><p>The BI-V150 runtime, vendor dispatch and wheel build ship with the tag; the Qwen training smoke test checks finite losses and gradients, while the vendor comparison needs a Native Host wheel on that backend.</p></li>
-</ul>
-</li>
-<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0148, FEP-0149.</p></li>
-<li><p><strong>Known issues</strong></p>
-<ul>
-<li><p>The seven-platform Hugging Face coverage matrix and the paired Qwen3-30B FSDP2 results on MetaX and Hygon are incomplete.</p></li>
-<li><p>Independent inference, gradient and optimizer-update comparisons for the standard BI-V150 wheel are missing.</p></li>
 </ul>
 </li>
 </ul>

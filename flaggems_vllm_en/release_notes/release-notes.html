@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.77492d14-2ecb-4c80-8fd7-a47060f45f7c.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.ec202a2c-8fdc-4f58-8100-7cabbc12f844.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -586,18 +586,6 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">moe_align_block_size</span></code> ignores invalid padding expert IDs.</p></li>
 <li><p>T-Head sparse QSA skips unselected tiles with a retuned PPU launch, and the Qwen4 HC combine norm is optimized.</p></li>
 <li><p>Hygon <code class="docutils literal notranslate"><span class="pre">build_flashinfer_mixed_sparse</span></code> gets tuned <code class="docutils literal notranslate"><span class="pre">&#64;libentry</span></code> dispatch and tile configurations.</p></li>
-</ul>
-</li>
-<li><p><strong>Release status (release manifest)</strong></p>
-<ul>
-<li><p>G1–G4 are implemented. FlagGems exports 295 default operators, three conditional copy overrides and 17 compatibility operators; FlagGems-vLLM exports 79 operators, and each backend has 73 tuning entries.</p></li>
-<li><p>The EPOCH100 reports cover 23 compatibility cases and 36 inference cases.</p></li>
-</ul>
-</li>
-<li><p>Source: <code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> and FEP-0218.</p></li>
-<li><p><strong>Known issues</strong></p>
-<ul>
-<li><p>G5 lacks matched EPOCH100 wheel hashes and complete CPU-reference results.</p></li>
 </ul>
 </li>
 </ul>

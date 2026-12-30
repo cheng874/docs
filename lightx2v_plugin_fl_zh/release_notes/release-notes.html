@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.ea45d1a0-04b2-49e3-a326-1c47ef56b934.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.04d63a76-bbc1-4963-a619-9a1def30dd79.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -595,24 +595,6 @@
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">is_available()</span></code> 在各芯片上的行为。</strong> 不同芯片的 FlagGems 构建导出的符号集合不同（<code class="docutils literal notranslate"><span class="pre">device</span></code>、<code class="docutils literal notranslate"><span class="pre">vendor_name</span></code>、<code class="docutils literal notranslate"><span class="pre">rms_norm</span></code>、<code class="docutils literal notranslate"><span class="pre">layer_norm</span></code>、<code class="docutils literal notranslate"><span class="pre">apply_rotary_pos_emb</span></code>、<code class="docutils literal notranslate"><span class="pre">ops.attention</span></code>），判断结果随之变化。</p></li>
 </ul>
 <p>以上任何一项都可能在不改变 API 的情况下改变后端的实际性能，这也是版本号停在 0.1.0、README 称仓库为骨架的原因。</p>
-<ul class="simple">
-<li><p><strong>发布状态（发布清单）</strong></p>
-<ul>
-<li><p>插件交付 Wan T2V 配置，以及注意力、归一化与 RoPE 的 dispatch。</p></li>
-</ul>
-</li>
-<li><p>来源：<code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> 与 FEP-0143。</p></li>
-<li><p><strong>已知问题</strong></p>
-<ul>
-<li><p>发布记录缺少 Qwen-Image-2.1 recipe，以及设备级质量与生成耗时对比。</p></li>
-</ul>
-</li>
-<li><p><strong>下一版本</strong></p>
-<ul>
-<li><p>纳入 <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> 之后合入的 MiniMax-H3 PPU recipe。</p></li>
-</ul>
-</li>
-</ul>
 </section>
 </section>
 </section>

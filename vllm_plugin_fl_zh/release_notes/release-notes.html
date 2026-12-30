@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.bdf24089-1d45-4834-9b9b-37029eb53ed4.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.37f1d8e5-edef-45cc-a182-146bb056788e.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -605,21 +605,6 @@
 的厂商适配，摩尔线程、T-Head、海光、沐曦与天数维持 2.2 基线（FEP 0140）。各版本线
 在仓库中有文档记录的硬件见<a class="reference internal" href="../getting_started/requirements.html"><span class="std std-doc">要求</span></a>。</p>
 </div>
-<ul class="simple">
-<li><p><strong>发布状态（发布清单）</strong></p>
-<ul>
-<li><p>GA 清单并列两条：<code class="docutils literal notranslate"><span class="pre">vllm-plugin-fl</span></code> 为 <code class="docutils literal notranslate"><span class="pre">v0.3.1</span></code>（vLLM 0.24.0 线），<code class="docutils literal notranslate"><span class="pre">vllm-plugin-fl-vllm0.32</span></code> 为 <code class="docutils literal notranslate"><span class="pre">v0.5.0</span></code>（vLLM 0.32.0 线）。<code class="docutils literal notranslate"><span class="pre">v0.3.1</span></code> 补齐 vLLM 0.24 剩余五家后端；<code class="docutils literal notranslate"><span class="pre">v0.5.0</span></code> 在十家厂商加 NVIDIA 与 AMD 的全矩阵上发布 0.32 版本。两个 tag 均包含算子 profiling。</p></li>
-<li><p>profiling 导出器记录 kernel 调用次数与耗时，并映射可获得的 shape 与 dtype 元数据，可与原生 vLLM 基线对比。</p></li>
-<li><p>部署需求页另列 EVAS E100/E200（经厂商 LPU 后端），不在本次发布跟踪的十二家厂商矩阵内。</p></li>
-</ul>
-</li>
-<li><p>来源：<code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> 与 FEP-0140。</p></li>
-<li><p><strong>已知问题</strong></p>
-<ul>
-<li><p>12 月 28 日快照中昇腾与清微共八项精度与性能用例的逐用例结果仍缺失（community #239、#240）。</p></li>
-</ul>
-</li>
-</ul>
 </section>
 <section id="v0-3-1">
 <h2>v0.3.1<a class="headerlink" href="#v0-3-1" title="Link to this heading">#</a></h2>

@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.14084508-1afc-4b0b-91ba-741555587696.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.c9b92cfc-f3dd-4142-b4b7-7c3fdb45309f.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -586,18 +586,6 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">moe_align_block_size</span></code> 忽略非法的 padding expert id。</p></li>
 <li><p>平头哥稀疏 QSA 跳过未选中的 tile 并重新调优 PPU 启动参数，Qwen4 的 HC combine norm 得到优化。</p></li>
 <li><p>海光 <code class="docutils literal notranslate"><span class="pre">build_flashinfer_mixed_sparse</span></code> 的 <code class="docutils literal notranslate"><span class="pre">&#64;libentry</span></code> 调度与 tile 配置完成调优。</p></li>
-</ul>
-</li>
-<li><p><strong>发布状态（发布清单）</strong></p>
-<ul>
-<li><p>G1–G4 已实现。FlagGems 导出 295 个默认算子、3 个条件 copy override 与 17 个兼容算子；FlagGems-vLLM 导出 79 个算子，每个后端 73 条调优条目。</p></li>
-<li><p>EPOCH100 报告覆盖 23 个兼容用例与 36 个推理用例。</p></li>
-</ul>
-</li>
-<li><p>来源：<code class="docutils literal notranslate"><span class="pre">release/2.3/release-2.3.yaml</span></code> 与 FEP-0218。</p></li>
-<li><p><strong>已知问题</strong></p>
-<ul>
-<li><p>G5 缺少匹配的 EPOCH100 wheel 哈希与完整 CPU 参考结果。</p></li>
 </ul>
 </li>
 </ul>
