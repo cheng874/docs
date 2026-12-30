@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release_notes_v030.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="亮点: FlagTree 继承前一版本的能力，持续集成新后端，并强化生态矩阵。项目目前处于早期阶段，旨在兼容现有各芯片后端的适配方案，统一代码仓库，打造代码共建平台，快速实现单仓库多后端支持。同时，持续开发统一编程接口扩展，构建中间层表示与转换扩展（FLIR），增强硬件感知和编译引导支持的能力与范围（flagtree_hints）。 新特性: 新增多后端支持. 目前支持的后端包括 triton_shared cpu、iluvatar、xpu (klx)、mthreads、metax、aipu(arm npu)、ascend npu &amp; cpu、tsingmicro、cambric..." />
+<meta property="og:description" content="新特性: 新增多后端支持. 目前支持的后端包括 triton_shared cpu、iluvatar、xpu (klx)、mthreads、metax、aipu(arm npu)、ascend npu &amp; cpu、tsingmicro、cambricon、 hcu ，其中 粗体 表示新增。 每个新后端均保持前一版本的能力：跨平台编译与快速验证、基于插件的高差异模块、CI/CD 和质量管理能力。 持续对接上游生态. 感谢合作伙伴的技术支持，FlagTree 新增了对 Paddle 框架、OpenAnolis 操作系统和北京超级云计算中心的兼容。 FLIR 持续开发. 持续扩展 DS..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="亮点: FlagTree 继承前一版本的能力，持续集成新后端，并强化生态矩阵。项目目前处于早期阶段，旨在兼容现有各芯片后端的适配方案，统一代码仓库，打造代码共建平台，快速实现单仓库多后端支持。同时，持续开发统一编程接口扩展，构建中间层表示与转换扩展（FLIR），增强硬件感知和编译引导支持的能力与范围（flagtree_hints）。 新特性: 新增多后端支持. 目前支持的后端包括 triton_shared cpu、iluvatar、xpu (klx)、mthreads、metax、aipu(arm npu)、ascend npu &amp; cpu、tsingmicro、cambric..." />
+<meta name="description" content="新特性: 新增多后端支持. 目前支持的后端包括 triton_shared cpu、iluvatar、xpu (klx)、mthreads、metax、aipu(arm npu)、ascend npu &amp; cpu、tsingmicro、cambricon、 hcu ，其中 粗体 表示新增。 每个新后端均保持前一版本的能力：跨平台编译与快速验证、基于插件的高差异模块、CI/CD 和质量管理能力。 持续对接上游生态. 感谢合作伙伴的技术支持，FlagTree 新增了对 Paddle 框架、OpenAnolis 操作系统和北京超级云计算中心的兼容。 FLIR 持续开发. 持续扩展 DS..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagTree 0.3.0 发布说明 &#8212; FlagTree 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v030.53d74558-43e0-4d4c-a620-382bf3a55483.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v030.a0e200e2-198b-48d1-b0b0-1567ba3e94cc.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v030';</script>
@@ -607,8 +607,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">亮点</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新特性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新特性</a></li>
 </ul>
             </nav>
         </div>
@@ -623,11 +622,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="flagtree-0-3-0">
 <h1>FlagTree 0.3.0 发布说明<a class="headerlink" href="#flagtree-0-3-0" title="Link to this heading">#</a></h1>
 <section id="id1">
-<h2>亮点<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>FlagTree 继承前一版本的能力，持续集成新后端，并强化生态矩阵。项目目前处于早期阶段，旨在兼容现有各芯片后端的适配方案，统一代码仓库，打造代码共建平台，快速实现单仓库多后端支持。同时，持续开发统一编程接口扩展，构建中间层表示与转换扩展（FLIR），增强硬件感知和编译引导支持的能力与范围（flagtree_hints）。</p>
-</section>
-<section id="id2">
-<h2>新特性<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<h2>新特性<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>新增多后端支持</p></li>
 </ul>
@@ -699,8 +694,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">亮点</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新特性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新特性</a></li>
 </ul>
   </nav></div>
 

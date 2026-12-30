@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagPrism is FlagTree’s debugging and profiling tool suite for Triton programs. It ships as part of the FlagTree wheel through the third_party/FlagPrism submodule; standalone debugger/profiler wheels are not published. v0.1.0: Added features: Debugger — inspect values, memory access, and op execu..." />
+<meta property="og:description" content="FlagPrism is FlagTree’s debugging and profiling tool suite for Triton programs. It ships as part of the FlagTree wheel through the third_party/FlagPrism submodule; standalone debugger/profiler wheels are not published. v0.1.0: New features: Debugger — inspect values, memory access, and op executi..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagPrism is FlagTree’s debugging and profiling tool suite for Triton programs. It ships as part of the FlagTree wheel through the third_party/FlagPrism submodule; standalone debugger/profiler wheels are not published. v0.1.0: Added features: Debugger — inspect values, memory access, and op execu..." />
+<meta name="description" content="FlagPrism is FlagTree’s debugging and profiling tool suite for Triton programs. It ships as part of the FlagTree wheel through the third_party/FlagPrism submodule; standalone debugger/profiler wheels are not published. v0.1.0: New features: Debugger — inspect values, memory access, and op executi..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Release Notes &#8212; FlagPrism Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.7e4bfb99-0fae-48fa-9c58-cd64825e20dd.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.40579dbd-75c3-4af1-bd6b-678b3bd13ab4.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -537,8 +537,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added-features">Added features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scope">Scope</a></li>
 </ul>
 </li>
@@ -558,14 +558,14 @@
 <p>FlagPrism is FlagTree’s debugging and profiling tool suite for Triton programs. It ships as part of the FlagTree wheel through the <code class="docutils literal notranslate"><span class="pre">third_party/FlagPrism</span></code> submodule; standalone debugger/profiler wheels are not published.</p>
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
-<section id="added-features">
-<h3>Added features<a class="headerlink" href="#added-features" title="Link to this heading">#</a></h3>
+</section>
+<section id="new-features">
+<h2>New features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Debugger</strong> — inspect values, memory access, and op execution inside <code class="docutils literal notranslate"><span class="pre">&#64;triton.jit</span></code> kernels via <code class="docutils literal notranslate"><span class="pre">flagtree.debugger</span></code> and in-kernel <code class="docutils literal notranslate"><span class="pre">ftl.debug_collect_start/end</span></code> markers. Exports statement-level reports, IR op-level reports, and NumPy tensor artifacts, with optional device timelines.</p></li>
 <li><p><strong>Profiler</strong> — profile functions or code regions with <code class="docutils literal notranslate"><span class="pre">flagtree.profiler</span></code>, annotated scopes, and custom metrics. Supports NVIDIA, AMD, Ascend, Moore Threads, and Tianshu backends, provides <code class="docutils literal notranslate"><span class="pre">flagtree-profiler</span></code> and <code class="docutils literal notranslate"><span class="pre">flagtree-profiler-viewer</span></code> CLI tools, and writes Hatchet-compatible JSON (plus Chrome trace output).</p></li>
 <li><p><strong>Vendor adaptation</strong> — documented interfaces and requirements for bringing the Debugger and Profiler to new chip vendors.</p></li>
 </ul>
-</section>
 <section id="scope">
 <h3>Scope<a class="headerlink" href="#scope" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -624,8 +624,8 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added-features">Added features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scope">Scope</a></li>
 </ul>
 </li>

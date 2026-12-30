@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="v0.1.0: FlagMega 以 v0.1.0 标签发布。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM-5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共注册 46 个阶段。每个阶段读取一个状态..." />
+<meta property="og:description" content="v0.1.0: 新特性: FlagMega 以 v0.1.0 标签发布。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM-5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共注册 46 个阶段。每个阶段读..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="v0.1.0: FlagMega 以 v0.1.0 标签发布。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM-5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共注册 46 个阶段。每个阶段读取一个状态..." />
+<meta name="description" content="v0.1.0: 新特性: FlagMega 以 v0.1.0 标签发布。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。 端到端 megakernel 编译: FlagMega 将模型检查点端到端编译为经验证的可执行产物——生成的 kernel、清单（manifest）与打包的只读权重——并在每个已注册阶段边界处提供停止/续跑点。 支持模型：Qwen3.8、GLM-5.3 Flash。, 执行模式： bs=1 decode，可集成到 vLLM 服务栈。, 编译器流水线共注册 46 个阶段。每个阶段读..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>发布说明 &#8212; FlagMega 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.2b7aa985-87bf-4947-a36a-fbd06f5077c4.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.e5f9b109-96c0-4b97-8505-d3543c30c02c.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -540,16 +540,15 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新特性</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#megakernel">端到端 megakernel 编译</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#target">Target 与代码生成后端</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">性能</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">示例</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">性能</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">示例</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#agent">Agent 就绪</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">已知限制</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">下一步</a></li>
 </ul>
             </nav>
         </div>
@@ -565,6 +564,9 @@
 <h1>发布说明<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
+</section>
+<section id="id2">
+<h2>新特性<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>FlagMega 以 <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> 标签发布。这是分阶段模型编译器与运行时的首个公开发布版本，提供从模型检查点到经验证可执行产物的端到端编译能力，并在每个阶段边界支持停止、编辑与续跑。</p>
 <section id="megakernel">
 <h3>端到端 megakernel 编译<a class="headerlink" href="#megakernel" title="Link to this heading">#</a></h3>
@@ -622,12 +624,12 @@
 <li><p>**C++ 后端验证：**C++ 路径在 BI-V150 上完成正确性验证——完整 28 层 Qwen3-1.7B decode 模型在 9-token 与 47-token 贪心生成下，与 Triton 路径输出 token 完全一致。这是正确性结果，不是跨后端性能结论。</p></li>
 </ul>
 </section>
-<section id="id2">
-<h3>性能<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<section id="id3">
+<h3>性能<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <p>在 H800 单机 4 卡上，GLM-5.3 Flash decode 相比 vLLM 端到端提升 5% 以上。性能数字为实测值，roofline 模型的估算分数仅用于指导选择，报告性能前请在目标设备上实测所选产物。该 5% 数字为 FlagOS 在 4 卡 H800 节点上的内部实测值，未在上游组件仓库中发布。</p>
 </section>
-<section id="id3">
-<h3>示例<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<section id="id4">
+<h3>示例<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>示例</p></th>
@@ -665,22 +667,6 @@
 <h3>Agent 就绪<a class="headerlink" href="#agent" title="Link to this heading">#</a></h3>
 <p>v0.1.0 从 API 层面为 agent 驱动做好准备：每条命令返回稳定的 <code class="docutils literal notranslate"><span class="pre">flagmega.cli/v1</span></code> JSON 信封与带类型的退出码；<code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> 与 <code class="docutils literal notranslate"><span class="pre">llms.txt</span></code> 为 agent 提供简短契约；<code class="docutils literal notranslate"><span class="pre">flagmega</span> <span class="pre">opt</span></code> 在代码层面强制执行优化工作流。详细说明见 Agent 指南章节。</p>
 </section>
-<section id="id4">
-<h3>已知限制<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>v0.1.0 聚焦 <code class="docutils literal notranslate"><span class="pre">bs=1</span></code> decode;prefill、去噪步与训练路径暂未覆盖。</p></li>
-<li><p>C++ 后端在 BI-V150 上完成验证；其他 target 的覆盖正在扩展。</p></li>
-<li><p>PyFTT 路径上的自动融合目前覆盖逐元素和标量轴 softmax kernel 周边的一元 cast 与激活；其他算子族需要显式的边界发射器支持。</p></li>
-</ul>
-</section>
-</section>
-<section id="id5">
-<h2>下一步<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="../getting_started/quickstart.html"><span class="std std-doc">快速开始</span></a> — 编译并运行你的第一个模型。</p></li>
-<li><p><a class="reference internal" href="../user_guide/targets.html"><span class="std std-doc">Targets</span></a> — 支持的 target 矩阵与策略。</p></li>
-<li><p><a class="reference internal" href="../references/cli.html"><span class="std std-doc">CLI 参考</span></a> — 每条命令与选项。</p></li>
-</ul>
 </section>
 </section>
 
@@ -731,16 +717,15 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新特性</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#megakernel">端到端 megakernel 编译</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#target">Target 与代码生成后端</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">性能</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">示例</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">性能</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">示例</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#agent">Agent 就绪</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">已知限制</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">下一步</a></li>
 </ul>
   </nav></div>
 

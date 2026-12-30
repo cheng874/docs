@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="v0.1.0: The initial release of FlagRAND, version 0.1.0. Generator families: Philox4x32-10 as the stable host API surface., XORWOW, MRG32K3A and MTGP32 behind the same generator handle, with their own stream and continuation semantics.. Outputs: Raw 32-bit words ( generate)., float32 and float64 u..." />
+<meta property="og:description" content="v0.1.0: New features: The initial release of FlagRAND, version 0.1.0. Generator families: Philox4x32-10 as the stable host API surface., XORWOW, MRG32K3A and MTGP32 behind the same generator handle, with their own stream and continuation semantics.. Outputs: Raw 32-bit words ( generate)., float32..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="v0.1.0: The initial release of FlagRAND, version 0.1.0. Generator families: Philox4x32-10 as the stable host API surface., XORWOW, MRG32K3A and MTGP32 behind the same generator handle, with their own stream and continuation semantics.. Outputs: Raw 32-bit words ( generate)., float32 and float64 u..." />
+<meta name="description" content="v0.1.0: New features: The initial release of FlagRAND, version 0.1.0. Generator families: Philox4x32-10 as the stable host API surface., XORWOW, MRG32K3A and MTGP32 behind the same generator handle, with their own stream and continuation semantics.. Outputs: Raw 32-bit words ( generate)., float32..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Release Notes &#8212; FlagRAND Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.a151eaf9-d59d-4b64-a494-3c3cb7ee9357.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.82c5354d-d616-4903-b981-a1f94b3064db.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -542,13 +542,13 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generator-families">Generator families</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#outputs">Outputs</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#platforms-and-adapters">Platforms and adapters</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-910b-cann-9-0-runtime-support">Ascend 910B CANN 9.0 runtime support</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mrg32k3a-fp64-lookahead-optimization">MRG32K3A FP64 lookahead optimization</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#status-in-this-release">Status in this release</a></li>
 </ul>
 </li>
 </ul>
@@ -566,6 +566,9 @@
 <h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">#</a></h1>
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
+</section>
+<section id="new-features">
+<h2>New features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h2>
 <p>The initial release of FlagRAND, version <code class="docutils literal notranslate"><span class="pre">0.1.0</span></code>.</p>
 <section id="generator-families">
 <h3>Generator families<a class="headerlink" href="#generator-families" title="Link to this heading">#</a></h3>
@@ -621,15 +624,6 @@ on-demand state synchronization before external state reads or mode
 transitions.</p></li>
 </ul>
 </section>
-<section id="status-in-this-release">
-<h3>Status in this release<a class="headerlink" href="#status-in-this-release" title="Link to this heading">#</a></h3>
-<p>The seven Philox distribution APIs are registered at stage <code class="docutils literal notranslate"><span class="pre">stable:</span> <span class="pre">'0.1'</span></code>. The
-XORWOW, MRG32K3A and MTGP32 distribution entries and the four Poisson entries are
-registered at stage <code class="docutils literal notranslate"><span class="pre">alpha:</span> <span class="pre">'0.2'</span></code> and remain under device-specific performance
-iteration; selecting them requires an explicit operator list on the runner. See
-<a class="reference internal" href="../overview/rng-families.html"><span class="std std-doc">RNG families</span></a> for per-generator state semantics and
-the evidence behind the current status.</p>
-</section>
 </section>
 </section>
 
@@ -680,13 +674,13 @@ the evidence behind the current status.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generator-families">Generator families</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#outputs">Outputs</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#platforms-and-adapters">Platforms and adapters</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-910b-cann-9-0-runtime-support">Ascend 910B CANN 9.0 runtime support</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mrg32k3a-fp64-lookahead-optimization">MRG32K3A FP64 lookahead optimization</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#status-in-this-release">Status in this release</a></li>
 </ul>
 </li>
 </ul>

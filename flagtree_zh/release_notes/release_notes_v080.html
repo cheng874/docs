@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release_notes_v080.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="新增特性- 后端：- 新增 intellifusion 后端集成（云天励飞，基于 Triton 3.8）。, 新增 evas 后端集成（奕行智能，基于 Triton 3.6）。, 以下后端升级支持新硬件： ppu 支持平头哥 890、 hcu 支持海光 BW1100。., Triton 3.7 接口兼容：- 分析了需要兼容的 Python API 列表，新增 plugin-fl 下一版本所需的 Triton 3.7 接口，同时保留 Triton 3.6 的接口。, 两套接口在同一次发布中并存，FlagGems 的算子实现无需修改。., FlagMega v0.1，端到端模型到 megak..." />
+<meta property="og:description" content="新特性: 后端：- 新增 intellifusion 后端集成（云天励飞，基于 Triton 3.8）。, 新增 evas 后端集成（奕行智能，基于 Triton 3.6）。, 以下后端升级支持新硬件： ppu 支持平头哥 890、 hcu 支持海光 BW1100。., Triton 3.7 接口兼容：- 分析了需要兼容的 Python API 列表，新增 plugin-fl 下一版本所需的 Triton 3.7 接口，同时保留 Triton 3.6 的接口。, 两套接口在同一次发布中并存，FlagGems 的算子实现无需修改。., FlagMega v0.1，端到端模型到 megake..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="新增特性- 后端：- 新增 intellifusion 后端集成（云天励飞，基于 Triton 3.8）。, 新增 evas 后端集成（奕行智能，基于 Triton 3.6）。, 以下后端升级支持新硬件： ppu 支持平头哥 890、 hcu 支持海光 BW1100。., Triton 3.7 接口兼容：- 分析了需要兼容的 Python API 列表，新增 plugin-fl 下一版本所需的 Triton 3.7 接口，同时保留 Triton 3.6 的接口。, 两套接口在同一次发布中并存，FlagGems 的算子实现无需修改。., FlagMega v0.1，端到端模型到 megak..." />
+<meta name="description" content="新特性: 后端：- 新增 intellifusion 后端集成（云天励飞，基于 Triton 3.8）。, 新增 evas 后端集成（奕行智能，基于 Triton 3.6）。, 以下后端升级支持新硬件： ppu 支持平头哥 890、 hcu 支持海光 BW1100。., Triton 3.7 接口兼容：- 分析了需要兼容的 Python API 列表，新增 plugin-fl 下一版本所需的 Triton 3.7 接口，同时保留 Triton 3.6 的接口。, 两套接口在同一次发布中并存，FlagGems 的算子实现无需修改。., FlagMega v0.1，端到端模型到 megake..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagTree 0.8.0 发布说明 &#8212; FlagTree 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.c0ee3af4-ac7c-4891-8c16-0017cb2e9b81.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v080.b27a0d6e-8cf8-4369-b0a8-521fcb01acfe.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v080';</script>
@@ -237,6 +237,10 @@
     </div>
   
 
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -580,7 +584,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -596,6 +602,14 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新特性</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -607,9 +621,9 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="flagtree-0-8-0">
 <h1>FlagTree 0.8.0 发布说明<a class="headerlink" href="#flagtree-0-8-0" title="Link to this heading">#</a></h1>
+<section id="id1">
+<h2>新特性<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>新增特性</strong></p>
-<ul>
 <li><p>后端：</p>
 <ul>
 <li><p>新增 <a class="reference external" href="https://github.com/flagos-ai/FlagTree/tree/triton_v3.8.x/third_party/intellifusion/">intellifusion</a> 后端集成（云天励飞，基于 Triton 3.8）。</p></li>
@@ -655,8 +669,7 @@
 </ul>
 </li>
 </ul>
-</li>
-</ul>
+</section>
 </section>
 
 
@@ -694,6 +707,23 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新特性</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

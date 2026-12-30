@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="v0.1.0: First version of lightx2v-plugin-FL, described in its own README as an MVP skeleton: the wiring, the registration surface and the torch fallbacks are complete and the FlagGems calls are used wherever the FlagGems API exposes the needed symbol. Implemented: flagos meta-platform — one PLATF..." />
+<meta property="og:description" content="v0.1.0: First version of lightx2v-plugin-FL, described in its own README as an MVP skeleton: the wiring, the registration surface and the torch fallbacks are complete and the FlagGems calls are used wherever the FlagGems API exposes the needed symbol. New features: flagos meta-platform — one PLAT..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="v0.1.0: First version of lightx2v-plugin-FL, described in its own README as an MVP skeleton: the wiring, the registration surface and the torch fallbacks are complete and the FlagGems calls are used wherever the FlagGems API exposes the needed symbol. Implemented: flagos meta-platform — one PLATF..." />
+<meta name="description" content="v0.1.0: First version of lightx2v-plugin-FL, described in its own README as an MVP skeleton: the wiring, the registration surface and the torch fallbacks are complete and the FlagGems calls are used wherever the FlagGems API exposes the needed symbol. New features: flagos meta-platform — one PLAT..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Release Notes &#8212; LightX2V-Plugin-FL Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.d32e7f76-59c5-4277-a8f0-d19cae4f80b6.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.323c4f53-83c0-4bd8-9dd0-3b0162026bf8.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -545,11 +545,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implemented">Implemented</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#still-to-validate-on-real-hardware">Still to validate on real hardware</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
 </ul>
             </nav>
         </div>
@@ -566,8 +563,9 @@
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
 <p>First version of lightx2v-plugin-FL, described in its own README as an <strong>MVP skeleton</strong>: the wiring, the registration surface and the torch fallbacks are complete and the FlagGems calls are used wherever the FlagGems API exposes the needed symbol.</p>
-<section id="implemented">
-<h3>Implemented<a class="headerlink" href="#implemented" title="Link to this heading">#</a></h3>
+</section>
+<section id="new-features">
+<h2>New features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">flagos</span></code> meta-platform</strong> — one <code class="docutils literal notranslate"><span class="pre">PLATFORM</span></code> backend covering every chip FlagOS supports, registered as <code class="docutils literal notranslate"><span class="pre">flagos</span></code> with <code class="docutils literal notranslate"><span class="pre">fl</span></code> as an alias, in place of a per-chip operator directory.</p></li>
 <li><p><strong>FlagOS delegation</strong> — compute is delegated to FlagGems (Triton kernels, vendor auto-detected) and collectives to FlagCX (<code class="docutils literal notranslate"><span class="pre">flagcx</span></code> <code class="docutils literal notranslate"><span class="pre">ProcessGroup</span></code> backend), with a torch-only path when either is absent.</p></li>
@@ -582,20 +580,6 @@
 <li><p><strong>CPU smoke tests</strong> — device registration, all seven op keys, attention fallback against <code class="docutils literal notranslate"><span class="pre">scaled_dot_product_attention</span></code> (<code class="docutils literal notranslate"><span class="pre">atol=1e-4</span></code>), RMSNorm fallback shape.</p></li>
 <li><p><strong>Upstream design note</strong> — the entry-point hook proposal for <code class="docutils literal notranslate"><span class="pre">ModelTC/LightX2V</span></code>, including the timing constraint and test plan.</p></li>
 </ul>
-</section>
-<section id="still-to-validate-on-real-hardware">
-<h3>Still to validate on real hardware<a class="headerlink" href="#still-to-validate-on-real-hardware" title="Link to this heading">#</a></h3>
-<p>The plugin is explicit that the following are not yet established by the repository’s own tests, which run on CPU and exercise wiring rather than kernels:</p>
-<ul class="simple">
-<li><p><strong>Per-chip kernel selection.</strong> Which FlagGems symbol resolves for each op family, and whether it is the vendor’s best kernel, varies with the installed FlagGems build. The attention module resolves its symbol once at import and probes three different shapes of API; only hardware runs show which one is taken.</p></li>
-<li><p><strong>fp8 / int8 numerical alignment.</strong> The quantised templates dequantise per channel and compute in <code class="docutils literal notranslate"><span class="pre">float16</span></code> before the GEMM. Numerical agreement with the reference quantised path — per-tensor vs per-channel scaling error, <code class="docutils literal notranslate"><span class="pre">float16</span></code> accumulation limits — needs measurement against the vendor implementations.</p></li>
-<li><p><strong>Varlen attention performance.</strong> The varlen path issues one kernel launch per sequence rather than a packed call, so throughput on multi-sequence batches is unmeasured.</p></li>
-<li><p><strong>Multi-rank communication.</strong> The <code class="docutils literal notranslate"><span class="pre">flagcx</span></code> path (<code class="docutils literal notranslate"><span class="pre">cpu:gloo,&lt;dev&gt;:flagcx</span></code>) and the vendor-CCL fallback have not been benchmarked or stress-tested at scale.</p></li>
-<li><p><strong>Global aten patch coverage.</strong> Which generic ops benefit, and which need to be listed in <code class="docutils literal notranslate"><span class="pre">LIGHTX2V_FL_GEMS_UNUSED</span></code>, is model- and chip-dependent.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">is_available()</span></code> behaviour</strong> across chips whose FlagGems builds differ in what they export (<code class="docutils literal notranslate"><span class="pre">device</span></code>, <code class="docutils literal notranslate"><span class="pre">vendor_name</span></code>, <code class="docutils literal notranslate"><span class="pre">rms_norm</span></code>, <code class="docutils literal notranslate"><span class="pre">layer_norm</span></code>, <code class="docutils literal notranslate"><span class="pre">apply_rotary_pos_emb</span></code>, <code class="docutils literal notranslate"><span class="pre">ops.attention</span></code>).</p></li>
-</ul>
-<p>Any of these can change the effective performance of the backend without changing its API, which is why the version is 0.1.0 and the README calls the repository a skeleton.</p>
-</section>
 </section>
 </section>
 
@@ -646,11 +630,8 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implemented">Implemented</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#still-to-validate-on-real-hardware">Still to validate on real hardware</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
 </ul>
   </nav></div>
 

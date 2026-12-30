@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="本节包含 FlagGems-vLLM 的发布信息。 v0.3.0: 新增特性 ：- 新增 EVAS 后端：专用的 FlagGems-vLLM 后端，注意力与 MoE 路径均已优化。, 昆仑芯 Runner V2 的采样与语法算子。, 昇腾 hc_split_sinkhorn （3D 分块内核），以及 910B 上的单内核 MegaGate 。, Flash Linear Attention：六个厂商后端上的 chunk_kda_fwd 、 fused_kda_gate/ fused_kda_gate_beta ，以及 packed decode 的融合循环变体。, 融合 norm 与 R..." />
+<meta property="og:description" content="本节包含 FlagGems-vLLM 的发布信息。 v0.3.0: 新特性: 新增 EVAS 后端：专用的 FlagGems-vLLM 后端，注意力与 MoE 路径均已优化。, 昆仑芯 Runner V2 的采样与语法算子。, 昇腾 hc_split_sinkhorn （3D 分块内核），以及 910B 上的单内核 MegaGate 。, Flash Linear Attention：六个厂商后端上的 chunk_kda_fwd 、 fused_kda_gate/ fused_kda_gate_beta ，以及 packed decode 的融合循环变体。, 融合 norm 与 RoPE..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="本节包含 FlagGems-vLLM 的发布信息。 v0.3.0: 新增特性 ：- 新增 EVAS 后端：专用的 FlagGems-vLLM 后端，注意力与 MoE 路径均已优化。, 昆仑芯 Runner V2 的采样与语法算子。, 昇腾 hc_split_sinkhorn （3D 分块内核），以及 910B 上的单内核 MegaGate 。, Flash Linear Attention：六个厂商后端上的 chunk_kda_fwd 、 fused_kda_gate/ fused_kda_gate_beta ，以及 packed decode 的融合循环变体。, 融合 norm 与 R..." />
+<meta name="description" content="本节包含 FlagGems-vLLM 的发布信息。 v0.3.0: 新特性: 新增 EVAS 后端：专用的 FlagGems-vLLM 后端，注意力与 MoE 路径均已优化。, 昆仑芯 Runner V2 的采样与语法算子。, 昇腾 hc_split_sinkhorn （3D 分块内核），以及 910B 上的单内核 MegaGate 。, Flash Linear Attention：六个厂商后端上的 chunk_kda_fwd 、 fused_kda_gate/ fused_kda_gate_beta ，以及 packed decode 的融合循环变体。, 融合 norm 与 RoPE..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>发布说明 &#8212; FlagGems-vLLM 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.300ceff1-8c85-4729-af43-a13dfee3fad7.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.618d89e5-0c07-4d03-a7b0-7bfcf399fd3e.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -550,10 +550,12 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新特性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">变更特性</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">新特性</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">规划中</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">版本号</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">新特性</a></li>
 </ul>
             </nav>
         </div>
@@ -570,28 +572,31 @@
 <p>本节包含 FlagGems-vLLM 的发布信息。</p>
 <section id="v0-3-0">
 <h2>v0.3.0<a class="headerlink" href="#v0-3-0" title="Link to this heading">#</a></h2>
+</section>
+<section id="id2">
+<h2>新特性<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>新增特性</strong>：</p>
-<ul>
 <li><p>新增 EVAS 后端：专用的 FlagGems-vLLM 后端，注意力与 MoE 路径均已优化。</p></li>
 <li><p>昆仑芯 Runner V2 的采样与语法算子。</p></li>
 <li><p>昇腾 <code class="docutils literal notranslate"><span class="pre">hc_split_sinkhorn</span></code>（3D 分块内核），以及 910B 上的单内核 <code class="docutils literal notranslate"><span class="pre">MegaGate</span></code>。</p></li>
 <li><p>Flash Linear Attention：六个厂商后端上的 <code class="docutils literal notranslate"><span class="pre">chunk_kda_fwd</span></code>、<code class="docutils literal notranslate"><span class="pre">fused_kda_gate</span></code> / <code class="docutils literal notranslate"><span class="pre">fused_kda_gate_beta</span></code>，以及 packed decode 的融合循环变体。</p></li>
 <li><p>融合 norm 与 RoPE 算子；tensorview 打包/解包；BW1000 上的 <code class="docutils literal notranslate"><span class="pre">marlin_gemm</span></code>；MTT S5000 上的 <code class="docutils literal notranslate"><span class="pre">dsv41_o_proj</span></code>。</p></li>
 </ul>
-</li>
-<li><p><strong>变更特性</strong>：</p>
-<ul>
+</section>
+<section id="id3">
+<h2>变更特性<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ul class="simple">
 <li><p>MetaX 融合 MoE 对非法路由做安全拒绝。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">moe_align_block_size</span></code> 忽略非法的 padding expert id。</p></li>
 <li><p>平头哥稀疏 QSA 跳过未选中的 tile 并重新调优 PPU 启动参数，Qwen4 的 HC combine norm 得到优化。</p></li>
 <li><p>海光 <code class="docutils literal notranslate"><span class="pre">build_flashinfer_mixed_sparse</span></code> 的 <code class="docutils literal notranslate"><span class="pre">&#64;libentry</span></code> 调度与 tile 配置完成调优。</p></li>
 </ul>
-</li>
-</ul>
 </section>
 <section id="v0-2-0">
 <h2>v0.2.0<a class="headerlink" href="#v0-2-0" title="Link to this heading">#</a></h2>
+</section>
+<section id="id4">
+<h2>新特性<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>算子覆盖</strong>:<code class="docutils literal notranslate"><span class="pre">conf/operators.yaml</span></code> 中注册 <strong>254 个算子</strong>(相比 v0.1.0 的 109 个),覆盖 MoE、Flash Attention(标准、变长、MLA、稀疏、NSA)、Flash Linear Attention(FLA/KDA)、DSA/深度稀疏注意力、量化(FP8、FP4、INT8、W8A8、MXFP4)、融合归一化/RoPE、激活融合、线性代数,以及 Qwen4、DeepSeek-v4、RWKV、MiniMax M3 的模型专用内核。</p></li>
 <li><p><strong>硬件后端</strong>:支持 <strong>17 种硬件后端</strong> —— NVIDIA、AMD、昇腾、海光、沐曦、摩尔线程、天数智芯、寒武纪、燧原、昆仑芯、平头哥、清微、壁仞、进迭时空、日出、AIPU、ARM。由 <code class="docutils literal notranslate"><span class="pre">src/flaggems_vllm/backends.yaml</span></code> 注册表驱动,共 21 个 setup profile。EVAS/EPOCH100 在 v0.2.0 时为<strong>规划中(FEP-0218,Provisional)</strong>,已在 v0.3.0 交付。</p></li>
@@ -612,9 +617,10 @@
 </section>
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
+</section>
+<section id="id5">
+<h2>新特性<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>新增特性</strong>:</p>
-<ul>
 <li><p>FlagGems-vLLM 作为 FlagOS 一部分首次发布。</p></li>
 <li><p>105 个算子(157 个导出 op),面向 vLLM 推理场景优化。</p></li>
 <li><p>支持 17 个后端厂商(NVIDIA、AMD、昇腾、海光、天数智芯等)。</p></li>
@@ -623,8 +629,6 @@
 <li><p>量化:FP8、INT8、FP4 算子,用于激活与权重量化。</p></li>
 <li><p>融合内核:RMS norm、RoPE、注意力、激活函数。</p></li>
 <li><p>模型专用算子:Qwen4、DeepSeek-v4、RWKV。</p></li>
-</ul>
-</li>
 <li><p><strong>架构</strong>:</p>
 <ul>
 <li><p>基于 Triton 的算子实现,支持 FlagTree 编译器。</p></li>
@@ -633,34 +637,7 @@
 <li><p>面向 vLLM 插件无缝集成的直接调用接口。</p></li>
 </ul>
 </li>
-<li><p><strong>已知问题</strong>:</p>
-<ul>
-<li><p>部分算子处于 alpha/beta 阶段(见<a class="reference internal" href="../reference/operator_list.html"><span class="std std-doc">算子列表</span></a>)。</p></li>
-<li><p>非 NVIDIA 后端 autotune 配置尚不成熟。</p></li>
-<li><p>C++ 扩展构建需要手动设置 <code class="docutils literal notranslate"><span class="pre">USE_C_EXTENSION=1</span></code>。</p></li>
 </ul>
-</li>
-</ul>
-</section>
-<section id="id2">
-<h2>规划中<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>更多 MoE 优化。</p></li>
-<li><p>扩展 Flash Attention 变体。</p></li>
-<li><p>改进多后端 autotune 覆盖。</p></li>
-<li><p>性能数据库集成。</p></li>
-<li><p>增强调试工具。</p></li>
-</ul>
-</section>
-<section id="id3">
-<h2>版本号<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
-<p>FlagGems-vLLM 使用语义化版本:</p>
-<ul class="simple">
-<li><p><strong>主版本</strong>(x.0.0):破坏性 API 变更。</p></li>
-<li><p><strong>次版本</strong>(0.x.0):新算子、新特性、向后兼容变更。</p></li>
-<li><p><strong>修订版本</strong>(0.0.x):缺陷修复、性能改进。</p></li>
-</ul>
-<p>发布与 <strong>FlagGems</strong>(上游依赖;包内声明 <code class="docutils literal notranslate"><span class="pre">flag-gems</span></code> 未固定版本)和 <strong>vllm-plugin-fl</strong>(下游消费者)协同。</p>
 </section>
 </section>
 
@@ -712,10 +689,12 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新特性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">变更特性</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">新特性</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">规划中</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">版本号</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">新特性</a></li>
 </ul>
   </nav></div>
 

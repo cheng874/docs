@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="This section includes the TransformerEngine-FL release information. v0.4.0: TransformerEngine-FL v0.4.0 continues the upstream TransformerEngine synchronization and expands vendor coverage and CI infrastructure. Added Features- Biren SUPA vendor backend., NPU vendor implementations for LayerNorm ..." />
+<meta property="og:description" content="This section includes the TransformerEngine-FL release information. v0.4.0: TransformerEngine-FL v0.4.0 continues the upstream TransformerEngine synchronization and expands vendor coverage and CI infrastructure. New features: Biren SUPA vendor backend., NPU vendor implementations for LayerNorm an..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="This section includes the TransformerEngine-FL release information. v0.4.0: TransformerEngine-FL v0.4.0 continues the upstream TransformerEngine synchronization and expands vendor coverage and CI infrastructure. Added Features- Biren SUPA vendor backend., NPU vendor implementations for LayerNorm ..." />
+<meta name="description" content="This section includes the TransformerEngine-FL release information. v0.4.0: TransformerEngine-FL v0.4.0 continues the upstream TransformerEngine synchronization and expands vendor coverage and CI infrastructure. New features: Biren SUPA vendor backend., NPU vendor implementations for LayerNorm an..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>Release Notes &#8212; Transformer-Engine-FL Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.3737c357-aaa1-4c2f-bc92-8ebf2dda16d1.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.00ad058a-7ca7-42c7-9177-9b3fcb7eac30.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -549,9 +549,14 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-4-0">v0.4.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-features">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">New features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">New features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">New features</a></li>
 </ul>
             </nav>
         </div>
@@ -569,9 +574,10 @@
 <section id="v0-4-0">
 <h2>v0.4.0<a class="headerlink" href="#v0-4-0" title="Link to this heading">#</a></h2>
 <p>TransformerEngine-FL v0.4.0 continues the upstream TransformerEngine synchronization and expands vendor coverage and CI infrastructure.</p>
+</section>
+<section id="new-features">
+<h2>New features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Added Features</strong></p>
-<ul>
 <li><p>Biren SUPA vendor backend.</p></li>
 <li><p>NPU vendor implementations for LayerNorm and <code class="docutils literal notranslate"><span class="pre">multi_tensor_adam</span></code>.</p></li>
 <li><p>Enflame backend modules resolved through a migration provider.</p></li>
@@ -580,15 +586,14 @@
 <li><p>Reference fallback for THD partition indices.</p></li>
 <li><p>PPU unit and integration test support.</p></li>
 </ul>
-</li>
-<li><p><strong>Changed Features</strong></p>
-<ul>
+</section>
+<section id="changed-features">
+<h2>Changed features<a class="headerlink" href="#changed-features" title="Link to this heading">#</a></h2>
+<ul class="simple">
 <li><p>Unified FlagCICD entry with L0–L4 test levels and plan-driven execution, plus platform matrix filtering, a CI-complete gate, bounded retries and a <code class="docutils literal notranslate"><span class="pre">/ci</span></code> run command.</p></li>
 <li><p>Triton dispatch and portability fixes across Triton, NPU and FlagOS backends, driven by the full plugin test suite.</p></li>
 <li><p>MetaX TP overlap compatibility with legacy native Userbuffers.</p></li>
 <li><p>Third-party submodules reverted to the upstream v2.17 baseline.</p></li>
-</ul>
-</li>
 <li><p><strong>Fixed Issues</strong></p>
 <ul>
 <li><p>Fused cross-entropy precision and memory usage.</p></li>
@@ -599,42 +604,39 @@
 <section id="v0-3-0">
 <h2>v0.3.0<a class="headerlink" href="#v0-3-0" title="Link to this heading">#</a></h2>
 <p>TransformerEngine-FL v0.3.0 synchronizes with upstream NVIDIA TransformerEngine v2.17.</p>
+</section>
+<section id="id1">
+<h2>New features<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Added Features</strong></p>
-<ul>
 <li><p>FlagOS Triton fused RoPE kernels.</p></li>
 <li><p>FlagOS layer normalization operator.</p></li>
 <li><p>Bias support for <code class="docutils literal notranslate"><span class="pre">generic_gemm</span></code>.</p></li>
 <li><p>New vendor backends: Tsingmicro TXDA, Ascend, and KunlunXin.</p></li>
 </ul>
-</li>
-</ul>
 </section>
 <section id="v0-2-0">
 <h2>v0.2.0<a class="headerlink" href="#v0-2-0" title="Link to this heading">#</a></h2>
+</section>
+<section id="id2">
+<h2>New features<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Added Features</strong></p>
-<ul>
 <li><p>TE V2.14 Upstream Synchronization — Integrated NVIDIA TransformerEngine upstream v2.14, incorporating MXFP8/NVFP4 quantization, Blackwell (sm120) architecture support, FSDP2 with DTensor-aware optimizer states, fused RMSNorm dLN with add-through, and MoE grouped MLP ops. The FlagOS plugin system is fully preserved with synced OP API signatures and multi-backend compatibility patches.</p></li>
 <li><p>KunlunXin Vendor Backend — Added KunlunXin chip vendor operator support with flash attention and operator registration.</p></li>
 <li><p>Enflame Vendor Backend — Added Enflame chip vendor operator support with flash attention and operator registration.</p></li>
 <li><p>FlagOS Grouped GEMM Operator — Implemented <code class="docutils literal notranslate"><span class="pre">te_general_grouped_gemm</span></code> for the FlagOS backend based on FlagGems Triton kernels, supporting both forward and backward computation.</p></li>
 </ul>
-</li>
-</ul>
 </section>
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
 <p>Initial release of TransformerEngine-FL.</p>
+</section>
+<section id="id3">
+<h2>New features<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Added Features</strong></p>
-<ul>
 <li><p>Multi-Backend Plugin Architecture — Plugin-based operator dispatch system (<code class="docutils literal notranslate"><span class="pre">OpRegistry</span></code>, <code class="docutils literal notranslate"><span class="pre">OpManager</span></code>, <code class="docutils literal notranslate"><span class="pre">SelectionPolicy</span></code>) with three backend tiers: FlagOS (default/Triton), Vendor (hardware-specific), and Reference (pure PyTorch).</p></li>
 <li><p>Vendor Backends — Added five hardware vendor backends: Hygon (DCU), MetaX (GPU with flash attention), KunlunXin (flash attention), Iluvatar (Corex GPU), and MUSA (Moore Threads S-series GPU).</p></li>
 <li><p>FlagOS Backend — FlagGems-based unified operator dispatch with FlagCX communication library integration.</p></li>
 <li><p>Attention System — Multi-vendor attention backend framework with flash attention integration.</p></li>
-</ul>
-</li>
 </ul>
 </section>
 </section>
@@ -687,9 +689,14 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-4-0">v0.4.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-features">Changed features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-3-0">v0.3.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">New features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-2-0">v0.2.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">New features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">New features</a></li>
 </ul>
   </nav></div>
 

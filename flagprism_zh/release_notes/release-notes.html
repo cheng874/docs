@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="FlagPrism 是 FlagTree 面向 Triton 程序的调试与性能分析工具套件，通过 third_party/FlagPrism 子模块随 FlagTree wheel 一起交付，不单独发布调试器/性能分析器 wheel。 v0.1.0: 新增特性: Debugger —— 通过 flagtree.debugger 与 kernel 内的 ftl.debug_collect_start/end marker，检查@triton.jit kernel 内部的数值、访存与 op 执行情况；可导出语句级报告、IR op 级报告和 NumPy 张量数据文件，并支持可选的设备时间线。,..." />
+<meta property="og:description" content="FlagPrism 是 FlagTree 面向 Triton 程序的调试与性能分析工具套件，通过 third_party/FlagPrism 子模块随 FlagTree wheel 一起交付，不单独发布调试器/性能分析器 wheel。 v0.1.0: 新特性: Debugger —— 通过 flagtree.debugger 与 kernel 内的 ftl.debug_collect_start/end marker，检查@triton.jit kernel 内部的数值、访存与 op 执行情况；可导出语句级报告、IR op 级报告和 NumPy 张量数据文件，并支持可选的设备时间线。, ..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="FlagPrism 是 FlagTree 面向 Triton 程序的调试与性能分析工具套件，通过 third_party/FlagPrism 子模块随 FlagTree wheel 一起交付，不单独发布调试器/性能分析器 wheel。 v0.1.0: 新增特性: Debugger —— 通过 flagtree.debugger 与 kernel 内的 ftl.debug_collect_start/end marker，检查@triton.jit kernel 内部的数值、访存与 op 执行情况；可导出语句级报告、IR op 级报告和 NumPy 张量数据文件，并支持可选的设备时间线。,..." />
+<meta name="description" content="FlagPrism 是 FlagTree 面向 Triton 程序的调试与性能分析工具套件，通过 third_party/FlagPrism 子模块随 FlagTree wheel 一起交付，不单独发布调试器/性能分析器 wheel。 v0.1.0: 新特性: Debugger —— 通过 flagtree.debugger 与 kernel 内的 ftl.debug_collect_start/end marker，检查@triton.jit kernel 内部的数值、访存与 op 执行情况；可导出语句级报告、IR op 级报告和 NumPy 张量数据文件，并支持可选的设备时间线。, ..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>发布说明 &#8212; FlagPrism 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.2ff1b8a0-682f-4d63-8058-520352736b88.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.24f1556a-a910-46ca-8582-43bc2da292c0.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -537,8 +537,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新增特性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新特性</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">范围</a></li>
 </ul>
 </li>
@@ -558,14 +558,14 @@
 <p>FlagPrism 是 FlagTree 面向 Triton 程序的调试与性能分析工具套件，通过 <code class="docutils literal notranslate"><span class="pre">third_party/FlagPrism</span></code> 子模块随 FlagTree wheel 一起交付，不单独发布调试器/性能分析器 wheel。</p>
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
+</section>
 <section id="id2">
-<h3>新增特性<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<h2>新特性<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Debugger</strong> —— 通过 <code class="docutils literal notranslate"><span class="pre">flagtree.debugger</span></code> 与 kernel 内的 <code class="docutils literal notranslate"><span class="pre">ftl.debug_collect_start/end</span></code> marker，检查 <code class="docutils literal notranslate"><span class="pre">&#64;triton.jit</span></code> kernel 内部的数值、访存与 op 执行情况；可导出语句级报告、IR op 级报告和 NumPy 张量数据文件，并支持可选的设备时间线。</p></li>
 <li><p><strong>Profiler</strong> —— 通过 <code class="docutils literal notranslate"><span class="pre">flagtree.profiler</span></code> 分析函数或代码区域，支持标注 scope 与自定义指标；支持 NVIDIA、AMD、昇腾、摩尔线程、天数等后端，提供 <code class="docutils literal notranslate"><span class="pre">flagtree-profiler</span></code> 与 <code class="docutils literal notranslate"><span class="pre">flagtree-profiler-viewer</span></code> 命令行工具，输出 Hatchet 兼容的 JSON（也支持 Chrome trace 输出）。</p></li>
 <li><p><strong>厂商适配</strong> —— 提供将 Debugger 与 Profiler 接入新芯片厂商所需的接口文档与适配要求。</p></li>
 </ul>
-</section>
 <section id="id3">
 <h3>范围<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -624,8 +624,8 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新增特性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新特性</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">范围</a></li>
 </ul>
 </li>

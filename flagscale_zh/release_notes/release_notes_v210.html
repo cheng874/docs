@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release_notes_v210.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="新增特性: 训练可观测性 —— 落后节点检测可标出掉队节点（#1215）、性能监控集成（#1216）、低开销的 GPU 进度心跳（#1243）。, 模型支持 —— Qwen3.5 权重转换（#1231）、Qwen3.5 MoE 转换与非均匀流水并行（#1233）、面向当前 Megatron-LM-FL 的 Qwen3-VL 更新（#1235）、Qwen-GR00T 的 Orca 训练特性（#1228）、GLM5 训练支持（#1227）、Qwen3.6 LLM 与权重转换（#1273），以及超出上一条发布线的 DeepSeek-V4 修复（#1232）。, 插件与多平台架构 —— Over..." />
+<meta property="og:description" content="新特性: 训练可观测性 —— 落后节点检测可标出掉队节点（#1215）、性能监控集成（#1216）、低开销的 GPU 进度心跳（#1243）。, 模型支持 —— Qwen3.5 权重转换（#1231）、Qwen3.5 MoE 转换与非均匀流水并行（#1233）、面向当前 Megatron-LM-FL 的 Qwen3-VL 更新（#1235）、Qwen-GR00T 的 Orca 训练特性（#1228）、GLM5 训练支持（#1227）、Qwen3.6 LLM 与权重转换（#1273），以及超出上一条发布线的 DeepSeek-V4 修复（#1232）。, 插件与多平台架构 —— Overr..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="新增特性: 训练可观测性 —— 落后节点检测可标出掉队节点（#1215）、性能监控集成（#1216）、低开销的 GPU 进度心跳（#1243）。, 模型支持 —— Qwen3.5 权重转换（#1231）、Qwen3.5 MoE 转换与非均匀流水并行（#1233）、面向当前 Megatron-LM-FL 的 Qwen3-VL 更新（#1235）、Qwen-GR00T 的 Orca 训练特性（#1228）、GLM5 训练支持（#1227）、Qwen3.6 LLM 与权重转换（#1273），以及超出上一条发布线的 DeepSeek-V4 修复（#1232）。, 插件与多平台架构 —— Over..." />
+<meta name="description" content="新特性: 训练可观测性 —— 落后节点检测可标出掉队节点（#1215）、性能监控集成（#1216）、低开销的 GPU 进度心跳（#1243）。, 模型支持 —— Qwen3.5 权重转换（#1231）、Qwen3.5 MoE 转换与非均匀流水并行（#1233）、面向当前 Megatron-LM-FL 的 Qwen3-VL 更新（#1235）、Qwen-GR00T 的 Orca 训练特性（#1228）、GLM5 训练支持（#1227）、Qwen3.6 LLM 与权重转换（#1273），以及超出上一条发布线的 DeepSeek-V4 修复（#1232）。, 插件与多平台架构 —— Overr..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagScale v2.1.0 发布说明 &#8212; FlagScale 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v210.1a3305a8-a275-40ef-9043-663a8fa8273c.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v210.91ce10e7-06a8-4e44-9992-e62232720926.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v210';</script>
@@ -548,10 +548,12 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新增特性</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">变更特性</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">不属于本版本</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">多平台验证</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新特性</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">不属于本版本</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">多平台验证</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">变更特性</a></li>
 </ul>
             </nav>
         </div>
@@ -566,7 +568,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="flagscale-v2-1-0">
 <h1>FlagScale v2.1.0 发布说明<a class="headerlink" href="#flagscale-v2-1-0" title="Link to this heading">#</a></h1>
 <section id="id1">
-<h2>新增特性<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<h2>新特性<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>训练可观测性</strong> —— 落后节点检测可标出掉队节点（#1215）、性能监控集成（#1216）、低开销的 GPU 进度心跳（#1243）。</p></li>
 <li><p><strong>模型支持</strong> —— Qwen3.5 权重转换（#1231）、Qwen3.5 MoE 转换与非均匀流水并行（#1233）、面向当前 Megatron-LM-FL 的 Qwen3-VL 更新（#1235）、Qwen-GR00T 的 Orca 训练特性（#1228）、GLM5 训练支持（#1227）、Qwen3.6 LLM 与权重转换（#1273），以及超出上一条发布线的 DeepSeek-V4 修复（#1232）。</p></li>
@@ -575,19 +577,12 @@
 <li><p><strong>VLA 服务</strong> —— PI0 / PI0.5 / Qwen-GR00T / GR00T N1.5 统一到单一 <code class="docutils literal notranslate"><span class="pre">run_serve_vla.py</span></code> 入口（#1225）。</p></li>
 <li><p><strong>CI/CD 与工程</strong> —— 昇腾与沐曦构建/测试 CI（#1250）、天垓 TXDA 平台（#1254）、S5000 镜像与端到端验证（#1260）、海光 BW1000 CI（#1272）、Apache 2.0 头注释（#1240）、功能测试金值刷新（#1244）。</p></li>
 </ul>
-</section>
 <section id="id2">
-<h2>变更特性<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong>训练性能</strong> —— DeepSeek-V4 TFLOPs 统计（#1230）、DualPipeV 调度修复（#1207）、PI0.5 预训练加载显存峰值降低（#1221）。</p></li>
-</ul>
-</section>
-<section id="id3">
-<h2>不属于本版本<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<h3>不属于本版本<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <p>DeepSeek-V4（#1195）、初版 Qwen3.5 支持（#1196）、DeepSeek-V3 的 <code class="docutils literal notranslate"><span class="pre">--skip-mtp</span></code> 导出（#1202）与初版统一多芯 CI（#1209）已在上一条发布线（<code class="docutils literal notranslate"><span class="pre">v2.0.0-rc2.post1</span></code> / <code class="docutils literal notranslate"><span class="pre">v2.0.0</span></code>）中，不计入本版本的交付内容。</p>
 </section>
-<section id="id4">
-<h2>多平台验证<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h3>多平台验证<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <p>与 Megatron-LM-FL v0.3.0、TransformerEngine-FL v0.3.0 一起完成端到端验证：</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -622,6 +617,13 @@
 </table>
 </div>
 <p>分步操作请参见<a class="reference internal" href="../getting_started/multi-platform-training.html"><span class="std std-doc">多平台训练与测试</span></a>。</p>
+</section>
+</section>
+<section id="id4">
+<h2>变更特性<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>训练性能</strong> —— DeepSeek-V4 TFLOPs 统计（#1230）、DualPipeV 调度修复（#1207）、PI0.5 预训练加载显存峰值降低（#1221）。</p></li>
+</ul>
 </section>
 </section>
 
@@ -672,10 +674,12 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新增特性</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">变更特性</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">不属于本版本</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">多平台验证</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新特性</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">不属于本版本</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">多平台验证</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">变更特性</a></li>
 </ul>
   </nav></div>
 

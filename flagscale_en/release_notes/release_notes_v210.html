@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release_notes_v210.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="Added features: Training observability — straggler detection flags lagging nodes (#1215), performance-monitor integration (#1216), and a low-overhead GPU progress heartbeat (#1243)., Model support — Qwen3.5 checkpoint conversion (#1231), Qwen3.5 MoE conversion with uneven pipeline parallelism (#1..." />
+<meta property="og:description" content="New features: Training observability — straggler detection flags lagging nodes (#1215), performance-monitor integration (#1216), and a low-overhead GPU progress heartbeat (#1243)., Model support — Qwen3.5 checkpoint conversion (#1231), Qwen3.5 MoE conversion with uneven pipeline parallelism (#123..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="Added features: Training observability — straggler detection flags lagging nodes (#1215), performance-monitor integration (#1216), and a low-overhead GPU progress heartbeat (#1243)., Model support — Qwen3.5 checkpoint conversion (#1231), Qwen3.5 MoE conversion with uneven pipeline parallelism (#1..." />
+<meta name="description" content="New features: Training observability — straggler detection flags lagging nodes (#1215), performance-monitor integration (#1216), and a low-overhead GPU progress heartbeat (#1243)., Model support — Qwen3.5 checkpoint conversion (#1231), Qwen3.5 MoE conversion with uneven pipeline parallelism (#123..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagScale v2.1.0 Release Notes &#8212; FlagScale Documentation</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v210.56847182-1b37-43dd-a982-793b7c4dba9e.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v210.32f6a61e-f281-450f-bfe5-14fab022737d.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v210';</script>
@@ -548,10 +548,12 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#added-features">Added features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#not-part-of-this-release">Not part of this release</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-platform-validation">Multi-platform validation</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-features">Changed features</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#not-part-of-this-release">Not part of this release</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-platform-validation">Multi-platform validation</a></li>
 </ul>
             </nav>
         </div>
@@ -565,8 +567,8 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="flagscale-v2-1-0-release-notes">
 <h1>FlagScale v2.1.0 Release Notes<a class="headerlink" href="#flagscale-v2-1-0-release-notes" title="Link to this heading">#</a></h1>
-<section id="added-features">
-<h2>Added features<a class="headerlink" href="#added-features" title="Link to this heading">#</a></h2>
+<section id="new-features">
+<h2>New features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Training observability</strong> — straggler detection flags lagging nodes (#1215), performance-monitor integration (#1216), and a low-overhead GPU progress heartbeat (#1243).</p></li>
 <li><p><strong>Model support</strong> — Qwen3.5 checkpoint conversion (#1231), Qwen3.5 MoE conversion with uneven pipeline parallelism (#1233), a Qwen3-VL update for the current Megatron-LM-FL (#1235), Orca training features in Qwen-GR00T (#1228), GLM5 training support (#1227), Qwen3.6 LLM and checkpoint conversion (#1273), and DeepSeek-V4 fixes beyond the previous release line (#1232).</p></li>
@@ -575,19 +577,12 @@
 <li><p><strong>VLA serving</strong> — a single <code class="docutils literal notranslate"><span class="pre">run_serve_vla.py</span></code> entrypoint for PI0 / PI0.5 / Qwen-GR00T / GR00T N1.5 (#1225).</p></li>
 <li><p><strong>CI/CD and engineering</strong> — Ascend and MetaX build and test CI (#1250), Tsingmicro TXDA platform (#1254), S5000 image and end-to-end validation (#1260), Hygon BW1000 CI (#1272), Apache 2.0 headers (#1240), and refreshed functional-test golden values (#1244).</p></li>
 </ul>
-</section>
-<section id="changed-features">
-<h2>Changed features<a class="headerlink" href="#changed-features" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong>Training performance</strong> — DeepSeek-V4 TFLOPs accounting (#1230), a DualPipeV scheduling fix (#1207), and a lower PI0.5 pretrained-loading memory peak (#1221).</p></li>
-</ul>
-</section>
 <section id="not-part-of-this-release">
-<h2>Not part of this release<a class="headerlink" href="#not-part-of-this-release" title="Link to this heading">#</a></h2>
+<h3>Not part of this release<a class="headerlink" href="#not-part-of-this-release" title="Link to this heading">#</a></h3>
 <p>DeepSeek-V4 (#1195), initial Qwen3.5 support (#1196), the DeepSeek-V3 <code class="docutils literal notranslate"><span class="pre">--skip-mtp</span></code> export (#1202) and the initial unified multi-chip CI (#1209) are already present in the previous release line (<code class="docutils literal notranslate"><span class="pre">v2.0.0-rc2.post1</span></code> / <code class="docutils literal notranslate"><span class="pre">v2.0.0</span></code>) and are not deliverables of this version.</p>
 </section>
 <section id="multi-platform-validation">
-<h2>Multi-platform validation<a class="headerlink" href="#multi-platform-validation" title="Link to this heading">#</a></h2>
+<h3>Multi-platform validation<a class="headerlink" href="#multi-platform-validation" title="Link to this heading">#</a></h3>
 <p>Validated end-to-end together with Megatron-LM-FL v0.3.0 and TransformerEngine-FL v0.3.0:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -622,6 +617,13 @@
 </table>
 </div>
 <p>For the step-by-step procedure, see <a class="reference internal" href="../getting_started/multi-platform-training.html"><span class="std std-doc">Multi-Platform Training and Testing</span></a>.</p>
+</section>
+</section>
+<section id="changed-features">
+<h2>Changed features<a class="headerlink" href="#changed-features" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Training performance</strong> — DeepSeek-V4 TFLOPs accounting (#1230), a DualPipeV scheduling fix (#1207), and a lower PI0.5 pretrained-loading memory peak (#1221).</p></li>
+</ul>
 </section>
 </section>
 
@@ -672,10 +674,12 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#added-features">Added features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#not-part-of-this-release">Not part of this release</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-platform-validation">Multi-platform validation</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-features">Changed features</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#not-part-of-this-release">Not part of this release</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-platform-validation">Multi-platform validation</a></li>
 </ul>
   </nav></div>
 

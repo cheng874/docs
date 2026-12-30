@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="v0.1.0: FlagRAND 的首个发布版本，版本号 0.1.0 。 生成器族: Philox4x32-10 ，作为稳定的 Host API 接口。, XORWOW 、 MRG32K3A 与 MTGP32 ，通过同一个 generator 句柄提供，各自带有自己的 流与延续语义。. 输出: 原始 32 位字（ generate ）。, float32 与 float64 均匀分布（ generate_uniform 、 generate_uniform_double ）。, float32 与 float64 正态分布（ generate_normal 、 generate_norm..." />
+<meta property="og:description" content="v0.1.0: 新特性: FlagRAND 的首个发布版本，版本号 0.1.0 。 生成器族: Philox4x32-10 ，作为稳定的 Host API 接口。, XORWOW 、 MRG32K3A 与 MTGP32 ，通过同一个 generator 句柄提供，各自带有自己的 流与延续语义。. 输出: 原始 32 位字（ generate ）。, float32 与 float64 均匀分布（ generate_uniform 、 generate_uniform_double ）。, float32 与 float64 正态分布（ generate_normal 、 generate..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="v0.1.0: FlagRAND 的首个发布版本，版本号 0.1.0 。 生成器族: Philox4x32-10 ，作为稳定的 Host API 接口。, XORWOW 、 MRG32K3A 与 MTGP32 ，通过同一个 generator 句柄提供，各自带有自己的 流与延续语义。. 输出: 原始 32 位字（ generate ）。, float32 与 float64 均匀分布（ generate_uniform 、 generate_uniform_double ）。, float32 与 float64 正态分布（ generate_normal 、 generate_norm..." />
+<meta name="description" content="v0.1.0: 新特性: FlagRAND 的首个发布版本，版本号 0.1.0 。 生成器族: Philox4x32-10 ，作为稳定的 Host API 接口。, XORWOW 、 MRG32K3A 与 MTGP32 ，通过同一个 generator 句柄提供，各自带有自己的 流与延续语义。. 输出: 原始 32 位字（ generate ）。, float32 与 float64 均匀分布（ generate_uniform 、 generate_uniform_double ）。, float32 与 float64 正态分布（ generate_normal 、 generate..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>发布说明 &#8212; FlagRAND 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.99ef055c-4719-4b09-aff9-fd14c06a4794.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.4a2273d4-6970-4b5c-9323-e0f92bce79f4.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -542,13 +542,13 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">生成器族</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">输出</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">平台与适配层</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新特性</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">生成器族</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">输出</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">平台与适配层</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-910b-cann-9-0">Ascend 910B CANN 9.0 运行时支持</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mrg32k3a-fp64-lookahead">MRG32K3A FP64 lookahead 优化</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">本版本的状态</a></li>
 </ul>
 </li>
 </ul>
@@ -566,17 +566,20 @@
 <h1>发布说明<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <section id="v0-1-0">
 <h2>v0.1.0<a class="headerlink" href="#v0-1-0" title="Link to this heading">#</a></h2>
-<p>FlagRAND 的首个发布版本，版本号 <code class="docutils literal notranslate"><span class="pre">0.1.0</span></code>。</p>
+</section>
 <section id="id2">
-<h3>生成器族<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<h2>新特性<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>FlagRAND 的首个发布版本，版本号 <code class="docutils literal notranslate"><span class="pre">0.1.0</span></code>。</p>
+<section id="id3">
+<h3>生成器族<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>Philox4x32-10</strong>，作为稳定的 Host API 接口。</p></li>
 <li><p><strong>XORWOW</strong>、<strong>MRG32K3A</strong> 与 <strong>MTGP32</strong>，通过同一个 generator 句柄提供，各自带有自己的
 流与延续语义。</p></li>
 </ul>
 </section>
-<section id="id3">
-<h3>输出<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<section id="id4">
+<h3>输出<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>原始 32 位字（<code class="docutils literal notranslate"><span class="pre">generate</span></code>）。</p></li>
 <li><p>float32 与 float64 均匀分布（<code class="docutils literal notranslate"><span class="pre">generate_uniform</span></code>、<code class="docutils literal notranslate"><span class="pre">generate_uniform_double</span></code>）。</p></li>
@@ -586,8 +589,8 @@
 <li><p>整数 Poisson 计数（<code class="docutils literal notranslate"><span class="pre">generate_poisson</span></code>），使用标量 lambda，并支持 lambda 为零。</p></li>
 </ul>
 </section>
-<section id="id4">
-<h3>平台与适配层<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h3>平台与适配层<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>NVIDIA、天数 CoreX、PPU、华为 Ascend、沐曦 MetaX 与海光的后端适配，统一通过
 <code class="docutils literal notranslate"><span class="pre">runtime/backend/_&lt;vendor&gt;/ops.py</span></code> 分发。</p></li>
@@ -612,12 +615,6 @@
 <li><p>MRG32K3A FP64 lookahead 的输出改用 <code class="docutils literal notranslate"><span class="pre">aclrtMemcpyAsync</span></code> 拷贝，并在外部读取状态或切换模式
 之前按需同步状态。</p></li>
 </ul>
-</section>
-<section id="id5">
-<h3>本版本的状态<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
-<p>七个 Philox 分布 API 登记为 <code class="docutils literal notranslate"><span class="pre">stable:</span> <span class="pre">'0.1'</span></code>。XORWOW、MRG32K3A、MTGP32 的分布条目与四个
-Poisson 条目登记为 <code class="docutils literal notranslate"><span class="pre">alpha:</span> <span class="pre">'0.2'</span></code>，仍在按设备做性能迭代；使用它们需要在 runner 上显式给出
-算子列表。各生成器的状态语义与当前状态的证据见 <a class="reference internal" href="../overview/rng-families.html"><span class="std std-doc">RNG 生成器族</span></a>。</p>
 </section>
 </section>
 </section>
@@ -669,13 +666,13 @@ Poisson 条目登记为 <code class="docutils literal notranslate"><span class="
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">生成器族</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">输出</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">平台与适配层</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">新特性</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">生成器族</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">输出</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">平台与适配层</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-910b-cann-9-0">Ascend 910B CANN 9.0 运行时支持</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mrg32k3a-fp64-lookahead">MRG32K3A FP64 lookahead 优化</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">本版本的状态</a></li>
 </ul>
 </li>
 </ul>

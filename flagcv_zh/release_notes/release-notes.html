@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release-notes.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="版本 0.2.0: FlagCV 0.2.0 是本套文档所描述的发行版本。它提供基于 Triton 的计算机视觉算子库，包含 C++ API、按后端划分的插件，以及进程外的内核编译器。 算子库: 0.2.0 发布通过&lt;flagcv/flagcv.hpp&gt; 中的 C++ API 提供六个算子： add 与 subtract ：8U、16U、16F 与 32F，包含 8U/16U 饱和运算、可选掩码与原地形式。, multiply ：8U、16U、16F 与 32F，包含 8U/16U 饱和运算，默认单位缩放，32F 支持有限的非单位缩放。, bitwise_and 与 bitw..." />
+<meta property="og:description" content="版本 0.2.0: 新特性: FlagCV 0.2.0 是本套文档所描述的发行版本。它提供基于 Triton 的计算机视觉算子库，包含 C++ API、按后端划分的插件，以及进程外的内核编译器。 算子库: 0.2.0 发布通过&lt;flagcv/flagcv.hpp&gt; 中的 C++ API 提供六个算子： add 与 subtract ：8U、16U、16F 与 32F，包含 8U/16U 饱和运算、可选掩码与原地形式。, multiply ：8U、16U、16F 与 32F，包含 8U/16U 饱和运算，默认单位缩放，32F 支持有限的非单位缩放。, bitwise_and 与..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="版本 0.2.0: FlagCV 0.2.0 是本套文档所描述的发行版本。它提供基于 Triton 的计算机视觉算子库，包含 C++ API、按后端划分的插件，以及进程外的内核编译器。 算子库: 0.2.0 发布通过&lt;flagcv/flagcv.hpp&gt; 中的 C++ API 提供六个算子： add 与 subtract ：8U、16U、16F 与 32F，包含 8U/16U 饱和运算、可选掩码与原地形式。, multiply ：8U、16U、16F 与 32F，包含 8U/16U 饱和运算，默认单位缩放，32F 支持有限的非单位缩放。, bitwise_and 与 bitw..." />
+<meta name="description" content="版本 0.2.0: 新特性: FlagCV 0.2.0 是本套文档所描述的发行版本。它提供基于 Triton 的计算机视觉算子库，包含 C++ API、按后端划分的插件，以及进程外的内核编译器。 算子库: 0.2.0 发布通过&lt;flagcv/flagcv.hpp&gt; 中的 C++ API 提供六个算子： add 与 subtract ：8U、16U、16F 与 32F，包含 8U/16U 饱和运算、可选掩码与原地形式。, multiply ：8U、16U、16F 与 32F，包含 8U/16U 饱和运算，默认单位缩放，32F 支持有限的非单位缩放。, bitwise_and 与..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>发布说明 &#8212; FlagCV 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.db4ed490-fd7a-4944-8ca1-ec3973a655f1.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.e9e575e5-062f-447d-a121-bb2b97aac360.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -547,12 +547,13 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">版本 0.2.0</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">算子库</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">硬件后端</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">版本 0.2.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">新特性</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">算子库</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">硬件后端</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c">C++ 接口</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">内核编译</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">构建与打包</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">内核编译</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">构建与打包</a></li>
 </ul>
 </li>
 </ul>
@@ -570,9 +571,12 @@
 <h1>发布说明<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <section id="id2">
 <h2>版本 0.2.0<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<p>FlagCV 0.2.0 是本套文档所描述的发行版本。它提供基于 Triton 的计算机视觉算子库，包含 C++ API、按后端划分的插件，以及进程外的内核编译器。</p>
+</section>
 <section id="id3">
-<h3>算子库<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<h2>新特性<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>FlagCV 0.2.0 是本套文档所描述的发行版本。它提供基于 Triton 的计算机视觉算子库，包含 C++ API、按后端划分的插件，以及进程外的内核编译器。</p>
+<section id="id4">
+<h3>算子库<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <p>0.2.0 发布通过 <code class="docutils literal notranslate"><span class="pre">&lt;flagcv/flagcv.hpp&gt;</span></code> 中的 C++ API 提供六个算子：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">add</span></code> 与 <code class="docutils literal notranslate"><span class="pre">subtract</span></code>：8U、16U、16F 与 32F，包含 8U/16U 饱和运算、可选掩码与原地形式。</p></li>
@@ -582,8 +586,8 @@
 </ul>
 <p>图像支持 1 到 4 个交错通道与各自独立的字节 pitch；掩码为单通道 8U 图像，在取值为零的位置保留目标图像原有内容。参见<a class="reference internal" href="../overview/operators.html#operators"><span class="std std-ref">受支持的算子与硬件</span></a>。</p>
 </section>
-<section id="id4">
-<h3>硬件后端<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h3>硬件后端<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <p>支持表共八条记录，覆盖七个后端名称。三个名称已通过设备验证：<code class="docutils literal notranslate"><span class="pre">nvidia</span></code>（H100 80GB HBM3 与 H20）、<code class="docutils literal notranslate"><span class="pre">amd</span></code>（W7900D）、<code class="docutils literal notranslate"><span class="pre">hygon</span></code>（BW1000 与 BW1101）。三个后端已随附实现但尚待设备验证：<code class="docutils literal notranslate"><span class="pre">iluvatar</span></code>（CoreX）、<code class="docutils literal notranslate"><span class="pre">mthreads</span></code>（MUSA）与 <code class="docutils literal notranslate"><span class="pre">thead</span></code>（PPU）。还有一个后端处于计划中：<code class="docutils literal notranslate"><span class="pre">ascend</span></code>（CANN）。每个已构建的后端都是运行时按名称加载的插件，核心库不链接任何厂商 SDK。</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -616,8 +620,8 @@
 </ul>
 <p>参见 <a class="reference internal" href="../user_guide/cpp-operators.html"><span class="std std-doc">C++ 算子接口</span></a>。</p>
 </section>
-<section id="id5">
-<h3>内核编译<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<section id="id6">
+<h3>内核编译<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>内核在运行时由单个进程外 Triton 编译器编译，宿主进程中的所有 <code class="docutils literal notranslate"><span class="pre">Handle</span></code> 共用该编译器。</p></li>
 <li><p>编译器按插件上报的目标（<code class="docutils literal notranslate"><span class="pre">cuda:90:32</span></code>、<code class="docutils literal notranslate"><span class="pre">hip:gfx936:64</span></code> 等）进行编译，且从不初始化设备。</p></li>
@@ -626,8 +630,8 @@
 </ul>
 <p>参见<a class="reference internal" href="../overview/architecture.html"><span class="std std-doc">架构</span></a>与<a class="reference internal" href="../reference/environment-variables.html"><span class="std std-doc">环境变量</span></a>。</p>
 </section>
-<section id="id6">
-<h3>构建与打包<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="id7">
+<h3>构建与打包<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <p>CMake 3.23 或更高版本配合 C++17 编译器即可构建由 <code class="docutils literal notranslate"><span class="pre">FLAGCV_BACKENDS</span></code> 选定的库与插件，并安装一个可迁移的包，使用方通过 <code class="docutils literal notranslate"><span class="pre">find_package(FlagCV)</span></code> 与导出的 <code class="docutils literal notranslate"><span class="pre">FlagCV::flagcv</span></code> 目标使用它。该包的版本文件声明 <code class="docutils literal notranslate"><span class="pre">SameMinorVersion</span></code> 兼容性。</p>
 <p>参见<a class="reference internal" href="../getting_started/install.html"><span class="std std-doc">安装 FlagCV</span></a>。</p>
 </section>
@@ -681,12 +685,13 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">版本 0.2.0</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">算子库</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">硬件后端</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">版本 0.2.0</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">新特性</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">算子库</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">硬件后端</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c">C++ 接口</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">内核编译</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">构建与打包</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">内核编译</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">构建与打包</a></li>
 </ul>
 </li>
 </ul>

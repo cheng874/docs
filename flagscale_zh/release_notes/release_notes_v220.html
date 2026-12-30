@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="release_notes/release_notes_v220.html" />
 <meta property="og:site_name" content="KernelGen Documentation" />
-<meta property="og:description" content="本节依据 v2.1.0...v2.2.0 的提交集整理：本版本没有对应的特性提案文档，本条发布线的发布清单将 FlagScale 钉在 v2.2.0 。 新增特性: 离线训练算子性能分析 —— 无需在线服务路径即可分析一次训练所执行的算子（#1310）。, 经连续上下文并行的打包式 SFT —— DeepSeek V4 打包式 SFT 走连续 CP（#1343），并支持按 step 的本地打包顺序与分阶段重算（#1349）。, 纯文本与多模态 SFT —— 纯文本 Qwen SFT（#1335），以及 QwenVL 的遥感图像读取器（#1328）。, TransformerEngine ..." />
+<meta property="og:description" content="本节依据 v2.1.0...v2.2.0 的提交集整理：本版本没有对应的特性提案文档，本条发布线的发布清单将 FlagScale 钉在 v2.2.0 。 新特性: 离线训练算子性能分析 —— 无需在线服务路径即可分析一次训练所执行的算子（#1310）。, 经连续上下文并行的打包式 SFT —— DeepSeek V4 打包式 SFT 走连续 CP（#1343），并支持按 step 的本地打包顺序与分阶段重算（#1349）。, 纯文本与多模态 SFT —— 纯文本 Qwen SFT（#1335），以及 QwenVL 的遥感图像读取器（#1328）。, TransformerEngine 启..." />
 <meta property="og:image" content="https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png" />
 <meta property="og:image:alt" content="KernelGen Documentation" />
-<meta name="description" content="本节依据 v2.1.0...v2.2.0 的提交集整理：本版本没有对应的特性提案文档，本条发布线的发布清单将 FlagScale 钉在 v2.2.0 。 新增特性: 离线训练算子性能分析 —— 无需在线服务路径即可分析一次训练所执行的算子（#1310）。, 经连续上下文并行的打包式 SFT —— DeepSeek V4 打包式 SFT 走连续 CP（#1343），并支持按 step 的本地打包顺序与分阶段重算（#1349）。, 纯文本与多模态 SFT —— 纯文本 Qwen SFT（#1335），以及 QwenVL 的遥感图像读取器（#1328）。, TransformerEngine ..." />
+<meta name="description" content="本节依据 v2.1.0...v2.2.0 的提交集整理：本版本没有对应的特性提案文档，本条发布线的发布清单将 FlagScale 钉在 v2.2.0 。 新特性: 离线训练算子性能分析 —— 无需在线服务路径即可分析一次训练所执行的算子（#1310）。, 经连续上下文并行的打包式 SFT —— DeepSeek V4 打包式 SFT 走连续 CP（#1343），并支持按 step 的本地打包顺序与分阶段重算（#1349）。, 纯文本与多模态 SFT —— 纯文本 Qwen SFT（#1335），以及 QwenVL 的遥感图像读取器（#1328）。, TransformerEngine 启..." />
 <meta name="twitter:card" content="summary_large_image" />
 
     <title>FlagScale v2.2.0 发布说明 &#8212; FlagScale 文档中心</title>
@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v220.1937f002-a6ac-45da-ac0e-23ebf920995e.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release_notes_v220.8b5d2446-b053-4579-b264-544b5023f89c.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release_notes_v220';</script>
@@ -548,7 +548,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新增特性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新特性</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">变更特性</a></li>
 </ul>
             </nav>
@@ -565,7 +565,7 @@
 <h1>FlagScale v2.2.0 发布说明<a class="headerlink" href="#flagscale-v2-2-0" title="Link to this heading">#</a></h1>
 <p>本节依据 <code class="docutils literal notranslate"><span class="pre">v2.1.0...v2.2.0</span></code> 的提交集整理：本版本没有对应的特性提案文档，本条发布线的发布清单将 FlagScale 钉在 <code class="docutils literal notranslate"><span class="pre">v2.2.0</span></code>。</p>
 <section id="id1">
-<h2>新增特性<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<h2>新特性<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>离线训练算子性能分析</strong> —— 无需在线服务路径即可分析一次训练所执行的算子（#1310）。</p></li>
 <li><p><strong>经连续上下文并行的打包式 SFT</strong> —— DeepSeek V4 打包式 SFT 走连续 CP（#1343），并支持按 step 的本地打包顺序与分阶段重算（#1349）。</p></li>
@@ -638,7 +638,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新增特性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">新特性</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">变更特性</a></li>
 </ul>
   </nav></div>
