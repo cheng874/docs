@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/release_notes/release-notes.cf59bc93-9f7e-4043-9257-fdf1ee951fe4.js"></script>
+    <script defer="defer" src="../_static/tippy/release_notes/release-notes.4eb5b631-18fc-4ab2-b40a-95373a81c57c.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'release_notes/release-notes';</script>
@@ -548,7 +548,6 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
 </ul>
             </nav>
         </div>
@@ -569,10 +568,7 @@
 <li><p><strong>Overview</strong></p>
 <p>Initial release of verl-hardware-plugin, providing multi-chip hardware platform and engine plugins for <a class="reference external" href="https://github.com/verl-project/verl">verl</a>. The package is jointly developed by the ByteDance verl team and the FlagOS community, and is auto-discovered by verl through the <code class="docutils literal notranslate"><span class="pre">verl.plugins</span></code> entry-points group.</p>
 </li>
-</ul>
-</section>
-<section id="new-features">
-<h2>New features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h2>
+<li><p><strong>Added Features</strong></p>
 <ul class="simple">
 <li><p>Hardware platform implementations registered via <code class="docutils literal notranslate"><span class="pre">&#64;PlatformRegistry.register</span></code>:</p>
 <ul>
@@ -589,11 +585,12 @@
 <li><p>SMI-based hardware detection for CUDA-compatible devices (<code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code>, <code class="docutils literal notranslate"><span class="pre">mx-smi</span></code>) to disambiguate vendors during auto-detection.</p></li>
 <li><p>Dedicated FlagOS engines (<code class="docutils literal notranslate"><span class="pre">FSDPFlagOSEngineWithLMHead</span></code>/<code class="docutils literal notranslate"><span class="pre">WithValueHead</span></code>, <code class="docutils literal notranslate"><span class="pre">MegatronFlagOSEngineWithLMHead</span></code>) that transparently inject FlagGems acceleration.</p></li>
 <li><p>Cambricon CNCL and CNI XL checkpoint engines.</p></li>
-<li><p>Cambricon MLU <code class="docutils literal notranslate"><span class="pre">torch.profiler</span></code> support and Megatron value-model registration.</p></li>
 <li><p>Per-platform user guides and the GSM8K GRPO acceptance baseline script.</p></li>
 <li><p>Validated platforms — the end-to-end GRPO run on GSM8K with Qwen3-0.6B has been completed on MetaX and Iluvatar; the remaining platforms ship as reference implementations.</p></li>
+</ul>
+</li>
 <li><p><strong>Requirements</strong></p>
-<ul>
+<ul class="simple">
 <li><p>Python &gt;= 3.10</p></li>
 <li><p>verl &gt;= 0.7.0 (plugin registry from <a class="reference external" href="https://github.com/verl-project/verl/pull/6086">verl#6086</a>; Iluvatar uses verl &gt; 0.8.0)</p></li>
 </ul>
@@ -650,7 +647,6 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0">v0.1.0</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
 </ul>
   </nav></div>
 
