@@ -70,7 +70,7 @@
     <script src="../_static/js/lightbox2-options.js?v=b4db3a7c"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/design/00-architecture.149073bf-9655-41b8-8076-ea42d20e878a.js"></script>
+    <script defer="defer" src="../_static/tippy/design/00-architecture.ac3b5ef7-ac30-4267-b9da-89f41beccefe.js"></script>
     <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'design/00-architecture';</script>
@@ -862,7 +862,7 @@
 </div>
 <p>把角色与平台体现在目录层级中，以便文件名专注于描述具体实现。Pass 与 rule 文件名以动作动词开头。单个平铺目录下的直接 Python 模块上限为 20 个（不含 <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code>，指定的枚举目录除外）。原生源码与 Jinja 模板片段各自拥有专用位置。</p>
 <p>即便某种角色在路径中不会同时用到全部五个轴，这五个轴依然清晰界定了归属关系。涉及多种文件角色时，应对每种角色分别运行放置查询。即使微内核与运行时辅助模块都服务于同一款芯片，它们也应分置在不同目录中。</p>
-<p><a class="reference external" href="../vendors/matrix.md#five-axis-placement"><span class="xref myst">实时放置矩阵</span></a>列出了各角色对应的路径规则，<a class="reference external" href="../vendors/matrix.md#built-in-targets"><span class="xref myst">内置 Target 列表</span></a>则给出平台目录与 target 名称的映射。跨平台共享实现放入 <code class="docutils literal notranslate"><span class="pre">common/</span></code>。FTT 的 RISC-V 向量支持位于原生头文件的 <code class="docutils literal notranslate"><span class="pre">riscv64/rvv</span></code> 目录下。源码命名应采用规范平台拼写（如 <code class="docutils literal notranslate"><span class="pre">ascend/c220</span></code> 与 <code class="docutils literal notranslate"><span class="pre">iluvatar/bi_v150</span></code>），省略已被外层目录表达的冗余角色后缀与架构前缀。</p>
+<p><a class="reference internal" href="../vendors/matrix.html#five-axis-placement"><span class="std std-ref">实时放置矩阵</span></a>列出了各角色对应的路径规则，<a class="reference internal" href="../vendors/matrix.html#built-in-targets"><span class="std std-ref">内置 Target 列表</span></a>则给出平台目录与 target 名称的映射。跨平台共享实现放入 <code class="docutils literal notranslate"><span class="pre">common/</span></code>。FTT 的 RISC-V 向量支持位于原生头文件的 <code class="docutils literal notranslate"><span class="pre">riscv64/rvv</span></code> 目录下。源码命名应采用规范平台拼写（如 <code class="docutils literal notranslate"><span class="pre">ascend/c220</span></code> 与 <code class="docutils literal notranslate"><span class="pre">iluvatar/bi_v150</span></code>），省略已被外层目录表达的冗余角色后缀与架构前缀。</p>
 <p><a id="zero-legacy-boundary-contracts"></a></p>
 </section>
 <section id="id6">
