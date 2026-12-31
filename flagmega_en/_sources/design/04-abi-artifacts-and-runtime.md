@@ -7,7 +7,7 @@ bufferized TIR through artifact verification to backend selection and device adm
 [artifact guide](../guides/artifacts.md). The verification command assumes you have the path
 to a locally built, trusted artifact.
 
-```mermaid
+```{mermaid}
 flowchart LR
   IR["Bufferized TIR"] --> P["abi.package/v1 · calls, buffers, schedule"]
   IR --> L["abi.programs/v1 · backend launch facts"]
@@ -53,7 +53,7 @@ packaged contract and emitted code are generated together.
 
 ### Runtime hosts compose peers
 
-```mermaid
+```{mermaid}
 classDiagram
   class BaseCallGraphRuntime
   class TritonCallGraphRuntime
@@ -151,6 +151,15 @@ flagmega artifact verify "$ARTIFACT" --json
 Set `ARTIFACT` to the local artifact directory before verifying it. The source gate checks
 the runtime import surface. The runtime architecture test also exercises verified artifact
 loading with compiler imports blocked.
+
+`arch/runtime-isolation` also rejects a generic runtime module importing a specific
+vendor's `abi.platforms.<vendor>` package. Those packages hold one vendor's concrete ABI
+facts (dtype layouts, pool views, launch geometry). A runtime module may import that package
+only when the vendor is the immediate path segment after a recognized ownership prefix, such
+as `runtime/hal/<vendor>` or a vendor-specific runtime kernel directory. A deeper directory
+whose name happens to match a vendor does not grant ownership, and lazy imports inside a
+function count too. Importing the `abi.platforms` dispatcher package itself names no vendor
+and stays allowed.
 
 ```sh
 python -m pytest tests/architecture/test_runtime_compiler_isolation.py -q
