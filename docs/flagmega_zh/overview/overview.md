@@ -1,6 +1,10 @@
 # 概览
 
-FlagMega 是面向 FlagTree 的分阶段模型编译器与运行时。它把模型 checkpoint 变成经过校验的可执行产物——生成的 kernel、manifest 和打包好的只读权重——并允许你在任意阶段边界停下、修改中间表示、再续跑。
+FlagMega 是面向 FlagTree 的分阶段模型编译器与运行时 —— 它产出的 IR 可以停下、修改、再继续。
+
+FlagMega 把模型 checkpoint 导入成带类型的 Python IR，改写计算图，为目标选择分布与 kernel 实现，下沉到 TIR，并规划运行时 buffer。它产出可执行的 artifact：生成的 Triton kernel、manifest，以及打包好的只读权重。
+
+区别在于**边界**。每个编译阶段都终止于一个 checkpoint，你可以读取、diff、修改、再继续 —— 手工做、在 CI 里做，或者交给编码 agent 做。你不必接受编译器给出的决定；你可以把决定打开、改掉，然后从它停下的地方继续。
 
 ## 两层结构
 

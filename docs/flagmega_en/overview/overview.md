@@ -1,6 +1,10 @@
 # Overview
 
-FlagMega is a staged model compiler and runtime for FlagTree. It turns a model checkpoint into a verified executable artifact — generated kernels, a manifest, and packed read-only weights — and it lets you stop at any stage boundary, edit the intermediate representation, and resume.
+FlagMega is a staged model compiler and runtime for FlagTree — with an IR you can stop, edit, and resume.
+
+FlagMega imports a model checkpoint into typed Python IR, rewrites the graph, selects distribution and kernel implementations for the target, lowers to TIR, and plans runtime buffers. It emits an executable artifact: generated Triton kernels, a manifest, and packed read-only weights.
+
+The difference is the boundary. Every compiler stage ends at a checkpoint you can read, diff, edit, and resume — by hand, in CI, or by a coding agent. You do not have to accept the compiler's decisions; you can open the decision, change it, and continue from where it stopped.
 
 ## Two layers
 
